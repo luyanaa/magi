@@ -61,13 +61,17 @@ from brain_moe_pinn.tools.remote_free_run_eval import (  # noqa: E402
 )
 
 
-def _rollout(model, current, mask, perturbation, *, steps, dt, frame_dt):
+def _rollout(
+    model, current, mask, perturbation, *, steps, dt, frame_dt,
+    latent_substeps_per_window=1,
+):
     """One deterministic free-run rollout; returns ``(K, C, T)``."""
     out = model.forward_modalities(
         {"calcium": current}, masks={"calcium": mask},
-        perturbation=perturbation, num_steps=steps, return_all=True,
-        return_sequences=True, reconstruct=True, recon_max_channels=2048,
-        dt=dt, frame_dt=frame_dt, step_dt=dt)
+        perturbation=perturbation, forecast_steps=steps,
+        latent_substeps_per_window=latent_substeps_per_window,
+        return_all=True, return_sequences=True, reconstruct=True,
+        recon_max_channels=2048, dt=dt, frame_dt=frame_dt)
     sequence = out.get("calcium_recon_sequence")
     if sequence is None:
         raise RuntimeError("model did not emit calcium_recon_sequence")
@@ -112,8 +116,10 @@ def _targeted_split(perturbation: torch.Tensor, channels: int):
     return targeted
 
 
-def _sample_metrics(model, batch, *, input_modalities, control_modalities,
-                    control_reduction, rollout_steps, device) -> Dict[str, Any]:
+def _sample_metrics(
+    model, batch, *, input_modalities, control_modalities,
+    control_reduction, rollout_steps, latent_substeps_per_window, device,
+) -> Dict[str, Any]:
     drive_width = getattr(getattr(model, "velocity_brain", None),
                           "perturbation_dim", None)
     signals, targets, perturbation = partition_generic_batch(
@@ -121,6 +127,7 @@ def _sample_metrics(model, batch, *, input_modalities, control_modalities,
         recon_modalities=("calcium",), device=device,
         control_modalities=control_modalities,
         control_reduction=control_reduction, rollout_steps=rollout_steps,
+        latent_substeps_per_window=latent_substeps_per_window,
         require_future_targets=True, require_multi_horizon=True,
         control_dim=drive_width)
     current = signals["calcium"]
@@ -147,7 +154,11 @@ def _sample_metrics(model, batch, *, input_modalities, control_modalities,
     if perturbation is not None and drive_width is not None and \
             perturbation.shape[-1] != int(drive_width):
         perturbation = pad_control_features(perturbation, drive_width)
-    roll_kwargs = dict(steps=rollout_steps, dt=window_dt, frame_dt=dt_frame)
+    roll_kwargs = dict(
+        steps=rollout_steps,
+        dt=window_dt,
+        frame_dt=dt_frame,
+        latent_substeps_per_window=latent_substeps_per_window)
     recorded = _rollout(model, current, context_mask, perturbation, **roll_kwargs)
     zero_drive = None if perturbation is None else torch.zeros_like(perturbation)
     without = _rollout(model, current, context_mask, None, **roll_kwargs)
@@ -162,6 +173,7 @@ def _sample_metrics(model, batch, *, input_modalities, control_modalities,
         "frames_per_horizon": int(current.shape[-1]),
         "frame_dt_s": float(dt_frame.item()),
         "drive_available": perturbation is not None,
+        "latent_substeps_per_window": latent_substeps_per_window,
         "zero_drive_max_abs_diff": float(
             (without - effect_zeroed).abs().max().item()),
     }
@@ -299,6 +311,13 @@ def main() -> None:
         or experiment.data.control_specs
         or ("stimulus",))
     control_reduction = str(profile.get("control_reduction", "resample"))
+    latent_substeps_per_window = profile.get(
+        "latent_substeps_per_window", 1)
+    if (not isinstance(latent_substeps_per_window, int)
+            or isinstance(latent_substeps_per_window, bool)
+            or latent_substeps_per_window < 1):
+        raise ValueError(
+            "latent_substeps_per_window must be a positive integer")
 
     rows: List[Dict[str, Any]] = []
     if args.save_arrays is not None:
@@ -313,7 +332,9 @@ def main() -> None:
                 model, batch, input_modalities=("calcium",),
                 control_modalities=control_modalities,
                 control_reduction=control_reduction,
-                rollout_steps=args.rollout, device=device)
+                rollout_steps=args.rollout,
+                latent_substeps_per_window=latent_substeps_per_window,
+                device=device)
             report["index"] = index
             if report.get("skipped"):
                 print(f"[skip] sample {index}: <2 valid future channels")
@@ -330,6 +351,7 @@ def main() -> None:
         "data_profile": str(args.data),
         "split": args.split,
         "rollout_windows": args.rollout,
+        "latent_substeps_per_window": latent_substeps_per_window,
         "device": str(device),
         "checkpoint_info": checkpoint_info,
         "zero_drive_invariant_max_abs_diff": max(

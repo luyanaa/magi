@@ -120,7 +120,8 @@ def test_noise_policy_modes():
         model = _model(noise_mode=mode)  # identically seeded weights
         model.train(train)
         torch.manual_seed(seed)          # control the noise RNG stream
-        return model.forward_modalities(signals, num_steps=2)["delta_z"]
+        return model.forward_modalities(
+            signals, forecast_steps=2)["delta_z"]
 
     # off: deterministic (eval isolates dropout; noise policy is off)
     assert torch.allclose(run("off", False, 1), run("off", False, 2))
@@ -153,9 +154,9 @@ def test_per_step_control_sequence():
         return model
 
     base = driven_model().forward_modalities(
-        signals, num_steps=3, perturbation=zeros)["delta_z"]
+        signals, forecast_steps=3, perturbation=zeros)["delta_z"]
     driven = driven_model().forward_modalities(
-        signals, num_steps=3, perturbation=ones)["delta_z"]
+        signals, forecast_steps=3, perturbation=ones)["delta_z"]
     assert not torch.allclose(base, driven)
 
 
@@ -237,6 +238,34 @@ def test_partition_prefers_future_control_horizons():
     assert torch.equal(
         perturbation[0, :, 0], perturbation.new_tensor([2.0, 4.0]))
 
+
+
+def test_future_controls_are_resampled_per_latent_substep():
+    batch = {
+        "calcium": torch.zeros(1, 1, 8),
+        "calcium_future": torch.zeros(1, 2, 1, 8),
+        "stimulus": torch.zeros(1, 1, 6),
+        "stimulus_future": torch.tensor(
+            [[[[0.0, 2.0, 4.0, 6.0, 8.0, 10.0]],
+              [[100.0, 102.0, 104.0, 106.0, 108.0, 110.0]]]]),
+    }
+    _, _, perturbation = partition_generic_batch(
+        batch,
+        ("calcium", "stimulus"),
+        ("calcium",),
+        None,
+        control_modalities=("stimulus",),
+        control_reduction="resample",
+        rollout_steps=2,
+        latent_substeps_per_window=3,
+        require_future_targets=True,
+        require_multi_horizon=True,
+    )
+
+    assert perturbation.shape == (1, 6, 1)
+    assert torch.equal(
+        perturbation[0, :, 0],
+        perturbation.new_tensor([1.0, 5.0, 9.0, 101.0, 105.0, 109.0]))
 
 
 def test_roles_declaration_and_loader():

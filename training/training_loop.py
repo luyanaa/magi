@@ -13,6 +13,8 @@ import os
 import sys
 import json
 import time
+import random
+import numpy as np
 from pathlib import Path
 from typing import Dict, Optional, List, Tuple, Any, Mapping
 from dataclasses import replace
@@ -423,13 +425,15 @@ def _reduce_future_control(
     control: torch.Tensor,
     reduction: str,
     rollout_steps: int,
+    latent_substeps_per_window: int = 1,
 ) -> torch.Tensor:
-    """Reduce aligned future controls ``(B, K, U, T)`` to ``(B, K, U)``."""
+    """Reduce aligned future controls ``(B,K,U,T)`` to ``(B,K*M,U)``."""
     if control.dim() != 4:
         raise ValueError(
             "future control must have shape (B, K, U, T)")
     batch, horizons, channels, time = control.shape
     steps = max(1, int(rollout_steps))
+    substeps = max(1, int(latent_substeps_per_window))
     if horizons != steps:
         raise ValueError(
             f"future control provides {horizons} horizons but "
@@ -437,13 +441,19 @@ def _reduce_future_control(
     reduced = reduce_control(
         control.reshape(batch * horizons, channels, time),
         reduction,
-        rollout_steps=1)
+        rollout_steps=substeps)
     if reduced.dim() == 3:
-        reduced = reduced[:, 0]
-    if reduced.dim() != 2:
-        raise ValueError(
-            "future control reduction must return one vector per horizon")
-    return reduced.reshape(batch, horizons, channels)
+        if reduced.shape[1] != substeps:
+            raise ValueError(
+                "future control reduction returned an unexpected substep "
+                "count")
+        return reduced.reshape(batch, horizons * substeps, channels)
+    if reduced.dim() == 2:
+        return reduced.unsqueeze(1).expand(
+            -1, substeps, -1).reshape(
+                batch, horizons * substeps, channels)
+    raise ValueError(
+        "future control reduction must return per-window controls")
 
 
 def partition_generic_batch(
@@ -457,14 +467,13 @@ def partition_generic_batch(
     require_future_targets: bool = False,
     require_multi_horizon: bool = False,
     control_dim: Optional[int] = None,
+    latent_substeps_per_window: int = 1,
 ):
     """Split a loader batch into current signals, future targets, and control.
 
-    For a multi-horizon control modality, ``<modality>_future`` is reduced
-    independently per future window so the perturbation step matches the
-    corresponding full-window target. ``<modality>_next`` and then the current
-    context remain compatibility fallbacks when aligned future controls are
-    unavailable.
+    Aligned future controls are reduced independently per forecast window,
+    then emitted once per integration substep. ``<modality>_next`` and the
+    current context remain fallbacks when future controls are unavailable.
     """
     moved = {
         key: move_to_device(value, device)
@@ -554,6 +563,7 @@ def partition_generic_batch(
     control_sources = []
     has_aligned_future = False
     steps = max(1, int(rollout_steps))
+    substeps = max(1, int(latent_substeps_per_window))
     for modality in control_modalities:
         current = moved.get(modality)
         if current is None:
@@ -592,12 +602,14 @@ def partition_generic_batch(
                 concatenated.shape[0], concatenated.shape[1],
                 flat.shape[1], flat.shape[2])
             perturbation = _reduce_future_control(
-                concatenated, control_reduction, steps)
+                concatenated, control_reduction, steps, substeps)
         else:
             concatenated = torch.cat(control_sources, dim=1)
             concatenated = pad_control_features(concatenated, control_dim)
             perturbation = reduce_control(
-                concatenated, control_reduction, rollout_steps)
+                concatenated,
+                control_reduction,
+                rollout_steps=steps * substeps)
     return signals, targets, perturbation
 
 
@@ -734,7 +746,7 @@ def enforce_sde_forecast_contract(
     component_forecast_spec: Optional[Mapping[str, Any]] = None,
     recon_modalities: Optional[Tuple[str, ...]] = None,
 ) -> None:
-    """Reject SDE forecast schedules without CRPS or with other losses."""
+    """Reject sampled SDE forecasts without a proper score or with mean losses."""
     target_model = model.module if hasattr(model, "module") else model
     if getattr(target_model, "transition_mode", "ode") != "sde":
         return
@@ -745,11 +757,26 @@ def enforce_sde_forecast_contract(
             continue
         forecast_weight = float(getattr(loss_weights, "forecast", 0.0))
         crps_weight = float(getattr(loss_weights, "forecast_crps", 0.0))
-        if forecast_weight > 0 and crps_weight <= 0:
+        energy_weight = float(getattr(
+            loss_weights, "forecast_path_energy", 0.0))
+        autocorr_weight = float(getattr(
+            loss_weights, "forecast_path_autocorr", 0.0))
+        overdispersion_weight = float(getattr(
+            loss_weights, "forecast_overdispersion", 0.0))
+        proper_score_active = crps_weight > 0 or energy_weight > 0
+        sampled_path_active = any(weight > 0 for weight in (
+            crps_weight, energy_weight, autocorr_weight,
+            overdispersion_weight))
+        if forecast_weight > 0 and not proper_score_active:
             raise ValueError(
                 f"SDE forecast phase {phase.get('name', '<unnamed>')!r} "
-                "requires forecast_crps > 0")
-        if forecast_weight <= 0 and crps_weight <= 0:
+                "requires positive forecast_crps or forecast_path_energy")
+        if sampled_path_active and not proper_score_active:
+            raise ValueError(
+                f"SDE forecast phase {phase.get('name', '<unnamed>')!r} "
+                "requires forecast_crps or forecast_path_energy; sampled "
+                "autocorrelation and overdispersion are auxiliary penalties")
+        if forecast_weight <= 0 and not sampled_path_active:
             continue
         if recon_modalities is None:
             raise ValueError(
@@ -790,13 +817,45 @@ def enforce_sde_forecast_contract(
                 f"SDE forecast phase {phase.get('name', '<unnamed>')!r} "
                 "cannot use ensemble-mean losses "
                 f"{sorted(set(enabled))}; only forecast center and "
-                "sampled CRPS are supported")
+                "sampled proper-distribution scores are supported")
     is_generic = (
         bool(getattr(target_model, "generic_observation_only", False))
         or bool(generic_model))
     if sampled_forecast_enabled and not is_generic:
         raise ValueError(
             "SDE sampled forecasts require generic_observation_only=True")
+
+
+def _set_optional_monitor_metric(
+    metrics: Dict[str, Any],
+    name: str,
+    value: Any,
+    available: bool,
+) -> None:
+    """Emit unavailable monitor values as strict-JSON nulls with metadata."""
+    metrics[f"{name}_available"] = bool(available)
+    if not available:
+        metrics[name] = None
+        return
+    numeric = float(value)
+    if not math.isfinite(numeric):
+        raise FloatingPointError(
+            f"available monitor metric {name!r} is non-finite")
+    metrics[name] = numeric
+
+
+def _accumulate_loss_component_metrics(
+    accumulator: Dict[str, float],
+    loss_metrics: Mapping[str, Any],
+    divisor: float,
+) -> None:
+    """Accumulate path artifacts on the same scale as the training loss."""
+    for metric_name, metric_value in loss_metrics.items():
+        if metric_name.startswith("loss_component_"):
+            accumulator[metric_name] = (
+                accumulator.get(metric_name, 0.0)
+                + float(metric_value) / divisor
+            )
 
 
 class MetricsLogger:
@@ -809,7 +868,12 @@ class MetricsLogger:
         self.metrics_history = []
 
     def log(self, step: int, metrics: Dict[str, float], phase: str = ""):
-        """Log metrics at given step."""
+        """Log finite numeric metrics and JSON-null unavailable metrics."""
+        for name, value in metrics.items():
+            if (isinstance(value, (int, float))
+                    and not math.isfinite(float(value))):
+                raise FloatingPointError(
+                    f"non-finite metric {name!r} cannot be logged")
         entry = {
             "step": step,
             "phase": phase,
@@ -830,7 +894,7 @@ class MetricsLogger:
     def save(self, filename: str = "metrics.json"):
         path = self.log_dir / filename
         with open(path, "w") as f:
-            json.dump(self.metrics_history, f, indent=2)
+            json.dump(self.metrics_history, f, indent=2, allow_nan=False)
 
 
 class EarlyStopping:
@@ -1070,10 +1134,16 @@ class BrainMoETrainer:
         self.control_modalities = tuple(control_modalities)
         self.control_reduction = str(
             config.get("control_reduction", "resample"))
-        # A species/data profile may pin the rollout length (e.g. two 30 s
-        # substeps inside a 60 s salt window); the phase table is the default.
+        # A species/data profile may pin the number of forecast windows;
+        # latent integration refinement is configured independently below.
         override = config.get("rollout_steps")
         self._rollout_steps_override = int(override) if override else None
+        latent_substeps = config.get("latent_substeps_per_window", 1)
+        if (not isinstance(latent_substeps, int)
+                or isinstance(latent_substeps, bool) or latent_substeps < 1):
+            raise ValueError(
+                "latent_substeps_per_window must be a positive integer")
+        self.latent_substeps_per_window = latent_substeps
         self._perturbation_warned = False
         self.model_use_meg = bool(getattr(model_ref, "use_meg", False))
         self._meg_recon_enabled = False
@@ -1545,6 +1615,22 @@ class BrainMoETrainer:
         self.scaler = grad_scaler(
             self.device, enabled=True, init_scale=self.scaler_init_scale)
         self._grad_clip = grad_clip
+        pending_optimizer = getattr(
+            self, "_pending_resume_optimizer_checkpoint", None)
+        if pending_optimizer is not None:
+            saved_optimizer, saved_model_state = pending_optimizer
+            model = (
+                self.model.module if hasattr(self.model, "module")
+                else self.model)
+            optimizer_state, added = (
+                self._extend_optimizer_state_for_transition(
+                    saved_optimizer, self.optimizer, model, saved_model_state))
+            if self.is_main_process and added:
+                print(
+                    f"[Checkpoint] Added {added} fresh optimizer slots for "
+                    "transition diffusion parameters")
+            self.optimizer.load_state_dict(optimizer_state)
+            self._pending_resume_optimizer_checkpoint = None
 
     def transition_optimizer(
         self,
@@ -1627,6 +1713,106 @@ class BrainMoETrainer:
                 converted[k] = v
         return converted
 
+    def _capture_resume_rng_state(self) -> Dict[str, Any]:
+        numpy_state = np.random.get_state()
+        rng_state = {
+            "python": random.getstate(),
+            "numpy": {
+                "bit_generator": str(numpy_state[0]),
+                "keys": torch.from_numpy(
+                    numpy_state[1].astype(np.int64, copy=True)),
+                "position": int(numpy_state[2]),
+                "has_gauss": int(numpy_state[3]),
+                "cached_gaussian": float(numpy_state[4]),
+            },
+            "torch_cpu": torch.get_rng_state(),
+            "torch_cuda": (
+                [state.cpu() for state in torch.cuda.get_rng_state_all()]
+                if torch.cuda.is_available() else []),
+            "dataloader_generators": {},
+            "trainer_epoch": int(getattr(self, "_epoch", 0)),
+        }
+        loader = getattr(self, "train_dataloader", None)
+        if loader is not None:
+            generator_targets = {
+                "loader": loader,
+                "sampler": getattr(
+                    self, "_train_sampler", None) or getattr(loader, "sampler", None),
+            }
+            for name, target in generator_targets.items():
+                generator = getattr(target, "generator", None)
+                if isinstance(generator, torch.Generator):
+                    rng_state["dataloader_generators"][name] = (
+                        generator.get_state())
+            dataset = getattr(loader, "dataset", None)
+            while dataset is not None:
+                generator = getattr(dataset, "rng", None)
+                if isinstance(generator, torch.Generator):
+                    rng_state["dataloader_generators"]["dataset"] = (
+                        generator.get_state())
+                    break
+                dataset = getattr(dataset, "dataset", None)
+            sampler = generator_targets["sampler"]
+            if hasattr(sampler, "epoch"):
+                rng_state["sampler_epoch"] = int(sampler.epoch)
+        return rng_state
+
+    def _restore_resume_rng_state(self, rng_state: Optional[Dict[str, Any]]) -> None:
+        if not isinstance(rng_state, dict):
+            return
+        if "trainer_epoch" in rng_state and hasattr(self, "_epoch"):
+            self._epoch = int(rng_state["trainer_epoch"])
+        python_state = rng_state.get("python")
+        if python_state is not None:
+            random.setstate(python_state)
+        numpy_state = rng_state.get("numpy")
+        if isinstance(numpy_state, dict):
+            np.random.set_state((
+                numpy_state["bit_generator"],
+                numpy_state["keys"].cpu().numpy().astype(np.uint32),
+                int(numpy_state["position"]),
+                int(numpy_state["has_gauss"]),
+                float(numpy_state["cached_gaussian"]),
+            ))
+        torch_state = rng_state.get("torch_cpu")
+        if isinstance(torch_state, torch.Tensor):
+            torch.set_rng_state(torch_state.cpu())
+        cuda_states = rng_state.get("torch_cuda", [])
+        if cuda_states and torch.cuda.is_available():
+            if len(cuda_states) != torch.cuda.device_count():
+                raise RuntimeError(
+                    "checkpoint CUDA RNG state has a different device count")
+            torch.cuda.set_rng_state_all(
+                [state.cpu() for state in cuda_states])
+        loader = getattr(self, "train_dataloader", None)
+        if loader is not None:
+            generator_targets = {
+                "loader": loader,
+                "sampler": getattr(
+                    self, "_train_sampler", None) or getattr(loader, "sampler", None),
+            }
+            for name, target in generator_targets.items():
+                generator_state = rng_state.get(
+                    "dataloader_generators", {}).get(name)
+                generator = getattr(target, "generator", None)
+                if generator_state is not None and isinstance(
+                        generator, torch.Generator):
+                    generator.set_state(generator_state.cpu())
+            dataset = getattr(loader, "dataset", None)
+            while dataset is not None:
+                generator = getattr(dataset, "rng", None)
+                generator_state = rng_state.get(
+                    "dataloader_generators", {}).get("dataset")
+                if generator_state is not None and isinstance(
+                        generator, torch.Generator):
+                    generator.set_state(generator_state.cpu())
+                    break
+                dataset = getattr(dataset, "dataset", None)
+            sampler = generator_targets["sampler"]
+            if (hasattr(sampler, "set_epoch")
+                    and "sampler_epoch" in rng_state):
+                sampler.set_epoch(int(rng_state["sampler_epoch"]))
+
     def save_checkpoint(self, step: int, phase: str, filename: Optional[str] = None):
         """Save world-size-aware checkpoint for elastic recovery."""
         if not self.is_main_process:
@@ -1653,6 +1839,8 @@ class BrainMoETrainer:
             "world_size": self.world_size,
             "local_rank": self.local_rank,
             "global_rank": self.rank,
+            "rng_state": self._capture_resume_rng_state(),
+            "deepspeed_enabled": self.ds_engine is not None,
         }
 
         # Profile identity: an evaluation picks a checkpoint and a species
@@ -1667,7 +1855,9 @@ class BrainMoETrainer:
         if self.optimizer is not None and self.ds_engine is None:
             state["optimizer_state"] = self.optimizer.state_dict()
 
-        torch.save(state, path)
+        temporary_path = path.with_name(path.name + ".tmp")
+        torch.save(state, temporary_path)
+        temporary_path.replace(path)
         if self.is_main_process:
             print(f"Checkpoint saved: {path} (world_size={self.world_size}, step={step})")
 
@@ -1679,8 +1869,8 @@ class BrainMoETrainer:
                 if self.is_main_process:
                     print(f"DeepSpeed checkpoint saved: {ds_path}")
             except Exception as e:
-                if self.is_main_process:
-                    print(f"DeepSpeed checkpoint save failed (non-fatal): {e}")
+                raise RuntimeError(
+                    f"DeepSpeed checkpoint save failed: {ds_path}") from e
 
     @staticmethod
     def _load_transition_compatible_model_state(
@@ -1860,6 +2050,21 @@ class BrainMoETrainer:
     def load_checkpoint(self, path: str) -> Tuple[int, str]:
         """Load model checkpoint with world-size-aware handling."""
         checkpoint = torch.load(path, map_location=str(self.device))
+        saved_deepspeed = checkpoint.get("deepspeed_enabled")
+        if (saved_deepspeed is not None
+                and bool(saved_deepspeed) != (self.ds_engine is not None)):
+            raise RuntimeError(
+                "checkpoint DeepSpeed backend differs from the active trainer")
+        if self.ds_engine is not None:
+            ds_path = Path(path).with_suffix("")
+            ds_path = ds_path.with_name(ds_path.name + "_ds")
+            if not ds_path.is_dir() or not any(ds_path.iterdir()):
+                raise FileNotFoundError(
+                    f"DeepSpeed optimizer checkpoint is missing: {ds_path}")
+            loaded = self.ds_engine.load_checkpoint(str(ds_path))
+            if not isinstance(loaded, tuple) or not loaded or loaded[0] is None:
+                raise RuntimeError(
+                    f"DeepSpeed failed to restore checkpoint: {ds_path}")
 
         saved_world_size = checkpoint.get("world_size", self.world_size)
         if saved_world_size != self.world_size:
@@ -1879,18 +2084,23 @@ class BrainMoETrainer:
             print(
                 "[Checkpoint] Ignoring transition diffusion parameters "
                 "for the deterministic ODE model")
-        if (self.ds_engine is None and self.optimizer is not None
-                and "optimizer_state" in checkpoint):
-            optimizer_state, added = (
-                self._extend_optimizer_state_for_transition(
-                    checkpoint["optimizer_state"], self.optimizer, model,
-                    checkpoint["model_state"]))
-            if self.is_main_process and added:
-                print(
-                    f"[Checkpoint] Added {added} fresh optimizer slots for "
-                    "transition diffusion parameters")
-            self.optimizer.load_state_dict(optimizer_state)
+        if self.ds_engine is None and "optimizer_state" in checkpoint:
+            if self.optimizer is None:
+                self._pending_resume_optimizer_checkpoint = (
+                    checkpoint["optimizer_state"], checkpoint["model_state"])
+            else:
+                optimizer_state, added = (
+                    self._extend_optimizer_state_for_transition(
+                        checkpoint["optimizer_state"], self.optimizer, model,
+                        checkpoint["model_state"]))
+                if self.is_main_process and added:
+                    print(
+                        "[Checkpoint] Added "
+                        f"{added} fresh optimizer slots for transition "
+                        "diffusion parameters")
+                self.optimizer.load_state_dict(optimizer_state)
 
+        self._restore_resume_rng_state(checkpoint.get("rng_state"))
         return checkpoint["step"], checkpoint["phase"]
 
     def _capture_standard_batch(self, batch: Any) -> None:
@@ -2101,7 +2311,8 @@ class BrainMoETrainer:
             return model.forward_modalities(
                 signals,
                 masks=signal_masks,
-                num_steps=rollout_steps,
+                forecast_steps=rollout_steps,
+                latent_substeps_per_window=self.latent_substeps_per_window,
                 return_sequences=rollout_steps > 1,
                 reconstruct=True,
                 recon_max_channels=self.recon_max_channels,
@@ -2289,47 +2500,46 @@ class BrainMoETrainer:
 
     def _generic_control_metrics(self, tensors: Optional[Dict[str, Any]] = None
                                  ) -> Dict[str, float]:
-        """Control health for the live batch, with a one-time warning.
-
-        A zero-mean alternating drive (salt +/- half-cycles) inside one window
-        reduces to ~0 under the default window-mean reduction, so the control
-        input silently disappears; say so once instead of training blind.
-        """
+        """Measure control delivery after substep reduction."""
         tensors = self._generic_batch_tensors if tensors is None else tensors
         metrics: Dict[str, float] = {}
         reduction = getattr(self, "control_reduction", "resample")
         rollout_steps = max(1, int(getattr(self, "_rollout_steps", 1)))
+        latent_substeps = max(
+            1, int(getattr(self, "latent_substeps_per_window", 1)))
         for modality in getattr(self, "control_modalities", ()) or ():
             track = tensors.get(f"{modality}_future")
-            diagnostic_steps = 1
-            if isinstance(track, torch.Tensor) and track.dim() == 4:
-                # Each future window is one physical rollout horizon; flatten
-                # the horizon axis so diagnostics use the same reduction as
-                # the aligned partitioner.
+            aligned_future = (
+                isinstance(track, torch.Tensor) and track.dim() == 4)
+            if aligned_future:
+                # Score the same bins that the partitioner sends to each
+                # forecast window's latent integration path.
                 track = track.reshape(
                     -1, track.shape[2], track.shape[3])
+                diagnostic_steps = latent_substeps
             else:
                 track = tensors.get(
                     f"{modality}_next", tensors.get(modality))
-                diagnostic_steps = rollout_steps
+                diagnostic_steps = rollout_steps * latent_substeps
             if not isinstance(track, torch.Tensor) or track.dim() != 3:
                 continue
             stats = control_diagnostics(track, reduction, diagnostic_steps)
             if (not getattr(self, "_control_warned", False)
                     and reduction == "resample"
-                    and diagnostic_steps == 1
                     and stats.get("control_active_frac", 0.0) > 0.0
                     and stats.get("control_collapse_ratio", 1.0) < 0.1):
                 self._control_warned = True
+                window_label = (
+                    "each future window" if aligned_future
+                    else "the available control window")
                 print(
-                    f"[Control] '{modality}': each future window is reduced "
-                    f"to one control mean "
-                    f"(collapse ratio "
-                    f"{stats.get('control_collapse_ratio', 0.0):.3f}, "
+                    f"[Control] '{modality}': {window_label} collapse "
+                    f"after {diagnostic_steps} substep bins "
+                    f"(ratio {stats.get('control_collapse_ratio', 0.0):.3f}, "
                     f"active {stats.get('control_active_frac', 0.0):.2f}). "
-                    f"For an alternating drive use "
-                    f"control_reduction=\"last\" or preserve finer timing, "
-                    f"otherwise the stimulus timing is discarded.")
+                    f"Check control_reduction and bin width; timing "
+                    f"preservation alone is not controlled-response "
+                    f"validation.")
         return metrics
 
     def _generic_step_kwargs(self, tensors: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
@@ -2370,8 +2580,6 @@ class BrainMoETrainer:
                     and bool((per_sample > 0).all())):
                 kwargs["dt"] = per_sample * frame_counts.to(per_sample.dtype)
                 kwargs["frame_dt"] = per_sample
-                if int(getattr(self, "_rollout_steps", 1)) > 1:
-                    kwargs["step_dt"] = kwargs["dt"]
         species_tags = tensors.get("species")
         if isinstance(species_tags, torch.Tensor):
             species_tags = species_tags.detach().flatten().tolist()
@@ -2380,24 +2588,39 @@ class BrainMoETrainer:
         return kwargs
 
     def _generic_forecast_sampling_kwargs(self) -> Dict[str, Any]:
-        """Sample the generic rollout only when empirical CRPS is active."""
-        crps_weight = float(getattr(
-            self.total_loss.loss_weights, "forecast_crps", 0.0))
-        if crps_weight < 0:
-            raise ValueError("forecast_crps weight must be non-negative")
-        if crps_weight == 0:
+        """Sample generic SDE paths for CRPS or path Energy Score."""
+        weights = {
+            name: float(getattr(self.total_loss.loss_weights, name, 0.0))
+            for name in (
+                "forecast_crps",
+                "forecast_path_energy",
+                "forecast_path_autocorr",
+                "forecast_overdispersion",
+            )
+        }
+        if any(weight < 0 for weight in weights.values()):
+            raise ValueError("sampled forecast loss weights must be non-negative")
+        if not any(weight > 0 for weight in weights.values()):
             return {}
+        if weights["forecast_crps"] <= 0 and weights[
+                "forecast_path_energy"] <= 0:
+            raise ValueError(
+                "sampled path autocorrelation/overdispersion requires "
+                "positive forecast_crps or forecast_path_energy")
         if not self.generic_model:
             raise ValueError(
-                "forecast_crps is supported only for generic SDE forecasts")
+                "sampled proper forecast scores are supported only for "
+                "generic SDE forecasts")
         model = self.model.module if hasattr(self.model, "module") else self.model
         if getattr(model, "transition_mode", "ode") != "sde":
             raise ValueError(
-                "forecast_crps requires model transition_mode='sde'")
+                "sampled proper forecast scores require "
+                "model transition_mode='sde'")
         sample_count = int(getattr(model, "stochastic_samples", 0))
         if sample_count < 2:
             raise ValueError(
-                "forecast_crps requires at least two stochastic_samples")
+                "sampled proper forecast scores require at least two "
+                "stochastic_samples")
         return {
             "sample_transition": True,
             "num_samples": sample_count,
@@ -2827,13 +3050,30 @@ class BrainMoETrainer:
                 phase_config, start_step=start_step)
         phase_name = phase_config.get("name", "unknown")
         loss_weights = phase_config.get("loss_weights")
-        forecast_crps_weight = float(
-            getattr(loss_weights, "forecast_crps", 0.0))
-        if forecast_crps_weight < 0:
-            raise ValueError("forecast_crps weight must be non-negative")
+        sampled_weights = {
+            name: float(getattr(loss_weights, name, 0.0))
+            for name in (
+                "forecast_crps",
+                "forecast_path_energy",
+                "forecast_path_autocorr",
+                "forecast_overdispersion",
+            )
+        }
+        if any(weight < 0 for weight in sampled_weights.values()):
+            raise ValueError(
+                "sampled forecast loss weights must be non-negative")
+        proper_score_active = (
+            sampled_weights["forecast_crps"] > 0
+            or sampled_weights["forecast_path_energy"] > 0)
+        sampled_path_requested = any(
+            weight > 0 for weight in sampled_weights.values())
+        if sampled_path_requested and not proper_score_active:
+            raise ValueError(
+                "sampled path autocorrelation/overdispersion requires "
+                "positive forecast_crps or forecast_path_energy")
         forecast_requested = (
             getattr(loss_weights, "forecast", 0.0) > 0
-            or forecast_crps_weight > 0)
+            or sampled_path_requested)
         self.reset_loss_normalizer()
         self._validate_context_settings(phase_config)
         rollout_steps = max(1, int(
@@ -2841,24 +3081,27 @@ class BrainMoETrainer:
             if getattr(self, "_rollout_steps_override", None)
             else phase_config.get("rollout_steps", 1)))
         self._forecast_enabled = forecast_requested and rollout_steps > 1
-        if ((self._forecast_enabled or forecast_crps_weight > 0)
+        if ((self._forecast_enabled or sampled_path_requested)
                 and not self.require_future_targets):
             raise ValueError(
                 f"phase {phase_name!r} enables forecast supervision but "
                 "the data contract does not enable explicit future targets")
-        if forecast_crps_weight > 0:
+        if sampled_path_requested:
             if not self.generic_model:
                 raise ValueError(
-                    "forecast_crps is supported only for generic SDE forecasts")
+                    "sampled proper forecast scores are supported only for "
+                    "generic SDE forecasts")
             target_model = (
                 self.model.module if hasattr(self.model, "module")
                 else self.model)
             if getattr(target_model, "transition_mode", "ode") != "sde":
                 raise ValueError(
-                    "forecast_crps requires model transition_mode='sde'")
+                    "sampled proper forecast scores require "
+                    "model transition_mode='sde'")
             if int(getattr(target_model, "stochastic_samples", 0)) < 2:
                 raise ValueError(
-                    "forecast_crps requires at least two stochastic_samples")
+                    "sampled proper forecast scores require at least two "
+                    "stochastic_samples")
         self._apply_freeze_policy(phase_config["freeze_policy"])
         if self.ds_engine is not None:
             self._apply_deepspeed_phase_lr_multipliers(
@@ -3011,6 +3254,8 @@ class BrainMoETrainer:
 
         step = start_step
         accum_loss = 0.0
+        accum_loss_count = 0
+        accum_loss_components: Dict[str, float] = {}
         micro_step_count = 0
         self._dataloader_iter = None
 
@@ -3097,6 +3342,8 @@ class BrainMoETrainer:
                     control_modalities=self.control_modalities,
                     control_reduction=self.control_reduction,
                     rollout_steps=rollout_steps,
+                    latent_substeps_per_window=(
+                        self.latent_substeps_per_window),
                     require_future_targets=self.require_future_targets,
                     require_multi_horizon=self._forecast_enabled,
                     control_dim=getattr(
@@ -3132,6 +3379,9 @@ class BrainMoETrainer:
                 if self.generic_model else
                 self._sanitize_perturbation(
                     self._standard_perturbation, model))
+            generic_step_kwargs = (
+                self._generic_step_kwargs(self._generic_batch_tensors)
+                if self.generic_model else {})
             intervention_weight = getattr(
                 self.total_loss.loss_weights, "intervention_response", 0.0)
             intervention_enabled = intervention_weight > 0
@@ -3181,14 +3431,15 @@ class BrainMoETrainer:
                             perturbation.abs().mean())
                     outputs = model.forward_modalities(
                         signals, masks=signal_masks,
-                        num_steps=rollout_steps,
+                        forecast_steps=rollout_steps,
+                        latent_substeps_per_window=(
+                            self.latent_substeps_per_window),
                         return_sequences=(
                             rollout_steps > 1
                             or bool(forecast_sampling_kwargs)),
                         reconstruct=True,
                         perturbation=perturbation,
-                        **self._generic_step_kwargs(
-                            self._generic_batch_tensors),
+                        **generic_step_kwargs,
                         **forecast_sampling_kwargs,
                     )
                 else:
@@ -3237,7 +3488,9 @@ class BrainMoETrainer:
                     outputs, raw_targets, raw_target_masks)
                 if not self.generic_model:
                     targets.update(self._standard_contract_targets)
-                total_loss, loss_metrics = self.total_loss(outputs, targets)
+                total_loss, loss_metrics = self.total_loss(
+                    outputs, targets,
+                    frame_dt=generic_step_kwargs.get("frame_dt"))
                 for metric_name, metric_value in loss_metrics.items():
                     if not metric_name.startswith("forecast_"):
                         continue
@@ -3267,15 +3520,16 @@ class BrainMoETrainer:
                                 perturbation.abs().mean())
                         outputs = model.forward_modalities(
                             signals, masks=signal_masks,
-                            num_steps=rollout_steps,
+                            forecast_steps=rollout_steps,
+                            latent_substeps_per_window=(
+                                self.latent_substeps_per_window),
                             return_sequences=(
                                 rollout_steps > 1
                                 or bool(forecast_sampling_kwargs)),
                             reconstruct=True,
                             recon_max_channels=self.recon_max_channels,
                             perturbation=perturbation,
-                            **self._generic_step_kwargs(
-                                self._generic_batch_tensors),
+                            **generic_step_kwargs,
                             **forecast_sampling_kwargs,
                         )
                     else:
@@ -3326,14 +3580,17 @@ class BrainMoETrainer:
                         outputs, raw_targets, raw_target_masks)
                     if not self.generic_model:
                         targets.update(self._standard_contract_targets)
-                    total_loss, loss_metrics = self.total_loss(outputs, targets)
+                    total_loss, loss_metrics = self.total_loss(
+                        outputs, targets,
+                        frame_dt=generic_step_kwargs.get("frame_dt"))
                     for metric_name, metric_value in loss_metrics.items():
                         if not metric_name.startswith("forecast_"):
                             continue
                         if isinstance(metric_value, torch.Tensor):
                             metric_value = metric_value.detach().float().item()
                         if isinstance(metric_value, (int, float)):
-                            step_metrics[f"loss_{metric_name}"] = float(metric_value)
+                            step_metrics[f"loss_{metric_name}"] = float(
+                                metric_value)
                     if not torch.isfinite(total_loss):
                         raise FloatingPointError(
                             f"non-finite loss at training step {step}")
@@ -3360,8 +3617,14 @@ class BrainMoETrainer:
                     self.scaler.update()
                     self.optimizer.zero_grad()
                     micro_step_count = 0
+            _accumulate_loss_component_metrics(
+                accum_loss_components,
+                loss_metrics,
+                1.0 if use_deepspeed else float(gradient_accumulation),
+            )
 
             accum_loss += total_loss.item() if hasattr(total_loss, "item") else float(total_loss)
+            accum_loss_count += 1
 
 
             # L1: KDA state normalization every 64 steps
@@ -3519,16 +3782,32 @@ class BrainMoETrainer:
                 self.save_checkpoint(step, phase_name)
 
             if step % 10 == 0 and self.logger:
-                avg_loss = accum_loss / max(step - start_step + 1, 10)
+                interval_steps = max(accum_loss_count, 1)
+                component_names = sorted(accum_loss_components)
+                accumulated_values = [
+                    accum_loss,
+                    *(
+                        accum_loss_components[name]
+                        for name in component_names
+                    ),
+                ]
+                divisor = float(interval_steps)
                 if self.world_size > 1:
-                    loss_tensor = torch.tensor([avg_loss], device=self.device)
-                    dist.all_reduce(loss_tensor, op=dist.ReduceOp.SUM)
-                    avg_loss = loss_tensor.item() / self.world_size
+                    totals = torch.tensor(
+                        accumulated_values,
+                        dtype=torch.float64,
+                        device=self.device)
+                    dist.all_reduce(totals, op=dist.ReduceOp.SUM)
+                    accumulated_values = totals.detach().cpu().tolist()
+                    divisor *= self.world_size
                 metrics = {
-                    "total_loss": avg_loss,
+                    "total_loss": accumulated_values[0] / divisor,
                     "lr": lr,
                     "curriculum": curriculum_progress,
                 }
+                for name, value in zip(
+                        component_names, accumulated_values[1:]):
+                    metrics[name] = value / divisor
                 for metric_name, metric_value in step_metrics.items():
                     if (
                         metric_name.startswith("loss_forecast_")
@@ -3544,23 +3823,56 @@ class BrainMoETrainer:
                 if step % 100 == 0:
                     q_report = self.q_factor_monitor.get_report()
                     ac_report = self.ataxia_catalepsy_monitor.get_report()
-                    metrics["q_factor"] = q_report.get("q_factor_current", float("nan"))
-                    metrics["ataxia_score"] = ac_report.get("ataxia_current", float("nan"))
-                    metrics["catalepsy_score"] = ac_report.get("catalepsy_current", float("nan"))
+                    q_band = q_report.get("band_current", "none")
+                    metrics["q_band"] = q_band
+                    _set_optional_monitor_metric(
+                        metrics,
+                        "q_factor",
+                        q_report.get("q_factor_current"),
+                        q_band not in {"none", "insufficient_data"})
+                    _set_optional_monitor_metric(
+                        metrics,
+                        "ataxia_score",
+                        ac_report.get("ataxia_current"),
+                        bool(self.ataxia_catalepsy_monitor.ataxia_history))
+                    z_global = outputs.get("z_global")
+                    catalepsy_available = (
+                        bool(self.ataxia_catalepsy_monitor.catalepsy_history)
+                        and isinstance(z_global, torch.Tensor)
+                        and z_global.shape[0]
+                        >= self.ataxia_catalepsy_monitor.k_nn + 1)
+                    _set_optional_monitor_metric(
+                        metrics,
+                        "catalepsy_score",
+                        ac_report.get("catalepsy_current"),
+                        catalepsy_available)
                     if self.energy_change_monitor is not None:
                         energy_report = self.energy_change_monitor.get_report()
-                        metrics["energy_change_proxy"] = energy_report.get(
-                            "energy_change_proxy_current", float("nan"))
+                        _set_optional_monitor_metric(
+                            metrics,
+                            "energy_change_proxy",
+                            energy_report.get("energy_change_proxy_current"),
+                            energy_report.get("proxy_history_len", 0) > 0)
                     if self.wiener_homeostat is not None:
                         hm_report = self.wiener_homeostat.get_report()
-                        metrics["D_eff"] = hm_report.get("D_eff", float("nan"))
-                        metrics["homeostat_health"] = hm_report.get("health", float("nan"))
+                        _set_optional_monitor_metric(
+                            metrics,
+                            "D_eff",
+                            hm_report.get("D_eff"),
+                            hm_report.get("D_eff") is not None)
+                        _set_optional_monitor_metric(
+                            metrics,
+                            "homeostat_health",
+                            hm_report.get("health"),
+                            hm_report.get("health") is not None)
                     if ac_report.get("ataxia_alert", False):
                         metrics["ataxia_alert"] = 1.0
                     if ac_report.get("catalepsy_alert", False):
                         metrics["catalepsy_alert"] = 1.0
                 self.logger.log(step, metrics, phase_name)
                 accum_loss = 0.0
+                accum_loss_components.clear()
+                accum_loss_count = 0
 
             # Validation every 5000 steps (or 1000 steps for longer phases)
             val_interval = phase_config.get("val_interval", 5000)
@@ -3728,14 +4040,25 @@ class BrainMoETrainer:
             self.total_loss.loss_weights = phase_weights
         self.total_loss.configure_forecast(
             self.total_loss.loss_weights, rollout_steps=rollout_steps)
+        sampled_forecast_enabled = any(
+            float(getattr(phase_weights, name, 0.0)) > 0
+            for name in (
+                "forecast_crps",
+                "forecast_path_energy",
+                "forecast_path_autocorr",
+                "forecast_overdispersion",
+            )
+        )
         self._forecast_enabled = bool(
-            getattr(phase_weights, "forecast", 0.0) > 0
+            (getattr(phase_weights, "forecast", 0.0) > 0
+             or sampled_forecast_enabled)
             and rollout_steps > 1)
         try:
             # Physics fields use autograd internally; validation disables
             # parameter updates by omitting backward, not by disabling autograd.
             with torch.enable_grad():
                 for i, batch in enumerate(loader):
+                    generic_step_kwargs = {}
                     if self.generic_model:
                         batch_tensors = {}
                         for key, value in batch.items():
@@ -3756,6 +4079,8 @@ class BrainMoETrainer:
                                 control_modalities=self.control_modalities,
                                 control_reduction=self.control_reduction,
                                 rollout_steps=rollout_steps,
+                                latent_substeps_per_window=(
+                                    self.latent_substeps_per_window),
                                 require_future_targets=(
                                     self.require_future_targets),
                                 require_multi_horizon=(
@@ -3765,6 +4090,8 @@ class BrainMoETrainer:
                                     "perturbation_dim", None)))
                         if not signals:
                             continue
+                        generic_step_kwargs = self._generic_step_kwargs(
+                            batch_tensors)
                         signal_masks = {
                             m: batch_tensors[f"{m}_mask"]
                             for m in self.signal_modalities
@@ -3785,13 +4112,16 @@ class BrainMoETrainer:
                             self._generic_forecast_sampling_kwargs())
                         outputs = model.forward_modalities(
                             signals, masks=signal_masks,
-                            num_steps=rollout_steps, return_all=True,
+                            forecast_steps=rollout_steps,
+                            latent_substeps_per_window=(
+                                self.latent_substeps_per_window),
+                            return_all=True,
                             return_sequences=(
                                 rollout_steps > 1
                                 or bool(forecast_sampling_kwargs)),
                             reconstruct=True,
                             recon_max_channels=self.recon_max_channels,
-                            **self._generic_step_kwargs(batch_tensors),
+                            **generic_step_kwargs,
                             perturbation=perturbation,
                             **forecast_sampling_kwargs,
                         )
@@ -3910,7 +4240,8 @@ class BrainMoETrainer:
                     if not self.generic_model:
                         targets.update(self._standard_contract_targets)
                     batch_loss, loss_metrics = self.total_loss(
-                        outputs, targets, update_normalizer=False)
+                        outputs, targets, update_normalizer=False,
+                        frame_dt=generic_step_kwargs.get("frame_dt"))
                     total_loss_value += float(batch_loss.item())
                     val_steps += 1
                     if (self.generic_model
@@ -3918,28 +4249,36 @@ class BrainMoETrainer:
                                 target_model, "transition_mode", "ode")
                             == "sde"):
                         sde_outputs = outputs
-                        if "z_next_sequence_samples" not in sde_outputs:
+                        if "z_next_substep_sequence_samples" not in sde_outputs:
                             sde_outputs = model.forward_modalities(
                                 signals,
                                 masks=signal_masks,
-                                num_steps=rollout_steps,
+                                forecast_steps=rollout_steps,
+                                latent_substeps_per_window=(
+                                    self.latent_substeps_per_window),
                                 return_all=True,
                                 return_sequences=True,
                                 reconstruct=False,
-                                **self._generic_step_kwargs(batch_tensors),
+                                **generic_step_kwargs,
                                 perturbation=perturbation,
                                 sample_transition=True,
                                 num_samples=int(
                                     target_model.stochastic_samples),
                             )
-                        diagnostic_dt = self._generic_step_kwargs(
-                            batch_tensors).get("dt", 1.0)
+                        diagnostic_dt = generic_step_kwargs.get("dt", 1.0)
                         if isinstance(diagnostic_dt, torch.Tensor):
-                            diagnostic_dt = diagnostic_dt.detach().cpu().numpy()
+                            diagnostic_dt = (
+                                diagnostic_dt
+                                / self.latent_substeps_per_window
+                            ).detach().cpu().numpy()
+                        else:
+                            diagnostic_dt = (
+                                float(diagnostic_dt)
+                                / self.latent_substeps_per_window)
                         transition_metrics = sde_transition_diagnostics(
                             sde_outputs["z_global"].detach().cpu().numpy(),
                             sde_outputs[
-                                "z_next_sequence_samples"
+                                "z_next_substep_sequence_samples"
                             ].detach().cpu().numpy(),
                             sde_outputs[
                                 "transition_mean_sequence_samples"
@@ -3955,7 +4294,10 @@ class BrainMoETrainer:
                             dt=diagnostic_dt,
                         )
                         for name, value in transition_metrics.items():
-                            val_metrics.setdefault(name, []).append(value)
+                            # Training validation and its logger consume only
+                            # scalar metrics; lag availability is metadata.
+                            if isinstance(value, (int, float)):
+                                val_metrics.setdefault(name, []).append(value)
 
                     if "moe_routing" in outputs:
                         for key, value in outputs["moe_routing"].items():

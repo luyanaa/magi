@@ -91,6 +91,83 @@ def test_manifest_federation_masks_and_splits(tmp_path):
         if "voltage" in batch:
             assert batch["voltage"].shape[1] == 2
 
+def test_loader_filters_requested_merged_sources_before_splitting(tmp_path):
+    sample_ids = [
+        "toyoshima_salt__salt0", "toyoshima_salt__salt1",
+        "randi_pump_probe__randi0", "randi_pump_probe__randi1",
+    ]
+    for index, sample_id in enumerate(sample_ids):
+        _write_npy(
+            tmp_path / "calcium", sample_id,
+            np.full((2, 12), index, dtype=np.float32))
+        _write_ids(tmp_path / "calcium_ids", sample_id, ["n1", "n2"])
+    _manifest(tmp_path, [
+        {"sample_id": sample_id, "subject": sample_id, "session": "1"}
+        for sample_id in sample_ids
+    ])
+
+    train_loader, val_loader = build_species_dataloaders(
+        tmp_path, ["calcium"], batch_size=1, seq_len=12,
+        split_by="none", val_frac=0.5, shuffle=False,
+        num_workers=0, load_ids=True, sources=("toyoshima_salt",))
+    selected_ids = {
+        batch["sample_id"][0]
+        for loader in (train_loader, val_loader)
+        for batch in loader
+    }
+    assert selected_ids == {
+        "toyoshima_salt__salt0", "toyoshima_salt__salt1",
+    }
+
+def test_loader_preserves_positional_roles_after_source_filter_addition(tmp_path):
+    _write_npy(tmp_path / "calcium", "w1", np.ones((2, 16), dtype=np.float32))
+    _write_npy(tmp_path / "stimulus", "w1", np.ones((2, 16), dtype=np.float32))
+
+    train_loader, _ = build_species_dataloaders(
+        tmp_path, ["calcium", "stimulus"], 1, 16, None, 0, False, 0,
+        0.0, None, "none", "manifest.csv", False, False, 4096, None, None,
+        False, True, True, None, False, 1,
+        {"calcium": "signal", "stimulus": "control"},
+    )
+
+    batch = next(iter(train_loader))
+    assert train_loader.dataset.roles["stimulus"] == "control"
+    assert batch["stimulus"].shape == (1, 2, 16)
+
+
+
+def test_loader_seed_repeats_training_order_and_windows(tmp_path):
+    sample_ids = [f"s{index}" for index in range(8)]
+    for index, sample_id in enumerate(sample_ids):
+        source = np.tile(np.arange(24, dtype=np.float32), (2, 1))
+        _write_npy(
+            tmp_path / "calcium", sample_id, source + index * 24)
+        _write_ids(tmp_path / "calcium_ids", sample_id, ["n1", "n2"])
+    _manifest(tmp_path, [
+        {"sample_id": sample_id, "subject": sample_id, "session": "1"}
+        for sample_id in sample_ids
+    ])
+
+    def shuffled_windows():
+        train_loader, _ = build_species_dataloaders(
+            tmp_path, ["calcium"], batch_size=1, seq_len=12,
+            split_by="none", val_frac=0.0, shuffle=True,
+            num_workers=0, load_ids=True, loader_seed=42)
+        return [
+            (batch["sample_id"][0], batch["calcium"][0].clone())
+            for batch in train_loader
+        ]
+
+    first = shuffled_windows()
+    second = shuffled_windows()
+    assert [sample_id for sample_id, _ in first] == [
+        sample_id for sample_id, _ in second]
+    assert sorted(sample_id for sample_id, _ in first) == sorted(sample_ids)
+    assert all(
+        torch.equal(first_window, second_window)
+        for (_, first_window), (_, second_window) in zip(first, second)
+    )
+
 
 def test_union_alignment_and_region_aggregation(tmp_path):
     # two samples with overlapping channel sets

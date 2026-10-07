@@ -21,12 +21,15 @@
   "return_next_step_targets": true,
   "future_steps": 8,
   "rollout_steps": 8,
+  "latent_substeps_per_window": 15,
   "rollout_horizon_weights": [1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3],
   "forecast_objective": "path_calibrated",
   "forecast_crps": 0.25,
   "forecast_path_energy": 1.0,
   "forecast_path_autocorr": 0.05,
   "forecast_overdispersion": 0.1,
+  "forecast_path_lags_seconds": [0.25, 0.5, 1.0, 2.0],
+  "forecast_overdispersion_relative_floor": 0.01,
   "forecast_recon_extra": {"calcium": 0.0},
   "recon_loss_mix": {
     "calcium": {
@@ -38,5 +41,5 @@
   "normalization": "none",
   "control_width": 282,
   "use_trials": false,
-  "control_note": "Path-law fine-tune, not a control-response validation: each 15-second future control window is reduced to its mean (resample with one segment); the prior run measured collapse ratio 0.016 and active fraction 0.00. Preserve subwindow control timing in a separate P0 change."
+  "control_note": "Path-law fine-tune, not control-response validation: each nominal 15-second window advances through 15 one-second Euler-Maruyama steps, and aligned future control windows are resampled into 15 substep bins (about four frames per bin at 4 Hz; per-recording dt remains authoritative). A previous one-step run measured collapse ratio 0.016 and active fraction 0.00. Timing preservation is not controlled-response evidence."
 }

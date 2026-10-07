@@ -1,0 +1,80 @@
+{
+  "M": 6,
+  "S_diagnostic": 32,
+  "S_train": 8,
+  "checkpoint": "/content/temporal_refinement_m_sweep/M_6/checkpoints/checkpoint_Stage 1 P6: Long-Context Expansion_step3000.pt",
+  "cuda_peak_memory_allocated_bytes": 156912640,
+  "data_profile": "/content/temporal_refinement_m_sweep/M_6/data_profile.json",
+  "dt_s": 2.5,
+  "evaluation": "/content/temporal_refinement_m_sweep/M_6/evaluation.json",
+  "finished_unix_time": 1791221830.0880904,
+  "groups": {
+    "distribution": {
+      "pooled_sample_kl": 6.397304312657366,
+      "pooled_sample_wasserstein1": 0.5543977754077618
+    },
+    "encoded_residual": {
+      "lag_autocorrelation_rms_1": 0.37031510687980396,
+      "lag_autocorrelation_rms_2": 0.45646759602681547,
+      "lag_autocorrelation_rms_4": 0.5952008959188085,
+      "predictive_std_median": 0.6494508325841784,
+      "predictive_std_p05": 0.40538359676295077,
+      "predictive_std_p95": 1.022996730310934,
+      "raw_rms": 1.0717761107984856,
+      "trusted_standardized_rms": 1.7391774887890992,
+      "valid_dimension_fraction": 1.0
+    },
+    "latent_stochasticity": {
+      "P_D_trace_q": 3.2427490461515998,
+      "P_f_drift_power": 1.3746784321843246
+    },
+    "path": {
+      "autocorrelation_mse": 0.048853613436222076,
+      "energy_score": 0.7006050944328308,
+      "native_autocorrelation_mse": 0.05097584906565304
+    },
+    "point_marginal": {
+      "marginal_crps": 0.7875398099422455,
+      "overdispersion_penalty": 1.3116492553422177e-05,
+      "r_sigma_by_horizon": {
+        "1": 1.4490432739257812,
+        "2": 1.4714514017105103,
+        "3": 1.306658148765564,
+        "4": 0.6766176223754883,
+        "5": 0.2760728821158409,
+        "6": 0.251888632774353,
+        "7": 0.25159116089344025,
+        "8": 0.21547401696443558
+      }
+    },
+    "state_dynamics": {
+      "D_kernel_by_horizon": {
+        "1": 2.451485678406727,
+        "2": 2.103912595988499,
+        "3": 2.1716263852273996,
+        "4": 1.7312177804324365,
+        "5": 1.7004150690151363,
+        "6": 1.7748260499164317,
+        "7": 1.3379995298930645,
+        "8": 0.9769814887861981
+      },
+      "D_kernel_tderica": 1.7455468400406118
+    }
+  },
+  "latent_transition_calls": 864000,
+  "latent_transition_evaluations": 4896000,
+  "n_skipped_validation_samples": 0,
+  "n_validation_samples": 2,
+  "optimizer_steps": 18000,
+  "protocol_fingerprint": "8ea90a45b50cc80fc809f089d00b365995ee25ebe93a6ac5da90df0db69eff31",
+  "sample_ids": [
+    "toyoshima_salt__10",
+    "toyoshima_salt__4"
+  ],
+  "status": "complete",
+  "training_counters": "/content/temporal_refinement_m_sweep/M_6/training_counters.json",
+  "validation_window_sha256": [
+    "44fd141b347c5e66c83c10f0dc8b8c634b55102b6745759f626030df1935bbe3",
+    "7eb7bae54b294665729e54ce61021f797aac8449279725d79c17db71f503c129"
+  ]
+}

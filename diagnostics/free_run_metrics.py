@@ -47,15 +47,16 @@ def sde_transition_diagnostics(
     diagonal_std_samples: np.ndarray,
     factor_basis: np.ndarray,
     dt=1.0,
-) -> Dict[str, float]:
-    """Summarize sampled latent increments and low-rank covariance health.
+) -> Dict[str, object]:
+    """Summarize sampled transition-path and diffusion-parameter health.
 
     Sampled transition arrays are ``(S, B, K, D)`` except factors, which are
-    ``(S, B, K, D, R)``. The drift increment is the conditional mean minus
-    the previous sampled state; the realized noise increment is sample minus
-    conditional mean. ``trace_Q`` reports covariance rate, before ``dt``.
-    Innovation autocorrelation uses coordinate-wise marginal standardization
-    by ``sqrt(dt * diag(Q))``; it does not whiten cross-dimensional covariance.
+    ``(S, B, K, D, R)``. These diagnostics use model-generated states and
+    conditional means: residual RMS/autocorrelation assess the sampler, not
+    agreement with observed transitions or latent-state sufficiency.
+    ``trace_Q`` is the rate-normalized ``P_D = E[trace Q(z)]``. The drift
+    power ``P_f = E[||f(z)||^2]`` divides each conditional-mean increment by
+    its actual substep duration before taking the squared latent norm.
     """
     initial = np.asarray(initial_state, dtype=float)
     z_next = np.asarray(z_next_samples, dtype=float)
@@ -97,23 +98,24 @@ def sde_transition_diagnostics(
     noise_rms = float(np.sqrt(np.mean(np.square(noise_increment))))
     gram_error = basis.T @ basis - np.eye(rank)
     q_diagonal = np.square(factor).sum(axis=-1) + np.square(diagonal_std)
+    drift_rate = drift_increment / step_dt[None, :, None, None]
+    drift_power_pf = float(
+        np.mean(np.square(drift_rate).sum(axis=-1)))
     trace_q = q_diagonal.sum(axis=-1)
-    innovation_scale = np.sqrt(
+    noise_scale = np.sqrt(
         q_diagonal * step_dt[None, :, None, None])
-    standardized_innovations = noise_increment / np.maximum(
-        innovation_scale, 1e-12)
-    innovation_metrics = {
-        "sde_standardized_innovation_rms": float(
-            np.sqrt(np.mean(np.square(standardized_innovations))),
-        ),
+    standardized_noise = noise_increment / np.maximum(noise_scale, 1e-12)
+    sampler_metrics = {
+        "sampler_standardized_noise_rms": float(
+            np.sqrt(np.mean(np.square(standardized_noise)))),
     }
-    available_innovation_lags = []
+    available_noise_lags = []
     for lag in (1, 2, 4, 8):
         if lag >= steps:
             continue
-        available_innovation_lags.append(lag)
-        left = standardized_innovations[:, :, :-lag].reshape(-1, latent_dim)
-        right = standardized_innovations[:, :, lag:].reshape(-1, latent_dim)
+        available_noise_lags.append(lag)
+        left = standardized_noise[:, :, :-lag].reshape(-1, latent_dim)
+        right = standardized_noise[:, :, lag:].reshape(-1, latent_dim)
         left = left - left.mean(axis=0, keepdims=True)
         right = right - right.mean(axis=0, keepdims=True)
         denominator = left.std(axis=0) * right.std(axis=0)
@@ -124,24 +126,121 @@ def sde_transition_diagnostics(
             out=np.zeros_like(covariance),
             where=denominator > 1e-12,
         )
-        innovation_metrics[
-            f"sde_innovation_lag_autocorr_rms_{lag}"] = float(
+        sampler_metrics[
+            f"sampler_noise_lag_autocorr_rms_{lag}"] = float(
                 np.sqrt(np.mean(np.square(correlations))))
-    innovation_metrics[
-        "sde_innovation_autocorrelation_available_lags"
-    ] = available_innovation_lags
+    sampler_metrics["sampler_noise_autocorrelation_available_lags"] = (
+        available_noise_lags)
     return {
         "sde_factor_basis_gram_drift": float(
             np.linalg.norm(gram_error, ord="fro") / np.sqrt(rank)),
-        "sde_drift_increment_rms": drift_rms,
-        "sde_noise_increment_rms": noise_rms,
-        "sde_noise_drift_ratio": float(
+        "sampler_drift_increment_rms": drift_rms,
+        "sampler_noise_increment_rms": noise_rms,
+        "sampler_noise_to_drift_rms_ratio": float(
             noise_rms / max(drift_rms, 1e-12)),
+        "sde_drift_power_pf": drift_power_pf,
         "sde_trace_q": float(np.mean(trace_q)),
         "sde_diffusion_rms": float(
             np.sqrt(np.mean(trace_q / latent_dim))),
-        **innovation_metrics,
+        **sampler_metrics,
     }
+
+
+def encoded_transition_residual_diagnostics(
+    observed_next_states: np.ndarray,
+    predictive_endpoint_samples: np.ndarray,
+    sigma_min: float = 1e-6,
+) -> Dict[str, object]:
+    """Compare observed encodings with sampled multi-substep endpoints.
+
+    ``observed_next_states`` has shape ``(B,K,D)`` and endpoint draws have
+    shape ``(S,B,K,D)``. Standardized residuals are reported only where the
+    unbiased endpoint standard deviation exceeds ``sigma_min``. This is a
+    descriptive encoded-space proxy, not a true innovation or evidence of
+    latent-state Markov sufficiency.
+    """
+    observed = np.asarray(observed_next_states, dtype=float)
+    endpoint_samples = np.asarray(predictive_endpoint_samples, dtype=float)
+    if observed.ndim != 3:
+        raise ValueError("observed states must have shape (B,K,D)")
+    if endpoint_samples.ndim != 4 or endpoint_samples.shape[1:] != observed.shape:
+        raise ValueError(
+            "predictive endpoint samples must have shape (S,B,K,D)")
+    if endpoint_samples.shape[0] < 2:
+        raise ValueError(
+            "at least two endpoint samples are required to estimate variance")
+    if not np.isfinite(sigma_min) or sigma_min < 0:
+        raise ValueError("sigma_min must be finite and non-negative")
+    batch, steps, latent_dim = observed.shape
+    if steps < 1:
+        raise ValueError("encoded transition diagnostics need at least one step")
+    if not np.isfinite(observed).all() or not np.isfinite(endpoint_samples).all():
+        raise ValueError("encoded transition inputs must be finite")
+
+    predictive_mean = endpoint_samples.mean(axis=0)
+    predictive_variance = endpoint_samples.var(axis=0, ddof=1)
+    predictive_std = np.sqrt(predictive_variance)
+    trusted = predictive_std > float(sigma_min)
+    residual = observed - predictive_mean
+    standardized = np.zeros_like(residual)
+    np.divide(
+        residual,
+        predictive_std,
+        out=standardized,
+        where=trusted,
+    )
+    trusted_count = int(np.count_nonzero(trusted))
+    trusted_standardized_rms = (
+        float(np.sqrt(np.mean(np.square(standardized[trusted]))))
+        if trusted_count else None
+    )
+
+    metrics: Dict[str, object] = {
+        "encoded_transition_residual_raw_rms": float(
+            np.sqrt(np.mean(np.square(residual)))),
+        "encoded_transition_residual_trusted_standardized_rms": (
+            trusted_standardized_rms),
+        "encoded_transition_residual_transition_count": int(batch * steps),
+        "encoded_transition_residual_predictive_sample_count": int(
+            endpoint_samples.shape[0]),
+        "encoded_transition_residual_predictive_variance_mean": float(
+            np.mean(predictive_variance)),
+        "encoded_transition_residual_predictive_std_min": float(sigma_min),
+        "encoded_transition_residual_predictive_std_median": float(
+            np.median(predictive_std)),
+        "encoded_transition_residual_predictive_std_p05": float(
+            np.percentile(predictive_std, 5)),
+        "encoded_transition_residual_predictive_std_p95": float(
+            np.percentile(predictive_std, 95)),
+        "encoded_transition_residual_valid_dimension_count": trusted_count,
+        "encoded_transition_residual_valid_dimension_fraction": float(
+            np.mean(trusted)),
+    }
+    available_lags = []
+    for lag in (1, 2, 4, 8):
+        if lag >= steps:
+            continue
+        available_lags.append(lag)
+        pair_trusted = trusted[:, :-lag, :] & trusted[:, lag:, :]
+        correlations = []
+        for dimension in range(latent_dim):
+            valid_pairs = pair_trusted[:, :, dimension]
+            if np.count_nonzero(valid_pairs) < 2:
+                continue
+            left = standardized[:, :-lag, dimension][valid_pairs]
+            right = standardized[:, lag:, dimension][valid_pairs]
+            left = left - left.mean()
+            right = right - right.mean()
+            denominator = left.std() * right.std()
+            if denominator > 1e-12:
+                correlations.append(float(np.mean(left * right) / denominator))
+        metrics[
+            f"encoded_transition_residual_lag_autocorr_rms_{lag}"] = (
+                float(np.sqrt(np.mean(np.square(correlations))))
+                if correlations else None
+            )
+    metrics["encoded_transition_residual_available_lags"] = available_lags
+    return metrics
 
 
 def _corr_matrix(a: np.ndarray) -> np.ndarray:

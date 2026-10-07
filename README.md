@@ -14,7 +14,7 @@ Two research traditions dominate computational brain modeling, and they rarely s
 
 **Brain representation learning** trains encoders that map brain recordings to a latent space. BrainLM (2024) applies masked autoencoding to 6,700 hours of fMRI; NeuroSTORM (2026) scales this to 50,000+ subjects using a Shifted-Window Mamba backbone. For EEG, Magi provides a BERT-style encoder with 3D electrode embeddings. These models support decoding and transfer learning, but they do not *generate dynamics* — they produce a static embedding for each time window, with no notion of temporal evolution.
 
-**Brain MoE-PINN bridges this gap.** It combines an encoder stack (representation learning) with a structured stochastic velocity field (simulation), enabling both encoding and generation in a single model. The velocity field uses GENERIC-inspired algebraic candidates—antisymmetry, nonnegative mobility, and pointwise degeneracy projections—as inductive biases. These do not by themselves establish a valid Poisson bracket, stochastic entropy production, or physiological energy/entropy interpretation.
+**Brain MoE-PINN bridges this gap.** It combines an encoder stack (representation learning) with a learned drift and an independently learned diffusion. The drift uses GENERIC-inspired algebraic candidates—antisymmetry, nonnegative mobility, and pointwise degeneracy projections—as inductive biases. These do not by themselves establish a valid Poisson bracket, stochastic GENERIC dynamics, stochastic entropy production, or physiological energy/entropy interpretation.
 
 ---
 
@@ -66,7 +66,7 @@ The learned potentials are evaluated by their observable consequences—reconstr
 
 The router is a **recurrent selective state-space model** (a Mamba S6 core with 64-dimensional hidden state), not a stateless MLP. This is important: expert routing at time $t$ depends on the entire history of latent states $z_{<t}$, not just the current state. A stateful router produces smoother, more contextually appropriate expert allocation. The router's state is a registered PyTorch buffer, surviving device transfers and checkpoint save/load. A temperature parameter $\tau$ controls routing softness, annealed from 2.0 (near-uniform, encouraging exploration) to 0.7 (sharp, encouraging specialization) over the course of training.
 
-**MoE scope: the structure claim holds for the backbone, not for the default experts.** With the default (`use_generic_moe=False`) experts add an unconstrained velocity *after* the degeneracy projections, so the *total* field is not GENERIC even though $L\nabla E + M\nabla S$ is. This is measured, not assumed: `moe_velocity_share` reports the experts' fraction of the applied velocity magnitude and `moe_energy_alignment` reports how strongly that unstructured part couples to $\nabla E$ (a random-init model sits near 0.76 and 0.16 respectively). Ablation predictions in §6 therefore test the *backbone's* contribution. Setting `use_generic_moe=True` makes each expert perturb $L$ and $M$ instead (`delta_L = UJU^\top`, `delta_M = diag(softplus) + VV^\top`, both projected), so the composite field keeps the structure; `configs/species/mouse.json` already enables it. Historically that mode cost 14.4× the plain experts (379M vs 26M parameters at latent_dim=1024); a bottleneck on the low-rank factor maps brought it to 3.7× (96M), which is why it is now a practical option rather than an ablation curiosity.
+**MoE scope: structural candidates are not a full GENERIC guarantee.** With the default (`use_generic_moe=False`) experts add an unconstrained velocity *after* the degeneracy projections, so the total field is not GENERIC even though the backbone uses GENERIC-inspired terms. This is measured, not assumed: `moe_velocity_share` reports the experts' fraction of applied velocity magnitude and `moe_energy_alignment` reports coupling to $\nabla E$. The optional `use_generic_moe=True` supplies antisymmetric `delta_L` and positive/PSD `delta_M` candidates with pointwise projections, but also includes an unconstrained `velocity_bias`; the full drift is therefore not guaranteed to satisfy GENERIC degeneracy, and the low-rank skew construction does not establish Jacobi. `configs/species/mouse.json` enables this mode. Historically it cost 14.4× the plain experts (379M vs 26M parameters at latent_dim=1024); a bottleneck on low-rank factor maps brought it to 3.7× (96M).
 
 The low-rank factorization $L(z) = U(z) J U(z)^\top$ reduces parameter count and supplies an antisymmetric geometric bias. Because $U$ is state-dependent, it does not guarantee the Jacobi identity; the optional Jacobi diagnostic requires a differentiable operator and explicit state points and is not enabled for the 1024-dimensional training path. The operator is applied **implicitly**: only $L v = U(J(U^\top v))$ is ever computed ($O(d\,r)$), because the degeneracy projector commutes with the action, $(P_S L P_S)\nabla E = P_S L (P_S \nabla E)$. Materialising $L$ and forming $P L P$ costs two $d\times d$ matmuls per sample and produced bit-identical velocities; `materialize_poisson=True` restores it for diagnostics that need the matrix.
 
@@ -80,32 +80,215 @@ The velocity field operates at multiple timescales through three mechanisms:
 
 **OU-Structured Noise and the SDE policy.** Colored (Ornstein-Uhlenbeck) noise is applied according to an explicit `noise_mode` policy — `off | rollout | train | always` (default `off`: deterministic latent steps). The OU state uses the exact discrete recursion $a = e^{-\Delta t/\tau}$ with unit stationary variance, and the noise enters the velocity as $\sqrt{2 D_{eff}/\Delta t}\,\eta$, so the integrated latent increment has the Euler–Maruyama magnitude $\sqrt{2 D_{eff}\Delta t}$ — noise scales with $\sqrt{\Delta t}$, not $\Delta t$. The integrator and the noise share one clock (`integration_dt`, derived from `latent_dt`) by construction. When enabled, the Wiener Homeostat scales $D_{eff}$ for the active mode (tensor-native EMA, periodic update, optional per-component calibration via `calibrate_dim_gain`).
 
-**Low-rank window SDE (generic path, opt-in).** Set `features.transition_mode="sde"` to replace deterministic Euler updates with Euler–Maruyama over the window clock: $Q=LL^\top+\operatorname{diag}(s^2)$ and $z^+=z+\Delta t\,f(z,u)+\sqrt{\Delta t}(L\epsilon_R+s\odot\epsilon_D)$. The factor is state/control conditioned; `diffusion_rank`, `diffusion_floor`, and `diffusion_scale` configure it. These fields are passed from `ExperimentConfig.model_kwargs()` to the model. Default `transition_mode="ode"` remains deterministic and registers no diffusion parameters. Legacy `noise_mode` controls only OU noise; SDE runs use `noise_mode="off"` to avoid double-counting noise.
+**Low-rank SDE with separate forecast and integration clocks (generic path, opt-in).** Set `features.transition_mode="sde"` to use a state/control-conditioned diffusion with rate covariance $Q=LL^\top+\operatorname{diag}(s^2)$. `forward_modalities(forecast_steps=H, latent_substeps_per_window=M)` treats `dt` as each forecast-window duration and advances $M$ Euler–Maruyama substeps of $h=dt/M$: $z_{j+1}=z_j+h f(z_j,u_j)+\sqrt{h}(L\epsilon_R+s\odot\epsilon_D)$. The default one-window, one-substep call preserves the prior behavior. `z_next_sequence` and `*_recon_sequence` contain $H$ forecast endpoints/windows; `z_next_substep_sequence` and the transition-distribution sequences contain $H M$ internal steps. With reconstruction enabled, each window is decoded from contiguous substep segments, concatenated, then passed through sensor emission once across the full frame grid. A rank-3 control sequence may align to all $H M$ substeps or to $H$ windows (repeated within each window). The path-calibrated C. elegans data profile uses $M=15$ for nominal 15-second windows—about one-second latent steps and four observed frames per step at 4 Hz; each row's measured `dt` remains authoritative. The drift is GENERIC-structured only as a model prior, not a validated GENERIC process. Default `transition_mode="ode"` remains deterministic and registers no diffusion parameters. Legacy `noise_mode` controls only OU noise; SDE runs use `noise_mode="off"` to avoid double-counting noise.
 
 `features.scale_anchor="off"|"context"` independently controls observation-scale anchoring; it does not depend on ODE/SDE mode. The C. elegans ODE baseline (`configs/species/c_elegans_unified.json`) and SDE profile (`configs/species/c_elegans_unified_sde.json`) both select `"off"`. The SDE component pilot uses `configs/data/c_elegans_toyoshima_component_sde_pilot.json`; its 8-sample generic rollout has `forecast_crps=1.0` and a low-weight (`forecast_center=0.1`) Huber center term. Ensemble-mean component, variance, autocorrelation, correlation-difference, and reconstruction terms are disabled on sampled SDE forecast outputs. Training fails before starting if an active SDE forecast phase has no positive sampled-distribution loss. The matched near-zero control is `configs/species/c_elegans_unified_sde_nearzero.json` (`diffusion_floor=1e-8`, `diffusion_scale=0`). `configs/data/c_elegans_toyoshima_component_sde_diffusion_only.json` defines a CRPS-only P6 phase; initializing from the ODE P6 checkpoint with `--trainable-parameter-prefix transition_diffusion.` freezes every parameter outside the diffusion head.
 
-For calibrated forecasts, enable `features.use_generic_observation_adapter=true` and set positive `loss_weights.forecast_crps` on forecast phases (or set positive `forecast_crps` in the data profile; it applies only to selected phases with `loss_weights.forecast > 0`). The trainer scores `{modality}_recon_samples` (shape `(S,B,K,C,T)`) with masked, horizon-weighted empirical CRPS. The pilot uses S=8; finite-ensemble empirical CRPS is a biased estimate of population CRPS. This requires explicit future targets; standard `forward()` is not on this SDE path. Existing ODE profiles remain unchanged. An older ODE checkpoint can initialize an SDE model; only the diffusion head starts fresh, with empty optimizer slots.
+For sampled SDE forecasts, enable `features.use_generic_observation_adapter=true` and provide explicit future targets. At least one proper sampled-distribution score must be positive: empirical CRPS (`loss_weights.forecast_crps`) or projected path Energy Score (`loss_weights.forecast_path_energy`); sampled-path autocorrelation and overdispersion penalties do not replace a proper score. CRPS is a marginal observation score; projected Energy Score scores path projections. The pilot uses S=8; finite-ensemble empirical CRPS is a biased estimate of population CRPS. The standard `forward()` API is not on this SDE path. Existing ODE profiles remain unchanged. An older ODE checkpoint can initialize an SDE model; only the diffusion head starts fresh, with empty optimizer slots.
 
-The free-run evaluator reports conditional transition-mean metrics separately from sampled-path metrics. SDE TDE-RICA W1/KL compare real features with pooled projected samples; mean-path W1/KL and D_kernel remain separate. Raw `r_sigma`, between-sample variance, within-path temporal variance, and raw realization-level lag-1 diagnostics distinguish scale, ensemble spread, and temporal variation. Each horizon reports `r_sigma`, W1/KL, and D_kernel; SDE transition diagnostics include drift RMS, diffusion RMS, and `trace(Q)`. ODE evaluation uses one path, so mean-path and pooled-sample metrics coincide. Pass `--seed` (default `42`) to reproduce model initialization and sampled paths. The transition-mean path is not the exact multi-step expectation of a nonlinear SDE.
+**Free-run and encoded-residual diagnostics.** The evaluator reports conditional transition-mean metrics, sampled-path metrics, and observation-derived encoded residuals separately. TDE-RICA W1/KL compare real features with pooled projected samples; `D_kernel` remains separately reported. `r_sigma(H)`, CRPS, path Energy Score, path autocorrelation, and overdispersion retain their observation/path interpretations. The encoded residual compares deterministic adjacent-window encodings with complete M-substep endpoint samples. Coordinates are trusted only when predictive standard deviation exceeds `--encoded-residual-sigma-min` (default `1e-6`); output includes raw RMS, trusted-only standardized RMS, valid-dimension fraction, predictive-standard-deviation median/p05/p95, and residual ACF. This diagnostic uses the evaluation sample count, runs under `no_grad`, and excludes within-window time-varying controls; it is not a true innovation or evidence of latent-state Markov sufficiency. Sampler-noise RMS/ACF remain sampler-health checks only.
 
-**SDE scope limits.** The latent endpoint remains window-level; the current C. elegans profile advances 15-second windows. This iteration adds no posterior/SVI uncertainty, semigroup constraint, or finer latent substeps. `configs/data/c_elegans_toyoshima_component_sde_path_calibrated.json` retains CRPS at lower weight and adds a fixed 32-dimensional random orthogonal channel projection with lags 1, 2, 4, and 8 differences, sampled-path autocorrelation calibration at those lags, and a one-sided pathwise temporal-spread penalty from H5 onward. TDE-RICA remains evaluation-only. S=8 paths are Monte Carlo realizations, not independent training replications. Training logs raw forecast terms as `loss_forecast_*`; `colab_sde_path_calibrated_smoke.ipynb` reports raw and weighted contributions.
+**SDE scope limits.** Forecast endpoints remain observation-window-level. The path-calibrated C. elegans profile predicts eight 15-second windows and integrates each with 15 nominal one-second substeps; other profiles default to M=1. This does not add posterior/SVI uncertainty, a semigroup constraint, a performance claim for the refined profile, or controlled-SDE response validation. It retains CRPS at lower weight, a fixed 32-dimensional random orthogonal channel projection, path autocorrelation at physical lags `[0.25, 0.5, 1.0, 2.0]` seconds, and a one-sided pathwise temporal-spread penalty from H5 onward. TDE-RICA remains evaluation-only. S=8 paths are Monte Carlo realizations, not independent training replications.
 
 The path-calibrated data profile resolves the ensemble-mean Huber center,
 correlation-difference, and variance forecast terms to zero; the Colab smoke
-uses those same forecast weights. Innovation autocorrelation is reported only
-for estimable transition lags: an eight-transition rollout supports lags 1, 2,
-and 4, while lag 8 requires at least nine transitions. The sampled observation
-path objective separately measures lags 1, 2, 4, and 8 across concatenated
-forecast frames.
+uses those same forecast weights. Sampler-noise autocorrelation is reported only
+for estimable generated transition lags: an eight-transition rollout supports
+lags 1, 2, and 4, while lag 8 requires at least nine transitions. Encoded
+transition-residual autocorrelation is a separate observed-window proxy and
+has the same finite-lag limit. The sampled observation-path objective measures
+physical-time lags across concatenated forecast frames.
+
+**Loss artifacts.** Each sampled path objective logs raw loss, the exact
+normalizer divisor, normalized loss, and weighted normalized loss.
+The weighted-normalized components are averaged over the same log interval as
+`total_loss`, so their sum reconstructs the sampled-path contribution.
+Unavailable optional monitors are serialized as JSON `null` with
+`*_available: false`; a non-finite available metric fails logging.
+
+**Temporal-refinement sweep contract.** Compare `M=1,3,6,15` for fixed
+15-second windows (`dt=15/M`: 15, 5, 2.5, and 1 second). Training uses
+`batch_size=1` and `S_train=8`; validation diagnostics use `S_diagnostic=32`
+independently and without gradients. Each M starts from the same model seed
+family and loader seed, with no prior checkpoint; this is not a common-random-number claim.
+The default schedule allows 3,000 optimizer updates in each of P1–P6
+(18,000 updates per M) and records actual optimizer steps and latent-transition
+evaluations. Validation windows, contexts, targets, masks, and aligned controls
+are SHA-256 checked across M. The path-loss weights and endpoint-to-window
+operator remain fixed.
+
+Frozen weights: CRPS=0.25, path Energy Score=1.0, path autocorrelation=0.05,
+overdispersion=0.1. The operator is the unchanged production endpoint-to-window
+target operator; aligned controls retain profile resampling and per-recording
+`dt`.
+
+Prespecified hypothesis: if coarse temporal state is limiting, path Energy
+Score, autocorrelation error, and TDE-RICA kernel-transition distance improve
+with M without requiring `trace(Q)` to increase. Encoded residuals decrease or
+become less temporally predictable. M=3 or M=6 may outperform M=15; no
+monotonicity is assumed. Report grouped metrics only; do not compute an
+aggregate rank. The table includes marginal CRPS, `r_sigma(H)`, overdispersion,
+path Energy Score/ACF MSE, TDE-RICA W1/KL/`D_kernel`, rate-normalized
+$P_f=E[\|f(z)\|^2]$ and $P_D=E[\mathrm{trace}\,Q(z)]$, plus encoded residual
+spread and temporal structure. Predictive-standard-deviation p05/p50/p95 are
+reported as means of per-window quantiles.
+
+On Colab T4, first exercise one real-data update per phase and one validation
+window, then run the full sweep:
+
+```bash
+python tools/temporal_refinement_m_sweep.py \
+  --m-values 15 --phase-steps 1 --max-samples 1 \
+  --output-dir /content/temporal_refinement_m_sweep_preflight
+python tools/temporal_refinement_m_sweep.py \
+  --m-values 1 3 6 15 \
+  --output-dir /content/temporal_refinement_m_sweep
+```
+
+The driver writes per-M profiles, training logs/counters, checkpoints, and
+evaluation JSON, plus `protocol.json`, grouped `summary.json`, and
+`summary.md`. Validation hashes cover inputs, targets, masks, and raw aligned
+control windows before M-specific resampling; mismatches abort cross-M comparison.
+Compact Colab transfer archives omit raw per-window evaluation JSON and
+checkpoint weights. The snapshot helper verifies completed evaluation and final
+P6 checkpoint presence remotely; it retains grouped metrics, validation IDs and
+window hashes, counters, profiles, metadata, and runtime/source provenance.
+
+**Completed real-data Colab T4 sweep.** All four M values completed with
+18,000 optimizer updates/M, `batch_size=1`, `S_train=8`, and offline
+`S_diagnostic=32`. Each run scored the same two validation windows
+(`toyoshima_salt__10`, `toyoshima_salt__4`); IDs, window hashes, normalized
+protocol/profile, and all 120 runtime source fingerprints match. Metrics are
+descriptive for this two-window validation set; no aggregate rank is computed
+and no common-random-number coupling is claimed.
+
+| M | dt (s) | Optimizer updates | Latent-transition evaluations |
+|---:|---:|---:|---:|
+| 1 | 15 | 18,000 | 816,000 |
+| 3 | 5 | 18,000 | 2,448,000 |
+| 6 | 2.5 | 18,000 | 4,896,000 |
+| 15 | 1 | 18,000 | 12,240,000 |
+
+| M | CRPS | Overdispersion | Path ES | Path ACF MSE | `D_kernel` | Pooled W1/KL | Rate-normalized `P_f/P_D` |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 0.812074 | 4.68804e-08 | 0.707098 | 0.0396979 | 1.74832 | 0.567292 / 4.15148 | 2.37061 / 2.67778 |
+| 3 | 0.822021 | 6.12712e-07 | 0.706522 | 0.0445956 | 1.76508 | 0.569740 / 3.04566 | 3.27609 / 1.12711 |
+| 6 | 0.787540 | 1.31165e-05 | 0.700605 | 0.0488536 | 1.74555 | 0.554398 / 6.39730 | 1.37468 / 3.24275 |
+| 15 | 0.815352 | 1.59388e-06 | 0.700606 | 0.0572763 | 1.74916 | 0.575851 / 5.92484 | 9.42276 / 0.163983 |
+
+| M | Valid-dimension fraction | Raw / trusted standardized RMS | Predictive std p05 / p50 / p95 |
+|---:|---:|---:|---:|
+| 1 | 1 | 0.230956 / 0.336520 | 0.485495 / 0.711596 / 1.01624 |
+| 3 | 1 | 0.283187 / 0.401133 | 0.400150 / 0.672270 / 1.19010 |
+| 6 | 1 | 1.071780 / 1.739180 | 0.405384 / 0.649451 / 1.023000 |
+| 15 | 1 | 1.855880 / 1.636410 | 0.587143 / 1.133500 / 2.221590 |
+
+Full grouped metrics, horizon-wise `r_sigma(H)`, residual lag structure, frozen
+hypothesis, weights, and operator: `results/temporal_refinement_m_sweep/summary.md`
+and `protocol.json`. Machine-readable results are in `summary.json`; the compact
+result bundle is `results/temporal_refinement_m_sweep_artifacts.tar.gz`.
+
+Free-run mean and sampled paths receive the same M-resampled future controls
+used in training. Encoded-residual diagnostics exclude time-varying controls
+instead of collapsing their substep schedule into a window-average input.
+
+### M6 endpoint-versus-path decoder factorial
+
+`features.observation_decoder_mode` selects `endpoint`, `segments` (the
+default), or `causal_path`. `endpoint` decodes the final latent substep across
+the full observed window. `segments` preserves the existing deterministic
+substep-to-contiguous-frame allocation. `causal_path` allocates contiguous
+segments from each sample's valid prefix using its right-padding mask, so a
+shorter B_eff=4 row still covers all six post-substep states before padding. It
+then applies a left-padded, three-tap causal temporal convolution shared across
+channels and initialized as identity. It adds no Transformer or calcium
+biophysics.
+
+The real-data M6 comparison runs four fresh arms in order:
+`path_b1`, `endpoint_b1`, `endpoint_b4`, `path_b4`. Each arm uses six
+substeps per 15-second window (`dt=2.5 s`), eight forecast windows, 18,000
+optimizer updates, `S_train=8`, and `S_diagnostic=32`. B_eff is the physical
+DataLoader batch size (1 or 4); B_eff=4 is not compute-matched. All arms use
+seed 42, split seed 0, loader seed 42, unchanged path-loss weights and
+aligned-control resampling, and the same two validation windows
+(`toyoshima_salt__10`, `toyoshima_salt__4`; hashes are frozen in the protocol).
+These two-window results are descriptive only.
+
+Batch-size confound control: `WeakSIGRegLoss` returns exactly zero for an
+observed-context batch with `N<2`, so B_eff=1 has no effective SIGReg term.
+B_eff=4 arms explicitly set the P1/P2 SIGReg weights to zero to match; the
+path-calibrated forecast override already zeros SIGReg in P3–P6. The per-arm
+overrides are recorded in the profiles and protocol.
+
+
+The earlier M6/B_eff=1 result is a segment-decoder reference, not an
+endpoint-only baseline. Report `D_kernel <1.745` and the separate 5%/10%
+improvement thresholds, path ACF MSE `<0.0489` (M1's `0.0396979` is
+aspirational), ES/W1 non-regression against the historical M6 metrics, and
+`P_f`/`P_D` without an invented stability threshold. No aggregate score or
+statistical claim is computed. The runner and compact artifact policy are
+`tools/path_decoder_m6_experiment.py` and
+`tools/colab_path_decoder_snapshot.py`; outputs are written under
+`results/path_decoder_m6_experiment/` and
+`results/path_decoder_m6_experiment_artifacts.tar.gz`. Raw evaluation JSON,
+training logs, and checkpoints are excluded from compact transfer archives;
+grouped metrics, validation hashes, per-arm configs/counters/metadata, and T4
+source/runtime fingerprints are retained.
+
+#### Resumption and recovery
+
+Run `tools/colab_path_decoder_keepalive.py` in an active Colab cell and
+`tools/colab_path_decoder_watch.py` locally. The keeper publishes an atomic
+`/content/path_decoder_m6_resume_latest.tar.gz` at validated phase boundaries;
+on each poll, the watcher verifies and saves any new sidecar to
+`results/path_decoder_m6_resume_latest.tar.gz`. Each recovery point includes
+cumulative optimizer counts, model/RNG state, and the native DeepSpeed optimizer
+checkpoint when that backend is active. Resume accepts only P1–P6 boundaries
+at 3,000 updates per phase; it refuses to discard progress that lacks a valid
+boundary checkpoint. There is no mid-phase checkpoint, so losing a session
+before P1 completes restarts that arm. Python/NumPy/Torch and main-process
+loader RNGs are restored, but persistent-worker streams are not; cross-session
+continuation is not bitwise identical.
+
+For CLI-started keepers, set `colab exec --timeout` longer than the expected
+run; the CLI default is 30 seconds and is too short for this long-running cell.
+This controls only the CLI wait; it does not extend Colab's backend runtime
+limit. Session termination can still lose work after the latest phase
+checkpoint, so keep the watcher running and resume from its durable archive.
+
+
+The watcher confirms session loss only when `colab status` explicitly reports
+the named session as not found and `colab sessions` reports no active sessions.
+Transport errors alone leave monitoring active for retry.
+
+The historical T4 synthetic run is captured in
+`colab_sde_path_calibrated_smoke_output.ipynb`: one training update changed
+diffusion and mobility parameters, and validation returned finite sampler
+diagnostics. That artifact predates the M-substep endpoint-residual and loss
+telemetry fixes; its coarse M=1 residual and raw-times-weight printout do not
+validate the updated contracts. `colab_sde_path_calibrated_smoke.ipynb` now
+exercises the corrected uncontrolled M=3 proxy and telemetry, but still needs a
+new GPU run. Neither run is performance, state-sufficiency, or
+control-response validation.
+
+
+**Path-loss clocks and quiet channels.** `forecast_path_lags_seconds` defaults
+to `[0.25, 0.5, 1.0, 2.0]` and maps each requested lag to the nearest positive
+frame count using that recording's `frame_dt`; lags that quantize to the same
+frame count are deduplicated per recording after concatenating forecast
+windows. Overdispersion uses each window's 90th-percentile positive target
+channel standard deviation as a relative scale, ignores channels below the
+configured fraction of that scale (default `0.01`), and applies a bounded
+one-sided spread penalty. It adds no absolute observation-noise floor.
 
 TDE-RICA horizons that cannot yield three projected frames are recorded as
 skipped with a reason; the rest of the evaluation continues. Per-phase
 parameter-prefix learning-rate scales are preserved in DeepSpeed optimizer
 groups and through phase schedules.
 
-The evaluator's `r_sigma` is the average per-realization raw-observation temporal standard-deviation ratio, not latent `Var[z_t]` or cross-realization spread. `between_sample_variance` and `within_path_temporal_variance` use different conditioning axes and are not additive variance components. `sde_diffusion_rms` is a covariance-rate scale; `sde_noise_drift_ratio` compares realized step increments.
+The evaluator's `r_sigma` is the average per-realization raw-observation temporal standard-deviation ratio, not latent `Var[z_t]` or cross-realization spread. `between_sample_variance` and `within_path_temporal_variance` use different conditioning axes and are not additive variance components. `sde_trace_q` is the rate-normalized $P_D=E[\mathrm{trace}\,Q(z)]$; `sde_drift_power_pf` is $P_f=E[\|f(z)\|^2]$, estimated by dividing conditional-mean increments by the actual substep duration before taking the squared latent norm. `sde_diffusion_rms` is a covariance-rate scale; sampler noise/drift increment magnitudes are time-step dependent. `encoded_transition_residual_trusted_standardized_rms` uses only coordinates whose unbiased endpoint-sample standard deviation exceeds `encoded_transition_residual_predictive_std_min` (CLI `--encoded-residual-sigma-min`, default `1e-6`). The evaluator reports the trusted-coordinate fraction and predictive-standard-deviation median/p05/p95; standardized RMS and temporal autocorrelation are null when no valid coordinates/pairs exist. The diagnostic uses evaluation `--sde-samples` (separate from the training ensemble), runs without gradients, avoids full covariance propagation, and is reported only for uncontrolled or approximately constant-control windows. Its interpretation remains descriptive of encoded predictive-residual temporal structure, not a true innovation or evidence of latent-state Markov sufficiency.
 
-**Stimulus and intervention control conditioning.** Loaders may declare control-role modalities. `control_reduction="resample"` segments a single current window into per-step means; `mean` collapses the window, `last` selects its final frame, and `peak` preserves sparse pulse amplitudes. Multi-horizon future controls are reduced independently within each forecast window. When one 15-second future window maps to one latent transition, `resample` is still a 15-second mean and discards within-window pulse timing. The path-calibrated Toyoshima profile records this limitation and does not validate control-conditioned dynamics. Randi optogenetic experiments require control values aligned to finer latent substeps; `peak` alone does not recover pulse timing.
+**Stimulus and intervention control conditioning.** Loaders may declare control-role modalities. `control_reduction="resample"` divides each future control window into `latent_substeps_per_window` segment means; `peak` uses segment maxima, while `mean` and `last` collapse each window and repeat the resulting vector over its substeps. When no aligned future control exists, the current/next track is split across all forecast substeps. The path-calibrated Toyoshima profile uses 15 bins per nominal 15-second future window (about one second each at 4 Hz), so its control input retains subwindow timing at that resolution; per-recording `dt` sets the actual substep duration. This is control-input timing preservation, not controlled-SDE response validation. Randi optogenetic validation remains separate; `peak` alone does not recover pulse timing finer than its bins.
 
 ### 2.5 Decoders
 
@@ -1106,10 +1289,7 @@ removed design documents live in git history.*
   MEG batches auto-enable `recon_meg`; dataloaders feed train, validation,
   and held-out test paths.
 - SDE/control layer (2026-09): `noise_mode` policy (`off|rollout|train|always`) with a dormant-OU `NameError` fixed (noise was never applied before); stimulus control wired data→trainer→perturbation with zero-init no-op semantics and conditioned gates; roles declared per modality (`signal|control|aux|graph`); `--noise_mode` CLI, phase-level `noise_mode` override, `perturbation_norm` metric.
-- Multi-step rollouts (`num_steps`/phase `rollout_steps > 1`) emit
-  `delta_z_sequence`; `VelocitySmoothnessLoss` is true temporal TV over
-  that axis (single-step inputs return zero - legacy batch-axis TV
-  semantics removed).
+- Generic rollouts separate forecast windows from integration: `forward_modalities` uses `forecast_steps` and `latent_substeps_per_window`; decoded sequences stay at the forecast-window axis while `delta_z_sequence` and transition diagnostics use internal substeps. Standard `forward()` retains `num_steps`. `VelocitySmoothnessLoss` is temporal TV over `delta_z_sequence` (one internal step returns zero).
 - Time conventions: every time-valued quantity is declared in **seconds**
   (species profile: `sample_rate_hz`, `sequence_seconds`; modules: `tau`s),
   frame counts are derived (`frames = seconds * rate`) at the data boundary,
@@ -1758,7 +1938,7 @@ python tools/remote_free_run_eval.py \
 | OU noise temperature scan | Critical-dynamics analysis requires it |
 | MNN moment embedding consistency loss | Research-gated (statistical mechanics) |
 | `tsallis` latent sparsity | Sign bug rewards concentration - fix before any enable |
-| `velocity_smooth` temporal TV | Implemented (2026-09): true temporal TV over `delta_z_sequence`, which the model emits for `num_steps > 1` rollouts. Still weight 0 by default; enable via phase `rollout_steps > 1` + weight |
+| `velocity_smooth` temporal TV | Implemented (2026-09): true temporal TV over `delta_z_sequence` (internal substeps for generic rollouts, `num_steps` for standard rollouts). Still weight 0 by default; enable via phase `rollout_steps > 1` or `latent_substeps_per_window > 1` + weight |
 | `cross_soft` hub contrastive | Enable only when the trainer supplies `cross_modal_labels` |
 
 ### Design constraints in force

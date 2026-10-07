@@ -280,6 +280,48 @@ def _resample_time(x: torch.Tensor, target_len: int) -> torch.Tensor:
     return F.interpolate(x, size=target_len, mode="linear", align_corners=True)
 
 
+def _resample_time_variable(
+    x: torch.Tensor,
+    target_len: int,
+    target_lengths: torch.Tensor,
+) -> torch.Tensor:
+    """Resample each batch row to its own valid length, then right-pad."""
+    if x.dim() != 3:
+        raise ValueError("x must have shape (B, C, time)")
+    if target_len < 1:
+        raise ValueError("target_len must be positive")
+    if target_lengths.dim() != 1 or target_lengths.shape[0] != x.shape[0]:
+        raise ValueError("target_lengths must have shape (B,)")
+    if (target_lengths.dtype == torch.bool
+            or target_lengths.is_floating_point()
+            or target_lengths.is_complex()):
+        raise ValueError("target_lengths must contain integer frame counts")
+
+    lengths = target_lengths.to(device=x.device, dtype=torch.long).clamp(
+        min=0, max=target_len)
+    output_positions = torch.arange(target_len, device=x.device)
+    coordinate_dtype = (
+        torch.float64 if x.dtype == torch.float64 else torch.float32)
+    source_denominator = (lengths - 1).clamp_min(1).to(
+        dtype=coordinate_dtype)
+    source_positions = (
+        output_positions.to(dtype=coordinate_dtype).unsqueeze(0)
+        * (x.shape[-1] - 1)
+        / source_denominator.unsqueeze(1))
+    lower = source_positions.floor().to(dtype=torch.long).clamp(
+        max=x.shape[-1] - 1)
+    upper = (lower + 1).clamp(max=x.shape[-1] - 1)
+    weight = (source_positions - lower.to(dtype=coordinate_dtype)).to(
+        dtype=x.dtype).unsqueeze(1)
+    lower_values = x.gather(
+        2, lower.unsqueeze(1).expand(-1, x.shape[1], -1))
+    upper_values = x.gather(
+        2, upper.unsqueeze(1).expand(-1, x.shape[1], -1))
+    output = lower_values + (upper_values - lower_values) * weight
+    valid = output_positions.unsqueeze(0) < lengths.unsqueeze(1)
+    return output.masked_fill(~valid.unsqueeze(1), 0)
+
+
 class SignalReconstructionHead(nn.Module):
     """Generative decoder: evolved latent (+ channel identity) -> signal.
 
@@ -355,14 +397,9 @@ class SignalReconstructionHead(nn.Module):
         latent: torch.Tensor,
         num_channels: int,
         target_time_len: int,
+        target_time_lengths: Optional[torch.Tensor] = None,
     ) -> torch.Tensor:
-        """Decode a (B, C, target_time_len) signal from the evolved latent.
-
-        Args:
-            latent: (B, d) evolved latent state driving the generation
-            num_channels: C, channel count of the signal to generate
-            target_time_len: raw sample count T to interpolate back to
-        """
+        """Decode signals, optionally resampling each batch row independently."""
         if latent.dim() != 2:
             raise ValueError("latent must have shape (B, d)")
         if latent.shape[-1] != self.latent_dim:
@@ -382,6 +419,29 @@ class SignalReconstructionHead(nn.Module):
         frames = torch.einsum("bk,ck,tk->bct", gain, channels, basis)
         frames = frames + self.channel_bias[:num_channels].view(1, -1, 1)
         frames = frames + self.time_bias.view(1, 1, -1) + self.output_bias
+        if target_time_lengths is not None:
+            return _resample_time_variable(
+                frames, target_time_len, target_time_lengths)
         if target_time_len == self.num_time_basis:
             return frames
         return _resample_time(frames, target_time_len)
+
+
+class CausalTemporalSignalConv(nn.Module):
+    """Apply one shared, channel-wise causal three-tap temporal filter."""
+
+    def __init__(self):
+        super().__init__()
+        self.conv = nn.Conv1d(1, 1, kernel_size=3, bias=True)
+        with torch.no_grad():
+            self.conv.weight.zero_()
+            self.conv.weight[0, 0, -1] = 1.0
+            self.conv.bias.zero_()
+
+    def forward(self, signal: torch.Tensor) -> torch.Tensor:
+        if signal.dim() != 3 or any(size < 1 for size in signal.shape):
+            raise ValueError("signal must have shape (B, C, T) with positive dimensions")
+        batch, channels, time = signal.shape
+        flattened = signal.reshape(batch * channels, 1, time)
+        padded = F.pad(flattened, (2, 0))
+        return self.conv(padded).reshape(batch, channels, time)

@@ -154,11 +154,11 @@ def _make_model():
 def test_model_emits_rollout_velocity_sequence():
     model = _make_model()
     signals = {"calcium": torch.randn(2, 12, 64)}
-    out = model.forward_modalities(signals, num_steps=3)
+    out = model.forward_modalities(signals, forecast_steps=3)
     assert "delta_z_sequence" in out
     assert out["delta_z_sequence"].shape == (2, 3, 8)
     # Single-step calls do not emit a (useless) length-1 sequence.
-    out1 = model.forward_modalities(signals, num_steps=1)
+    out1 = model.forward_modalities(signals, forecast_steps=1)
     assert "delta_z_sequence" not in out1
 
 
@@ -225,7 +225,7 @@ def test_build_data_loaders_species_profile(tmp_path):
 def test_total_loss_fires_temporal_tv_on_rollouts():
     model = _make_model().train()
     signals = {"calcium": torch.randn(2, 12, 64)}
-    out = model.forward_modalities(signals, num_steps=4)
+    out = model.forward_modalities(signals, forecast_steps=4)
     weights = LossWeights(velocity_smooth=0.5, sigreg=0.0)
     for field in ("recon_eeg", "recon_fmri", "cross_modal", "dissip",
                   "generic_constraint", "moe_load_balance",
@@ -262,7 +262,7 @@ def test_generic_rollout_emits_per_horizon_reconstructions():
     model = _make_model()
     signals = {"calcium": torch.randn(2, 12, 64)}
     outputs = model.forward_modalities(
-        signals, num_steps=3, reconstruct=True)
+        signals, forecast_steps=3, reconstruct=True)
     assert outputs["calcium_recon_sequence"].shape == (2, 3, 12, 64)
     assert torch.allclose(
         outputs["calcium_recon_sequence"][:, -1],

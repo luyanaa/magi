@@ -132,6 +132,10 @@ class LossWeights:
     bandpower: float = 0.01         # per-channel band-power matching
     sigreg: float = 0.02            # Weak-SIGReg covariance regularization
     sigreg_sketch_dim: int = 64     # SIGReg sketch dimension
+    forecast_path_lags_seconds: Tuple[float, ...] = (
+        0.25, 0.5, 1.0, 2.0)
+    forecast_overdispersion_relative_floor: float = 0.01
+
     def __getitem__(self, key: str) -> Any:
         """Expose phase weights through the runtime mapping boundary."""
         try:

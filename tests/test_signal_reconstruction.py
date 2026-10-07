@@ -14,13 +14,16 @@ from brain_moe_pinn import BrainMoEPINN
 from brain_moe_pinn.training.losses import ReconstructionLoss, TotalLoss
 from brain_moe_pinn.training.training_phases import LossWeights
 from brain_moe_pinn.core.observation_adapters import (
+    CausalTemporalSignalConv,
+    SignalReconstructionHead,
     _linear_resample,
     _portable_resample_required,
     _resample_time,
     preserve_signal_scale,
 )
 
-def _make_generic_model():
+def _make_generic_model(
+        scale_anchor="off", observation_decoder_mode="segments"):
     torch.manual_seed(0)
     return BrainMoEPINN(
         eeg_channels=2,
@@ -37,6 +40,8 @@ def _make_generic_model():
         moe_num_routed=1,
         moe_top_k=1,
         generic_observation_only=True,
+        scale_anchor=scale_anchor,
+        observation_decoder_mode=observation_decoder_mode,
     )
 
 
@@ -90,10 +95,11 @@ def test_total_loss_recon_extra_registry():
 
 
 def test_forward_modalities_reconstructs_arbitrary_signal():
-    model = _make_generic_model().train()
+    model = _make_generic_model(scale_anchor="context").train()
     signals = {"calcium": torch.randn(2, 12, 32), "behavior": torch.randn(2, 3, 32)}
 
-    out = model.forward_modalities(signals, reconstruct=True, num_steps=2)
+    out = model.forward_modalities(
+        signals, reconstruct=True, forecast_steps=2)
     recon = out["calcium_recon"]
     assert recon.shape == signals["calcium"].shape
     # Reconstruction gain is anchored to the raw context per channel.
@@ -108,7 +114,7 @@ def test_forward_modalities_reconstructs_arbitrary_signal():
     assert out["behavior_recon"].shape == signals["behavior"].shape
 
     # Without the flag the reconstruction surface stays off.
-    out2 = model.forward_modalities(signals, num_steps=1)
+    out2 = model.forward_modalities(signals, forecast_steps=1)
     assert "calcium_recon" not in out2
 
     # Supervise the calcium channel: gradient must reach the dynamics, the
@@ -393,3 +399,191 @@ class TestResampleDispatch:
     def test_identity_short_circuits(self):
         x = torch.randn(2, 3, 16)
         assert _resample_time(x, 16) is x
+
+
+def test_causal_temporal_signal_conv_is_causal_and_grid_preserving():
+    conv = CausalTemporalSignalConv()
+    with torch.no_grad():
+        conv.conv.weight.fill_(1.0)
+        conv.conv.bias.zero_()
+    signal = torch.zeros(2, 3, 7)
+    signal[..., 1] = 1.0
+
+    output = conv(signal)
+    assert output.shape == signal.shape
+    assert torch.equal(output[..., 1:4], torch.ones_like(output[..., 1:4]))
+
+    future_changed = signal.clone()
+    future_changed[..., 4] = 100.0
+    changed_output = conv(future_changed)
+    assert torch.equal(output[..., :4], changed_output[..., :4])
+
+
+def test_default_segment_decoder_preserves_contiguous_substep_frame_mapping():
+    model = _make_generic_model().eval()
+    signals = {"calcium": torch.randn(1, 5, 17)}
+    outputs = model.forward_modalities(
+        signals,
+        reconstruct=True,
+        forecast_steps=2,
+        latent_substeps_per_window=3,
+    )
+    segment_lengths = (5, 6, 6)
+    expected_windows = []
+    states = outputs["z_next_substep_sequence"]
+    for window_index in range(2):
+        window_states = states[:, window_index * 3:(window_index + 1) * 3]
+        expected_windows.append(torch.cat([
+            model.signal_recon_head(
+                window_states[:, step],
+                num_channels=signals["calcium"].shape[1],
+                target_time_len=segment_lengths[step],
+            )
+            for step in range(3)
+        ], dim=-1))
+    expected = torch.stack(expected_windows, dim=1)
+
+    assert model.observation_decoder_mode == "segments"
+    assert outputs["calcium_recon_sequence"].shape == (1, 2, 5, 17)
+    assert torch.allclose(outputs["calcium_recon_sequence"], expected)
+
+
+def test_endpoint_decoder_uses_only_the_final_substep_state():
+    model = _make_generic_model(
+        observation_decoder_mode="endpoint").eval()
+    signals = {"calcium": torch.randn(1, 5, 17)}
+    outputs = model.forward_modalities(
+        signals,
+        reconstruct=True,
+        latent_substeps_per_window=3,
+    )
+    expected = model.signal_recon_head(
+        outputs["z_next_substep_sequence"][:, -1],
+        num_channels=signals["calcium"].shape[1],
+        target_time_len=signals["calcium"].shape[-1],
+    )
+
+    assert torch.allclose(outputs["calcium_recon"], expected)
+
+
+def test_causal_path_decoder_trains_its_temporal_filter():
+    model = _make_generic_model(
+        observation_decoder_mode="causal_path").train()
+    outputs = model.forward_modalities(
+        {"calcium": torch.randn(1, 5, 17)},
+        reconstruct=True,
+        forecast_steps=2,
+        latent_substeps_per_window=3,
+    )
+    assert outputs["calcium_recon"].shape == (1, 5, 17)
+    assert outputs["calcium_recon_sequence"].shape == (1, 2, 5, 17)
+    outputs["calcium_recon"].square().mean().backward()
+
+    gradient = model.signal_path_temporal_conv.conv.weight.grad
+    assert gradient is not None
+    assert torch.isfinite(gradient).all()
+    assert gradient.abs().sum() > 0
+
+
+def test_reconstruction_head_resamples_each_row_to_its_valid_length():
+    torch.manual_seed(13)
+    head = SignalReconstructionHead(
+        latent_dim=6,
+        max_channels=3,
+        num_time_basis=7,
+        hidden_dim=8,
+        num_modes=3,
+    )
+    latent = torch.randn(3, 6, requires_grad=True)
+    valid_lengths = torch.tensor([7, 4, 1])
+
+    actual = head(
+        latent,
+        num_channels=2,
+        target_time_len=7,
+        target_time_lengths=valid_lengths,
+    )
+    expected = []
+    for sample_index, valid_length in enumerate((7, 4, 1)):
+        decoded = head(
+            latent[sample_index:sample_index + 1],
+            num_channels=2,
+            target_time_len=valid_length,
+        )[0]
+        expected.append(torch.cat((
+            decoded,
+            decoded.new_zeros((2, 7 - valid_length)),
+        ), dim=-1))
+    torch.testing.assert_close(actual, torch.stack(expected))
+
+    actual.square().sum().backward()
+    assert latent.grad is not None
+    assert torch.isfinite(latent.grad).all()
+
+
+def test_causal_path_segments_use_each_sample_valid_length():
+    model = _make_generic_model(
+        observation_decoder_mode="causal_path").eval()
+    torch.manual_seed(19)
+    states = [torch.randn(2, 8, requires_grad=True) for _ in range(3)]
+    valid_lengths = torch.tensor([7, 4])
+
+    actual = model._decode_causal_path_window(
+        states,
+        num_channels=2,
+        valid_frame_lengths=valid_lengths,
+        frame_count=7,
+    )
+    expected_samples = []
+    for sample_index, valid_length in enumerate((7, 4)):
+        base, remainder = divmod(valid_length, len(states))
+        segment_lengths = (
+            [base] * (len(states) - remainder)
+            + [base + 1] * remainder)
+        pieces = [
+            model.signal_recon_head(
+                state[sample_index:sample_index + 1],
+                num_channels=2,
+                target_time_len=segment_length,
+            )[0]
+            for state, segment_length in zip(states, segment_lengths)
+            if segment_length > 0
+        ]
+        joined = torch.cat(pieces, dim=-1)
+        expected_samples.append(torch.cat((
+            joined,
+            joined.new_zeros((2, 7 - valid_length)),
+        ), dim=-1))
+    torch.testing.assert_close(actual, torch.stack(expected_samples))
+
+    actual[1, :, :4].square().sum().backward()
+    for state in states:
+        assert state.grad is not None
+        assert state.grad[1].abs().sum() > 0
+
+
+def test_causal_path_uses_padded_batch_masks_for_segment_lengths():
+    model = _make_generic_model(
+        observation_decoder_mode="causal_path").eval()
+    signals = {"calcium": torch.randn(2, 2, 8)}
+    mask = torch.ones_like(signals["calcium"], dtype=torch.bool)
+    mask[1, :, 4:] = False
+    outputs = model.forward_modalities(
+        signals,
+        masks={"calcium": mask},
+        reconstruct=True,
+        forecast_steps=1,
+        latent_substeps_per_window=3,
+        return_sequences=True,
+    )
+    states = outputs["z_next_substep_sequence"]
+    expected = model._decode_causal_path_window(
+        [states[:, step] for step in range(3)],
+        num_channels=2,
+        valid_frame_lengths=torch.tensor([8, 4]),
+        frame_count=8,
+    )
+    expected = model.signal_path_temporal_conv(expected)
+
+    torch.testing.assert_close(
+        outputs["calcium_recon_sequence"][:, 0], expected)

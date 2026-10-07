@@ -138,7 +138,8 @@ def main() -> None:
 
         out = model.forward_modalities(
             signals, masks=masks, perturbation=perturbation,
-            num_steps=max(1, args.rollout), reconstruct=True, **dt_kwargs)
+            forecast_steps=max(1, args.rollout), reconstruct=True,
+            **dt_kwargs)
         total, metrics = TotalLoss(weights)(out, targets)
         total.backward()
         finite = all(

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 from brain_moe_pinn import BrainMoEPINN, BrainMoEPINNConfig
 from brain_moe_pinn.config import ExperimentConfig
+from brain_moe_pinn.core.observation_adapters import CausalTemporalSignalConv
 
 
 def test_species_profiles_load_and_validate():
@@ -66,9 +67,11 @@ def test_feature_gates_reject_incompatible_profiles():
 def test_sde_species_profile_reaches_model_and_crps_pilot():
     sde_config = ExperimentConfig.from_file(
         ROOT / "configs/species/c_elegans_unified_sde.json")
+    sde_config.features.observation_decoder_mode = "causal_path"
     model = BrainMoEPINN(
         use_neurostorm=False, **sde_config.model_kwargs()).eval()
 
+    assert model.observation_decoder_mode == "causal_path"
     assert model.transition_mode == "sde"
     assert model.diffusion_rank == 16
     assert model.transition_diffusion.factor_basis.shape == (192, 16)
@@ -79,6 +82,7 @@ def test_sde_species_profile_reaches_model_and_crps_pilot():
     assert model.scale_anchor == "off"
     adapter_config = BrainMoEPINNConfig.from_experiment(sde_config)
     assert adapter_config.scale_anchor == "off"
+    assert adapter_config.observation_decoder_mode == "causal_path"
 
     with (ROOT / "configs/data/"
           "c_elegans_toyoshima_component_sde_pilot.json").open() as handle:
@@ -164,7 +168,7 @@ def test_forward_modalities_uses_shared_dynamics_and_species_metadata():
         signals,
         species_names=["c_elegans", "human"],
         perturbation=torch.ones(2, 2),
-        num_steps=2,
+        forecast_steps=2,
         return_all=True,
     )
     assert output["z_next"].shape == (2, 8)
@@ -185,7 +189,7 @@ def test_no_moe_path_uses_only_structured_dynamics():
     ).eval()
     output = model.forward_modalities(
         {"calcium": torch.randn(1, 4, 16)},
-        num_steps=1,
+        forecast_steps=1,
     )
     assert model.moe_velocity is None
     assert output["z_next"].shape == (1, 8)
@@ -242,3 +246,24 @@ def test_dynamics_parameter_diagnostics_exclude_observation_stack():
     assert dynamics["total"] < model.get_num_params()["total"]
 
 
+
+
+def test_observation_decoder_mode_config_reaches_the_model():
+    config = ExperimentConfig.from_file(
+        ROOT / "configs/species/c_elegans_unified_sde.json")
+    config.features.observation_decoder_mode = "causal_path"
+
+    adapter_config = BrainMoEPINNConfig.from_experiment(config)
+    model = adapter_config.to_model()
+
+    assert adapter_config.observation_decoder_mode == "causal_path"
+    assert model.observation_decoder_mode == "causal_path"
+    assert isinstance(model.signal_path_temporal_conv, CausalTemporalSignalConv)
+
+    canonical_model = BrainMoEPINN(
+        use_neurostorm=False, **config.model_kwargs()).eval()
+    assert canonical_model.observation_decoder_mode == "causal_path"
+
+    config.features.observation_decoder_mode = "unknown"
+    with pytest.raises(ValueError, match="observation_decoder_mode"):
+        config.validate()

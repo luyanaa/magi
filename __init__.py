@@ -40,6 +40,7 @@ from .core.observation_adapters import (
     GenericSignalAdapter,
     ChannelSignalAdapter,
     SignalReconstructionHead,
+    CausalTemporalSignalConv,
     preserve_signal_scale,
 )
 from .encoders.hub_fusion import HubTokenFusion, CrossModalAdapter, SlowManifoldProjector, LatentHRFBridge
@@ -205,6 +206,7 @@ class BrainMoEPINN(nn.Module):
         diffusion_floor: float = 1e-4,
         diffusion_scale: float = 1e-2,
         stochastic_samples: int = 4,
+        observation_decoder_mode: str = "segments",
     ):
         super().__init__()
         self.latent_dim = latent_dim
@@ -224,6 +226,10 @@ class BrainMoEPINN(nn.Module):
         if scale_anchor not in ("off", "context"):
             raise ValueError("scale_anchor must be 'off' or 'context'")
         self.scale_anchor = scale_anchor
+        if observation_decoder_mode not in {
+                "endpoint", "segments", "causal_path"}:
+            raise ValueError(
+                "observation_decoder_mode must be endpoint|segments|causal_path")
         diffusion_rank = (
             min(16, latent_dim) if diffusion_rank is None
             else int(diffusion_rank))
@@ -280,6 +286,7 @@ class BrainMoEPINN(nn.Module):
         self.use_sensor_emission = bool(use_sensor_emission)
         self.sensor_specs = dict(sensor_specs or {})
         self.generic_observation_only = generic_observation_only
+        self.observation_decoder_mode = observation_decoder_mode
         if generic_observation_only:
             self.eeg_encoder = None
             self.fmri_encoder = None
@@ -562,6 +569,10 @@ class BrainMoEPINN(nn.Module):
                     mode="reduce-overhead",
                     fullgraph=False,
                 )
+        self.signal_path_temporal_conv = (
+            CausalTemporalSignalConv()
+            if observation_decoder_mode == "causal_path" else nn.Identity()
+        )
     def _resolve_species_ids(
         self,
         batch_size: int,
@@ -776,6 +787,68 @@ class BrainMoEPINN(nn.Module):
                 (repeats,) + (1,) * (value.dim() - 1))
         return value
 
+    def _decode_causal_path_window(
+        self,
+        window_states: List[torch.Tensor],
+        num_channels: int,
+        valid_frame_lengths: torch.Tensor,
+        frame_count: int,
+    ) -> torch.Tensor:
+        """Decode substeps into each sample's unpadded contiguous frame grid."""
+        if not window_states:
+            raise ValueError("window_states must not be empty")
+        if (valid_frame_lengths.dim() != 1
+                or valid_frame_lengths.shape[0] != window_states[0].shape[0]):
+            raise ValueError("valid_frame_lengths must have shape (batch,)")
+        step_count = len(window_states)
+        max_segment_frames = (frame_count + step_count - 1) // step_count
+        lengths = valid_frame_lengths.to(
+            device=window_states[0].device, dtype=torch.long).clamp(
+                min=0, max=frame_count)
+        step_indices = torch.arange(step_count, device=lengths.device)
+        remainders = lengths.remainder(step_count)
+        segment_lengths = (
+            lengths.div(step_count, rounding_mode="floor").unsqueeze(1)
+            + (step_indices.unsqueeze(0)
+               >= (step_count - remainders).unsqueeze(1)).to(torch.long))
+
+        decoded_segments = [
+            self.signal_recon_head(
+                state,
+                num_channels=num_channels,
+                target_time_len=max_segment_frames,
+                target_time_lengths=segment_lengths[:, step],
+            )
+            for step, state in enumerate(window_states)
+        ]
+        padded_segments = torch.stack(decoded_segments, dim=1)
+        cumulative_lengths = segment_lengths.cumsum(dim=1)
+        frame_positions = torch.arange(
+            frame_count, device=lengths.device).expand(lengths.shape[0], -1)
+        segment_indices = (
+            frame_positions.unsqueeze(-1) >= cumulative_lengths.unsqueeze(1)
+        ).sum(dim=-1).clamp(max=step_count - 1)
+        segment_starts = torch.cat(
+            (torch.zeros_like(cumulative_lengths[:, :1]),
+             cumulative_lengths[:, :-1]),
+            dim=1,
+        ).gather(1, segment_indices)
+        local_positions = (
+            frame_positions - segment_starts).clamp(
+                min=0, max=max_segment_frames - 1)
+        expanded_segments = padded_segments.unsqueeze(3).expand(
+            -1, -1, -1, frame_count, -1)
+        segment_selector = segment_indices[:, None, None, :, None].expand(
+            -1, 1, num_channels, -1, max_segment_frames)
+        selected_segments = expanded_segments.gather(
+            1, segment_selector).squeeze(1)
+        local_selector = local_positions[:, None, :, None].expand(
+            -1, num_channels, -1, 1)
+        decoded = selected_segments.gather(
+            -1, local_selector).squeeze(-1)
+        return decoded.masked_fill(
+            frame_positions[:, None, :] >= lengths[:, None, None], 0)
+
     @staticmethod
     def _reduce_sampled_batch_value(value, sample_count: int, batch_size: int):
         if isinstance(value, torch.Tensor):
@@ -846,7 +919,8 @@ class BrainMoEPINN(nn.Module):
         perturbation: Optional[torch.Tensor] = None,
         species_ids: Optional[torch.Tensor] = None,
         masks: Optional[Dict[str, torch.Tensor]] = None,
-        num_steps: int = 1,
+        forecast_steps: int = 1,
+        latent_substeps_per_window: int = 1,
         return_all: bool = False,
         return_sequences: bool = False,
         reconstruct: bool = False,
@@ -854,42 +928,54 @@ class BrainMoEPINN(nn.Module):
         species_names=None,
         dt=None,
         frame_dt=None,
-        step_dt=None,
         sample_transition: bool = False,
         num_samples: int = 1,
     ) -> Dict[str, torch.Tensor]:
         """Run the shared latent dynamics on arbitrary neural modalities.
 
-        ``dt`` is the physical duration the rollout must cover (normally one
-        window, matching ``<modality>_next``); it is split into ``num_steps``
-        equal substeps, so ``num_steps=2`` over a 60 s window advances 30 s per
-        step and the two segment means of a 60 s control track line up with
-        them. ``dt=None`` keeps the legacy per-step ``integration_dt``
-        behaviour. ``frame_dt`` is the recording's sampling interval, used by
-        the observation-channel emission (its filter runs on the frame grid).
-        ``step_dt`` optionally overrides the divided duration for each rollout
-        step.  Use it when successive outputs represent successive full
-        windows rather than substeps within one window.
+        ``forecast_steps`` counts future observation windows. ``dt`` is the
+        physical duration of each window and is divided across
+        ``latent_substeps_per_window`` Euler--Maruyama steps. With ``dt=None``,
+        each window keeps the nominal ``integration_dt`` duration; the default
+        one-step call therefore preserves its previous behavior.
+        ``frame_dt`` is the recording's sampling interval, used by the
+        observation-channel emission on the frame grid.
+
+        A rank-3 ``perturbation`` may provide one control per integration
+        substep (``forecast_steps * latent_substeps_per_window``); a
+        forecast-window sequence is repeated across that window's substeps.
+        When ``reconstruct=True``, ``endpoint`` decodes the final substep state
+        across the full window. ``segments`` decodes each post-substep state
+        onto its contiguous frame segment; ``causal_path`` adds a causal
+        temporal convolution after those segments are resampled and joined.
+
+        When emitted, ``z_next_sequence`` and ``*_recon_sequence`` index the
+        ``forecast_steps`` windows; ``z_next_substep_sequence``, transition
+        distribution sequences, and multi-step ``delta_z_sequence`` index the
+        ``forecast_steps * latent_substeps_per_window`` internal steps.
 
         ``signals`` maps modality names such as ``calcium``, ``voltage``,
         ``widefield``, ``eeg``, or ``fmri`` to tensors shaped ``(B,C,T)``.
-        The latent path is modality-agnostic; when ``reconstruct=True`` and a
-        modality fits under ``recon_max_channels``, per-channel tokens are
-        encoded (``ChannelSignalAdapter``) to build the latent, and the raw
-        signal is then *generated* from the evolved latent by
+        The latent path is modality-agnostic; when a modality fits under
+        ``recon_max_channels``, per-channel tokens are encoded to build the
+        latent, and the raw signal is generated from the evolved latent by
         ``SignalReconstructionHead`` (channel identity + learned temporal
-        basis, no current-window tokens), emitting ``{modality}_recon`` so
-        ``TotalLoss`` can supervise ANY neural signal through
-        ``LossWeights.recon_extra``.
-        ``sample_transition`` draws state-level Euler--Maruyama increments in
-        ``sde`` mode. ``num_samples`` requests independent trajectories from
-        the same encoded context; original output keys hold their ensemble
-        means and sampled outputs are available under ``*_samples`` keys.
+        basis, no current-window tokens). ``sample_transition`` draws
+        state-level Euler--Maruyama increments in ``sde`` mode.
+        ``num_samples`` requests independent trajectories from the same
+        encoded context; original output keys hold their ensemble means and
+        sampled outputs are available under ``*_samples`` keys.
         """
+        if (not isinstance(forecast_steps, int)
+                or isinstance(forecast_steps, bool) or forecast_steps < 1):
+            raise ValueError("forecast_steps must be a positive integer")
+        if (not isinstance(latent_substeps_per_window, int)
+                or isinstance(latent_substeps_per_window, bool)
+                or latent_substeps_per_window < 1):
+            raise ValueError(
+                "latent_substeps_per_window must be a positive integer")
         if not signals:
             raise ValueError("signals must contain at least one modality")
-        if num_steps < 1:
-            raise ValueError("num_steps must be at least 1")
         if (not isinstance(num_samples, int) or isinstance(num_samples, bool)
                 or num_samples < 1):
             raise ValueError("num_samples must be a positive integer")
@@ -944,49 +1030,60 @@ class BrainMoEPINN(nn.Module):
         z_global = torch.stack(pooled, dim=0).mean(dim=0)
         z_global = self._apply_species_conditioning(
             z_global, species_ids=species_ids, species_names=species_names)
-        z_t = z_global
+        integration_steps = (
+            forecast_steps * latent_substeps_per_window)
         trajectory_perturbation = perturbation
+        if (trajectory_perturbation is not None
+                and trajectory_perturbation.dim() == 3):
+            control_steps = trajectory_perturbation.shape[1]
+            if control_steps == forecast_steps:
+                trajectory_perturbation = (
+                    trajectory_perturbation.repeat_interleave(
+                        latent_substeps_per_window, dim=1))
+            elif control_steps not in (1, integration_steps):
+                raise ValueError(
+                    "rank-3 perturbation must provide one control per "
+                    "forecast window or integration substep")
+        z_t = z_global
         if num_samples > 1:
             z_t = z_global.repeat((num_samples, 1))
             trajectory_perturbation = self._repeat_batch_value(
-                perturbation, batch_size, num_samples)
+                trajectory_perturbation, batch_size, num_samples)
         states = [z_t] if return_all else []
         control_terms = []
         delta_z_seq = []
         transition_means = []
         transition_factors = []
         transition_diag_stds = []
-        emit_sequences = bool(return_sequences or num_steps > 1)
+        emit_sequences = bool(return_sequences or forecast_steps > 1)
+        emit_substep_sequences = bool(
+            return_sequences or integration_steps > 1)
         rollout_states = []
-        use_noise = (self.noise_mode == "always"
-                     or (self.noise_mode == "train" and self.training)
-                     or (self.noise_mode == "rollout" and self.training
-                         and num_steps > 1))
+        substep_states = []
+        forecast_window_substeps = []
+        current_window_substeps = []
+        use_noise = (
+            self.noise_mode == "always"
+            or (self.noise_mode == "train" and self.training)
+            or (self.noise_mode == "rollout" and self.training
+                and integration_steps > 1))
         if self.transition_mode == "sde" and use_noise:
             raise ValueError(
                 "SDE transitions cannot be combined with legacy OU noise; "
                 "set noise_mode='off'")
         noise_state = None
-        # ``dt`` is the total physical time for one context window.  The
-        # legacy multi-step mode divides it into substeps; ``step_dt`` is
-        # explicit for multi-horizon forecasts where each output advances one
-        # complete window.
-        substep_dt = step_dt
-        if substep_dt is None and dt is not None:
-            substep_dt = (
-                dt / float(num_steps)
-                if not isinstance(dt, torch.Tensor)
-                else dt / float(num_steps))
+        window_dt = self.integration_dt if dt is None else dt
+        substep_dt = window_dt / float(latent_substeps_per_window)
         if num_samples > 1:
             substep_dt = self._repeat_batch_value(
                 substep_dt, batch_size, num_samples)
             frame_dt = self._repeat_batch_value(
                 frame_dt, batch_size, num_samples)
-        for k in range(num_steps):
+        for step_index in range(integration_steps):
             step_out = self._latent_step(
                 z_t, perturbation=trajectory_perturbation,
                 apply_noise=use_noise,
-                step_index=k, noise_state=noise_state, dt=substep_dt)
+                step_index=step_index, noise_state=noise_state, dt=substep_dt)
             noise_state = step_out.get("noise_state")
             delta_z_seq.append(step_out["delta_z"])
             advance = self._advance_latent(
@@ -1002,10 +1099,16 @@ class BrainMoEPINN(nn.Module):
                 transition_factors.append(advance["factor"])
                 transition_diag_stds.append(advance["diagonal_std"])
             control_terms.append(step_out["vb_out"]["control_term"])
-            if emit_sequences:
-                rollout_states.append(z_t)
+            current_window_substeps.append(z_t)
+            if emit_substep_sequences:
+                substep_states.append(z_t)
             if return_all:
                 states.append(z_t)
+            if (step_index + 1) % latent_substeps_per_window == 0:
+                forecast_window_substeps.append(current_window_substeps)
+                if emit_sequences:
+                    rollout_states.append(z_t)
+                current_window_substeps = []
 
         result = {
             "z_global": z_global,
@@ -1039,20 +1142,70 @@ class BrainMoEPINN(nn.Module):
             result["delta_z_sequence"] = torch.stack(delta_z_seq, dim=1)
         if emit_sequences:
             result["z_next_sequence"] = torch.stack(rollout_states, dim=1)
-        # Generate each reconstruct-capable modality from every rollout state
-        # when a multi-horizon forecast is requested. The final reconstruction
-        # remains available under the legacy ``{modality}_recon`` key.
+        if emit_substep_sequences:
+            result["z_next_substep_sequence"] = torch.stack(
+                substep_states, dim=1)
+        # Forecast outputs are observation windows. Endpoint mode reads the
+        # last substep; segment modes retain each substep on the frame grid.
         for modality, num_channels in recon_channels.items():
             emission = (self.sensor_emissions[modality]
                         if modality in self.sensor_emissions else None)
-            states_to_decode = (
-                rollout_states if emit_sequences else [z_t])
-            decoded_steps = []
-            for state in states_to_decode:
-                decoded = self.signal_recon_head(
-                    state,
-                    num_channels=num_channels,
-                    target_time_len=signals[modality].shape[-1])
+            windows_to_decode = (
+                forecast_window_substeps if emit_sequences
+                else [forecast_window_substeps[-1]])
+            frame_count = signals[modality].shape[-1]
+            valid_frame_lengths = None
+            if self.observation_decoder_mode == "causal_path":
+                modality_mask = masks.get(modality)
+                if modality_mask is None:
+                    valid_frame_lengths = torch.full(
+                        (batch_size,), frame_count,
+                        device=signals[modality].device, dtype=torch.long)
+                else:
+                    valid_times = modality_mask.to(
+                        device=signals[modality].device,
+                        dtype=torch.bool).any(dim=1)
+                    frame_positions = torch.arange(
+                        1, frame_count + 1,
+                        device=signals[modality].device)
+                    valid_frame_lengths = torch.where(
+                        valid_times, frame_positions.unsqueeze(0), 0
+                    ).amax(dim=1)
+                if num_samples > 1:
+                    valid_frame_lengths = self._repeat_batch_value(
+                        valid_frame_lengths, batch_size, num_samples)
+            decoded_windows = []
+            for window_states in windows_to_decode:
+                if self.observation_decoder_mode == "endpoint":
+                    decoded = self.signal_recon_head(
+                        window_states[-1],
+                        num_channels=num_channels,
+                        target_time_len=frame_count)
+                elif self.observation_decoder_mode == "causal_path":
+                    decoded = self._decode_causal_path_window(
+                        window_states,
+                        num_channels=num_channels,
+                        valid_frame_lengths=valid_frame_lengths,
+                        frame_count=frame_count)
+                else:
+                    base_frames, extra_frames = divmod(
+                        frame_count, latent_substeps_per_window)
+                    segment_lengths = (
+                        [base_frames] * (
+                            latent_substeps_per_window - extra_frames)
+                        + [base_frames + 1] * extra_frames)
+                    decoded_segments = [
+                        self.signal_recon_head(
+                            state,
+                            num_channels=num_channels,
+                            target_time_len=segment_frames)
+                        for state, segment_frames in zip(
+                            window_states, segment_lengths)
+                        if segment_frames > 0
+                    ]
+                    decoded = torch.cat(decoded_segments, dim=-1)
+                if self.observation_decoder_mode == "causal_path":
+                    decoded = self.signal_path_temporal_conv(decoded)
                 if emission is not None:
                     decoded = emission(
                         decoded,
@@ -1065,14 +1218,14 @@ class BrainMoEPINN(nn.Module):
                         masks.get(modality), batch_size, num_samples)
                     decoded = preserve_signal_scale(
                         decoded, anchor_reference, anchor_mask)
-                decoded_steps.append(decoded)
+                decoded_windows.append(decoded)
             if emission is not None:
                 result[f"{modality}_emission"] = emission.parameter_summary(
                     num_channels)
             if emit_sequences:
                 result[f"{modality}_recon_sequence"] = torch.stack(
-                    decoded_steps, dim=1)
-            result[f"{modality}_recon"] = decoded_steps[-1]
+                    decoded_windows, dim=1)
+            result[f"{modality}_recon"] = decoded_windows[-1]
         if return_all:
             result["states"] = torch.stack(states, dim=1)
             result["control_terms"] = torch.stack(control_terms, dim=1)
@@ -1664,6 +1817,7 @@ class BrainMoEPINNConfig:
         diffusion_floor: float = 1e-4,
         diffusion_scale: float = 1e-2,
         stochastic_samples: int = 4,
+        observation_decoder_mode: str = "segments",
     ):
         self.eeg_channels = eeg_channels
         self.fmri_regions = fmri_regions
@@ -1710,6 +1864,7 @@ class BrainMoEPINNConfig:
         self.use_sensor_emission = bool(use_sensor_emission)
         self.sensor_specs = dict(sensor_specs or {})
         self.generic_observation_only = generic_observation_only
+        self.observation_decoder_mode = observation_decoder_mode
         self.initial_context_length = initial_context_length
         self.max_context_length = max_context_length
         self.context_expansion_steps = context_expansion_steps
@@ -1747,6 +1902,7 @@ class BrainMoEPINNConfig:
             poisson_rank=features.poisson_rank,
             latent_velocity_scale=features.latent_velocity_scale,
             generic_observation_only=features.use_generic_observation_adapter,
+            observation_decoder_mode=features.observation_decoder_mode,
             species=config.species,
             species_vocab=list(config.species_vocab),
             use_sensor_emission=getattr(features, "use_sensor_emission", False),
@@ -1805,6 +1961,7 @@ class BrainMoEPINNConfig:
             latent_velocity_scale=self.latent_velocity_scale,
             poisson_rank=self.poisson_rank,
             generic_observation_only=self.generic_observation_only,
+            observation_decoder_mode=self.observation_decoder_mode,
             initial_context_length=self.initial_context_length,
             max_context_length=self.max_context_length,
             context_expansion_steps=self.context_expansion_steps,

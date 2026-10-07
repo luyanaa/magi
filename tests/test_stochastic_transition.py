@@ -91,10 +91,10 @@ def test_default_ode_is_seed_independent_and_emits_legacy_shapes():
 
     torch.manual_seed(1)
     first = model.forward_modalities(
-        signals, num_steps=3, return_sequences=True, reconstruct=True)
+        signals, forecast_steps=3, return_sequences=True, reconstruct=True)
     torch.manual_seed(99)
     second = model.forward_modalities(
-        signals, num_steps=3, return_sequences=True, reconstruct=True)
+        signals, forecast_steps=3, return_sequences=True, reconstruct=True)
 
     assert model.transition_mode == "ode"
     assert model.transition_diffusion is None
@@ -132,7 +132,7 @@ def test_scale_anchor_is_explicit_and_transition_independent():
         if transition_mode == "sde":
             sampled = context.forward_modalities(
                 signals,
-                num_steps=2,
+                forecast_steps=2,
                 return_sequences=True,
                 reconstruct=True,
                 sample_transition=True,
@@ -154,7 +154,7 @@ def test_sde_returns_transition_distribution_and_explicit_samples():
     signals = {"calcium": torch.randn(2, 12, 64)}
 
     mean_path = model.forward_modalities(
-        signals, num_steps=3, return_sequences=True, reconstruct=True)
+        signals, forecast_steps=3, return_sequences=True, reconstruct=True)
     assert torch.equal(mean_path["z_next_sequence"],
                        mean_path["transition_mean_sequence"])
     assert mean_path["transition_factor_sequence"].shape == (2, 3, 8, 3)
@@ -163,11 +163,11 @@ def test_sde_returns_transition_distribution_and_explicit_samples():
 
     torch.manual_seed(4)
     first = model.forward_modalities(
-        signals, num_steps=3, return_sequences=True,
+        signals, forecast_steps=3, return_sequences=True,
         sample_transition=True)
     torch.manual_seed(5)
     second = model.forward_modalities(
-        signals, num_steps=3, return_sequences=True,
+        signals, forecast_steps=3, return_sequences=True,
         sample_transition=True)
     assert not torch.equal(first["z_next_sequence"],
                            second["z_next_sequence"])
@@ -189,10 +189,10 @@ def test_sample_ensemble_returns_mean_and_crps_ready_paths():
     signals = {"calcium": torch.randn(2, 12, 64)}
     result = model.forward_modalities(
         signals,
-        num_steps=3,
+        forecast_steps=3,
         return_sequences=True,
         reconstruct=True,
-        step_dt=torch.tensor([0.5, 1.0]),
+        dt=torch.tensor([0.5, 1.0]),
         sample_transition=True,
         num_samples=4,
     )
@@ -209,6 +209,105 @@ def test_sample_ensemble_returns_mean_and_crps_ready_paths():
     with pytest.raises(ValueError, match="sample_transition=True"):
         model.forward_modalities(
             signals, num_samples=2, return_sequences=True)
+
+
+def test_default_one_window_one_substep_is_unchanged():
+    model = _small_model()
+    signals = {"calcium": torch.randn(2, 12, 16)}
+    dt = torch.tensor([0.25, 0.75])
+    default = model.forward_modalities(
+        signals, dt=dt, reconstruct=True)
+    explicit = model.forward_modalities(
+        signals, forecast_steps=1, latent_substeps_per_window=1,
+        dt=dt, reconstruct=True)
+
+    assert torch.equal(default["z_next"], explicit["z_next"])
+    assert torch.equal(
+        default["calcium_recon"], explicit["calcium_recon"])
+
+
+def test_forecast_windows_decode_substeps_and_align_controls():
+    class IdentityEmission(torch.nn.Module):
+        def forward(self, signal, dt=None):
+            return signal
+        def parameter_summary(self, num_channels):
+            return {}
+
+    model = _small_model()
+    signals = {"calcium": torch.zeros(1, 4, 8)}
+    original_step = model._latent_step
+    delivered_controls = []
+
+    def constant_drift_step(z, **kwargs):
+        output = original_step(z, **kwargs)
+        if output["control"] is not None:
+            delivered_controls.append(output["control"].detach().clone())
+        output["delta_z"] = torch.ones_like(z)
+        return output
+
+    model._latent_step = constant_drift_step
+    model.signal_recon_head.forward = (
+        lambda latent, num_channels, target_time_len:
+        latent[:, :1].view(-1, 1, 1).expand(
+            -1, num_channels, target_time_len))
+    model.sensor_emissions["calcium"] = IdentityEmission()
+    controls = torch.arange(12, dtype=torch.float32).reshape(1, 6, 2)
+    output = model.forward_modalities(
+        signals,
+        perturbation=controls,
+        forecast_steps=2,
+        latent_substeps_per_window=3,
+        dt=0.9,
+        return_all=True,
+        return_sequences=True,
+        reconstruct=True,
+    )
+
+    substeps = output["z_next_substep_sequence"]
+    assert substeps.shape == (1, 6, 8)
+    assert output["z_next_sequence"].shape == (1, 2, 8)
+    assert output["states"].shape == (1, 7, 8)
+    previous = torch.cat(
+        (output["z_global"].unsqueeze(1), substeps[:, :-1]), dim=1)
+    assert torch.allclose(substeps - previous, torch.full_like(substeps, 0.3))
+    assert torch.equal(output["z_next_sequence"], substeps[:, [2, 5]])
+    assert torch.equal(torch.stack(delivered_controls, dim=1), controls)
+
+    expected_windows = []
+    for horizon in range(2):
+        window_states = substeps[0, horizon * 3:(horizon + 1) * 3]
+        segments = [
+            state[0].expand(4, frames)
+            for state, frames in zip(window_states, (2, 3, 3))
+        ]
+        expected_windows.append(torch.cat(segments, dim=-1))
+    expected = torch.stack(expected_windows).unsqueeze(0)
+    assert output["calcium_recon_sequence"].shape == (1, 2, 4, 8)
+    assert torch.equal(output["calcium_recon_sequence"], expected)
+    assert torch.equal(output["calcium_recon"], expected[:, -1])
+
+
+def test_horizon_control_values_repeat_across_internal_substeps():
+    model = _small_model()
+    signals = {"calcium": torch.randn(1, 4, 8)}
+    original_step = model._latent_step
+    delivered_controls = []
+
+    def capture_step(z, **kwargs):
+        output = original_step(z, **kwargs)
+        delivered_controls.append(output["control"].detach().clone())
+        return output
+
+    model._latent_step = capture_step
+    window_controls = torch.tensor([[[1.0, 2.0], [3.0, 4.0]]])
+    model.forward_modalities(
+        signals,
+        perturbation=window_controls,
+        forecast_steps=2,
+        latent_substeps_per_window=3,
+    )
+    expected = window_controls.repeat_interleave(3, dim=1)
+    assert torch.equal(torch.stack(delivered_controls, dim=1), expected)
 
 
 def test_empirical_crps_scores_spread_and_masks_invalid_values():
@@ -234,7 +333,8 @@ def test_empirical_crps_scores_spread_and_masks_invalid_values():
 
 
 def test_projected_energy_score_distinguishes_equal_marginals_by_path_order():
-    score = ProjectedPathEnergyScore(projection_dim=1, lags=(1,))
+    score = ProjectedPathEnergyScore(
+        projection_dim=1, lags_seconds=(0.25,))
     target = torch.ones(1, 1, 1, 2)
     coupled = torch.tensor(
         [[-1.0, -1.0], [1.0, 1.0]]).reshape(2, 1, 1, 1, 2)
@@ -243,11 +343,16 @@ def test_projected_energy_score_distinguishes_equal_marginals_by_path_order():
 
     assert torch.equal(
         coupled.sort(dim=0).values, anticoupled.sort(dim=0).values)
-    assert score(coupled, target) < score(anticoupled, target)
+    assert score(coupled, target, frame_dt=0.25) < score(
+        anticoupled, target, frame_dt=0.25)
+
+    with pytest.raises(ValueError, match="frame_dt in seconds"):
+        score(coupled, target)
 
 
 def test_projected_energy_score_ignores_masked_path_values():
-    score = ProjectedPathEnergyScore(projection_dim=1, lags=(1, 2))
+    score = ProjectedPathEnergyScore(
+        projection_dim=1, lags_seconds=(0.25, 0.5))
     target = torch.tensor([0.0, 100.0, 1.0]).reshape(1, 1, 1, 3)
     samples = torch.tensor([
         [0.0, -1000.0, 1.0],
@@ -259,8 +364,8 @@ def test_projected_energy_score_ignores_masked_path_values():
     changed_samples = samples.clone()
     changed_samples[..., 1] = 54321.0
 
-    original = score(samples, target, mask)
-    changed = score(changed_samples, changed_target, mask)
+    original = score(samples, target, mask, frame_dt=0.25)
+    changed = score(changed_samples, changed_target, mask, frame_dt=0.25)
 
     assert torch.allclose(original, changed)
 
@@ -272,13 +377,50 @@ def test_sampled_path_autocorrelation_calibrates_all_configured_lags():
         torch.arange(64) % 2 == 0, -1.0, 1.0).reshape(1, 1, 1, 64)
     samples = torch.stack((alternating, -alternating), dim=0)
     lag_losses = [
-        SampledPathAutocorrelationLoss(lags=(lag,))(samples, target)
+        SampledPathAutocorrelationLoss(
+            lags_seconds=(float(lag),))(
+                samples, target, frame_dt=1.0)
         for lag in (1, 2, 4, 8)
     ]
 
     assert all(loss.item() > 0.5 for loss in lag_losses)
-    assert SampledPathAutocorrelationLoss()(samples, target).item() == pytest.approx(
-        torch.stack(lag_losses).mean().item())
+    assert SampledPathAutocorrelationLoss(
+        lags_seconds=(1.0, 2.0, 4.0, 8.0))(
+            samples, target, frame_dt=1.0).item() == pytest.approx(
+                torch.stack(lag_losses).mean().item())
+
+
+def test_sampled_path_scores_map_seconds_per_recording_clock():
+    generator = torch.Generator().manual_seed(73)
+    target = torch.randn((2, 1, 1, 32), generator=generator)
+    samples = torch.randn((3, 2, 1, 1, 32), generator=generator)
+    frame_dts = torch.tensor([0.5, 1.0])
+
+    autocorr = SampledPathAutocorrelationLoss(lags_seconds=(1.0,))
+    batched_autocorr = autocorr(samples, target, frame_dt=frame_dts)
+    separate_autocorr = torch.stack([
+        autocorr(
+            samples[:, index:index + 1],
+            target[index:index + 1],
+            frame_dt=float(frame_dts[index]),
+        )
+        for index in range(target.shape[0])
+    ]).mean()
+    assert torch.allclose(batched_autocorr, separate_autocorr)
+
+    energy = ProjectedPathEnergyScore(
+        projection_dim=1, lags_seconds=(1.0,))
+    batched_energy = energy(samples, target, frame_dt=frame_dts)
+    separate_energy = torch.stack([
+        energy(
+            samples[:, index:index + 1],
+            target[index:index + 1],
+            frame_dt=float(frame_dts[index]),
+        )
+        for index in range(target.shape[0])
+    ]).mean()
+    assert torch.allclose(batched_energy, separate_energy)
+
 
 
 def test_late_overdispersion_only_penalizes_horizons_five_through_eight():
@@ -299,10 +441,53 @@ def test_late_overdispersion_only_penalizes_horizons_five_through_eight():
         late_overdispersed)
     scale_loss = SampledHorizonOverdispersionLoss(start_horizon=5)
 
-    assert scale_loss(late_overdispersed, scale_target).item() == pytest.approx(1.0)
+    target_std = torch.std(scale_target[0, 0, 0], unbiased=False)
+    expected_late_penalty = target_std * torch.tanh(
+        torch.tensor(1.0)).square()
+    assert scale_loss(
+        late_overdispersed, scale_target).item() == pytest.approx(
+            expected_late_penalty.item())
     assert scale_loss(
         early_only_overdispersed, scale_target).item() == pytest.approx(0.0)
     assert scale_loss(underdispersed, scale_target).item() == pytest.approx(0.0)
+
+
+def test_overdispersion_ignores_quiet_channels_with_bounded_gradients():
+    time = torch.arange(32, dtype=torch.float32)
+    active_wave = torch.sin(2.0 * torch.pi * time / 32.0)
+    target = torch.zeros(1, 5, 3, 32)
+    target[:, :, 0] = active_wave
+    target[:, :, 1] = active_wave * 1e-8
+    samples = torch.zeros(2, 1, 5, 3, 32)
+    samples[0, :, :, 0] = 2.0 * active_wave
+    samples[1, :, :, 0] = -2.0 * active_wave
+    samples[0, :, :, 1:] = 1000.0 * active_wave
+    samples[1, :, :, 1:] = -1000.0 * active_wave
+    samples.requires_grad_()
+
+    value = SampledHorizonOverdispersionLoss(
+        start_horizon=5, relative_std_floor=0.01)(samples, target)
+
+    assert torch.isfinite(value)
+    assert 0.0 < value.item() < 1.0
+    value.backward()
+    assert torch.isfinite(samples.grad).all()
+    assert samples.grad[:, :, :, 0].abs().sum() > 0
+    assert torch.count_nonzero(samples.grad[:, :, :, 1:]) == 0
+    assert samples.grad.abs().max() < 1.0
+
+
+def test_overdispersion_is_finite_for_all_quiet_targets():
+    target = torch.zeros(1, 5, 2, 16)
+    samples = torch.randn(2, 1, 5, 2, 16, requires_grad=True)
+
+    value = SampledHorizonOverdispersionLoss(
+        start_horizon=5)(samples, target)
+
+    assert value.item() == pytest.approx(0.0)
+    value.backward()
+    assert torch.isfinite(samples.grad).all()
+    assert torch.count_nonzero(samples.grad) == 0
 
 
 def test_total_loss_trains_with_sampled_path_objective_terms():
@@ -330,18 +515,106 @@ def test_total_loss_trains_with_sampled_path_objective_terms():
             "calcium_recon_samples": samples,
         },
         {"calcium": target},
+        frame_dt=1.0,
     )
 
-    assert all(name in metrics for name in (
-        "forecast_crps_calcium",
-        "forecast_path_energy_calcium",
-        "forecast_path_autocorr_calcium",
-        "forecast_overdispersion_calcium",
-    ))
+    term_weights = {
+        "forecast_crps_calcium": 0.25,
+        "forecast_path_energy_calcium": 1.0,
+        "forecast_path_autocorr_calcium": 0.05,
+        "forecast_overdispersion_calcium": 0.1,
+    }
+
+    def assert_loss_telemetry_reconstructs_total(total_value, loss_metrics):
+        for term, weight in term_weights.items():
+            prefix = f"loss_component_{term}"
+            raw = loss_metrics[f"{prefix}_raw_loss"]
+            scale = loss_metrics[f"{prefix}_normalizer_scale"]
+            normalized = loss_metrics[f"{prefix}_normalized_loss"]
+            weighted = loss_metrics[
+                f"{prefix}_weighted_normalized_loss"]
+            assert raw == pytest.approx(loss_metrics[term])
+            assert scale > 0
+            assert normalized == pytest.approx(raw / scale)
+            assert weighted == pytest.approx(weight * normalized)
+        reconstructed = sum(
+            loss_metrics[
+                f"loss_component_{term}_weighted_normalized_loss"]
+            for term in term_weights)
+        assert reconstructed == pytest.approx(total_value.item())
+
+    assert_loss_telemetry_reconstructs_total(total, metrics)
+    total, metrics = loss(
+        {
+            "calcium_recon": samples.mean(dim=0)[:, -1],
+            "calcium_recon_sequence": samples.mean(dim=0),
+            "calcium_recon_samples": samples,
+        },
+        {"calcium": target},
+        frame_dt=1.0,
+    )
+    assert_loss_telemetry_reconstructs_total(total, metrics)
+    assert metrics[
+        "loss_component_forecast_crps_calcium_normalizer_scale"
+    ] != pytest.approx(1.0)
     total.backward()
     assert samples.grad is not None
     assert torch.isfinite(samples.grad).all()
 
+
+def test_total_loss_uses_path_energy_as_a_proper_score_without_crps():
+    target = torch.arange(16, dtype=torch.float32).reshape(
+        1, 1, 1, 16).expand(1, 3, 1, 16).clone()
+    noise = torch.linspace(-0.2, 0.2, 16).reshape(1, 1, 1, 16)
+    samples = torch.stack(
+        (target + noise, target - noise), dim=0).requires_grad_()
+    loss = TotalLoss(LossWeights(
+        forecast=0.0,
+        forecast_crps=0.0,
+        forecast_path_energy=1.0,
+        forecast_path_autocorr=0.0,
+        forecast_overdispersion=0.0,
+        forecast_corr_diff=0.0,
+        forecast_variance=0.0,
+        forecast_autocorr=0.0,
+        forecast_component=0.0,
+        recon_extra={"calcium": 0.0},
+    ))
+    total, metrics = loss(
+        {
+            "calcium_recon": samples.mean(dim=0)[:, -1],
+            "calcium_recon_sequence": samples.mean(dim=0),
+            "calcium_recon_samples": samples,
+        },
+        {"calcium": target},
+        frame_dt=1.0,
+    )
+
+    assert "forecast_path_energy_calcium" in metrics
+    assert "forecast_crps_calcium" not in metrics
+    total.backward()
+    assert samples.grad is not None
+    assert torch.isfinite(samples.grad).all()
+
+
+def test_sampled_path_auxiliary_loss_cannot_replace_proper_score():
+    target = torch.zeros(1, 1, 1, 8)
+    samples = torch.randn(2, 1, 1, 1, 8)
+    loss = TotalLoss(LossWeights(
+        forecast=0.0,
+        forecast_crps=0.0,
+        forecast_path_energy=0.0,
+        forecast_path_autocorr=1.0,
+        forecast_overdispersion=0.0,
+        recon_extra={"calcium": 0.0},
+    ))
+    predictions = {
+        "calcium_recon": samples.mean(dim=0)[:, -1],
+        "calcium_recon_samples": samples,
+    }
+
+    with pytest.raises(ValueError, match="positive forecast_crps or"):
+        loss(predictions, {"calcium": target})
 
 def test_total_loss_applies_empirical_crps_and_requires_samples():
     sampled_weights = dict(

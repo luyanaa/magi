@@ -226,6 +226,9 @@ def test_validation_runs_physics_autograd_and_diagnostics():
         moe_num_routed=1,
         moe_top_k=1,
         generic_observation_only=True,
+        transition_mode="sde",
+        diffusion_rank=3,
+        stochastic_samples=3,
     ).eval()
     trainer = object.__new__(BrainMoETrainer)
     trainer.val_dataloader = [{
@@ -235,6 +238,8 @@ def test_validation_runs_physics_autograd_and_diagnostics():
         "calcium_future_mask": torch.ones(1, 3, 4, 16, dtype=torch.bool),
     }]
     trainer.generic_model = True
+    trainer.component_forecast_spec = None
+    trainer.latent_substeps_per_window = 2
     trainer.device = torch.device("cpu")
     trainer.require_future_targets = True
     trainer.signal_modalities = ("calcium",)
@@ -266,6 +271,8 @@ def test_validation_runs_physics_autograd_and_diagnostics():
         "val_free_run_step_norm",
         "val_free_run_tail_std_ratio",
     } <= set(first)
+    assert "val_sampler_noise_lag_autocorr_rms_4" in first
+    assert all(isinstance(value, (int, float)) for value in first.values())
     assert first["val_loss"] == second["val_loss"]
     assert (
         first["val_causal_forward_reverse_gap"]
@@ -352,7 +359,7 @@ def test_generic_forward_emits_all_physics_loss_inputs():
         generic_observation_only=True,
     ).train()
     output = model.forward_modalities(
-        {"calcium": torch.randn(2, 4, 16)}, num_steps=2)
+        {"calcium": torch.randn(2, 4, 16)}, forecast_steps=2)
     assert {
         "grad_E",
         "grad_S",

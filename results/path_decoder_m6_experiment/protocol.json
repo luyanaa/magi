@@ -1,0 +1,151 @@
+{
+  "M": 6,
+  "S_diagnostic": 32,
+  "S_train": 8,
+  "arm_order": [
+    "path_b1",
+    "endpoint_b1",
+    "endpoint_b4",
+    "path_b4"
+  ],
+  "arms": {
+    "endpoint_b1": {
+      "B_eff": 1,
+      "decoder_mode": "endpoint",
+      "gradient_accumulation": 1,
+      "observation_decoder_mode": "endpoint",
+      "physical_batch_size": 1
+    },
+    "endpoint_b4": {
+      "B_eff": 4,
+      "decoder_mode": "endpoint",
+      "gradient_accumulation": 1,
+      "observation_decoder_mode": "endpoint",
+      "physical_batch_size": 4
+    },
+    "path_b1": {
+      "B_eff": 1,
+      "decoder_mode": "causal_path",
+      "gradient_accumulation": 1,
+      "observation_decoder_mode": "causal_path",
+      "physical_batch_size": 1
+    },
+    "path_b4": {
+      "B_eff": 4,
+      "decoder_mode": "causal_path",
+      "gradient_accumulation": 1,
+      "observation_decoder_mode": "causal_path",
+      "physical_batch_size": 4
+    }
+  },
+  "base_model_config_sha256": "fbc3d611b3d88e354f80949f4a33e713413a0fbb61e589c350bc1e135538586f",
+  "base_profile_sha256": "a42a1c30e8e4e735c248c46b602b42b4b633d898a3b8fdf201d653460b0733e7",
+  "batch_contract": "B_eff is the physical DataLoader batch size (1 or 4); variable time lengths use the existing species collator padding and masks.",
+  "calcium_biophysics": "none added; sensor_emission remains disabled",
+  "checkpoint_initialization": "fresh scratch initialization per arm",
+  "completed_arms": [
+    "path_b1",
+    "endpoint_b1"
+  ],
+  "compute_matching": "deferred; B_eff=4 processes four examples per optimizer update and is not compute-matched to B_eff=1",
+  "encoded_residual_sigma_min": 1e-06,
+  "expected_validation_contract": {
+    "sample_ids": [
+      "toyoshima_salt__10",
+      "toyoshima_salt__4"
+    ],
+    "skipped_sample_ids": [],
+    "window_sha256": [
+      "44fd141b347c5e66c83c10f0dc8b8c634b55102b6745759f626030df1935bbe3",
+      "7eb7bae54b294665729e54ce61021f797aac8449279725d79c17db71f503c129"
+    ]
+  },
+  "experiment_fingerprint": "23f2400e41a91aaeefce51a875a479d322d035ea69c64993267e459486b9ca44",
+  "forecast_horizons": 8,
+  "historical_m6_reference": {
+    "B_eff": 1,
+    "D_kernel": 1.7455468400406118,
+    "P_D": 3.2427490461515998,
+    "P_f": 1.3746784321843246,
+    "arm": "historical_m6_b1_segments",
+    "decoder_mode": "segments",
+    "n_validation_samples": 2,
+    "note": "Historical M6 run decoded each latent substep into a contiguous frame segment; it was not endpoint-only.",
+    "path_autocorrelation_mse": 0.048853613436222076,
+    "path_energy_score": 0.7006050944328308,
+    "pooled_sample_w1": 0.5543977754077618,
+    "sample_ids": [
+      "toyoshima_salt__10",
+      "toyoshima_salt__4"
+    ],
+    "validation_window_sha256": [
+      "44fd141b347c5e66c83c10f0dc8b8c634b55102b6745759f626030df1935bbe3",
+      "7eb7bae54b294665729e54ce61021f797aac8449279725d79c17db71f503c129"
+    ]
+  },
+  "hypothesis": "At fixed M6, compare endpoint-only window decoding with a latent substep path readout using fixed frame allocation/resampling and a shared three-tap causal temporal convolution.",
+  "loader_seed": 42,
+  "max_validation_samples": 10000,
+  "name": "path_decoder_m6_experiment",
+  "nominal_dt_seconds": 2.5,
+  "observation_operator": "Eight 15-second future-window targets and aligned-control resampling remain fixed. Endpoint mode decodes z_M over the full window. Causal-path mode decodes each z_m to its deterministic frame segment, concatenates on the original frame grid, then applies a channel-shared causal three-tap convolution.",
+  "optimizer_checkpointing": "Native PyTorch optimizer state when DeepSpeed is unavailable; otherwise a DeepSpeed engine checkpoint paired with the atomic model/RNG checkpoint.",
+  "optimizer_updates_per_arm": 18000,
+  "path_loss_weights": {
+    "forecast_crps": 0.25,
+    "forecast_overdispersion": 0.1,
+    "forecast_path_autocorr": 0.05,
+    "forecast_path_energy": 1.0
+  },
+  "phase_budgets": [
+    {
+      "optimizer_updates": 3000,
+      "phase": "Stage 1 P1: Encoder Alignment & MoE Priming"
+    },
+    {
+      "optimizer_updates": 3000,
+      "phase": "Stage 1 P2: Dissipation Constraint"
+    },
+    {
+      "optimizer_updates": 3000,
+      "phase": "Stage 1 P3: Multi-Horizon Forecasting"
+    },
+    {
+      "optimizer_updates": 3000,
+      "phase": "Stage 1 P4: MoE Expansion"
+    },
+    {
+      "optimizer_updates": 3000,
+      "phase": "Stage 1 P5: Physics-Inspired Constraints"
+    },
+    {
+      "optimizer_updates": 3000,
+      "phase": "Stage 1 P6: Long-Context Expansion"
+    }
+  ],
+  "randomness_policy": "Each arm starts from the same seed family; no common-random-number coupling is claimed.",
+  "resume_policy": "Resume only from the latest successfully written phase checkpoint; restore model, optimizer, RNG and cumulative counters, and retrain only updates after that boundary.",
+  "resume_randomness_note": "Restore Python, NumPy, Torch, and main-process loader, sampler and dataset generator states. Persistent-worker Python/NumPy/Torch and dataset RNG states are not captured; replacement workers restart their streams, so continuation is not bitwise identical across sessions.",
+  "run_kind": "full_budget_factorial",
+  "run_status": "in_progress",
+  "runtime_source_file_count": 143,
+  "runtime_source_fingerprint": "c3c40f60a56bc6c05a8f686639084a080aa914530fcab82c979ce2c455e37dd9",
+  "seed": 42,
+  "split_seed": 0,
+  "success_criteria": {
+    "D_kernel_material_targets": {
+      "10pct_below_historical_max": 1.5709921560365507,
+      "5pct_below_historical_max": 1.658269498038581
+    },
+    "D_kernel_strict_threshold": "<1.745",
+    "P_f_P_D": "report and inspect stability; no numerical gate",
+    "path_acf_aspirational_max": 0.03969789110124111,
+    "path_acf_strict_threshold": "<0.0489",
+    "path_energy_score_not_above_historical_max": 0.7006050944328308,
+    "pooled_w1_not_above_historical_max": 0.5543977754077618,
+    "validation_scope": "two windows; descriptive only"
+  },
+  "transformer": "none added",
+  "validation_split": "val",
+  "window_seconds": 15.0
+}

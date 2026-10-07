@@ -718,30 +718,21 @@ class MoEVelocityField(nn.Module):
 
 class ExpertGenericPerturbation(nn.Module):
     """
-    Physics-structured expert perturbation for GENERIC dynamics.
+    GENERIC-inspired operator candidates and residuals for a learned drift.
 
-    Each expert produces three additive contributions:
-        - delta_L: low-rank antisymmetric perturbation to Poisson operator
-        - delta_M: diagonal positive perturbation to mobility operator
-        - velocity_bias: learned velocity residual (analogous to current expert output)
+    Each expert returns:
+        - ``delta_L``: a low-rank antisymmetric operator candidate
+        - ``delta_M_diag``: a positive diagonal mobility candidate from softplus
+        - ``V``: a low-rank factor for a positive-semidefinite mobility term
+        - ``velocity_bias``: an unconstrained additive velocity residual
 
-    Architecture:
-        delta_L_i(z) = U_i(z) @ J @ U_i(z)^T   (rank-r antisymmetric)
-        delta_M_i(z) = diag( sigmoid( gate_i(z) ) )   (positive diagonal)
-        bias_i(z)    = MLP_i(z)   (standard residual velocity)
-
-    The combined dynamics are:
-        L_eff = L_base + sum_i w_i * delta_L_i
-        M_eff = M_base + sum_i w_i * delta_M_i
-        delta_z = L_eff @ grad_E + M_eff * grad_S + sum_i w_i * bias_i + arousal + noise
-
-    This preserves GENERIC structure because:
-        1. Each delta_L_i is antisymmetric by construction (UJU^T with J skew-symmetric)
-        2. Each delta_M_i is positive-semidefinite by construction (diag(sigmoid))
-        3. The weighted sum preserves both properties
-        4. Degeneracy projection can be applied to the combined L_eff, M_eff
-
-    Reference: §MoE-GENERIC discussion in training plan.
+    The operator candidates are ``delta_L_i(z) = U_i(z) @ J @ U_i(z).T``
+    and ``delta_M_i(z) = diag(softplus(gate_i(z))) + V_i(z) @ V_i(z).T``.
+    The caller applies pointwise projections to selected Poisson and mobility
+    actions. These constructions do not establish a valid GENERIC bracket or
+    Jacobi identity. In particular, ``velocity_bias`` is unconstrained, so the
+    total drift is not guaranteed to satisfy GENERIC degeneracy. Stochastic
+    diffusion is learned independently by the SDE transition module.
     """
 
     def __init__(
@@ -821,24 +812,23 @@ class ExpertGenericPerturbation(nn.Module):
             )
             output_layer = self.bias_net[-1]
 
-        # ``velocity_bias`` is the one term an expert adds that is *not*
-        # GENERIC-structured: it is an arbitrary additive velocity, not a
-        # perturbation of L or M.  Zero-initialising its readout makes the
-        # composite field exactly ``L grad_E + M grad_S`` at initialisation, so
-        # the structured configuration genuinely holds the structure at step 0
-        # and the model learns how much unstructured residual it needs.  A
-        # random-init bias would break the structure before training starts.
+        # The expert velocity residual starts at zero, so it initially leaves
+        # this contribution inactive. Training can make it arbitrary; neither
+        # the residual nor the full dynamics are constrained to satisfy
+        # GENERIC degeneracy.
         if isinstance(output_layer, nn.Linear):
             nn.init.zeros_(output_layer.weight)
 
-    def forward(self, z: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    def forward(self, z: torch.Tensor) -> Tuple[
+            torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         """
         Args:
             z: (B, d) latent state
         Returns:
-            delta_L: (B, d, d) antisymmetric perturbation
-            delta_M: (B, d) diagonal positive perturbation
-            bias:    (B, d) velocity bias
+            delta_L: (B, d, d) antisymmetric operator candidate
+            delta_M_diag: (B, d) positive diagonal mobility candidate
+            V: (B, d, r_mob) factor for a PSD mobility contribution
+            velocity_bias: (B, d) unconstrained velocity residual
         """
         B, d = z.shape
 
@@ -866,12 +856,15 @@ class ExpertGenericPerturbation(nn.Module):
 
 class MoEGenericVelocityField(nn.Module):
     """
-    GENERIC-preserving Mixture-of-Experts velocity field.
+    GENERIC-inspired mixture-of-experts perturbations for a learned drift.
 
-    Each expert produces physics-structured perturbations (delta_L, delta_M, bias)
-    rather than arbitrary velocity vectors. The combined perturbations are added
-    to a base GENERIC backbone (from VelocityBrain) to produce expert-modulated
-    but physically consistent dynamics.
+    Experts contribute antisymmetric operator candidates, positive mobility
+    candidates, and an unconstrained additive velocity bias. Pointwise
+    projections constrain selected operator actions, but the bias means the
+    total drift is not guaranteed to satisfy GENERIC degeneracy. The
+    low-rank, state-dependent skew construction also does not establish the
+    Jacobi identity or a thermodynamic interpretation. Diffusion is handled
+    independently by the SDE transition module.
 
     Architecture:
         - 8 Shared experts (always active): small baseline perturbations
@@ -880,12 +873,10 @@ class MoEGenericVelocityField(nn.Module):
 
     Forward signature differs from MoEVelocityField:
         Inputs:  z, grad_E, grad_S, L_base, M_base
-        Outputs: delta_L_eff, delta_M_eff, velocity_bias, routing_metrics
+        Outputs: operator candidates, projected mobility terms, velocity bias,
+                 routing and regularization diagnostics
 
-    The caller (BrainMoEPINN) assembles the full velocity:
-        L_eff = L_base + delta_L_eff
-        M_eff = M_base + delta_M_eff
-        delta_z = L_eff @ grad_E + M_eff * grad_S + velocity_bias + arousal + noise
+    The caller (BrainMoEPINN) combines these candidates with the base drift.
     """
 
     def __init__(
@@ -916,7 +907,7 @@ class MoEGenericVelocityField(nn.Module):
         self.grassmannian_weight = grassmannian_weight
         self.expert_types = ["shared"] * num_shared + ["routed"] * num_routed
 
-        # All experts produce (delta_L, delta_M, bias)
+        # All experts produce (delta_L, delta_M_diag, V, velocity_bias)
         self.shared_experts = nn.ModuleList([
             ExpertGenericPerturbation(
                 hidden_dim=hidden_dim,
@@ -964,7 +955,7 @@ class MoEGenericVelocityField(nn.Module):
         force_shared_only: bool = False,
     ) -> Dict[str, torch.Tensor]:
         """
-        Compute expert-conditioned GENERIC perturbations.
+        Compute expert-conditioned GENERIC-inspired drift candidates.
 
         Args:
             z: (B, d) latent state
@@ -974,12 +965,8 @@ class MoEGenericVelocityField(nn.Module):
             M_base: (B, d) base mobility (optional, for combined diagnostics)
             force_shared_only: If True, only shared experts activate
         Returns:
-            dict with:
-                - delta_L: (B, d, d) combined antisymmetric perturbation
-                - delta_M: (B, d) combined positive diagonal perturbation
-                - velocity_bias: (B, d) combined velocity bias
-                - routing_metrics: dict
-                - grassmannian_loss: scalar
+            dict with operator candidates, mobility terms, an unconstrained
+            velocity bias, routing metrics, and the Grassmannian loss.
         """
         B, d = z.shape
         device = z.device

@@ -294,6 +294,9 @@ def build_data_loaders(profile_path: Path, leave_subject_out=None, *,
         sources=(tuple(profile["include_sources"])
                  if profile.get("include_sources") else None),
         control_align=bool(profile.get("control_align", False)),
+        loader_seed=(
+            int(profile["loader_seed"])
+            if profile.get("loader_seed") is not None else None),
     )
     if loader_kwargs["future_steps"] > 1 and not loader_kwargs[
             "return_next_step_targets"]:
@@ -443,7 +446,7 @@ def apply_data_profile_rollout_contract(phases, data_profile):
 
 
 def apply_data_profile_loss_overrides(phases, data_profile):
-    """Apply a profile's bounded forecast-objective overrides."""
+    """Apply profile forecast objectives and named phase loss overrides."""
     if not isinstance(data_profile, dict):
         raise TypeError("data_profile must be a mapping")
     objective = data_profile.get("forecast_objective")
@@ -451,6 +454,30 @@ def apply_data_profile_loss_overrides(phases, data_profile):
         raise ValueError(
             "forecast_objective must be omitted, 'crps_only', or "
             "'path_calibrated'")
+    raw_sigreg_overrides = data_profile.get("sigreg_phase_overrides", {})
+    if not isinstance(raw_sigreg_overrides, dict):
+        raise TypeError("sigreg_phase_overrides must be a mapping")
+    phase_names = {phase.get("name") for phase in phases}
+    if any(not isinstance(name, str) for name in raw_sigreg_overrides):
+        raise TypeError("sigreg_phase_overrides keys must be phase names")
+    unknown_phases = set(raw_sigreg_overrides) - phase_names
+    if unknown_phases:
+        raise ValueError(
+            "sigreg_phase_overrides references unknown phases: "
+            + ", ".join(sorted(unknown_phases)))
+    sigreg_overrides = {}
+    for phase_name, raw_weight in raw_sigreg_overrides.items():
+        if isinstance(raw_weight, bool):
+            raise TypeError("SIGReg phase weights must be numeric")
+        try:
+            weight = float(raw_weight)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(
+                f"SIGReg weight for {phase_name!r} must be numeric") from exc
+        if not math.isfinite(weight) or weight < 0:
+            raise ValueError(
+                f"SIGReg weight for {phase_name!r} must be finite and non-negative")
+        sigreg_overrides[phase_name] = weight
     scalar_fields = {
         "forecast_center": "forecast",
         "forecast_corr_diff": "forecast_corr_diff",
@@ -482,6 +509,35 @@ def apply_data_profile_loss_overrides(phases, data_profile):
                for weight in recon_override.values()):
             raise ValueError(
                 "forecast_recon_extra weights must be finite and non-negative")
+    path_lags_seconds = data_profile.get("forecast_path_lags_seconds")
+    if path_lags_seconds is not None:
+        if not isinstance(path_lags_seconds, (list, tuple)):
+            raise TypeError("forecast_path_lags_seconds must be a list or tuple")
+        try:
+            path_lags_seconds = tuple(
+                float(lag) for lag in path_lags_seconds)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(
+                "forecast_path_lags_seconds must contain numeric seconds"
+            ) from exc
+        if (not path_lags_seconds
+                or any(not math.isfinite(lag) or lag <= 0
+                       for lag in path_lags_seconds)
+                or any(right <= left for left, right in zip(
+                    path_lags_seconds, path_lags_seconds[1:]))):
+            raise ValueError(
+                "forecast_path_lags_seconds must be positive and increasing")
+        overrides["forecast_path_lags_seconds"] = path_lags_seconds
+    relative_std_floor = data_profile.get(
+        "forecast_overdispersion_relative_floor")
+    if relative_std_floor is not None:
+        relative_std_floor = float(relative_std_floor)
+        if (not math.isfinite(relative_std_floor)
+                or not 0.0 <= relative_std_floor < 1.0):
+            raise ValueError(
+                "forecast_overdispersion_relative_floor must be in [0, 1)")
+        overrides[
+            "forecast_overdispersion_relative_floor"] = relative_std_floor
     if objective == "crps_only":
         crps_weight = overrides.get("forecast_crps", 0.0)
         if crps_weight <= 0:
@@ -490,22 +546,14 @@ def apply_data_profile_loss_overrides(phases, data_profile):
     if objective == "crps_only":
         overrides["forecast"] = 1.0
     elif objective == "path_calibrated":
-        required_weights = (
-            "forecast_crps",
-            "forecast_path_energy",
-            "forecast_path_autocorr",
-            "forecast_overdispersion",
-        )
-        missing = [
-            name for name in required_weights
-            if overrides.get(name, 0.0) <= 0
-        ]
-        if missing:
+        crps_weight = overrides.get("forecast_crps", 0.0)
+        energy_weight = overrides.get("forecast_path_energy", 0.0)
+        if crps_weight <= 0 and energy_weight <= 0:
             raise ValueError(
                 "forecast_objective='path_calibrated' requires positive "
-                + ", ".join(missing))
+                "forecast_crps or forecast_path_energy")
         overrides["forecast"] = 1.0
-    if not overrides and recon_override is None:
+    if not overrides and recon_override is None and not sigreg_overrides:
         return phases
 
     resolved = []
@@ -513,7 +561,15 @@ def apply_data_profile_loss_overrides(phases, data_profile):
     for phase in phases:
         runtime_phase = dict(phase)
         loss_weights = runtime_phase.get("loss_weights")
+        phase_name = runtime_phase.get("name")
+        phase_sigreg_override = sigreg_overrides.get(phase_name)
         if loss_weights is None or loss_weights.forecast <= 0:
+            if phase_sigreg_override is not None:
+                if loss_weights is None:
+                    raise ValueError(
+                        f"phase {phase_name!r} has no loss weights for SIGReg override")
+                runtime_phase["loss_weights"] = replace(
+                    loss_weights, sigreg=phase_sigreg_override)
             resolved.append(runtime_phase)
             continue
         phase_overrides = dict(overrides)
@@ -524,16 +580,18 @@ def apply_data_profile_loss_overrides(phases, data_profile):
                 if isinstance(getattr(loss_weights, item.name), (int, float))
                 and not isinstance(getattr(loss_weights, item.name), bool)
                 and item.name != "sigreg_sketch_dim"
+                and item.name != "forecast_overdispersion_relative_floor"
             })
             phase_overrides["forecast"] = 1.0
-            phase_overrides["forecast_crps"] = overrides["forecast_crps"]
+            phase_overrides["forecast_crps"] = overrides.get(
+                "forecast_crps", 0.0)
             if objective == "path_calibrated":
                 for name in (
                     "forecast_path_energy",
                     "forecast_path_autocorr",
                     "forecast_overdispersion",
                 ):
-                    phase_overrides[name] = overrides[name]
+                    phase_overrides[name] = overrides.get(name, 0.0)
         if objective in ("crps_only", "path_calibrated"):
             resolved_extra = {
                 modality: 0.0
@@ -547,6 +605,8 @@ def apply_data_profile_loss_overrides(phases, data_profile):
                 **(loss_weights.recon_extra or {}),
                 **recon_override,
             }
+        if phase_sigreg_override is not None:
+            phase_overrides["sigreg"] = phase_sigreg_override
         runtime_phase["loss_weights"] = replace(
             loss_weights, **phase_overrides)
         resolved_weights = runtime_phase["loss_weights"]
@@ -879,6 +939,11 @@ def main():
             trainer_config["rollout_steps"] = rollout_steps
             trainer_config.setdefault("experiment_data", {})[
                 "rollout_steps"] = rollout_steps
+        if data_profile.get("latent_substeps_per_window") is not None:
+            latent_substeps = data_profile["latent_substeps_per_window"]
+            trainer_config["latent_substeps_per_window"] = latent_substeps
+            trainer_config.setdefault("experiment_data", {})[
+                "latent_substeps_per_window"] = latent_substeps
         if data_profile.get("rollout_horizon_weights") is not None:
             horizon_weights = tuple(
                 float(value)

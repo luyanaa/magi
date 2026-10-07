@@ -493,22 +493,68 @@ class EmpiricalCRPSLoss(nn.Module):
             / horizon_counts.clamp_min(1).to(elementwise.dtype))
         return (weights * horizon_loss).sum()
 
+_DEFAULT_PATH_LAGS_SECONDS = (0.25, 0.5, 1.0, 2.0)
+
+
+def _validated_path_lags_seconds(lags_seconds) -> Tuple[float, ...]:
+    try:
+        lags = tuple(float(lag) for lag in lags_seconds)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            "path lags must be positive, increasing seconds") from exc
+    if (not lags
+            or any(not math.isfinite(lag) or lag <= 0 for lag in lags)
+            or any(right <= left for left, right in zip(lags, lags[1:]))):
+        raise ValueError("path lags must be positive, increasing seconds")
+    return lags
+
+
+def _physical_path_lags_by_sample(
+    lags_seconds: Tuple[float, ...],
+    frame_dt,
+    batch_size: int,
+) -> Tuple[Tuple[int, ...], ...]:
+    if frame_dt is None:
+        raise ValueError("sampled path losses require frame_dt in seconds")
+    try:
+        intervals = torch.as_tensor(
+            frame_dt, dtype=torch.float64).detach().reshape(-1).cpu().tolist()
+    except (TypeError, ValueError, RuntimeError) as exc:
+        raise ValueError("frame_dt must be a positive scalar or per-sample vector") from exc
+    if len(intervals) == 1 and batch_size > 1:
+        intervals = intervals * batch_size
+    if len(intervals) != batch_size:
+        raise ValueError("frame_dt must contain one interval per batch row")
+    if any(not math.isfinite(interval) or interval <= 0
+           for interval in intervals):
+        raise ValueError("frame_dt intervals must be finite and positive")
+
+    rows = []
+    for interval in intervals:
+        row = []
+        for lag_seconds in lags_seconds:
+            lag_frames = max(
+                1, int(math.floor(lag_seconds / interval + 0.5)))
+            if lag_frames not in row:
+                row.append(lag_frames)
+        rows.append(tuple(row))
+    return tuple(rows)
+
+
 class ProjectedPathEnergyScore(nn.Module):
-    """Energy score on a fixed projected path and its multi-lag increments."""
+    """Energy score on a fixed projected path and physical-time increments."""
 
     def __init__(
         self,
         projection_dim: int = 32,
-        lags: Tuple[int, ...] = (1, 2, 4, 8),
+        lags_seconds: Tuple[float, ...] = _DEFAULT_PATH_LAGS_SECONDS,
         seed: int = 42,
     ):
         super().__init__()
         if projection_dim <= 0:
             raise ValueError("projection_dim must be positive")
-        if not lags or any(int(lag) <= 0 for lag in lags):
-            raise ValueError("lags must contain positive integers")
         self.projection_dim = int(projection_dim)
-        self.lags = tuple(int(lag) for lag in lags)
+        self.lags_seconds = _validated_path_lags_seconds(lags_seconds)
         self.seed = int(seed)
         self.register_buffer("projection_matrix", None, persistent=False)
 
@@ -538,6 +584,7 @@ class ProjectedPathEnergyScore(nn.Module):
         samples: torch.Tensor,
         target: torch.Tensor,
         mask: Optional[torch.Tensor] = None,
+        frame_dt=None,
     ) -> torch.Tensor:
         if samples.dim() != 5 or target.dim() != 4:
             raise ValueError(
@@ -550,6 +597,8 @@ class ProjectedPathEnergyScore(nn.Module):
             raise ValueError("path energy sample and target shapes do not match")
         if mask is not None and mask.shape != target.shape:
             raise ValueError("path energy mask must match target shape")
+        lags_by_sample = _physical_path_lags_by_sample(
+            self.lags_seconds, frame_dt, batch_size)
 
         sample_path = samples.float().permute(0, 1, 2, 4, 3).reshape(
             sample_count, batch_size, horizons * frames, channels)
@@ -574,59 +623,69 @@ class ProjectedPathEnergyScore(nn.Module):
         projected_target = target_path @ projection
         projected_samples = sample_path @ projection
         projection_width = projection.shape[-1]
-        sample_blocks = [
-            projected_samples * time_valid.unsqueeze(0).unsqueeze(-1)]
-        target_blocks = [projected_target * time_valid.unsqueeze(-1)]
-        feature_counts = time_valid.sum(dim=-1) * projection_width
-        for lag in self.lags:
-            if lag >= horizons * frames:
+        time_count = horizons * frames
+        recording_scores = []
+        for batch_index, lags in enumerate(lags_by_sample):
+            row_time_valid = time_valid[batch_index]
+            feature_count = int(row_time_valid.sum().item()) * projection_width
+            sample_blocks = [
+                projected_samples[:, batch_index]
+                * row_time_valid.unsqueeze(-1)]
+            target_blocks = [
+                projected_target[batch_index]
+                * row_time_valid.unsqueeze(-1)]
+            for lag in lags:
+                if lag >= time_count:
+                    continue
+                pair_valid = (
+                    row_time_valid[lag:] & row_time_valid[:-lag])
+                sample_blocks.append(
+                    (projected_samples[:, batch_index, lag:]
+                     - projected_samples[:, batch_index, :-lag])
+                    * pair_valid.unsqueeze(0).unsqueeze(-1))
+                target_blocks.append(
+                    (projected_target[batch_index, lag:]
+                     - projected_target[batch_index, :-lag])
+                    * pair_valid.unsqueeze(-1))
+                feature_count += int(pair_valid.sum().item()) * projection_width
+            if feature_count == 0:
                 continue
-            pair_valid = time_valid[:, lag:] & time_valid[:, :-lag]
-            sample_blocks.append(
-                (projected_samples[:, :, lag:]
-                 - projected_samples[:, :, :-lag])
-                * pair_valid.unsqueeze(0).unsqueeze(-1))
-            target_blocks.append(
-                (projected_target[:, lag:] - projected_target[:, :-lag])
-                * pair_valid.unsqueeze(-1))
-            feature_counts = (
-                feature_counts + pair_valid.sum(dim=-1) * projection_width)
 
-        normalizer = feature_counts.clamp_min(1).to(
-            target_path.dtype).sqrt()
-        target_features = torch.cat(target_blocks, dim=1).flatten(1)
-        sample_features = torch.cat(sample_blocks, dim=2).flatten(2)
-        target_features = target_features / normalizer.unsqueeze(-1)
-        sample_features = sample_features / normalizer.unsqueeze(0).unsqueeze(-1)
-
-        first_term = torch.linalg.vector_norm(
-            sample_features - target_features.unsqueeze(0), dim=-1).mean(0)
-        pairwise = torch.cdist(
-            sample_features.transpose(0, 1),
-            sample_features.transpose(0, 1),
-            p=2,
-        )
-        pair_term = pairwise.sum(dim=(1, 2)) / (
-            2.0 * sample_count * (sample_count - 1))
-        scores = first_term - pair_term
-        score_valid = feature_counts > 0
-        return (scores * score_valid).sum() / score_valid.sum().clamp_min(1)
+            normalizer = math.sqrt(feature_count)
+            target_features = torch.cat(target_blocks, dim=0).reshape(-1)
+            sample_features = torch.cat(
+                sample_blocks, dim=1).reshape(sample_count, -1)
+            target_features = target_features / normalizer
+            sample_features = sample_features / normalizer
+            first_term = torch.linalg.vector_norm(
+                sample_features - target_features.unsqueeze(0),
+                dim=-1).mean()
+            pairwise = torch.cdist(
+                sample_features, sample_features, p=2)
+            pair_term = pairwise.sum() / (
+                2.0 * sample_count * (sample_count - 1))
+            recording_scores.append(first_term - pair_term)
+        if not recording_scores:
+            return samples.sum() * 0.0
+        return torch.stack(recording_scores).mean()
 
 
 class SampledPathAutocorrelationLoss(nn.Module):
-    """Match each sampled observation path's masked autocorrelation profile."""
+    """Match sampled-path autocorrelation at physical-time lags."""
 
-    def __init__(self, lags: Tuple[int, ...] = (1, 2, 4, 8)):
+    def __init__(
+        self,
+        lags_seconds: Tuple[float, ...] = _DEFAULT_PATH_LAGS_SECONDS,
+    ):
         super().__init__()
-        if not lags or any(int(lag) <= 0 for lag in lags):
-            raise ValueError("lags must contain positive integers")
-        self.lags = tuple(int(lag) for lag in lags)
+        self.lags_seconds = _validated_path_lags_seconds(lags_seconds)
 
     def forward(
         self,
         samples: torch.Tensor,
         target: torch.Tensor,
         mask: Optional[torch.Tensor] = None,
+        frame_dt=None,
     ) -> torch.Tensor:
         if samples.dim() != 5 or target.dim() != 4:
             raise ValueError(
@@ -638,6 +697,8 @@ class SampledPathAutocorrelationLoss(nn.Module):
                 "path autocorrelation sample and target shapes do not match")
         if mask is not None and mask.shape != target.shape:
             raise ValueError("path autocorrelation mask must match target shape")
+        lags_by_sample = _physical_path_lags_by_sample(
+            self.lags_seconds, frame_dt, batch_size)
 
         sample_path = samples.float().permute(0, 1, 2, 4, 3).reshape(
             sample_count, batch_size, horizons * frames, channels)
@@ -648,96 +709,114 @@ class SampledPathAutocorrelationLoss(nn.Module):
         if mask is not None:
             valid = valid & mask.bool().permute(0, 1, 3, 2).reshape(
                 batch_size, horizons * frames, channels)
-        counts = valid.sum(dim=1).clamp_min(1).to(target_path.dtype)
-        target_clean = torch.where(valid, target_path, 0.0)
-        sample_clean = torch.where(valid.unsqueeze(0), sample_path, 0.0)
-        target_mean = target_clean.sum(dim=1) / counts
-        sample_mean = sample_clean.sum(dim=2) / counts.unsqueeze(0)
-        target_centered = torch.where(
-            valid, target_path - target_mean.unsqueeze(1), 0.0)
-        sample_centered = torch.where(
-            valid.unsqueeze(0),
-            sample_path - sample_mean.unsqueeze(2),
-            0.0,
-        )
-
-        lag_losses = []
-        lag_valid_counts = []
+        sample_scores = []
         time_count = horizons * frames
-        for lag in self.lags:
-            if lag >= time_count:
-                continue
-            pair_valid = valid[:, lag:] & valid[:, :-lag]
-            pair_counts = pair_valid.sum(dim=1)
-            pair_weight = pair_valid.to(target_path.dtype)
-            safe_counts = pair_counts.clamp_min(1).to(target_path.dtype)
-
-            target_left = target_centered[:, :-lag]
-            target_right = target_centered[:, lag:]
-            target_covariance = (
-                target_left * target_right * pair_weight).sum(dim=1)
-            target_var_left = (
-                target_left.square() * pair_weight).sum(dim=1)
-            target_var_right = (
-                target_right.square() * pair_weight).sum(dim=1)
-            target_covariance = target_covariance / safe_counts
-            target_var_left = target_var_left / safe_counts
-            target_var_right = target_var_right / safe_counts
-            target_denominator = torch.sqrt(
-                target_var_left * target_var_right)
-            target_corr = torch.where(
-                target_denominator > 1e-8,
-                target_covariance / target_denominator.clamp_min(1e-8),
+        for batch_index, lags in enumerate(lags_by_sample):
+            row_valid = valid[batch_index]
+            counts = row_valid.sum(dim=0).clamp_min(1).to(target_path.dtype)
+            target_clean = torch.where(
+                row_valid, target_path[batch_index], 0.0)
+            sample_clean = torch.where(
+                row_valid.unsqueeze(0), sample_path[:, batch_index], 0.0)
+            target_mean = target_clean.sum(dim=0) / counts
+            sample_mean = sample_clean.sum(dim=1) / counts.unsqueeze(0)
+            target_centered = torch.where(
+                row_valid,
+                target_path[batch_index] - target_mean.unsqueeze(0),
                 0.0,
-            ).clamp(-1.0, 1.0)
-
-            sample_left = sample_centered[:, :, :-lag]
-            sample_right = sample_centered[:, :, lag:]
-            sample_weight = pair_weight.unsqueeze(0)
-            sample_covariance = (
-                sample_left * sample_right * sample_weight).sum(dim=2)
-            sample_var_left = (
-                sample_left.square() * sample_weight).sum(dim=2)
-            sample_var_right = (
-                sample_right.square() * sample_weight).sum(dim=2)
-            sample_covariance = sample_covariance / safe_counts.unsqueeze(0)
-            sample_var_left = sample_var_left / safe_counts.unsqueeze(0)
-            sample_var_right = sample_var_right / safe_counts.unsqueeze(0)
-            sample_denominator = torch.sqrt(
-                sample_var_left * sample_var_right)
-            sample_corr = torch.where(
-                sample_denominator > 1e-8,
-                sample_covariance / sample_denominator.clamp_min(1e-8),
+            )
+            sample_centered = torch.where(
+                row_valid.unsqueeze(0),
+                sample_path[:, batch_index] - sample_mean.unsqueeze(1),
                 0.0,
-            ).clamp(-1.0, 1.0)
+            )
+            lag_losses = []
+            for lag in lags:
+                if lag >= time_count:
+                    continue
+                pair_valid = row_valid[lag:] & row_valid[:-lag]
+                pair_counts = pair_valid.sum(dim=0)
+                pair_weight = pair_valid.to(target_path.dtype)
+                safe_counts = pair_counts.clamp_min(1).to(target_path.dtype)
 
-            channel_valid = (
-                (pair_counts >= 2) & (target_denominator > 1e-8))
-            expanded_valid = channel_valid.unsqueeze(0).expand_as(sample_corr)
-            valid_count = expanded_valid.sum()
-            squared_error = (sample_corr - target_corr.unsqueeze(0)).square()
-            lag_losses.append(
-                (squared_error * expanded_valid).sum()
-                / valid_count.clamp_min(1).to(squared_error.dtype))
-            lag_valid_counts.append(valid_count)
+                target_left = target_centered[:-lag]
+                target_right = target_centered[lag:]
+                target_covariance = (
+                    target_left * target_right * pair_weight).sum(dim=0)
+                target_var_left = (
+                    target_left.square() * pair_weight).sum(dim=0)
+                target_var_right = (
+                    target_right.square() * pair_weight).sum(dim=0)
+                target_covariance = target_covariance / safe_counts
+                target_var_left = target_var_left / safe_counts
+                target_var_right = target_var_right / safe_counts
+                target_denominator = torch.sqrt(
+                    target_var_left * target_var_right)
+                target_corr = torch.where(
+                    target_denominator > 1e-8,
+                    target_covariance
+                    / target_denominator.clamp_min(1e-8),
+                    0.0,
+                ).clamp(-1.0, 1.0)
 
-        if not lag_losses:
+                sample_left = sample_centered[:, :-lag]
+                sample_right = sample_centered[:, lag:]
+                sample_weight = pair_weight.unsqueeze(0)
+                sample_covariance = (
+                    sample_left * sample_right * sample_weight).sum(dim=1)
+                sample_var_left = (
+                    sample_left.square() * sample_weight).sum(dim=1)
+                sample_var_right = (
+                    sample_right.square() * sample_weight).sum(dim=1)
+                sample_covariance = (
+                    sample_covariance / safe_counts.unsqueeze(0))
+                sample_var_left = (
+                    sample_var_left / safe_counts.unsqueeze(0))
+                sample_var_right = (
+                    sample_var_right / safe_counts.unsqueeze(0))
+                sample_denominator = torch.sqrt(
+                    sample_var_left * sample_var_right)
+                sample_corr = torch.where(
+                    sample_denominator > 1e-8,
+                    sample_covariance
+                    / sample_denominator.clamp_min(1e-8),
+                    0.0,
+                ).clamp(-1.0, 1.0)
+
+                channel_valid = (
+                    (pair_counts >= 2) & (target_denominator > 1e-8))
+                expanded_valid = (
+                    channel_valid.unsqueeze(0).expand_as(sample_corr))
+                valid_count = expanded_valid.sum()
+                squared_error = (
+                    sample_corr - target_corr.unsqueeze(0)).square()
+                lag_losses.append(
+                    (squared_error * expanded_valid).sum()
+                    / valid_count.clamp_min(1).to(squared_error.dtype))
+            if lag_losses:
+                sample_scores.append(torch.stack(lag_losses).mean())
+        if not sample_scores:
             return samples.sum() * 0.0
-        lag_losses = torch.stack(lag_losses)
-        lag_valid = torch.stack(lag_valid_counts) > 0
-        return ((lag_losses * lag_valid).sum()
-                / lag_valid.sum().clamp_min(1))
+        return torch.stack(sample_scores).mean()
 
 
 class SampledHorizonOverdispersionLoss(nn.Module):
-    """Penalize pathwise temporal spread above the target at late horizons."""
+    """Penalize late path spread above target spread on active channels."""
 
-    def __init__(self, start_horizon: int = 5, eps: float = 1e-12):
+    def __init__(
+        self,
+        start_horizon: int = 5,
+        relative_std_floor: float = 0.01,
+    ):
         super().__init__()
         if start_horizon < 1:
             raise ValueError("start_horizon must be positive")
+        if (not math.isfinite(float(relative_std_floor))
+                or not 0.0 <= float(relative_std_floor) < 1.0):
+            raise ValueError(
+                "relative_std_floor must be finite and in [0, 1)")
         self.start_horizon = int(start_horizon)
-        self.eps = float(eps)
+        self.relative_std_floor = float(relative_std_floor)
 
     def forward(
         self,
@@ -768,7 +847,8 @@ class SampledHorizonOverdispersionLoss(nn.Module):
         target_clean = torch.where(valid, target, 0.0)
         sample_clean = torch.where(valid.unsqueeze(0), samples, 0.0)
         target_mean = target_clean.sum(dim=-1) / safe_counts
-        sample_mean = sample_clean.sum(dim=-1) / safe_counts.unsqueeze(0)
+        sample_mean = (
+            sample_clean.sum(dim=-1) / safe_counts.unsqueeze(0))
         target_centered = torch.where(
             valid, target - target_mean.unsqueeze(-1), 0.0)
         sample_centered = torch.where(
@@ -776,22 +856,50 @@ class SampledHorizonOverdispersionLoss(nn.Module):
             samples - sample_mean.unsqueeze(-1),
             0.0,
         )
-        target_std = torch.sqrt(
-            target_centered.square().sum(dim=-1) / safe_counts)
-        sample_std = torch.sqrt(
-            sample_centered.square().sum(dim=-1)
-            / safe_counts.unsqueeze(0))
-        ratio = sample_std / target_std.unsqueeze(0).clamp_min(self.eps)
+        target_std = (
+            torch.linalg.vector_norm(target_centered, dim=-1)
+            / safe_counts.sqrt())
+        sample_std = (
+            torch.linalg.vector_norm(sample_centered, dim=-1)
+            / safe_counts.unsqueeze(0).sqrt())
+
+        valid_channels = (
+            (counts >= 2) & torch.isfinite(target_std) & (target_std > 0))
+        positive_counts = valid_channels.sum(dim=-1)
+        sorted_stds = torch.where(
+            valid_channels, target_std, torch.full_like(target_std, float("inf"))
+        ).sort(dim=-1).values
+        quantile_indices = torch.ceil(
+            (positive_counts - 1).clamp_min(0).to(target_std.dtype) * 0.9
+        ).long()
+        robust_scale = sorted_stds.gather(
+            -1, quantile_indices.unsqueeze(-1)).squeeze(-1)
+        robust_scale = torch.where(
+            positive_counts > 0, robust_scale, torch.zeros_like(robust_scale))
+        channel_active = (
+            valid_channels
+            & (target_std >= (
+                robust_scale.unsqueeze(-1) * self.relative_std_floor))
+            & (robust_scale.unsqueeze(-1) > 0))
+
+        scale = robust_scale.unsqueeze(0).unsqueeze(-1)
+        safe_scale = torch.where(
+            robust_scale > 0, robust_scale, torch.ones_like(robust_scale)
+        ).unsqueeze(0).unsqueeze(-1)
+        normalized_excess = (
+            torch.relu(sample_std - target_std.unsqueeze(0))
+            / safe_scale).clamp(max=10.0)
+        penalty = scale * torch.tanh(normalized_excess).square()
         selected_horizons = (
             torch.arange(horizons, device=samples.device)
             >= self.start_horizon - 1)
         selected = (
-            (counts >= 2).unsqueeze(0)
-            & selected_horizons.reshape(1, 1, horizons, 1)
-        ).expand(sample_count, -1, -1, -1)
+            channel_active
+            & selected_horizons.reshape(1, horizons, 1)
+        ).unsqueeze(0).expand(sample_count, -1, -1, -1)
         selected_count = selected.sum()
-        excess = torch.relu(ratio - 1.0).square()
-        return (excess * selected).sum() / selected_count.clamp_min(1)
+        return (penalty * selected).sum() / selected_count.clamp_min(1)
+
 
 
 class FixedComponentProjector(nn.Module):
@@ -2091,7 +2199,15 @@ class LossNormalizer:
     def normalize(
         self, loss_name: str, loss_value: torch.Tensor, update: bool = True
     ) -> torch.Tensor:
-        """Normalize by the EMA magnitude, optionally without mutating it."""
+        """Normalize by EMA magnitude, optionally without mutating it."""
+        normalized, _ = self.normalize_with_scale(
+            loss_name, loss_value, update=update)
+        return normalized
+
+    def normalize_with_scale(
+        self, loss_name: str, loss_value: torch.Tensor, update: bool = True
+    ) -> Tuple[torch.Tensor, float]:
+        """Return the normalized term and the exact divisor used."""
         value = loss_value.detach()
         if value.numel() != 1 or not bool(torch.isfinite(value)):
             raise FloatingPointError(
@@ -2100,11 +2216,11 @@ class LossNormalizer:
 
         if loss_name not in self.ema_abs:
             if not update:
-                return loss_value
+                return loss_value, 1.0
             self.ema_abs[loss_name] = abs(val)
             self.step_count[loss_name] = 1
             self._frozen[loss_name] = False
-            return loss_value
+            return loss_value, 1.0
 
         if self._frozen.get(loss_name, False):
             scale = self._frozen_scale[loss_name]
@@ -2120,7 +2236,8 @@ class LossNormalizer:
                 self._frozen_scale[loss_name] = scale
 
         scale = min(max(scale, self.min_scale), self.max_scale)
-        return loss_value / (scale + self.eps)
+        divisor = scale + self.eps
+        return loss_value / divisor, divisor
 
     def reset(self) -> None:
         """Discard calibration state at a phase boundary."""
@@ -2426,6 +2543,22 @@ class TotalLoss(nn.Module):
         a mismatch is a configuration error rather than a reason to silently
         change the objective.
         """
+        path_lags_seconds = _validated_path_lags_seconds(
+            getattr(
+                loss_weights,
+                "forecast_path_lags_seconds",
+                _DEFAULT_PATH_LAGS_SECONDS,
+            )
+        )
+        relative_std_floor = float(getattr(
+            loss_weights, "forecast_overdispersion_relative_floor", 0.01))
+        if (not math.isfinite(relative_std_floor)
+                or not 0.0 <= relative_std_floor < 1.0):
+            raise ValueError(
+                "forecast_overdispersion_relative_floor must be in [0, 1)")
+        self.forecast_path_energy.lags_seconds = path_lags_seconds
+        self.forecast_path_autocorr.lags_seconds = path_lags_seconds
+        self.forecast_overdispersion.relative_std_floor = relative_std_floor
         requested = getattr(loss_weights, "forecast_horizon_weights", None)
         effective = requested
         if requested is not None and rollout_steps is not None:
@@ -2443,9 +2576,8 @@ class TotalLoss(nn.Module):
         huber_weight = getattr(loss_weights, "forecast_huber", 1.0)
         corr_diff_weight = getattr(loss_weights, "forecast_corr_diff", 1.0)
         variance_weight = getattr(loss_weights, "forecast_variance", 0.0)
-        crps_weight = float(getattr(loss_weights, "forecast_crps", 0.0))
         if (huber_weight == 0 and corr_diff_weight == 0
-                and variance_weight == 0 and crps_weight > 0):
+                and variance_weight == 0):
             self.forecast = None
         else:
             self.forecast = CompositeForecastLoss(
@@ -2475,11 +2607,25 @@ class TotalLoss(nn.Module):
         if update_normalizer is None:
             update_normalizer = getattr(
                 self, "_update_normalizer", True)
+        normalizer_scale = 1.0
         if self.use_loss_normalization and weight > 0:
-            loss_norm = self.normalizer.normalize(
+            loss_norm, normalizer_scale = self.normalizer.normalize_with_scale(
                 name, loss_value, update=update_normalizer)
         else:
             loss_norm = loss_value
+        if name.startswith((
+                "forecast_crps_", "forecast_path_energy_",
+                "forecast_path_autocorr_", "forecast_overdispersion_")):
+            raw_loss, normalized_loss = torch.stack((
+                loss_value.detach(), loss_norm.detach()
+            )).float().cpu().tolist()
+            metrics[name] = raw_loss
+            prefix = f"loss_component_{name}"
+            metrics[f"{prefix}_raw_loss"] = raw_loss
+            metrics[f"{prefix}_normalizer_scale"] = float(normalizer_scale)
+            metrics[f"{prefix}_normalized_loss"] = normalized_loss
+            metrics[f"{prefix}_weighted_normalized_loss"] = (
+                float(weight) * normalized_loss)
         return total + weight * loss_norm
 
     def _iter_recon_weights(self):
@@ -2505,6 +2651,8 @@ class TotalLoss(nn.Module):
         predictions: Dict[str, torch.Tensor],
         targets: Dict[str, torch.Tensor],
         update_normalizer: bool = True,
+        *,
+        frame_dt=None,
     ) -> Tuple[torch.Tensor, Dict[str, float]]:
         """
         Compute total loss from predictions and targets.
@@ -2546,7 +2694,14 @@ class TotalLoss(nn.Module):
         }
         if any(weight < 0 for weight in sample_path_weights.values()):
             raise ValueError("sampled path loss weights must be non-negative")
-        crps_scored_modalities = 0
+        energy_weight = sample_path_weights["forecast_path_energy"]
+        auxiliary_path_weights = (
+            sample_path_weights["forecast_path_autocorr"],
+            sample_path_weights["forecast_overdispersion"],
+        )
+        proper_score_active = (
+            forecast_crps_weight > 0 or energy_weight > 0)
+        proper_score_scored_modalities = 0
         recon_weights = dict(self._iter_recon_weights())
         sample_modalities = {
             key[:-len("_recon_samples")]
@@ -2556,18 +2711,25 @@ class TotalLoss(nn.Module):
         if any(weight > 0 for weight in sample_path_weights.values()):
             if not sample_modalities:
                 raise ValueError("sampled path losses require sampled forecasts")
-            if forecast_crps_weight <= 0:
+            if not proper_score_active and any(
+                    weight > 0 for weight in auxiliary_path_weights):
                 raise ValueError(
-                    "sampled path losses require positive forecast_crps")
+                    "sampled path autocorrelation/overdispersion requires "
+                    "positive forecast_crps or forecast_path_energy")
         if forecast_crps_weight > 0 and not sample_modalities:
             raise ValueError(
                 "forecast CRPS requires at least one "
                 "*_recon_samples prediction")
+        if energy_weight > 0 and not sample_modalities:
+            raise ValueError(
+                "path Energy Score requires at least one "
+                "*_recon_samples prediction")
         for modality in sample_modalities:
             recon_weights.setdefault(modality, 0.0)
-        if sample_modalities and forecast_crps_weight <= 0:
+        if sample_modalities and not proper_score_active:
             raise ValueError(
-                "sampled forecast outputs require positive forecast_crps")
+                "sampled forecast outputs require positive forecast_crps "
+                "or forecast_path_energy")
         if sample_modalities:
             mean_path_terms = {
                 "forecast_component": float(getattr(
@@ -2591,78 +2753,71 @@ class TotalLoss(nn.Module):
                 raise ValueError(
                     "sampled forecast outputs cannot use ensemble-mean "
                     f"losses {sorted(set(enabled))}; use forecast center "
-                    "and CRPS only")
+                    "and proper sampled-distribution scores only")
 
+        sampled_path_objective = proper_score_active or any(
+            weight > 0 for weight in sample_path_weights.values())
         for modality, weight in recon_weights.items():
-            if weight <= 0 and forecast_crps_weight <= 0:
-                continue
             pred_key = f"{modality}_recon"
             samples_key = f"{modality}_recon_samples"
+            has_samples = samples_key in predictions
+            if weight <= 0 and modality not in targets:
+                continue
+            if weight <= 0 and not (sampled_path_objective and has_samples):
+                continue
             if pred_key not in predictions:
-                if forecast_crps_weight > 0 and samples_key in predictions:
+                if has_samples and proper_score_active:
                     raise KeyError(
-                        f"forecast CRPS requires prediction {pred_key!r}")
+                        f"sampled proper score requires prediction {pred_key!r}")
                 continue
             if modality not in targets:
-                if forecast_crps_weight > 0 and weight > 0:
-                    raise KeyError(
-                        f"forecast CRPS requires target {modality!r}")
+                if has_samples and proper_score_active and weight > 0:
+                    raise ValueError(
+                        "sampled proper score requires a sampled modality "
+                        "with a target")
                 continue
             target_value = targets[modality]
-            if forecast_crps_weight > 0:
+            samples = predictions.get(samples_key)
+            if has_samples and proper_score_active:
                 if target_value.dim() != 4:
                     raise ValueError(
-                        "forecast CRPS requires targets shaped (B,K,C,T)")
-                samples = predictions.get(samples_key)
+                        "sampled proper scores require targets shaped (B,K,C,T)")
                 if not isinstance(samples, torch.Tensor):
                     raise ValueError(
-                        f"forecast CRPS requires {samples_key}")
-                crps_value = self.forecast_crps(
+                        f"sampled proper scores require {samples_key}")
+                mask = targets.get(f"{modality}_mask")
+                if forecast_crps_weight > 0:
+                    crps_value = self.forecast_crps(
+                        samples, target_value, mask=mask)
+                    total_loss = self._add_loss(
+                        total_loss, crps_value, forecast_crps_weight,
+                        f"forecast_crps_{modality}", metrics)
+                if energy_weight > 0:
+                    path_energy_value = self.forecast_path_energy(
+                        samples, target_value, mask=mask, frame_dt=frame_dt)
+                    total_loss = self._add_loss(
+                        total_loss, path_energy_value, energy_weight,
+                        f"forecast_path_energy_{modality}", metrics)
+                proper_score_scored_modalities += 1
+            if has_samples and sample_path_weights[
+                    "forecast_path_autocorr"] > 0:
+                path_autocorr_value = self.forecast_path_autocorr(
+                    samples, target_value,
+                    mask=targets.get(f"{modality}_mask"),
+                    frame_dt=frame_dt)
+                total_loss = self._add_loss(
+                    total_loss, path_autocorr_value,
+                    sample_path_weights["forecast_path_autocorr"],
+                    f"forecast_path_autocorr_{modality}", metrics)
+            if has_samples and sample_path_weights[
+                    "forecast_overdispersion"] > 0:
+                overdispersion_value = self.forecast_overdispersion(
                     samples, target_value,
                     mask=targets.get(f"{modality}_mask"))
                 total_loss = self._add_loss(
-                    total_loss, crps_value, forecast_crps_weight,
-                    f"forecast_crps_{modality}", metrics)
-                crps_scored_modalities += 1
-                metrics[f"forecast_crps_{modality}"] = crps_value.item()
-                path_energy_weight = sample_path_weights[
-                    "forecast_path_energy"]
-                if path_energy_weight > 0:
-                    path_energy_value = self.forecast_path_energy(
-                        samples, target_value,
-                        mask=targets.get(f"{modality}_mask"))
-                    total_loss = self._add_loss(
-                        total_loss, path_energy_value, path_energy_weight,
-                        f"forecast_path_energy_{modality}", metrics)
-                    metrics[
-                        f"forecast_path_energy_{modality}"] = (
-                            path_energy_value.item())
-                path_autocorr_weight = sample_path_weights[
-                    "forecast_path_autocorr"]
-                if path_autocorr_weight > 0:
-                    path_autocorr_value = self.forecast_path_autocorr(
-                        samples, target_value,
-                        mask=targets.get(f"{modality}_mask"))
-                    total_loss = self._add_loss(
-                        total_loss, path_autocorr_value,
-                        path_autocorr_weight,
-                        f"forecast_path_autocorr_{modality}", metrics)
-                    metrics[
-                        f"forecast_path_autocorr_{modality}"] = (
-                            path_autocorr_value.item())
-                overdispersion_weight = sample_path_weights[
-                    "forecast_overdispersion"]
-                if overdispersion_weight > 0:
-                    overdispersion_value = self.forecast_overdispersion(
-                        samples, target_value,
-                        mask=targets.get(f"{modality}_mask"))
-                    total_loss = self._add_loss(
-                        total_loss, overdispersion_value,
-                        overdispersion_weight,
-                        f"forecast_overdispersion_{modality}", metrics)
-                    metrics[
-                        f"forecast_overdispersion_{modality}"] = (
-                            overdispersion_value.item())
+                    total_loss, overdispersion_value,
+                    sample_path_weights["forecast_overdispersion"],
+                    f"forecast_overdispersion_{modality}", metrics)
             sequence_prediction = predictions.get(
                 f"{modality}_recon_sequence")
             criteria = (getattr(self.loss_weights, "recon_loss_types", None)
@@ -2735,10 +2890,10 @@ class TotalLoss(nn.Module):
             total_loss = self._add_loss(
                 total_loss, recon_value, weight, f"recon_{modality}", metrics)
             metrics[f"recon_{modality}"] = recon_value.item()
-        if (forecast_crps_weight > 0 and sample_modalities
-                and crps_scored_modalities == 0):
+        if (proper_score_active and sample_modalities
+                and proper_score_scored_modalities == 0):
             raise ValueError(
-                "forecast CRPS requires a sampled modality with a target")
+                "sampled proper score requires a sampled modality with a target")
 
         if self.loss_weights.velocity_smooth > 0:
             # Temporal TV needs the rollout sequence; single-step "delta_z"

@@ -227,7 +227,7 @@ def test_seconds_window_uses_the_manifest_rate(tmp_path):
     assert ds[0]["calcium"].shape[-1] == 40       # 10 s at 4 Hz, not 10*10
 
 
-def test_step_dt_changes_the_latent_advance(tmp_path):
+def test_window_dt_changes_the_latent_advance(tmp_path):
     from brain_moe_pinn import BrainMoEPINNConfig
 
     cfg = BrainMoEPINNConfig(
@@ -237,10 +237,12 @@ def test_step_dt_changes_the_latent_advance(tmp_path):
     model = cfg.to_model().eval()
     x = torch.randn(2, 5, 32)
     with torch.no_grad():
-        one = model.forward_modalities({"calcium": x}, num_steps=1, dt=1.0)
-        ten = model.forward_modalities({"calcium": x}, num_steps=1, dt=10.0)
+        one = model.forward_modalities(
+            {"calcium": x}, forecast_steps=1, dt=1.0)
+        ten = model.forward_modalities(
+            {"calcium": x}, forecast_steps=1, dt=10.0)
         per_sample = model.forward_modalities(
-            {"calcium": x}, num_steps=1, dt=torch.tensor([1.0, 10.0]))
+            {"calcium": x}, forecast_steps=1, dt=torch.tensor([1.0, 10.0]))
     # the physical duration scales the latent advance linearly: one latent
     # step advances dt seconds of model time
     step_one = one["z_next"] - one["z_global"]
@@ -248,14 +250,15 @@ def test_step_dt_changes_the_latent_advance(tmp_path):
     assert torch.allclose(step_ten, 10.0 * step_one, rtol=1e-4, atol=1e-6)
     # per-sample dt: each row advances by its own duration
     uniform = model.forward_modalities(
-        {"calcium": x}, num_steps=1, dt=torch.tensor([1.0, 1.0]))
+        {"calcium": x}, forecast_steps=1, dt=torch.tensor([1.0, 1.0]))
     step_uniform = uniform["z_next"] - uniform["z_global"]
     step_per = per_sample["z_next"] - per_sample["z_global"]
     assert torch.allclose(step_per[1], 10.0 * step_uniform[1],
                           rtol=1e-4, atol=1e-6)
     assert torch.allclose(step_per[0], step_uniform[0], rtol=1e-4, atol=1e-6)
     with pytest.raises(ValueError, match="one value per sample"):
-        model.forward_modalities({"calcium": x}, num_steps=1, dt=torch.ones(3))
+        model.forward_modalities(
+            {"calcium": x}, forecast_steps=1, dt=torch.ones(3))
 
 
 # --------------------------------------------------------------------------- #

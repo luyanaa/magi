@@ -960,8 +960,9 @@ def build_species_dataloaders(
     pin_memory: bool = False,
     persistent_workers: bool = False,
     prefetch_factor: int = 2,
-    sources: Optional[Sequence[str]] = None,
     control_align: bool = False,
+    loader_seed: Optional[int] = None,
+    sources: Optional[Sequence[str]] = None,
 ) -> Union[Tuple[DataLoader, DataLoader],
            Tuple[DataLoader, DataLoader, DataLoader]]:
     """Train/val(/test) loaders with group-preserving splits.
@@ -1047,6 +1048,12 @@ def build_species_dataloaders(
             # device module decides whether it does anything here (MPS/CPU
             # hosts would otherwise warn on every loader construction).
             pin_memory=pin_memory and pin_memory_supported())
+        if loader_seed is not None:
+            if (not isinstance(loader_seed, int)
+                    or isinstance(loader_seed, bool)):
+                raise ValueError("loader_seed must be an integer or None")
+            loader_kwargs["generator"] = torch.Generator().manual_seed(
+                loader_seed + (0 if do_shuffle else 1))
         if num_workers > 0:
             loader_kwargs["prefetch_factor"] = max(1, int(prefetch_factor))
             loader_kwargs["persistent_workers"] = bool(persistent_workers)

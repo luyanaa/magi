@@ -16,6 +16,7 @@ re-running the loader per source.
 """
 from __future__ import annotations
 
+import hashlib
 import argparse
 import json
 import random
@@ -35,9 +36,16 @@ if str(ROOT.parent) not in sys.path:
 
 from brain_moe_pinn import BrainMoEPINNConfig
 from brain_moe_pinn.diagnostics.free_run_metrics import (
-    run_free_run_suite, sde_transition_diagnostics, tderica_biological_report,
+    encoded_transition_residual_diagnostics, run_free_run_suite,
+    sde_transition_diagnostics, tderica_biological_report,
 )
 from brain_moe_pinn.training.training_loop import partition_generic_batch
+from brain_moe_pinn.training.losses import (
+    EmpiricalCRPSLoss,
+    ProjectedPathEnergyScore,
+    SampledHorizonOverdispersionLoss,
+    SampledPathAutocorrelationLoss,
+)
 
 
 def _json_default(value: Any):
@@ -76,7 +84,6 @@ def _load_checkpoint(model: torch.nn.Module, path: Path, device: torch.device,
         # stored fingerprint makes the pairing checkable instead of assumed.
         # Report it before load_state_dict so a shape error is not the first
         # (and least informative) symptom of the wrong profile.
-        import hashlib
         candidate = Path(config_path).resolve()
         info["evaluated_config_path"] = str(candidate)
         info["evaluated_config_sha256"] = hashlib.sha256(
@@ -119,6 +126,43 @@ def _concat_masks(value: torch.Tensor) -> np.ndarray:
     """Convert ``(K,C,T)`` masks to ``(K*T,C)`` in horizon order."""
     return value.detach().bool().cpu().numpy().transpose(0, 2, 1).reshape(
         value.shape[0] * value.shape[2], value.shape[1])
+
+
+def _validation_window_sha256(*values: Optional[torch.Tensor]) -> str:
+    """Hash inputs, targets, masks, and raw aligned controls before M-specific
+    resampling."""
+    digest = hashlib.sha256()
+    for value in values:
+        if value is None:
+            digest.update(b"<none>")
+            continue
+        array = value.detach().cpu().contiguous().numpy()
+        digest.update(array.dtype.str.encode("ascii"))
+        digest.update(np.asarray(array.shape, dtype=np.int64).tobytes())
+        digest.update(array.tobytes())
+    return digest.hexdigest()
+
+
+def _validation_control_hash_inputs(
+    batch: Dict[str, Any],
+    control_modalities: Iterable[str],
+) -> List[Optional[torch.Tensor]]:
+    """Return raw control arrays that drive the validation rollout.
+
+    Hashing the pre-resampling arrays keeps the validation-window identity
+    invariant to M; the M-specific substep controls are a discretization of
+    the same raw aligned future windows.
+    """
+    values = []
+    for modality in control_modalities:
+        control = batch.get(f"{modality}_future")
+        if control is None:
+            control = batch.get(f"{modality}_next")
+        if control is None:
+            control = batch.get(modality)
+        values.append(control)
+    return values
+
 
 
 def _aggregate_numeric_mean(reports: Iterable[Dict[str, Any]], path: Tuple[str, ...]):
@@ -353,6 +397,45 @@ def _path_ensemble_diagnostics(
             "mean": (
                 float(np.mean(finite_lag1)) if finite_lag1 else None),
         },
+    }
+def _sampled_path_objective_metrics(
+    samples: torch.Tensor,
+    target: torch.Tensor,
+    mask: torch.Tensor,
+    frame_dt: torch.Tensor,
+    data_profile: Dict[str, Any],
+) -> Dict[str, float]:
+    """Evaluate the same unweighted marginal and sampled-path terms used in training."""
+    horizon_weights = data_profile.get("rollout_horizon_weights")
+    path_lags = tuple(
+        data_profile.get(
+            "forecast_path_lags_seconds", (0.25, 0.5, 1.0, 2.0)))
+    overdispersion_floor = float(
+        data_profile.get("forecast_overdispersion_relative_floor", 0.01))
+    losses = {
+        "marginal_crps": EmpiricalCRPSLoss(horizon_weights),
+        "path_energy_score": ProjectedPathEnergyScore(
+            lags_seconds=path_lags),
+        "path_autocorrelation_mse": SampledPathAutocorrelationLoss(
+            lags_seconds=path_lags),
+        "path_overdispersion_penalty": SampledHorizonOverdispersionLoss(
+            start_horizon=5,
+            relative_std_floor=overdispersion_floor,
+        ),
+    }
+    values = {
+        "marginal_crps": losses["marginal_crps"](
+            samples, target, mask=mask),
+        "path_energy_score": losses["path_energy_score"](
+            samples, target, mask=mask, frame_dt=frame_dt),
+        "path_autocorrelation_mse": losses["path_autocorrelation_mse"](
+            samples, target, mask=mask, frame_dt=frame_dt),
+        "path_overdispersion_penalty": losses[
+            "path_overdispersion_penalty"](samples, target, mask=mask),
+    }
+    return {
+        name: float(value.detach().float().cpu().item())
+        for name, value in values.items()
     }
 
 
@@ -626,22 +709,24 @@ def _forward_free_run_paths(
     *,
     masks: Dict[str, torch.Tensor],
     rollout_steps: int,
+    latent_substeps_per_window: int = 1,
     dt: torch.Tensor,
     frame_dt: torch.Tensor,
+    perturbation: Optional[torch.Tensor] = None,
     sample_count: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Keep the conditional-mean path distinct from SDE realizations."""
     common = {
         "masks": masks,
-        "perturbation": None,
-        "num_steps": rollout_steps,
+        "perturbation": perturbation,
+        "forecast_steps": rollout_steps,
+        "latent_substeps_per_window": latent_substeps_per_window,
         "return_all": True,
         "return_sequences": True,
         "reconstruct": True,
         "recon_max_channels": 2048,
         "dt": dt,
         "frame_dt": frame_dt,
-        "step_dt": dt,
     }
     if getattr(model, "transition_mode", "ode") != "sde":
         return {
@@ -671,6 +756,224 @@ def _forward_free_run_paths(
         "sampled_paths": sampled_paths,
         "sample_count": count,
     }
+
+def _encoded_transition_residual_report(
+    model,
+    observation_windows: torch.Tensor,
+    masks: torch.Tensor,
+    *,
+    perturbation: Optional[torch.Tensor],
+    dt: torch.Tensor,
+    frame_dt: torch.Tensor,
+    species_names=None,
+    configured_latent_substeps_per_window: int = 1,
+    predictive_sample_count: Optional[int] = None,
+    predictive_std_min: float = 1e-6,
+    control_rtol: float = 1e-3,
+    control_atol: float = 1e-6,
+) -> Dict[str, Any]:
+    """Compare observed encodings with sampled M-substep endpoint forecasts.
+
+    Time-varying controls within a window are excluded: averaging them would
+    turn control-timing mismatch into an apparent encoded residual.
+    """
+    if (not isinstance(configured_latent_substeps_per_window, int)
+            or isinstance(configured_latent_substeps_per_window, bool)
+            or configured_latent_substeps_per_window < 1):
+        raise ValueError(
+            "configured_latent_substeps_per_window must be a positive "
+            "integer")
+    if (not np.isfinite(control_rtol) or not np.isfinite(control_atol)
+            or control_rtol < 0 or control_atol < 0):
+        raise ValueError("control tolerances must be finite and non-negative")
+    if not np.isfinite(predictive_std_min) or predictive_std_min < 0:
+        raise ValueError(
+            "predictive_std_min must be finite and non-negative")
+    if observation_windows.dim() != 4:
+        raise ValueError("observation_windows must have shape (B,K+1,C,T)")
+    batch_size, window_count, channels, frames = observation_windows.shape
+    if window_count < 2:
+        raise ValueError("encoded residuals require adjacent observation windows")
+    if masks.shape != observation_windows.shape:
+        raise ValueError("observation masks must match observation windows")
+    transition_count = window_count - 1
+    substeps = configured_latent_substeps_per_window
+    sample_count = max(
+        2,
+        int(
+            getattr(model, "stochastic_samples", 8)
+            if predictive_sample_count is None
+            else predictive_sample_count
+        ),
+    )
+    if predictive_sample_count is not None and predictive_sample_count < 2:
+        raise ValueError("predictive_sample_count must be at least 2")
+
+    def skipped(reason: str) -> Dict[str, Any]:
+        return {
+            "available": False,
+            "status": "excluded",
+            "reason": reason,
+            "configured_latent_substeps_per_window": substeps,
+            "diagnostic_latent_substeps_per_window": substeps,
+            "predictive_sample_count": sample_count,
+            "encoded_transition_residual_predictive_std_min": float(
+                predictive_std_min),
+            "control_conditioning": "time_varying_or_unmodeled_control_excluded",
+        }
+
+    window_controls = None
+    control_conditioning = "uncontrolled"
+    if perturbation is not None:
+        if perturbation.dim() != 3 or perturbation.shape[0] != batch_size:
+            raise ValueError(
+                "perturbation must align to the K observed transitions")
+        if not torch.isfinite(perturbation).all():
+            raise ValueError("perturbation controls must be finite")
+        if perturbation.shape[1] == transition_count:
+            window_control_schedule = perturbation
+            control_alignment = "one_control_per_window"
+        elif perturbation.shape[1] == transition_count * substeps:
+            window_control_schedule = perturbation.reshape(
+                batch_size, transition_count, substeps, -1)
+            control_alignment = "substep_controls"
+        elif perturbation.shape[1] == 1:
+            window_control_schedule = perturbation.expand(
+                batch_size, transition_count, perturbation.shape[-1])
+            control_alignment = "broadcast_window_control"
+        else:
+            raise ValueError(
+                "perturbation must provide one control per observed "
+                "transition or one per configured latent substep")
+
+        if window_control_schedule.dim() == 3:
+            substep_controls = window_control_schedule.repeat_interleave(
+                substeps, dim=1).reshape(
+                    batch_size, transition_count, substeps, -1)
+        else:
+            substep_controls = window_control_schedule
+        first_control = substep_controls[:, :, :1, :]
+        constant_per_window = torch.isclose(
+            substep_controls, first_control,
+            rtol=control_rtol, atol=control_atol).all(dim=(2, 3))
+        if not bool(constant_per_window.all()):
+            return skipped(
+                "encoded residuals require uncontrolled or approximately "
+                "constant controls within each observed window")
+        control_by_window = substep_controls[:, :, 0, :]
+        controls_are_zero = bool(
+            (substep_controls.abs() <= control_atol).all())
+        model_control_dim = getattr(
+            getattr(model, "velocity_brain", None),
+            "perturbation_dim", None)
+        if model_control_dim is None:
+            if not controls_are_zero:
+                return skipped(
+                    "the model is not control-conditioned but observed "
+                    "windows contain nonzero controls")
+            control_conditioning = "uncontrolled"
+        else:
+            if control_by_window.shape[-1] != model_control_dim:
+                raise ValueError(
+                    "perturbation width does not match model control width")
+            if not controls_are_zero:
+                control_conditioning = "approximately_constant_control"
+            outgoing_controls = control_by_window.new_zeros(
+                batch_size, substeps, control_by_window.shape[-1])
+            all_substep_controls = torch.cat(
+                (substep_controls.reshape(
+                    batch_size, transition_count * substeps, -1),
+                 outgoing_controls),
+                dim=1)
+            window_controls = all_substep_controls.reshape(
+                batch_size * window_count, substeps, -1)
+
+    flat_windows = observation_windows.reshape(
+        batch_size * window_count, channels, frames)
+    flat_masks = masks.reshape(batch_size * window_count, channels, frames)
+    per_window_dt = dt.reshape(batch_size).repeat_interleave(window_count)
+    per_frame_dt = frame_dt.reshape(batch_size).repeat_interleave(window_count)
+    flat_species_names = species_names
+    if species_names is not None:
+        batch_species_names = (
+            [species_names] * batch_size
+            if isinstance(species_names, str) else list(species_names))
+        if len(batch_species_names) != batch_size:
+            raise ValueError("species_names must have one label per recording")
+        flat_species_names = [
+            name for name in batch_species_names
+            for _ in range(window_count)
+        ]
+    with torch.no_grad():
+        outputs = model.forward_modalities(
+            {"calcium": flat_windows},
+            masks={"calcium": flat_masks},
+            perturbation=window_controls,
+            species_names=flat_species_names,
+            forecast_steps=1,
+            latent_substeps_per_window=substeps,
+            return_sequences=False,
+            reconstruct=True,
+            recon_max_channels=max(1, channels),
+            dt=per_window_dt,
+            frame_dt=per_frame_dt,
+            sample_transition=True,
+            num_samples=sample_count,
+        )
+    encoded = outputs["z_global"].reshape(
+        batch_size, window_count, -1)
+    endpoint_samples = outputs["z_next_samples"].reshape(
+        sample_count, batch_size, window_count, -1)[:, :, :-1]
+    metrics = encoded_transition_residual_diagnostics(
+        encoded[:, 1:].detach().float().cpu().numpy(),
+        endpoint_samples.detach().float().cpu().numpy(),
+        sigma_min=predictive_std_min,
+    )
+    mean_window_dt = float(dt.detach().float().mean().cpu())
+    available_lags = metrics["encoded_transition_residual_available_lags"]
+    return {
+        **metrics,
+        "available": True,
+        "status": "scored",
+        "window_dt_s": mean_window_dt,
+        "lag_seconds": {
+            str(lag): float(lag * mean_window_dt)
+            for lag in available_lags
+        },
+        "observation_encoder": (
+            "ChannelSignalAdapter"
+            if channels <= min(
+                max(1, channels),
+                int(getattr(
+                    getattr(model, "signal_recon_head", None),
+                    "max_channels", channels)))
+            else "generic_signal_adapter"
+        ),
+        "configured_latent_substeps_per_window": substeps,
+        "diagnostic_latent_substeps_per_window": substeps,
+        "predictive_sample_count": sample_count,
+        "control_conditioning": control_conditioning,
+        "control_alignment": (
+            control_alignment if perturbation is not None else "none"),
+        "control_constant_rtol": float(control_rtol),
+        "control_constant_atol": float(control_atol),
+        "transition_law_scope": (
+            "sampled M-substep window-endpoint predictive distribution; "
+            "diagonal sample variance"
+        ),
+        "covariance_estimator": (
+            "unbiased sample variance across complete M-substep endpoint "
+            "draws, diagonal only"
+        ),
+        "interpretation": (
+            "deterministic encoded predictive residual with temporal "
+            "structure is descriptive encoded-space evidence only; it is "
+            "not a true innovation and is not evidence of latent-state "
+            "Markov sufficiency"
+        ),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
@@ -683,6 +986,11 @@ def main() -> None:
     parser.add_argument(
         "--sde-samples", type=int, default=None,
         help="SDE realizations; defaults to the model profile's sample count",
+    )
+    parser.add_argument(
+        "--encoded-residual-sigma-min", type=float, default=1e-6,
+        help="minimum predictive endpoint standard deviation for trusting "
+             "encoded residual coordinates",
     )
     parser.add_argument("--device", default="auto", choices=("auto", "cuda"))
     parser.add_argument(
@@ -701,6 +1009,19 @@ def main() -> None:
     parser.add_argument("--full-d3", action="store_true")
     parser.add_argument("--save-arrays", type=Path, default=None)
     args = parser.parse_args()
+    with args.data.open() as profile_file:
+        data_profile = json.load(profile_file)
+    if not isinstance(data_profile, dict):
+        raise TypeError("data profile must be a JSON object")
+    control_modalities = tuple(data_profile.get("control_modalities", ()))
+    control_reduction = str(data_profile.get("control_reduction", "resample"))
+    latent_substeps_per_window = data_profile.get(
+        "latent_substeps_per_window", 1)
+    if (not isinstance(latent_substeps_per_window, int)
+            or isinstance(latent_substeps_per_window, bool)
+            or latent_substeps_per_window < 1):
+        raise ValueError(
+            "latent_substeps_per_window must be a positive integer")
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
@@ -750,9 +1071,15 @@ def main() -> None:
                 break
             if "calcium" not in batch or "calcium_future" not in batch:
                 continue
-            signals, targets, _ = partition_generic_batch(
+            signals, targets, control_perturbation = partition_generic_batch(
                 batch, signal_modalities=("calcium",), recon_modalities=("calcium",),
-                device=device, control_modalities=(), rollout_steps=args.rollout,
+                device=device, control_modalities=control_modalities,
+                control_reduction=control_reduction,
+                rollout_steps=args.rollout,
+                latent_substeps_per_window=latent_substeps_per_window,
+                control_dim=getattr(
+                    getattr(model, "velocity_brain", None),
+                    "perturbation_dim", None),
                 require_future_targets=True, require_multi_horizon=True)
             current = signals["calcium"]
             future = targets["calcium"]
@@ -770,13 +1097,42 @@ def main() -> None:
             future_mask = future_mask.to(device)
             dt_frame = _as_per_sample_dt(batch.get("dt"), 1, device)
             window_dt = dt_frame * current.shape[-1]
+            encoded_transition_report = None
+            if is_sde:
+                species_tags = batch.get("species")
+                if isinstance(species_tags, torch.Tensor):
+                    species_tags = species_tags.detach().flatten().tolist()
+                species_names = (
+                    [str(tag) for tag in species_tags]
+                    if isinstance(species_tags, (list, tuple))
+                    and species_tags else None)
+                observed_windows = torch.cat(
+                    (current.unsqueeze(1), future), dim=1)
+                observed_masks = torch.cat(
+                    (context_mask.unsqueeze(1), future_mask), dim=1)
+                encoded_transition_report = (
+                    _encoded_transition_residual_report(
+                        model,
+                        observed_windows,
+                        observed_masks,
+                        perturbation=control_perturbation,
+                        dt=window_dt,
+                        frame_dt=dt_frame,
+                        species_names=species_names,
+                        configured_latent_substeps_per_window=(
+                            latent_substeps_per_window),
+                        predictive_sample_count=sde_sample_count,
+                        predictive_std_min=args.encoded_residual_sigma_min,
+                    ))
             path_outputs = _forward_free_run_paths(
                 model,
                 {"calcium": current},
                 masks={"calcium": context_mask},
                 rollout_steps=args.rollout,
+                latent_substeps_per_window=latent_substeps_per_window,
                 dt=window_dt,
                 frame_dt=dt_frame,
+                perturbation=control_perturbation,
                 sample_count=sde_sample_count if is_sde else None,
             )
             mean_output = path_outputs["transition_mean_path"]
@@ -814,6 +1170,20 @@ def main() -> None:
                     print(f"[skip] sample {sample_index}: "
                           f"{skipped[-1]['reason']}", flush=True)
                 continue
+            validation_control_hash_inputs = _validation_control_hash_inputs(
+                batch, control_modalities)
+            validation_window_sha256 = _validation_window_sha256(
+                current, context_mask, future, future_mask,
+                *validation_control_hash_inputs)
+            path_objective_metrics = None
+            if is_sde:
+                path_objective_metrics = _sampled_path_objective_metrics(
+                    sampled_recon,
+                    future,
+                    future_mask,
+                    dt_frame,
+                    data_profile,
+                )
             context_all = current[0].detach().float().cpu().numpy().T
             context_mask_np = context_mask[0].detach().bool().cpu().numpy().T
             context_valid = context_mask_np[:, valid_channels].all(axis=0)
@@ -1100,7 +1470,7 @@ def main() -> None:
                 transition_diagnostics = sde_transition_diagnostics(
                     sampled_output["z_global"].detach().float().cpu().numpy(),
                     sampled_output[
-                        "z_next_sequence_samples"
+                        "z_next_substep_sequence_samples"
                     ].detach().float().cpu().numpy(),
                     sampled_output[
                         "transition_mean_sequence_samples"
@@ -1113,7 +1483,8 @@ def main() -> None:
                     ].detach().float().cpu().numpy(),
                     model.transition_diffusion.factor_basis
                     .detach().float().cpu().numpy(),
-                    dt=window_dt.detach().float().cpu().numpy(),
+                    dt=(window_dt / latent_substeps_per_window)
+                    .detach().float().cpu().numpy(),
                 )
             horizon_reports = _sampled_horizon_reports(
                 real, sampled_paths_raw, transition_mean, args.rollout)
@@ -1128,15 +1499,18 @@ def main() -> None:
                 "index": sample_index, "sample_id": str(sample_id),
                 "origin": str(origin), "subject": str(subject),
                 "source": _source_label(str(sample_id), str(origin)),
+                "validation_window_sha256": validation_window_sha256,
                 "transition_mode": "sde" if is_sde else "ode",
                 "channels_scored": int(real.shape[1]),
                 "channels_available": int(real_all.shape[1]),
                 "frames": int(real.shape[0]), "frame_dt_s": frame_dt_s,
+                "latent_substeps_per_window": latent_substeps_per_window,
                 "target_valid_channel_fraction": float(valid_channels.mean()),
                 "r_sigma": std_ratio,
                 "raw_std_ratio": std_ratio,
                 "raw_std_ratio_median": std_ratio_median,
                 "generated_tail_std_ratio": generated_tail_ratio,
+                "path_objectives": path_objective_metrics,
                 "path_diagnostics": path_diagnostics,
                 "horizons": horizon_reports,
                 "model": tderica_report, "persistence": persistence_report,
@@ -1146,6 +1520,8 @@ def main() -> None:
             }
             if is_sde:
                 report["transition_diagnostics"] = transition_diagnostics
+                report["encoded_transition_residual_diagnostics"] = (
+                    encoded_transition_report)
             reports.append(report)
             if args.save_arrays is not None:
                 np.save(
@@ -1172,6 +1548,12 @@ def main() -> None:
         "native_autocorr_mse": ("model", "native", "autocorr", "mse"),
         "native_variance_log_rmse": ("model", "native", "variance_ratio", "log_rmse"),
         "r_sigma": ("r_sigma",),
+        "marginal_crps": ("path_objectives", "marginal_crps"),
+        "path_energy_score": ("path_objectives", "path_energy_score"),
+        "path_autocorrelation_mse": (
+            "path_objectives", "path_autocorrelation_mse"),
+        "path_overdispersion_penalty": (
+            "path_objectives", "path_overdispersion_penalty"),
         "raw_std_ratio": ("raw_std_ratio",),
         "raw_std_ratio_median": ("raw_std_ratio_median",),
         "generated_tail_std_ratio": ("generated_tail_std_ratio",),
@@ -1202,27 +1584,57 @@ def main() -> None:
     }
     if is_sde:
         aggregate_paths.update({
-            "sde_drift_increment_rms": (
-                "transition_diagnostics", "sde_drift_increment_rms"),
+            "sde_drift_power_pf": (
+                "transition_diagnostics", "sde_drift_power_pf"),
+            "sampler_drift_increment_rms": (
+                "transition_diagnostics", "sampler_drift_increment_rms"),
             "sde_diffusion_rms": (
                 "transition_diagnostics", "sde_diffusion_rms"),
-            "sde_noise_increment_rms": (
-                "transition_diagnostics", "sde_noise_increment_rms"),
-            "sde_noise_drift_ratio": (
-                "transition_diagnostics", "sde_noise_drift_ratio"),
+            "sampler_noise_increment_rms": (
+                "transition_diagnostics", "sampler_noise_increment_rms"),
+            "sampler_noise_to_drift_rms_ratio": (
+                "transition_diagnostics",
+                "sampler_noise_to_drift_rms_ratio"),
             "sde_trace_q": ("transition_diagnostics", "sde_trace_q"),
-            "sde_standardized_innovation_rms": (
+            "sampler_standardized_noise_rms": (
                 "transition_diagnostics",
-                "sde_standardized_innovation_rms"),
-            "sde_innovation_lag_autocorr_rms_1": (
+                "sampler_standardized_noise_rms"),
+            "sampler_noise_lag_autocorr_rms_1": (
                 "transition_diagnostics",
-                "sde_innovation_lag_autocorr_rms_1"),
-            "sde_innovation_lag_autocorr_rms_2": (
+                "sampler_noise_lag_autocorr_rms_1"),
+            "sampler_noise_lag_autocorr_rms_2": (
                 "transition_diagnostics",
-                "sde_innovation_lag_autocorr_rms_2"),
-            "sde_innovation_lag_autocorr_rms_4": (
+                "sampler_noise_lag_autocorr_rms_2"),
+            "sampler_noise_lag_autocorr_rms_4": (
                 "transition_diagnostics",
-                "sde_innovation_lag_autocorr_rms_4"),
+                "sampler_noise_lag_autocorr_rms_4"),
+            "encoded_transition_residual_raw_rms": (
+                "encoded_transition_residual_diagnostics",
+                "encoded_transition_residual_raw_rms"),
+            "encoded_transition_residual_trusted_standardized_rms": (
+                "encoded_transition_residual_diagnostics",
+                "encoded_transition_residual_trusted_standardized_rms"),
+            "encoded_transition_residual_valid_dimension_fraction": (
+                "encoded_transition_residual_diagnostics",
+                "encoded_transition_residual_valid_dimension_fraction"),
+            "encoded_transition_residual_predictive_std_median": (
+                "encoded_transition_residual_diagnostics",
+                "encoded_transition_residual_predictive_std_median"),
+            "encoded_transition_residual_predictive_std_p05": (
+                "encoded_transition_residual_diagnostics",
+                "encoded_transition_residual_predictive_std_p05"),
+            "encoded_transition_residual_predictive_std_p95": (
+                "encoded_transition_residual_diagnostics",
+                "encoded_transition_residual_predictive_std_p95"),
+            "encoded_transition_residual_lag_autocorr_rms_1": (
+                "encoded_transition_residual_diagnostics",
+                "encoded_transition_residual_lag_autocorr_rms_1"),
+            "encoded_transition_residual_lag_autocorr_rms_2": (
+                "encoded_transition_residual_diagnostics",
+                "encoded_transition_residual_lag_autocorr_rms_2"),
+            "encoded_transition_residual_lag_autocorr_rms_4": (
+                "encoded_transition_residual_diagnostics",
+                "encoded_transition_residual_lag_autocorr_rms_4"),
             "tderica_dtw": (
                 "model", "trajectory_similarity", "time_alignment",
                 "dtw_distance"),
@@ -1368,10 +1780,14 @@ def main() -> None:
         "samples": reports,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(output, indent=2, default=_json_default) + "\n")
-    print(json.dumps({"output": str(args.output), "n_samples": len(reports),
-                      "n_skipped": len(skipped), "device": str(device),
-                      "aggregate": output["aggregate"]}, indent=2))
+    args.output.write_text(
+        json.dumps(output, indent=2, default=_json_default, allow_nan=False)
+        + "\n")
+    print(json.dumps(
+        {"output": str(args.output), "n_samples": len(reports),
+         "n_skipped": len(skipped), "device": str(device),
+         "aggregate": output["aggregate"]},
+        indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

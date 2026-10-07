@@ -209,6 +209,8 @@ class FeatureConfig:
     decoder to match a filtered, non-linearly encoded observable. Driven by the
     profile's ``data.sensors`` blocks. Opt-in; the dynamics are unaffected."""
     use_generic_observation_adapter: bool = False
+    observation_decoder_mode: str = "segments"
+    """Generic observation readout: endpoint, segments, or causal_path."""
     scale_anchor: str = "off"
     """Observation scale policy: ``off`` or context anchoring; independent
     of the latent transition law."""
@@ -421,6 +423,10 @@ class ExperimentConfig:
             raise ValueError("transition_mode must be 'ode' or 'sde'")
         if self.features.scale_anchor not in {"off", "context"}:
             raise ValueError("scale_anchor must be 'off' or 'context'")
+        if self.features.observation_decoder_mode not in {
+                "endpoint", "segments", "causal_path"}:
+            raise ValueError(
+                "observation_decoder_mode must be endpoint|segments|causal_path")
         if (self.features.diffusion_rank is not None
                 and not 0 < self.features.diffusion_rank <= self.latent_dim):
             raise ValueError("diffusion_rank must be in 1..latent_dim")
@@ -523,6 +529,8 @@ class ExperimentConfig:
             "use_species_conditioning": self.features.use_species_conditioning,
             "use_sensor_emission": self.features.use_sensor_emission,
             "generic_observation_only": self.features.use_generic_observation_adapter,
+            "observation_decoder_mode": (
+                self.features.observation_decoder_mode),
             "scale_anchor": self.features.scale_anchor,
             "noise_mode": self.features.noise_mode,
             "transition_mode": self.features.transition_mode,

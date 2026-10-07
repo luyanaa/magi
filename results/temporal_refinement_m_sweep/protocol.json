@@ -1,0 +1,88 @@
+{
+  "S_diagnostic": 32,
+  "S_train": 8,
+  "base_profile_sha256": "a42a1c30e8e4e735c248c46b602b42b4b633d898a3b8fdf201d653460b0733e7",
+  "batch_size": 1,
+  "checkpoint_archive_policy": "final P6 checkpoints were verified on the T4 runtime but omitted from transfer archives; metrics and run metadata are persisted",
+  "checkpoint_initialization": "fresh random initialization for each M; no resume or init checkpoint",
+  "diagnostic_mode": "offline/no_grad; independent of training sample count",
+  "dt_seconds_by_m": {
+    "1": 15.0,
+    "15": 1.0,
+    "3": 5.0,
+    "6": 2.5
+  },
+  "encoded_residual_sigma_min": 1e-06,
+  "evaluation_artifact_policy": "raw evaluation.json omitted from transfer; the runner validates CUDA/validation/config/realization contracts before persisting the grouped summary, sample IDs, and window hashes",
+  "execution_strategy": "fixed-budget M blocks collected from one or more Colab T4 sessions; each M starts from the same seed family and is validated against the shared window hashes; no common-random-number coupling is claimed",
+  "hypothesis": "If coarse temporal state is limiting, increasing M should improve path energy score, autocorrelation error, and TDE-RICA kernel-transition distance without requiring an increase in trace(Q). Encoded residuals should decrease or become less temporally predictable. M=3 or M=6 may outperform M=15; no monotonicity is assumed.",
+  "loader_seed": 42,
+  "m_values": [
+    1,
+    3,
+    6,
+    15
+  ],
+  "max_validation_samples": 10000,
+  "metric_aggregation": "evaluation aggregates are means across scored validation windows; predictive-std p05/p50/p95 are means of per-window quantiles",
+  "model_config_sha256": "fbc3d611b3d88e354f80949f4a33e713413a0fbb61e589c350bc1e135538586f",
+  "name": "temporal_refinement_m_sweep",
+  "observation_operator": "unchanged production endpoint-to-window target operator; aligned controls retain profile resampling and per-recording dt",
+  "overdispersion_relative_floor": 0.01,
+  "path_loss_lags_seconds": [
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "path_loss_weights": {
+    "forecast_crps": 0.25,
+    "forecast_overdispersion": 0.1,
+    "forecast_path_autocorr": 0.05,
+    "forecast_path_energy": 1.0
+  },
+  "phase_budgets": [
+    {
+      "phase": "Stage 1 P1: Encoder Alignment & MoE Priming",
+      "updates": 3000
+    },
+    {
+      "phase": "Stage 1 P2: Dissipation Constraint",
+      "updates": 3000
+    },
+    {
+      "phase": "Stage 1 P3: Multi-Horizon Forecasting",
+      "updates": 3000
+    },
+    {
+      "phase": "Stage 1 P4: MoE Expansion",
+      "updates": 3000
+    },
+    {
+      "phase": "Stage 1 P5: Physics-Inspired Constraints",
+      "updates": 3000
+    },
+    {
+      "phase": "Stage 1 P6: Long-Context Expansion",
+      "updates": 3000
+    }
+  ],
+  "phase_selector": "1 (scratch initialization; P1-P6)",
+  "phase_steps_cap": 3000,
+  "planned_optimizer_updates_per_m": 18000,
+  "randomness_policy": "same Python/NumPy/Torch seed family and DataLoader seed per M; no common-random-number coupling is claimed",
+  "rollout_horizons": 8,
+  "run_kind": "full_sweep",
+  "run_status": "complete",
+  "seed": 42,
+  "selected_m_values": [
+    1,
+    3,
+    6,
+    15
+  ],
+  "split_seed": 0,
+  "validation_split": "val",
+  "validation_window_hash_contract": "SHA-256 covers inputs, targets, masks, and raw aligned controls before M-specific resampling; per-M sample IDs and hashes must match",
+  "window_seconds": 15.0
+}

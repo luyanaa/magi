@@ -1,0 +1,73 @@
+{
+  "align_channels": true,
+  "batch_size": 1,
+  "channel_order_file": "/content/brain_moe_pinn/configs/data/c_elegans_toyoshima_component_channel_order.txt",
+  "control_modalities": [
+    "stimulus"
+  ],
+  "control_note": "Frozen endpoint-to-window observation operator and aligned-control resampling. Each nominal 15-second window uses latent_substeps_per_window=15 Euler-Maruyama steps (dt=15/15 seconds); per-recording dt remains authoritative. This path-law sweep is not controlled-response evidence.",
+  "control_reduction": "resample",
+  "control_width": 282,
+  "forecast_crps": 0.25,
+  "forecast_objective": "path_calibrated",
+  "forecast_overdispersion": 0.1,
+  "forecast_overdispersion_relative_floor": 0.01,
+  "forecast_path_autocorr": 0.05,
+  "forecast_path_energy": 1.0,
+  "forecast_path_lags_seconds": [
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "forecast_recon_extra": {
+    "calcium": 0.0
+  },
+  "future_steps": 8,
+  "include_sources": [
+    "toyoshima_salt"
+  ],
+  "kind": "species",
+  "latent_substeps_per_window": 15,
+  "loader_seed": 42,
+  "max_union_channels": 177,
+  "modalities": [
+    "calcium",
+    "stimulus"
+  ],
+  "normalization": "none",
+  "num_workers": 2,
+  "persistent_workers": true,
+  "pin_memory": true,
+  "prefetch_factor": 4,
+  "recon_loss_mix": {
+    "calcium": {
+      "corr_diff": 0.2,
+      "correlation": 0.55,
+      "wasserstein1": 0.25
+    }
+  },
+  "return_masks": true,
+  "return_next_step_targets": true,
+  "roles": {
+    "calcium": "signal",
+    "stimulus": "control"
+  },
+  "rollout_horizon_weights": [
+    1.0,
+    0.9,
+    0.8,
+    0.7,
+    0.6,
+    0.5,
+    0.4,
+    0.3
+  ],
+  "rollout_steps": 8,
+  "root": "/content/data_ladder/c_elegans_unified",
+  "seed": 0,
+  "seq_seconds": 15.0,
+  "split_by": "subject",
+  "use_trials": false,
+  "val_frac": 0.1
+}

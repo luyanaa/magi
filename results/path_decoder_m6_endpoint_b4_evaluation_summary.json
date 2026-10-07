@@ -1,0 +1,75 @@
+{
+  "arm": "endpoint_b4",
+  "B_eff": 4,
+  "optimizer_steps": 18000,
+  "checkpoint_sha256": "c19e90df0b5a985443bf78bf6a2ff9cd6025a78f2ea07d4d8e240ffc25933c5d",
+  "training_profile_batch_size": 4,
+  "evaluation_profile_batch_size": 1,
+  "evaluation_validated": true,
+  "validation_contract": {
+    "sample_ids": [
+      "toyoshima_salt__10",
+      "toyoshima_salt__4"
+    ],
+    "window_sha256": [
+      "44fd141b347c5e66c83c10f0dc8b8c634b55102b6745759f626030df1935bbe3",
+      "7eb7bae54b294665729e54ce61021f797aac8449279725d79c17db71f503c129"
+    ],
+    "skipped_sample_ids": []
+  },
+  "groups": {
+    "point_marginal": {
+      "marginal_crps": 0.8055134117603302,
+      "r_sigma_by_horizon": {
+        "1": 1.1759909987449646,
+        "2": 1.3803406357765198,
+        "3": 1.2790769934654236,
+        "4": 0.8590760827064514,
+        "5": 0.2161976471543312,
+        "6": 0.22558017075061798,
+        "7": 0.23450251668691635,
+        "8": 0.2056293487548828
+      },
+      "overdispersion_penalty": 5.812046879327681e-07
+    },
+    "path": {
+      "energy_score": 0.7020230889320374,
+      "autocorrelation_mse": 0.04267181269824505,
+      "native_autocorrelation_mse": 0.05768120490509369
+    },
+    "state_dynamics": {
+      "D_kernel_tderica": 1.7492386369126491,
+      "D_kernel_by_horizon": {
+        "1": 2.303058445832195,
+        "2": 1.964637913898038,
+        "3": 1.9932941006382956,
+        "4": 1.7479035696422833,
+        "5": 1.6730487577161623,
+        "6": 1.7856146819781575,
+        "7": 1.3148451410564514,
+        "8": 0.9526037994617437
+      }
+    },
+    "distribution": {
+      "pooled_sample_wasserstein1": 0.5662882000607444,
+      "pooled_sample_kl": 5.2264039752021665
+    },
+    "latent_stochasticity": {
+      "P_f_drift_power": 1.7809464945871378,
+      "P_D_trace_q": 2.236859785245729
+    },
+    "encoded_residual": {
+      "raw_rms": 0.1607753732152291,
+      "trusted_standardized_rms": 0.2864942863306665,
+      "valid_dimension_fraction": 1.0,
+      "predictive_std_median": 0.5856042489706701,
+      "predictive_std_p05": 0.3780768692317295,
+      "predictive_std_p95": 0.8974654134981088,
+      "lag_autocorrelation_rms_1": 0.32559755848430366,
+      "lag_autocorrelation_rms_2": 0.40556293600849946,
+      "lag_autocorrelation_rms_4": 0.6023695141424411
+    }
+  },
+  "evaluation_sha256": "4bf6deb8e4ae7f09b22407d58e297b5e10310d7bbe98db8a2ecf9895a9cac2b6",
+  "evaluation_bytes": 951573997
+}

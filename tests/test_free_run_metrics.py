@@ -298,7 +298,7 @@ def test_fixed_projection_uses_shared_finite_channel_mask():
     assert np.isfinite(components).all()
 
 
-def test_sde_transition_diagnostics_uses_realized_noise_and_covariance_rate():
+def test_sde_transition_diagnostics_reports_sampler_health_not_data_residuals():
     initial = np.zeros((1, 2))
     means = np.array([
         [[[1.0, 0.0]]],
@@ -323,13 +323,16 @@ def test_sde_transition_diagnostics_uses_realized_noise_and_covariance_rate():
     )
 
     assert result["sde_factor_basis_gram_drift"] == pytest.approx(0.0)
-    assert result["sde_drift_increment_rms"] == pytest.approx(np.sqrt(0.5))
-    assert result["sde_noise_increment_rms"] == pytest.approx(np.sqrt(0.5))
-    assert result["sde_noise_drift_ratio"] == pytest.approx(1.0)
+    assert result["sampler_drift_increment_rms"] == pytest.approx(
+        np.sqrt(0.5))
+    assert result["sampler_noise_increment_rms"] == pytest.approx(
+        np.sqrt(0.5))
+    assert result["sampler_noise_to_drift_rms_ratio"] == pytest.approx(1.0)
     assert result["sde_trace_q"] == pytest.approx(0.25)
     assert result["sde_diffusion_rms"] == pytest.approx(np.sqrt(0.125))
-    assert result["sde_standardized_innovation_rms"] == pytest.approx(
+    assert result["sampler_standardized_noise_rms"] == pytest.approx(
         np.sqrt(2.0))
+    assert "sde_standardized_innovation_rms" not in result
     drifted = frm.sde_transition_diagnostics(
         initial,
         samples,
@@ -341,7 +344,7 @@ def test_sde_transition_diagnostics_uses_realized_noise_and_covariance_rate():
     assert drifted["sde_factor_basis_gram_drift"] == pytest.approx(3.0)
 
 
-def test_sde_innovation_autocorrelation_uses_dt_scaled_marginal_variance():
+def test_sampler_noise_autocorrelation_uses_dt_scaled_marginal_variance():
     innovations = np.tile(
         np.array([2.0, -2.0, 2.0, -2.0]).reshape(1, 1, 4, 1),
         (2, 1, 1, 1),
@@ -356,14 +359,14 @@ def test_sde_innovation_autocorrelation_uses_dt_scaled_marginal_variance():
         dt=np.array([4.0]),
     )
 
-    assert result["sde_standardized_innovation_rms"] == pytest.approx(1.0)
-    assert result["sde_innovation_lag_autocorr_rms_1"] == pytest.approx(1.0)
-    assert result["sde_innovation_lag_autocorr_rms_2"] == pytest.approx(1.0)
-    assert "sde_innovation_lag_autocorr_rms_4" not in result
-    assert result["sde_innovation_autocorrelation_available_lags"] == [1, 2]
+    assert result["sampler_standardized_noise_rms"] == pytest.approx(1.0)
+    assert result["sampler_noise_lag_autocorr_rms_1"] == pytest.approx(1.0)
+    assert result["sampler_noise_lag_autocorr_rms_2"] == pytest.approx(1.0)
+    assert "sampler_noise_lag_autocorr_rms_4" not in result
+    assert result["sampler_noise_autocorrelation_available_lags"] == [1, 2]
 
 
-def test_innovation_whiteness_reports_only_estimable_lags_for_eight_steps():
+def test_sampler_noise_acf_reports_only_estimable_eight_step_lags():
     innovations = np.arange(8, dtype=np.float32).reshape(1, 1, 8, 1)
     result = frm.sde_transition_diagnostics(
         np.zeros((1, 1)),
@@ -374,7 +377,119 @@ def test_innovation_whiteness_reports_only_estimable_lags_for_eight_steps():
         np.ones((1, 1)),
     )
 
-    assert result["sde_innovation_autocorrelation_available_lags"] == [
+    assert result["sampler_noise_autocorrelation_available_lags"] == [
         1, 2, 4,
     ]
-    assert "sde_innovation_lag_autocorr_rms_8" not in result
+    assert "sampler_noise_lag_autocorr_rms_8" not in result
+
+
+def test_encoded_transition_residual_uses_trusted_diagonal_endpoint_variance():
+    endpoint_samples = np.array([
+        [[[-1.0, -2.0]]],
+        [[[0.0, 0.0]]],
+        [[[1.0, 2.0]]],
+    ])
+    result = frm.encoded_transition_residual_diagnostics(
+        observed_next_states=np.array([[[2.0, 4.0]]]),
+        predictive_endpoint_samples=endpoint_samples,
+    )
+
+    assert result[
+        "encoded_transition_residual_trusted_standardized_rms"
+    ] == pytest.approx(2.0)
+    assert result["encoded_transition_residual_raw_rms"] == pytest.approx(
+        np.sqrt(10.0))
+    assert result[
+        "encoded_transition_residual_predictive_variance_mean"
+    ] == pytest.approx(2.5)
+    assert result["encoded_transition_residual_predictive_sample_count"] == 3
+    assert result["encoded_transition_residual_transition_count"] == 1
+    assert result[
+        "encoded_transition_residual_valid_dimension_fraction"
+    ] == pytest.approx(1.0)
+    assert result[
+        "encoded_transition_residual_predictive_std_median"
+    ] == pytest.approx(1.5)
+    assert result[
+        "encoded_transition_residual_predictive_std_p05"
+    ] == pytest.approx(1.05)
+    assert result[
+        "encoded_transition_residual_predictive_std_p95"
+    ] == pytest.approx(1.95)
+    assert result["encoded_transition_residual_available_lags"] == []
+    assert "encoded_transition_residual_lag_autocorr_rms_1" not in result
+
+
+def test_encoded_transition_residual_excludes_untrusted_low_std_coordinates():
+    endpoint_samples = np.array([
+        [[[0.0, -1.0]]],
+        [[[1e-7, 1.0]]],
+    ])
+    result = frm.encoded_transition_residual_diagnostics(
+        observed_next_states=np.array([[[10.0, 2.0]]]),
+        predictive_endpoint_samples=endpoint_samples,
+        sigma_min=1e-6,
+    )
+
+    assert result[
+        "encoded_transition_residual_valid_dimension_count"
+    ] == 1
+    assert result[
+        "encoded_transition_residual_valid_dimension_fraction"
+    ] == pytest.approx(0.5)
+    assert result[
+        "encoded_transition_residual_trusted_standardized_rms"
+    ] == pytest.approx(np.sqrt(2.0))
+
+
+def test_encoded_transition_residual_returns_null_without_trusted_dimensions():
+    endpoint_samples = np.array([
+        [[[0.0], [0.0]]],
+        [[[1e-7], [1e-7]]],
+    ])
+    result = frm.encoded_transition_residual_diagnostics(
+        observed_next_states=np.ones((1, 2, 1)),
+        predictive_endpoint_samples=endpoint_samples,
+        sigma_min=1e-6,
+    )
+
+    assert result[
+        "encoded_transition_residual_valid_dimension_fraction"
+    ] == 0.0
+    assert result[
+        "encoded_transition_residual_trusted_standardized_rms"
+    ] is None
+    assert result[
+        "encoded_transition_residual_lag_autocorr_rms_1"
+    ] is None
+
+
+def test_sde_rate_powers_are_invariant_to_substep_duration():
+    def diagnostics(step_dt):
+        drift_rate = 2.0
+        endpoints = np.arange(1, 5, dtype=float) * drift_rate * step_dt
+        z_next = endpoints.reshape(1, 1, 4, 1)
+        return frm.sde_transition_diagnostics(
+            np.zeros((1, 1)),
+            z_next,
+            z_next.copy(),
+            np.zeros((1, 1, 4, 1, 1)),
+            np.ones_like(z_next),
+            np.ones((1, 1)),
+            dt=np.array([step_dt]),
+        )
+
+    coarse = diagnostics(1.0)
+    refined = diagnostics(0.25)
+    assert coarse["sde_drift_power_pf"] == pytest.approx(4.0)
+    assert refined["sde_drift_power_pf"] == pytest.approx(4.0)
+    assert coarse["sde_trace_q"] == pytest.approx(1.0)
+    assert refined["sde_trace_q"] == pytest.approx(1.0)
+
+
+def test_encoded_transition_residual_requires_two_endpoint_samples():
+    with pytest.raises(ValueError, match="at least two endpoint samples"):
+        frm.encoded_transition_residual_diagnostics(
+            observed_next_states=np.zeros((1, 1, 2)),
+            predictive_endpoint_samples=np.zeros((1, 1, 1, 2)),
+        )
