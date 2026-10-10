@@ -14,12 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT.parent) not in sys.path:
     sys.path.insert(0, str(ROOT.parent))
 
-from brain_moe_pin.diagnostics.toyoshima_spectral_kda import (  # noqa: E402
+from brain_moe_pinn.diagnostics.toyoshima_spectral_kda import (  # noqa: E402
     free_run_report,
     sha256_file,
     verify_protocol,
 )
-from brain_moe_pin.tools.eval_toyoshima_spectral_kda import (  # noqa: E402
+from brain_moe_pinn.tools.eval_toyoshima_spectral_kda import (  # noqa: E402
     _load_frozen_model,
     _load_test_segment,
 )
