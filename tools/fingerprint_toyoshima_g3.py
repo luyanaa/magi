@@ -123,13 +123,17 @@ def _artifact_inventory() -> list[dict[str, Any]]:
         if path.is_file()
     ]
 
-def _report_protocol_sha256(path: Path) -> str:
+def _report_has_protocol_sha256(path: Path, expected: str) -> bool:
+    pattern = re.compile(
+        rb'"protocol_sha256"\s*:\s*"' + re.escape(expected.encode("ascii")) + rb'"')
+    overlap = b""
     with path.open("rb") as stream:
-        prefix = stream.read(16_384)
-    match = re.search(rb'"protocol_sha256"\s*:\s*"([0-9a-f]{64})"', prefix)
-    if match is None:
-        raise ValueError(f"report has no readable protocol SHA-256 header: {path}")
-    return match.group(1).decode("ascii")
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            data = overlap + block
+            if pattern.search(data):
+                return True
+            overlap = data[-128:]
+    return False
 
 
 
@@ -169,11 +173,10 @@ def _validate_artifact_contract() -> dict[str, Any]:
         if not path.is_file():
             continue
         if name in {"per_subject_metrics.json", "scale_audit.json"}:
-            report_protocol_sha = _report_protocol_sha256(path)
+            matches = _report_has_protocol_sha256(path, protocol["protocol_sha256"])
         else:
             report = json.loads(path.read_text(encoding="utf-8"))
-            report_protocol_sha = report.get("protocol_sha256")
-        matches = report_protocol_sha == protocol["protocol_sha256"]
+            matches = report.get("protocol_sha256") == protocol["protocol_sha256"]
         if not matches:
             raise ValueError(f"{name} references a different frozen protocol")
         output_checks[name] = {
