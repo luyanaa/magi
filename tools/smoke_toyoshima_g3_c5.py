@@ -63,7 +63,7 @@ def _summary(report: dict[str, Any]) -> dict[str, Any]:
                     for lag in trial["lag_covariances"]
                 }, key=int)
             },
-            "uncertainty_unit": drift.get("uncertainty_unit"),
+            "uncertainty_unit": report["uncertainty_unit"],
         },
         "occurrence_interval_semantics": report["occurrence_interval_semantics"],
         "uncertainty_unit": report["uncertainty_unit"],

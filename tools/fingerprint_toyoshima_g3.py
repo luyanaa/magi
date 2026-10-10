@@ -82,8 +82,14 @@ def _git(*args: str) -> str | None:
     )
     return result.stdout.strip() if result.returncode == 0 else None
 
+def _git_bytes(*args: str) -> bytes | None:
+    result = subprocess.run(
+        ["git", "-C", str(ROOT), *args], check=False, capture_output=True,
+    )
+    return result.stdout if result.returncode == 0 else None
 
-def _source_inventory() -> list[dict[str, Any]]:
+
+def _source_inventory(source_commit: str) -> list[dict[str, Any]]:
     roles: dict[str, set[str]] = {}
     for relative in EXECUTION_SOURCES:
         roles.setdefault(relative, set()).add("G3 execution")
@@ -101,13 +107,21 @@ def _source_inventory() -> list[dict[str, Any]]:
     inventory = []
     for relative in sorted(roles):
         path = ROOT / relative
-        if not path.is_file():
-            continue
+        committed = _git_bytes("show", f"{source_commit}:{relative}")
+        committed_sha = (
+            hashlib.sha256(committed).hexdigest() if committed is not None else None)
+        worktree_sha = _sha256(path) if path.is_file() else None
         inventory.append({
             "path": relative,
             "roles": sorted(roles[relative]),
-            "sha256": _sha256(path),
-            "size_bytes": path.stat().st_size,
+            "tracked_at_source_commit": committed is not None,
+            "committed_sha256": committed_sha,
+            "committed_size_bytes": len(committed) if committed is not None else None,
+            "working_tree_sha256": worktree_sha,
+            "working_tree_size_bytes": (
+                path.stat().st_size if path.is_file() else None),
+            "working_tree_matches_commit": (
+                committed_sha is not None and worktree_sha == committed_sha),
         })
     return inventory
 
@@ -205,6 +219,13 @@ def _validate_artifact_contract(
             "file_sha256": file_hashes[name],
         }
 
+    declared_checkpoints = int(manifest["checkpoint_count"])
+    if declared_checkpoints != verified_checkpoints:
+        raise ValueError(
+            "manifest checkpoint count differs from verified checkpoint entries")
+    if verified_metadata != verified_checkpoints:
+        raise ValueError(
+            "checkpoint metadata count differs from verified checkpoint count")
     provenance_sha = file_hashes["data_provenance.json"]
     if protocol["data"]["provenance_sha256"] != provenance_sha:
         raise ValueError("data-provenance hash differs from the frozen protocol")
@@ -214,7 +235,7 @@ def _validate_artifact_contract(
         "protocol_canonical_sha256_matches": True,
         "model_manifest_sha256": file_hashes[manifest_key],
         "manifest_protocol_sha256_matches": True,
-        "checkpoint_count_declared": int(manifest["checkpoint_count"]),
+        "checkpoint_count_declared": declared_checkpoints,
         "checkpoint_count_verified": verified_checkpoints,
         "checkpoint_metadata_count_verified": verified_metadata,
         "data_provenance_sha256": provenance_sha,
@@ -267,20 +288,26 @@ def main() -> None:
 
     status = _git("status", "--short") or ""
     source_commit = _git("rev-parse", "HEAD")
+    if source_commit is None:
+        raise RuntimeError("unable to resolve the fingerprinted Git commit")
     protocol_hint = json.loads(
         (RUN_DIR / "protocol.json").read_text(encoding="utf-8"))
     artifact_files, artifact_hashes, report_protocol_matches = _artifact_inventory(
         str(protocol_hint["protocol_sha256"]))
+    source_files = _source_inventory(source_commit)
     manifest = {
         "schema": "toyoshima_g3_execution_fingerprint_v1",
         "fingerprint_scope": (
-            "current committed source snapshot and every frozen G3 protocol, result, "
-            "split, basis, checkpoint, and checkpoint-metadata file"
+            "committed source blobs at source_commit plus separately recorded "
+            "worktree overlays, and every frozen G3 protocol, result, split, basis, "
+            "checkpoint, and checkpoint-metadata file"
         ),
         "source_commit": source_commit,
         "source_branch": _git("branch", "--show-current"),
         "working_tree_clean": not bool(status),
         "working_tree_status_path_count": len(status.splitlines()),
+        "source_worktree_divergence_count": sum(
+            not item["working_tree_matches_commit"] for item in source_files),
         "historical_execution_identity": {
             "captured_during_original_run": False,
             "interpretation": (
@@ -292,7 +319,7 @@ def main() -> None:
         },
         "contract_checks": _validate_artifact_contract(
             artifact_hashes, report_protocol_matches),
-        "source_files": _source_inventory(),
+        "source_files": source_files,
         "artifact_files": artifact_files,
         "environment": _environment(),
     }
@@ -305,6 +332,8 @@ def main() -> None:
         "status": "fingerprinted",
         "source_commit": source_commit,
         "source_file_count": len(manifest["source_files"]),
+        "source_worktree_divergence_count": manifest[
+            "source_worktree_divergence_count"],
         "artifact_file_count": len(manifest["artifact_files"]),
         "checkpoint_count_verified": manifest["contract_checks"][
             "checkpoint_count_verified"],
