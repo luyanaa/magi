@@ -112,40 +112,61 @@ def _source_inventory() -> list[dict[str, Any]]:
     return inventory
 
 
-def _artifact_inventory() -> list[dict[str, Any]]:
-    return [
-        {
-            "path": path.relative_to(RUN_DIR).as_posix(),
-            "sha256": _sha256(path),
-            "size_bytes": path.stat().st_size,
-        }
-        for path in sorted(RUN_DIR.rglob("*"))
-        if path.is_file()
-    ]
-
-def _report_has_protocol_sha256(path: Path, expected: str) -> bool:
-    pattern = re.compile(
-        rb'"protocol_sha256"\s*:\s*"' + re.escape(expected.encode("ascii")) + rb'"')
+def _hash_with_match(path: Path, pattern: re.Pattern[bytes]) -> tuple[str, bool]:
+    digest = hashlib.sha256()
     overlap = b""
+    matched = False
     with path.open("rb") as stream:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
-            data = overlap + block
-            if pattern.search(data):
-                return True
-            overlap = data[-128:]
-    return False
+            digest.update(block)
+            if not matched:
+                data = overlap + block
+                matched = pattern.search(data) is not None
+                overlap = data[-128:]
+    return digest.hexdigest(), matched
 
 
+def _artifact_inventory(
+    expected_protocol_sha: str,
+) -> tuple[list[dict[str, Any]], dict[str, str], dict[str, bool]]:
+    inventory = []
+    hashes = {}
+    report_protocol_matches = {}
+    pattern = re.compile(
+        rb'"protocol_sha256"\s*:\s*"' +
+        re.escape(expected_protocol_sha.encode("ascii")) + rb'"')
+    large_reports = {"per_subject_metrics.json", "scale_audit.json"}
+    for path in sorted(RUN_DIR.rglob("*")):
+        if not path.is_file():
+            continue
+        relative = path.relative_to(RUN_DIR).as_posix()
+        if relative in large_reports:
+            digest, matches = _hash_with_match(path, pattern)
+            report_protocol_matches[relative] = matches
+        else:
+            digest = _sha256(path)
+        hashes[relative] = digest
+        inventory.append({
+            "path": relative,
+            "sha256": digest,
+            "size_bytes": path.stat().st_size,
+        })
+    return inventory, hashes, report_protocol_matches
 
-def _validate_artifact_contract() -> dict[str, Any]:
+
+def _validate_artifact_contract(
+    file_hashes: dict[str, str],
+    report_protocol_matches: dict[str, bool],
+) -> dict[str, Any]:
     protocol_path = RUN_DIR / "protocol.json"
     protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
-    protocol_sha = _sha256(protocol_path)
+    protocol_sha = file_hashes["protocol.json"]
     canonical_sha = _canonical_sha256(protocol)
     if protocol.get("protocol_sha256") != canonical_sha:
         raise ValueError("protocol content does not match its canonical SHA-256")
 
     manifest_path = RUN_DIR / "models" / "manifest.json"
+    manifest_key = "models/manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("protocol_sha256") != protocol["protocol_sha256"]:
         raise ValueError("checkpoint manifest references a different protocol")
@@ -156,9 +177,9 @@ def _validate_artifact_contract() -> dict[str, Any]:
             ("checkpoint", "checkpoint_sha256", "checkpoint"),
             ("metadata", "metadata_sha256", "metadata"),
         ):
-            path = RUN_DIR / entry[file_key]
-            if not path.is_file() or _sha256(path) != entry[hash_key]:
-                raise ValueError(f"manifest hash mismatch for {entry[file_key]}")
+            relative = str(entry[file_key])
+            if file_hashes.get(relative) != entry[hash_key]:
+                raise ValueError(f"manifest hash mismatch for {relative}")
             if counter == "checkpoint":
                 verified_checkpoints += 1
             else:
@@ -169,30 +190,28 @@ def _validate_artifact_contract() -> dict[str, Any]:
         "aggregate_report.json", "per_subject_metrics.json", "scale_audit.json",
         "c3_covariance_controls.json",
     ):
-        path = RUN_DIR / name
-        if not path.is_file():
+        if name not in file_hashes:
             continue
         if name in {"per_subject_metrics.json", "scale_audit.json"}:
-            matches = _report_has_protocol_sha256(path, protocol["protocol_sha256"])
+            matches = report_protocol_matches.get(name, False)
         else:
-            report = json.loads(path.read_text(encoding="utf-8"))
+            report = json.loads((RUN_DIR / name).read_text(encoding="utf-8"))
             matches = report.get("protocol_sha256") == protocol["protocol_sha256"]
         if not matches:
             raise ValueError(f"{name} references a different frozen protocol")
         output_checks[name] = {
             "protocol_sha256_matches": True,
-            "file_sha256": _sha256(path),
+            "file_sha256": file_hashes[name],
         }
 
-    provenance_path = RUN_DIR / "data_provenance.json"
-    provenance_sha = _sha256(provenance_path)
+    provenance_sha = file_hashes["data_provenance.json"]
     if protocol["data"]["provenance_sha256"] != provenance_sha:
         raise ValueError("data-provenance hash differs from the frozen protocol")
     return {
         "protocol_file_sha256": protocol_sha,
         "protocol_internal_sha256": protocol["protocol_sha256"],
         "protocol_canonical_sha256_matches": True,
-        "model_manifest_sha256": _sha256(manifest_path),
+        "model_manifest_sha256": file_hashes[manifest_key],
         "manifest_protocol_sha256_matches": True,
         "checkpoint_count_declared": int(manifest["checkpoint_count"]),
         "checkpoint_count_verified": verified_checkpoints,
@@ -200,6 +219,9 @@ def _validate_artifact_contract() -> dict[str, Any]:
         "data_provenance_sha256": provenance_sha,
         "reports": output_checks,
     }
+
+
+
 
 
 def _environment() -> dict[str, Any]:
@@ -244,6 +266,10 @@ def main() -> None:
 
     status = _git("status", "--short") or ""
     source_commit = _git("rev-parse", "HEAD")
+    protocol_hint = json.loads(
+        (RUN_DIR / "protocol.json").read_text(encoding="utf-8"))
+    artifact_files, artifact_hashes, report_protocol_matches = _artifact_inventory(
+        str(protocol_hint["protocol_sha256"]))
     manifest = {
         "schema": "toyoshima_g3_execution_fingerprint_v1",
         "fingerprint_scope": (
@@ -263,9 +289,10 @@ def main() -> None:
                 "retrospectively provable."
             ),
         },
-        "contract_checks": _validate_artifact_contract(),
+        "contract_checks": _validate_artifact_contract(
+            artifact_hashes, report_protocol_matches),
         "source_files": _source_inventory(),
-        "artifact_files": _artifact_inventory(),
+        "artifact_files": artifact_files,
         "environment": _environment(),
     }
     output.parent.mkdir(parents=True, exist_ok=True)
