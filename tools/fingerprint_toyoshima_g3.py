@@ -133,8 +133,9 @@ def _artifact_inventory(
     hashes = {}
     report_protocol_matches = {}
     pattern = re.compile(
-        rb'"protocol_sha256"\s*:\s*"' +
-        re.escape(expected_protocol_sha.encode("ascii")) + rb'"')
+        rb'^  "protocol_sha256"\s*:\s*"' +
+        re.escape(expected_protocol_sha.encode("ascii")) + rb'"',
+        re.MULTILINE)
     large_reports = {"per_subject_metrics.json", "scale_audit.json"}
     for path in sorted(RUN_DIR.rglob("*")):
         if not path.is_file():
