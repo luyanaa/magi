@@ -47,6 +47,12 @@ from .multi_animal import (
     canonical_neuron_label,
 )
 from .orthogonal_anchor import CausalOrthogonalAnchor, orthogonal_residual_std
+from .filter_consistency import ConsistentMismatchAssimilator
+from .hierarchical_twin import (
+    HierarchicalBeliefState,
+    HierarchicalMultiAnimalTwin,
+    PopulationPriorBundle,
+)
 from .state import ObservationDistribution, RealizationState, woodbury_gaussian_log_prob
 from .stochastic_baselines import (
     DynamicFactorModelBaseline,
@@ -148,4 +154,8 @@ __all__ = [
     "SharedMacroDynamicsPrior",
     "align_loadings_procrustes",
     "canonical_neuron_label",
+    "ConsistentMismatchAssimilator",
+    "PopulationPriorBundle",
+    "HierarchicalBeliefState",
+    "HierarchicalMultiAnimalTwin",
 ]
