@@ -171,9 +171,13 @@ flowchart TD
 | **`D3`** | Functional Graph Decoder | 引入有向功能图算子 $K_{ij}(\tau; c)$ 与共享结构基，配对 `intact / disjoint / degree-matched / data-driven` 对照（[`D3_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D3_RESULTS.zh-CN.md)） | **已完成（7/8 门禁）；`D3-A/C1(sim)/B(real)` 选定** |
 | **`D4`** | Bayesian Functional Distillation | 纯功能输入–输出蒸馏 $M=8$ 轨迹冻结集成（26.69x 加速）；必设 $\lambda_{\text{SVI}}=0$ 与同/跨协议隔离（[`D4_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D4_RESULTS.zh-CN.md)） | **已完成（10/12 门禁）；`D4-B / D4-R3 / D4-X2` 选定** |
 | **`D5`** | Autonomous Slow-Fast Realization | 零观测 `Simulate` 模式随机宏观生成元 + 桥接子步 + 自适应 $\phi_\perp$ 慢锚（[`D5_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D5_RESULTS.zh-CN.md)） | **已完成（17/21 门禁）；`D5-B` 选定** |
-| **`D6`** | Optional Latent Memory & Causal KDA | 仅在 `D2–D5` 天花板明确后，对比 `h_t`（3D/6D）与显式暴露状态 `kda_mem` 的边际闭合收益 | 后置按需 |
+| **`D5.4`** | Independent Replication | 开发／外部三折三种子，按来源与真实长跑支持报告；外部 ES 非劣，Venkat 方差与紧凑轨联合覆盖未达标（[结果](../experiments/decoder_realization_round/D5_4_RESULTS.zh-CN.md)） | **已完成（6/8）；保留 `D5-B` 默认** |
+| **`D6-pre`** | Full-state History Admission | 完整状态条件下，外部 `W_46` 与有真值的 180s 自由运行必须同时取得跨记录正增益（[裁决](../experiments/decoder_realization_round/D6_PRE_RESULTS.zh-CN.md)） | **已完成：`NO_GO`** |
+| **`D6`** | Optional Latent Memory & Causal KDA | 不进入 `h_t` / `kda_mem` 隐状态记忆开发 | **本轮终止** |
 | **`D7`** | Equivariant Multi-Animal Generator | 跨动物图表、未见靶点与经身份/时钟 provenance 核验后的确认性迁移 | 受 `C23` 身份门控 |
 | **`D8`** | Assimilation & Conditional Intervention | 闭环 `predict / simulate / assimilate` 统一接口及反事实刺激评估 | 长期目标 |
+
+Batch 3 后的研究优先级转向多动物身份／时钟核验与受控干预；确认性迁移仍受 `C23` 门控。
 
 ### 5.2 统一 8 维评价面板与跨物种扩展接口
 

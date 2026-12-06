@@ -21,6 +21,7 @@
 | **Phase II（`D3`）** | 功能图算子解码器：直接靶核 + 解剖约束有向/共享传播核；合成 1-hop MSE `-31.0%`，`RawRandi_top26` `24/26` 提升 | **已完成（7/8 门禁）；`D3-A/C1(sim)/B(real)`** | [D3_DESIGN](experiments/decoder_realization_round/D3_DESIGN.zh-CN.md) / [D3_RESULTS](experiments/decoder_realization_round/D3_RESULTS.zh-CN.md) |
 | **Phase II（`D4`）** | 贝叶斯功能蒸馏：$M=8$ 轨迹冻结集成（**26.69x** 加速）；零样本 1-hop 胜全部负对照，真实 `RawRandi_top26` `80.8%` 胜平，跨协议零负迁移 | **已完成（10/12 门禁）；`D4-B/R3/X2` 选定** | [D4_DESIGN](experiments/decoder_realization_round/D4_DESIGN.zh-CN.md) / [D4_RESULTS](experiments/decoder_realization_round/D4_RESULTS.zh-CN.md) |
 | **Phase II（`D5`）** | 零观测 `Simulate` 自主随机慢快生成元 + 自适应 `o⊥` 慢锚；合成 60s/180s 全通过，41/41 自由运行稳定无塌缩 | **已完成（17/21 门禁）；`D5-B` 选定** | [D5_DESIGN](experiments/decoder_realization_round/D5_DESIGN.zh-CN.md) / [D5_RESULTS](experiments/decoder_realization_round/D5_RESULTS.zh-CN.md) |
+| **Phase II（Batch 3）** | `D5.4`：三折 × 三种子的独立复现；`D6-pre`：完整状态条件下的历史增量裁决 | `D5.4` 6/8，保留 `D5-B`；`D6-pre` `NO_GO`，终止本轮 D6 | [冻结协议](experiments/decoder_realization_round/CONSOLIDATION_BATCH3_PROTOCOL.zh-CN.md) / [D5.4 结果](experiments/decoder_realization_round/D5_4_RESULTS.zh-CN.md) / [D6-pre 裁决](experiments/decoder_realization_round/D6_PRE_RESULTS.zh-CN.md) |
 
 ---
 
