@@ -114,6 +114,29 @@ flowchart TD
 3. **跨尺度记忆分离实证**：在 `H/off` 诱发滚动中，`lag_1 / lag_5 / lag_10 / lag_20` ACF 从膜电位 $V(t)$（`0.835 → 0.562 → 0.372 → 0.113`）经胞内钙 $Ca(t)$（`0.994 → 0.898 → 0.710 → 0.384`）显著拉长，直接解释了 `D1-E` 为什么只加一阶报告状态 $r_t$ 就能压低全脑误差。
 4. **裁决**：冻结的 [`D0_DESIGN.zh-CN.md`](../experiments/decoder_realization_round/D0_DESIGN.zh-CN.md) 强制将 `D0` 拆分为 **`D0-evoked`（SVI 生物物理诱发粗粒化）** 与 **`D0-spontaneous`（可控慢快 + GCaMP 合成真值）** 双轨。
 
+### 4.3 `D2`（Orthogonal Slow Anchor & Coupled Residual，`41/41` 记录）
+
+完整结果见 [`D2_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D2_RESULTS.zh-CN.md)（协议锁 `6d3354c3…`）。关键定量结论：
+
+| 队列 (`n`, `mean_C`, `EV`) | `D2-0` D1-E `MSE / R2` | **`D2-A`** `MSE / R2` | `D2-A` `Corr_MSE / ACF_MSE / NLL/ch` | `D2-B` 全因子 `NLL/ch / ACF_MSE` |
+|---|---|---|---|---|
+| **`Toyoshima_Benchmark5`** (`5`, `67.6`, `0.397`) | `0.6641 / 0.1404` | **`0.2716 / 0.6132`** | `0.0043 / 0.0081 / 0.4392` | `0.6732 / 0.0194` |
+| **`HF_Venkatachalam2024`** (`22`, `187.3`, `0.571`) | `6.1379 / -2.2008` | **`0.2351 / 0.8868`** | `0.0199 / 0.0019 / -1.5633` | `0.9174 / 0.0467` |
+| **`RawRandi_clean14`** (`14`, `116.9`, `0.362`) | `8.6694 / -0.1436` | **`1.9604 / 0.7592`** | `0.0029 / 0.0122 / 21.726 *` | `66.372 / 0.0167` |
+
+\* RawRandi 的均值 NLL 被单条异常记录 `94` 主导；D2-A 配对 NLL 胜率 8/14，去掉记录 94 后中位数与 D1-E 同量级。
+
+* **裁决**：`D2-A`（`o⊥` + `StatefulCalcium` + 对角 AR(1) + 低秩空间创新）是唯一在 41/41 记录上同时改善 `MSE/Corr_MSE/ACF_MSE`、并取得 `NLL` 35/41 配对胜率的结构；全因子 `D2-B` 因近单位根 `Φ` 的条件协方差误配而失败，保留为负结果。`D2-A` 的采样极端幅值率仍偏高，列为 D2.5/D5 修复项。
+* **C22 事件异方差**：固定 onset prior `β2=0.25`、`β0/β1` 仅用 pre-test stream 拟合，W24 onset `joint90` 从 `67.25% → 90.61%`（NoDriver）/ `66.07% → 91.41%`（IsoKnown），AUROC `0.555/0.565`，进入 `85–95%` 目标带。
+
+### 4.4 `D0`（双轨合成基准）
+
+完整结果见 [`D0_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D0_RESULTS.zh-CN.md)（协议锁 `8fa12ad2…`）。门禁 **5/10 通过**：
+
+* **通过**：干净观测子世界 `τ_c` 中位误差 `4.1%`；三层方差分解在 `0.5x/1x/2x` 下全部单调；`var_drift_ratio` 在 `[0.5,2.0]`；D0-evoked intact kernel corr `0.910>0.5`；全部世界有限。
+* **未通过**：D0-spontaneous 60s 自主闭合 `ACF_MSE 0.2203 vs oracle 0.0198`、`Corr_MSE 0.1062 vs 0.0436`；D0-evoked target-shuffled 对照未下降（`0.898 vs intact 0.910`），target-channel 对比度 `0.536<1`。
+* **解释**：时间滤波/不确定性可辨识性已建立；**自主闭合与 1-hop 空间定位**是 D3/D5 的硬缺口。D0 的阴性结果直接支持 D3 功能图算子与 D5 慢锚闭合，而不是继续堆叠 3D PCA 线性读出。
+
 ---
 
 ## 五、 第二阶段（`D0–D8`）冻结路线图与跨物种缩放规划
@@ -123,12 +146,12 @@ flowchart TD
 | 实验卡 | 名称 | 核心验证问题与晋升门禁 | 当前状态 |
 |---|---|---|---|
 | **`D0-pre`** | SVI 稳定性与谱审计 | 验证 `c4_ep8`/`H/off` 自发衰减与 `V→Ca→Y` 记忆层级 | **已完成** |
-| **`D0`** | Controlled Coarse-Graining Benchmark | 分 `D0-evoked` + `D0-spontaneous` 四世界（A–D）验证三类不确定性与 $\tau_c$ 辨识 | **协议已冻结** |
+| **`D0`** | Controlled Coarse-Graining Benchmark | 分 `D0-evoked` + `D0-spontaneous` 四世界（A–D）验证三类不确定性与 $\tau_c$ 辨识 | **已完成（5/10 门禁）** |
 | **`D1`** | Real-State Whole-Brain Oracle Bake-off | 41 记录确立 `StatefulCalcium` 增益与正交漂移主导瓶颈 | **已完成** |
-| **`D2`** | Orthogonal Slow Anchor & Coupled Residual | 加入因果正交慢锚 $o_{\perp,t}$ 与低秩时空耦合残差，消除 `Venkatachalam` 负 $R^2$ 与零滞后 `Corr_MSE` 退化；同步校验 `C22` 事件异方差缩放 | **下一步优先** |
-| **`D3`** | Functional Graph Decoder | 引入状态依赖功能算子 $K_{ij}(\tau; z, c)$ 与中尺度 $a_t$，强制配对 `intact / disjoint / zero / degree-matched` 对照 | 待 `D2` 后开启 |
+| **`D2`** | Orthogonal Slow Anchor & Coupled Residual | 加入因果正交慢锚 $o_{\perp,t}$ 与低秩时空耦合残差，消除 `Venkatachalam` 负 $R^2$ 与零滞后 `Corr_MSE` 退化；同步校验 `C22` 事件异方差缩放 | **已完成；D2-A 选定** |
+| **`D3`** | Functional Graph Decoder | 引入状态依赖功能算子 $K_{ij}(\tau; z, c)$ 与中尺度 $a_t$，强制配对 `intact / disjoint / zero / degree-matched` 对照 | **下一步优先**（D0 空间定位缺口） |
 | **`D4`** | Bayesian Functional Distillation | 逐轨迹冻结抽样 $\theta^{(m)} \sim q_\varphi$ 蒸馏 ensemble；必设 $\lambda_{\text{SVI}}=0$ 基线与同/跨协议隔离 | 待 `D3` 后开启 |
-| **`D5`** | Autonomous Slow-Fast Realization | 关闭观测同化（`Simulate` 模式），检验慢变量 $o_t, o_{\perp,t}$ 自主动力学闭合及子步级 $r_t$ 展开 | 待 `D2` 后可并行 |
+| **`D5`** | Autonomous Slow-Fast Realization | 关闭观测同化（`Simulate` 模式），检验慢变量 $o_t, o_{\perp,t}$ 自主动力学闭合及子步级 $r_t$ 展开 | 可与 `D3` 并行（D0 闭合缺口） |
 | **`D6`** | Optional Latent Memory & Causal KDA | 仅在 `D2–D5` 天花板明确后，对比 `h_t`（3D/6D）与显式暴露状态 `kda_mem` 的边际闭合收益 | 后置按需 |
 | **`D7`** | Equivariant Multi-Animal Generator | 跨动物图表、未见靶点与经身份/时钟 provenance 核验后的确认性迁移 | 受 `C23` 身份门控 |
 | **`D8`** | Assimilation & Conditional Intervention | 闭环 `predict / simulate / assimilate` 统一接口及反事实刺激评估 | 长期目标 |
