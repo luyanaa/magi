@@ -1,5 +1,21 @@
 """MAGI-D Decoder-Centric Coarse-Grained Generative Realization package."""
 from .assimilation import AssimilationConfig, CausalAssimilationAdapter
+from .autonomous_realization import (
+    AdaptiveOrthogonalAnchor,
+    AutonomousRealizationGenerator,
+    AutonomousState,
+    StochasticSlowFastMacro,
+)
+from .bayesian_distillation import (
+    BayesianFunctionalGraphDecoder,
+    CrossProtocolCouplingAdapter,
+    DistilledFunctionalEnsemble,
+    RecordingDistilledPrior,
+    distill_member_from_impulse_responses,
+    epistemic_dynamical_observation_anova,
+    estimate_positive_self_scale,
+    map_recording_distilled_prior,
+)
 from .c22_event_calibration import EventHeteroscedasticScale, latest_matured_q, rank_auc
 from .chart import CausalHuberDecomposer, CausalPCAChart
 from .colored_residual import CoupledFactorResidual, FactorStateSpaceDistribution, fit_stationary_factor_cov
@@ -11,19 +27,31 @@ from .dynamical_decoder import (
     RidgeLinearDecoder,
     StatefulCalciumDecoder,
 )
+from .functional_graph import (
+    AnatomicalConnectome,
+    FunctionalGraphDecoder,
+    build_graph_controls,
+    causal_lag_basis,
+    load_anatomical_connectome,
+    map_recording_connectome,
+)
 from .macro_dynamics import EquivariantTargetOptoKernel, SlowFastLinearMacro
 from .orthogonal_anchor import CausalOrthogonalAnchor, orthogonal_residual_std
 from .state import ObservationDistribution, RealizationState, woodbury_gaussian_log_prob
 
 __all__ = [
     "RealizationState",
+    "AutonomousState",
     "ObservationDistribution",
     "woodbury_gaussian_log_prob",
     "CausalPCAChart",
     "CausalHuberDecomposer",
     "CausalOrthogonalAnchor",
+    "AdaptiveOrthogonalAnchor",
     "orthogonal_residual_std",
     "SlowFastLinearMacro",
+    "StochasticSlowFastMacro",
+    "AutonomousRealizationGenerator",
     "EquivariantTargetOptoKernel",
     "PCAInverseDecoder",
     "RidgeLinearDecoder",
@@ -36,6 +64,20 @@ __all__ = [
     "OrthogonalStatefulDecoder",
     "OrthogonalCoupledDecoder",
     "CoupledNoAnchorDecoder",
+    "AnatomicalConnectome",
+    "FunctionalGraphDecoder",
+    "load_anatomical_connectome",
+    "map_recording_connectome",
+    "build_graph_controls",
+    "causal_lag_basis",
+    "DistilledFunctionalEnsemble",
+    "RecordingDistilledPrior",
+    "BayesianFunctionalGraphDecoder",
+    "CrossProtocolCouplingAdapter",
+    "distill_member_from_impulse_responses",
+    "map_recording_distilled_prior",
+    "estimate_positive_self_scale",
+    "epistemic_dynamical_observation_anova",
     "EventHeteroscedasticScale",
     "latest_matured_q",
     "rank_auc",

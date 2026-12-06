@@ -16,8 +16,11 @@
 | **Phase I（IV）** | `C17–C21b`：纯线性闭式骨干、成熟残差 `Bias6H`、低秩非线性阴性定论、因果 9D 校准与零样本目标光遗传驱动 | 已定稿 | [STAGE_IV_FINAL_TECHNICAL_REPORT.zh-CN.md](experiments/toyoshima_rollout_h6_round/STAGE_IV_FINAL_TECHNICAL_REPORT.zh-CN.md) |
 | **Phase I（审计/迁移）** | `C22` 目标验证与概率门审计；`C23` $O(3)$ 等变跨记录探索与 SVD 秩审计 | 已完成（`C24/C0.3/C0.4` 保持 `HOLD`） | [C22](experiments/toyoshima_rollout_h6_round/C22_TARGET_VALIDATION_AUDIT_RESULTS.zh-CN.md) / [C23](experiments/toyoshima_rollout_h6_round/C23_RECORD_TRANSFER_RESULTS.zh-CN.md) / [C23 SVD](experiments/toyoshima_rollout_h6_round/C23_SVD_AUDIT.zh-CN.md) |
 | **Phase II（`D1`）** | `41/41` 记录 Real-State Whole-Brain Decoder Oracle Bake-off（确立 `StatefulCalcium` 增益与正交慢漂移主瓶颈） | **已完成** | [D1_DESIGN](experiments/decoder_realization_round/D1_DESIGN.zh-CN.md) / [D1_RESULTS](experiments/decoder_realization_round/D1_RESULTS.zh-CN.md) |
-| **Phase II（`D0-pre / D0`）** | `glowing-journey` SVI `c4_ep8` 谱审计 + `H/off` / `H/on` 自发/诱发探针；双轨合成基准 | **已完成（5/10 门禁）** | [D0_PRE_STABILITY_AUDIT](experiments/decoder_realization_round/D0_PRE_STABILITY_AUDIT.zh-CN.md) / [D0_DESIGN](experiments/decoder_realization_round/D0_DESIGN.zh-CN.md) / [D0_RESULTS](experiments/decoder_realization_round/D0_RESULTS.zh-CN.md) |
-| **Phase II（`D2`）** | `o⊥` 正交慢锚 + 低秩空间创新残差；41 记录全通道负 `R²` 清零；C22 W24 onset 覆盖率打平 | **已完成；`D2-A` 选定** | [D2_DESIGN](experiments/decoder_realization_round/D2_DESIGN.zh-CN.md) / [D2_RESULTS](experiments/decoder_realization_round/D2_RESULTS.zh-CN.md) |
+| **Phase II（`D0-pre / D0`）** | `glowing-journey` SVI `c4_ep8` 谱审计 + `H/off` / `H/on` 自发/诱发探针；双轨合成基准 | **已完成（v2：8/14 门禁）** | [D0_PRE_STABILITY_AUDIT](experiments/decoder_realization_round/D0_PRE_STABILITY_AUDIT.zh-CN.md) / [D0_DESIGN](experiments/decoder_realization_round/D0_DESIGN.zh-CN.md) / [D0_RESULTS](experiments/decoder_realization_round/D0_RESULTS.zh-CN.md) |
+| **Phase II（`D2`）** | `o⊥` 正交慢锚 + AR(1) 耦合残差；区分 1 步滤波与 `W_46` 6H 开环（`Venkat R2=-2.41→+0.59`）；严格 pre-test C22 校验（阴性） | **已完成（v2 纠偏）；`D2-A` 选定** | [D2_DESIGN](experiments/decoder_realization_round/D2_DESIGN.zh-CN.md) / [D2_RESULTS](experiments/decoder_realization_round/D2_RESULTS.zh-CN.md) |
+| **Phase II（`D3`）** | 功能图算子解码器：直接靶核 + 解剖约束有向/共享传播核；合成 1-hop MSE `-31.0%`，`RawRandi_top26` `24/26` 提升 | **已完成（7/8 门禁）；`D3-A/C1(sim)/B(real)`** | [D3_DESIGN](experiments/decoder_realization_round/D3_DESIGN.zh-CN.md) / [D3_RESULTS](experiments/decoder_realization_round/D3_RESULTS.zh-CN.md) |
+| **Phase II（`D4`）** | 贝叶斯功能蒸馏：$M=8$ 轨迹冻结集成（**26.69x** 加速）；零样本 1-hop 胜全部负对照，真实 `RawRandi_top26` `80.8%` 胜平，跨协议零负迁移 | **已完成（10/12 门禁）；`D4-B/R3/X2` 选定** | [D4_DESIGN](experiments/decoder_realization_round/D4_DESIGN.zh-CN.md) / [D4_RESULTS](experiments/decoder_realization_round/D4_RESULTS.zh-CN.md) |
+| **Phase II（`D5`）** | 零观测 `Simulate` 自主随机慢快生成元 + 自适应 `o⊥` 慢锚；合成 60s/180s 全通过，41/41 自由运行稳定无塌缩 | **已完成（17/21 门禁）；`D5-B` 选定** | [D5_DESIGN](experiments/decoder_realization_round/D5_DESIGN.zh-CN.md) / [D5_RESULTS](experiments/decoder_realization_round/D5_RESULTS.zh-CN.md) |
 
 ---
 
@@ -30,9 +33,12 @@
 * [`decoder/macro_dynamics.py`](decoder/macro_dynamics.py)：第一阶段收敛的确定性双路慢快 `VAR(2)` 骨干 `SlowFastLinearMacro` 与区分 target/origin 滞后子空间的 `EquivariantTargetOptoKernel`。
 * [`decoder/dynamical_decoder.py`](decoder/dynamical_decoder.py)：`D1-A..E` 全脑观测解码器（`PCAInverseDecoder`、`RidgeLinearDecoder`、`IndependentGaussianDecoder`、`LowRankColoredDecoder`、及显式维护钙报告状态 $r_t$ 的 `StatefulCalciumDecoder`）。
 * [`decoder/orthogonal_anchor.py`](decoder/orthogonal_anchor.py)：`D2` 因果正交补慢锚 `CausalOrthogonalAnchor`；支持滞后一步预测、严格因果更新与 OU/持久化自主预测。
-* [`decoder/colored_residual.py`](decoder/colored_residual.py)：低秩空间耦合有色残差 `CoupledFactorResidual` 与 Woodbury/Kalman 精确似然 `FactorStateSpaceDistribution`（D2-B 负结果保留）。
+* [`decoder/colored_residual.py`](decoder/colored_residual.py)：AR(1) + 低秩空间耦合有色残差 `CoupledFactorResidual` 与 Woodbury/Kalman 精确似然 `FactorStateSpaceDistribution`。
 * [`decoder/d2_decoders.py`](decoder/d2_decoders.py)：`OrthogonalStatefulDecoder`（D2-A，选定）、`OrthogonalCoupledDecoder`（D2-B）、`CoupledNoAnchorDecoder`（消融）。
 * [`decoder/c22_event_calibration.py`](decoder/c22_event_calibration.py)：`D2` 事件异方差尺度 `EventHeteroscedasticScale` 与 C22 成熟残差/覆盖工具。
+* [`decoder/functional_graph.py`](decoder/functional_graph.py)：`D3` 解剖连接组载入、多跳传播核基与 `FunctionalGraphDecoder`（支持 `Intact / Disjoint / DegreeMatched / DataDriven` 对照）。
+* [`decoder/bayesian_distillation.py`](decoder/bayesian_distillation.py)：`D4` 纯功能蒸馏集成 `DistilledFunctionalEnsemble`、轨迹冻结贝叶斯 MAP 解码器 `BayesianFunctionalGraphDecoder` 与跨协议耦合门控 `CrossProtocolCouplingAdapter`。
+* [`decoder/autonomous_realization.py`](decoder/autonomous_realization.py)：`D5` 零观测 `Simulate` 模式自主慢快随机生成元 `StochasticSlowFastMacro`、自适应慢锚 `AdaptiveOrthogonalAnchor` 与 `AutonomousRealizationGenerator`。
 * [`decoder/assimilation.py`](decoder/assimilation.py)：与核心生成步分离的可选因果在线同化层 `CausalAssimilationAdapter`（`PlainEWMA` / `Bias6H` / `OnlineScale` + `C22` 事件风险尺度，自主仿真模式下旁路）。
 * [`experiments/decoder_realization_round/`](experiments/decoder_realization_round/D1_RESULTS.zh-CN.md)：Phase II `D0–D8` 预注册实验卡片与执行脚本。
 
@@ -42,9 +48,12 @@
 
 ### 1. 运行核心单元测试（`MAGI-D` Decoder + *C. elegans* 管线）
 ```sh
-.venv/bin/python -m pytest -q \
+.venv/bin/python -m pytest -q --import-mode=importlib \
   tests/test_magi_d_decoder.py \
   tests/test_magi_d_d2.py \
+  tests/test_magi_d_d3.py \
+  tests/test_magi_d_d4.py \
+  tests/test_magi_d_d5.py \
   tests/test_magi_d_d0_world.py \
   tests/test_celegans_pipeline.py \
   tests/test_signal_reconstruction.py \
@@ -76,4 +85,27 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 ```sh
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   ../glowing-journey/.venv/bin/python -u experiments/decoder_realization_round/d0_pre_svi_stability_probe.py
+```
+
+### 6. 复现 `D3` 功能图算子与 `D5` 自主慢快生成闭环
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  .venv/bin/python -u experiments/decoder_realization_round/d5_autonomous_realization.py
+
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  .venv/bin/python -u experiments/decoder_realization_round/d3_functional_graph_decoder.py --track all
+```
+
+### 7. 复现 `D4` 贝叶斯功能蒸馏（Teacher / Sim / Real-Same / Real-Cross / Merge）
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  ../glowing-journey/.venv/bin/python -u experiments/decoder_realization_round/d4_bayesian_distillation.py --track teacher
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  .venv/bin/python -u experiments/decoder_realization_round/d4_bayesian_distillation.py --track sim
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  .venv/bin/python -u experiments/decoder_realization_round/d4_bayesian_distillation.py --track real_same
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  .venv/bin/python -u experiments/decoder_realization_round/d4_bayesian_distillation.py --track real_cross
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  .venv/bin/python -u experiments/decoder_realization_round/d4_bayesian_distillation.py --track merge
 ```

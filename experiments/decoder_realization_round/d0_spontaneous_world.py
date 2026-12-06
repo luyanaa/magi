@@ -177,12 +177,18 @@ def _simulate_latent(
     cfg: SpontaneousWorldConfig,
     rng: np.random.Generator,
     dyn_scale: float = 1.0,
+    s0: Optional[np.ndarray] = None,
+    o0: Optional[np.ndarray] = None,
 ) -> Dict[str, np.ndarray]:
     T, C, d, R = cfg.T, cfg.C, cfg.d, cfg.r_perp
     dt = cfg.dt
     rot = _orthogonal_matrix(np.random.default_rng(12345), d)
     s = np.zeros((T, d), dtype=np.float64)
     o = np.zeros((T, d), dtype=np.float64)
+    if s0 is not None:
+        s[0] = np.asarray(s0, dtype=np.float64)
+    if o0 is not None:
+        o[0] = np.asarray(o0, dtype=np.float64)
     perp_f = np.zeros((T, R), dtype=np.float64)
     for t in range(1, T):
         s[t] = float(theta["rho"]) * (rot @ s[t - 1]) + float(theta["sigma_s"]) * np.sqrt(dt) * rng.standard_normal(d) * np.sqrt(dyn_scale)
@@ -207,6 +213,18 @@ def _simulate_latent(
     }
 
 
+def _sample_obs_noise(
+    theta: Dict[str, Any],
+    cfg: SpontaneousWorldConfig,
+    obs_rng: np.random.Generator,
+    obs_scale: float = 1.0,
+) -> np.ndarray:
+    C = cfg.C
+    eps = float(theta["sigma_obs"]) * float(obs_scale) * obs_rng.standard_normal((cfg.T, C))
+    spatial = obs_rng.standard_normal((cfg.T, cfg.r_obs)) @ np.asarray(theta["B_obs"], dtype=np.float64).T
+    return eps + float(theta["sigma_spatial"]) * float(obs_scale) * spatial
+
+
 def simulate_trajectory(
     theta: Dict[str, Any],
     cfg: SpontaneousWorldConfig,
@@ -214,15 +232,14 @@ def simulate_trajectory(
     obs_rng: Optional[np.random.Generator] = None,
     obs_scale: float = 1.0,
     dyn_scale: float = 1.0,
+    s0: Optional[np.ndarray] = None,
+    o0: Optional[np.ndarray] = None,
 ) -> Dict[str, np.ndarray]:
     rng = np.random.default_rng(process_seed)
-    latent = _simulate_latent(theta, cfg, rng, dyn_scale=dyn_scale)
+    latent = _simulate_latent(theta, cfg, rng, dyn_scale=dyn_scale, s0=s0, o0=o0)
     if obs_rng is None:
         obs_rng = np.random.default_rng(process_seed + 1)
-    C = cfg.C
-    eps = float(theta["sigma_obs"]) * float(obs_scale) * obs_rng.standard_normal((cfg.T, C))
-    spatial = obs_rng.standard_normal((cfg.T, cfg.r_obs)) @ np.asarray(theta["B_obs"], dtype=np.float64).T
-    eps = eps + float(theta["sigma_spatial"]) * float(obs_scale) * spatial
+    eps = _sample_obs_noise(theta, cfg, obs_rng, obs_scale=obs_scale)
     out = dict(latent)
     out["eps"] = eps
     out["y"] = latent["latent_mean"] + eps
@@ -235,44 +252,44 @@ def variance_decomposition_run(
     dyn_scale: float,
     epi_scale: float,
     seed: int,
-    M: int = 10,
-    P: int = 3,
-    O: int = 2,
+    M: int = 16,
+    P: int = 8,
+    O: int = 4,
 ) -> Dict[str, float]:
-    """Nested ensemble estimate of observation / dynamical / epistemic variance."""
+    """Exact nested ANOVA estimate of observation / dynamical / epistemic variance.
+
+    * Each epistemic draw m freezes theta^(m) for the whole trajectory.
+    * Each dynamical replicate p shares theta^(m) and generates one latent trajectory L[m, p].
+    * Each observation replicate oi shares the exact same L[m, p] and varies only eps.
+    """
+    if M < 2 or P < 2 or O < 2:
+        raise ValueError("M, P, and O must each be >= 2 for nested ANOVA variance decomposition")
     rng = np.random.default_rng(seed)
-    latents: list[np.ndarray] = []
-    y_obs: list[np.ndarray] = []
+    s0 = np.linspace(0.8, -0.6, cfg.d)
+    o0 = np.linspace(0.6, -0.4, cfg.d)
+    L = np.empty((M, P, cfg.T, cfg.C), dtype=np.float64)
+    Y = np.empty((M, P, O, cfg.T, cfg.C), dtype=np.float64)
     for m in range(M):
         theta = sample_theta(rng, cfg, epistemic_scale=epi_scale)
-        process_means = []
         for p in range(P):
-            latent = None
-            obs_reps = []
+            proc_rng = np.random.default_rng(seed + 10000 * m + 100 * p)
+            latent = _simulate_latent(theta, cfg, proc_rng, dyn_scale=dyn_scale, s0=s0, o0=o0)
+            L[m, p] = latent["latent_mean"]
             for oi in range(O):
-                out = simulate_trajectory(
-                    theta,
-                    cfg,
-                    process_seed=seed + 10000 * m + 100 * p + oi,
-                    obs_rng=np.random.default_rng(seed + 20000 * m + 100 * p + oi),
-                    obs_scale=obs_scale,
-                    dyn_scale=dyn_scale,
-                )
-                if latent is None:
-                    latent = out["latent_mean"].copy()
-                obs_reps.append(out["y"])
-            latents.append(latent)
-            y_obs.append(np.stack(obs_reps, axis=0))
-            process_means.append(latent)
-    # y_obs[m,p] -> (O,T,C)
-    obs_var = np.mean([np.var(y, axis=0, ddof=1) for y in y_obs])
-    dyn_var = np.mean([np.var(np.stack(process_means, axis=0), axis=0, ddof=1)])
-    epi_var = np.mean([np.var(np.stack([np.mean(y, axis=0) for y in y_obs[m * P:(m + 1) * P]], axis=0), axis=0, ddof=1)])
+                obs_rng = np.random.default_rng(seed + 200000 * m + 1000 * p + oi)
+                Y[m, p, oi] = L[m, p] + _sample_obs_noise(theta, cfg, obs_rng, obs_scale=obs_scale)
+
+    obs_var = float(np.mean(np.var(Y, axis=2, ddof=1)))
+    dyn_var = float(np.mean(np.var(L, axis=1, ddof=1)))
+    mean_L_m = np.mean(L, axis=1)  # (M, T, C)
+    epi_var_raw = float(np.mean(np.var(mean_L_m, axis=0, ddof=1)))
+    epi_var = float(max(epi_var_raw - dyn_var / float(P), 0.0))
     total = obs_var + dyn_var + epi_var
     return {
-        "obs_var": float(obs_var),
-        "dyn_var": float(dyn_var),
-        "epi_var": float(epi_var),
+        "obs_var": obs_var,
+        "dyn_var": dyn_var,
+        "epi_var": epi_var,
+        "epi_var_raw": epi_var_raw,
         "total_var": float(total),
         "obs_frac": float(obs_var / max(total, 1e-12)),
         "dyn_frac": float(dyn_var / max(total, 1e-12)),
@@ -297,9 +314,17 @@ def variance_decomposition_sweep(cfg: SpontaneousWorldConfig, seed: int = 202612
             rows.append(row)
         key = f"{component}_var"
         vals = [r[key] for r in rows]
+        other_keys = [k for k in ("obs_var", "dyn_var", "epi_var") if k != key]
+        if component == "obs":
+            cross_inv = all(max(r[ok] for r in rows) - min(r[ok] for r in rows) < 1e-9 for ok in other_keys)
+        elif component == "dyn":
+            cross_inv = (max(r["obs_var"] for r in rows) - min(r["obs_var"] for r in rows)) < 1e-9
+        else:
+            cross_inv = True
         out[component] = {
             "rows": rows,
             "monotone": bool(vals[0] < vals[1] < vals[2]),
+            "cross_invariant": bool(cross_inv),
         }
     return out
 
@@ -313,45 +338,80 @@ def tau_recovery(
     rows = []
     for k in range(n_seeds):
         rng = np.random.default_rng(seed + k)
-        theta = sample_theta(rng, cfg, epistemic_scale=1.0)
-        # Clean observation subworld: isolate the reporter tau from orthogonal drift.
-        theta["sigma_perp"] = 0.0
-        theta["sigma_obs"] = 0.05
-        out = simulate_trajectory(theta, cfg, process_seed=seed + 1000 + k)
-        y = out["y"]
+        theta_full = sample_theta(rng, cfg, epistemic_scale=1.0)
+        theta_clean = dict(theta_full)
+        theta_clean["sigma_perp"] = 0.0
+        theta_clean["sigma_obs"] = 0.05
+        out_clean = simulate_trajectory(theta_clean, cfg, process_seed=seed + 1000 + k)
+        out_full = simulate_trajectory(theta_full, cfg, process_seed=seed + 1000 + k)
+
         fit_end = int(0.50 * cfg.T)
         cal_end = int(0.75 * cfg.T)
-        chart = CausalPCAChart(dim=cfg.d).fit(y[:fit_end])
-        y_std = chart.standardize(y)
-        x = chart.project_std(y_std)
-        huber = CausalHuberDecomposer(tau_cycles=1.0, clip_sigma=1.5).fit(x[:fit_end], cycle_frames=cfg.macro_step_frames)
-        s_fast, o_slow = huber.transform(x)
-        tau_true = np.asarray(theta["tau_c"], dtype=np.float64)
-        # Use the known true macro states for the clean observation-model recovery.
-        s_true, o_true = out["s"], out["o"]
-        tau_hat, _, tau_info = estimate_reporter_tau(
-            chart,
-            y_std[:fit_end], s_true[:fit_end], s_true[:fit_end], o_true[:fit_end],
-            y_std[fit_end:cal_end], s_true[fit_end:cal_end], s_true[fit_end:cal_end], o_true[fit_end:cal_end],
+        tau_true = np.asarray(theta_full["tau_c"], dtype=np.float64)
+
+        # 1) Profile-NLL in clean subworld with known (s_true, o_true).
+        chart_c = CausalPCAChart(dim=cfg.d).fit(out_clean["y"][:fit_end])
+        y_std_c = chart_c.standardize(out_clean["y"])
+        s_true, o_true = out_clean["s"], out_clean["o"]
+        tau_profile, _, _ = estimate_reporter_tau(
+            chart_c,
+            y_std_c[:fit_end], s_true[:fit_end], s_true[:fit_end], o_true[:fit_end],
+            y_std_c[fit_end:cal_end], s_true[fit_end:cal_end], s_true[fit_end:cal_end], o_true[fit_end:cal_end],
             dt=cfg.dt,
             tau_grid=fine_grid,
             use_anchor=False,
         )
-        rel = np.abs(tau_hat - tau_true) / np.maximum(tau_true, 1e-6)
+
+        # 2) Actual StatefulCalciumDecoder in clean subworld with known (s_true, o_true).
+        dec_clean = StatefulCalciumDecoder(tau_grid=fine_grid, rank_grid=(0,), use_ar1_residual=False).fit(
+            s_true[:fit_end], s_true[:fit_end], o_true[:fit_end], y_std_c[:fit_end],
+            s_true[fit_end:cal_end], s_true[fit_end:cal_end], o_true[fit_end:cal_end], y_std_c[fit_end:cal_end],
+            dt=cfg.dt,
+        )
+        tau_sc = np.asarray(dec_clean.tau_per_channel_, dtype=np.float64)
+
+        # 3) Actual StatefulCalciumDecoder in full noisy world with causal PCA/Huber states.
+        chart_f = CausalPCAChart(dim=cfg.d).fit(out_full["y"][:fit_end])
+        y_std_f = chart_f.standardize(out_full["y"])
+        x_f = chart_f.project_std(y_std_f)
+        huber_f = CausalHuberDecomposer(tau_cycles=1.0, clip_sigma=1.5).fit(
+            x_f[:fit_end], cycle_frames=cfg.macro_step_frames
+        )
+        s_f, o_f = huber_f.transform(x_f)
+        dec_full = StatefulCalciumDecoder(tau_grid=fine_grid, rank_grid=(0,), use_ar1_residual=False).fit(
+            x_f[:fit_end], s_f[:fit_end], o_f[:fit_end], y_std_f[:fit_end],
+            x_f[fit_end:cal_end], s_f[fit_end:cal_end], o_f[fit_end:cal_end], y_std_f[fit_end:cal_end],
+            dt=cfg.dt,
+        )
+        tau_sf = np.asarray(dec_full.tau_per_channel_, dtype=np.float64)
+
+        rel_prof = np.abs(tau_profile - tau_true) / np.maximum(tau_true, 1e-6)
+        rel_sc = np.abs(tau_sc - tau_true) / np.maximum(tau_true, 1e-6)
+        rel_sf = np.abs(tau_sf - tau_true) / np.maximum(tau_true, 1e-6)
         rows.append(
             {
                 "seed": int(seed + k),
-                "median_rel_error": float(np.median(rel)),
-                "q90_rel_error": float(np.quantile(rel, 0.90)),
+                "median_rel_error_clean_profile": float(np.median(rel_prof)),
+                "q90_rel_error_clean_profile": float(np.quantile(rel_prof, 0.90)),
+                "median_rel_error_stateful_clean": float(np.median(rel_sc)),
+                "q90_rel_error_stateful_clean": float(np.quantile(rel_sc, 0.90)),
+                "median_rel_error_stateful_full": float(np.median(rel_sf)),
+                "q90_rel_error_stateful_full": float(np.quantile(rel_sf, 0.90)),
                 "median_tau_true": float(np.median(tau_true)),
-                "median_tau_hat": float(np.median(tau_hat)),
+                "median_tau_hat_stateful_clean": float(np.median(tau_sc)),
+                "median_tau_hat_stateful_full": float(np.median(tau_sf)),
             }
         )
+    med_sc = float(np.median([r["median_rel_error_stateful_clean"] for r in rows]))
     return {
         "rows": rows,
-        "median_rel_error": float(np.median([r["median_rel_error"] for r in rows])),
-        "q90_rel_error": float(np.median([r["q90_rel_error"] for r in rows])),
-        "passes_20pct": bool(np.median([r["median_rel_error"] for r in rows]) < 0.20),
+        "median_rel_error_clean_profile": float(np.median([r["median_rel_error_clean_profile"] for r in rows])),
+        "q90_rel_error_clean_profile": float(np.median([r["q90_rel_error_clean_profile"] for r in rows])),
+        "median_rel_error_stateful_clean": med_sc,
+        "q90_rel_error_stateful_clean": float(np.median([r["q90_rel_error_stateful_clean"] for r in rows])),
+        "median_rel_error_stateful_full": float(np.median([r["median_rel_error_stateful_full"] for r in rows])),
+        "q90_rel_error_stateful_full": float(np.median([r["q90_rel_error_stateful_full"] for r in rows])),
+        "passes_20pct": bool(med_sc < 0.20),
     }
 
 
@@ -361,13 +421,32 @@ def _interp_macro_steps(prev: np.ndarray, curr: np.ndarray, n_sub: int) -> np.nd
     return prev[None, :] + frac * (curr - prev)[None, :]
 
 
+def _substep_macro(
+    x0: np.ndarray,
+    s0: np.ndarray,
+    o0: np.ndarray,
+    x_roll: np.ndarray,
+    s_roll: np.ndarray,
+    o_roll: np.ndarray,
+    H: int,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    x_sub, s_sub, o_sub = [], [], []
+    px, ps, po = x0, s0, o0
+    for k in range(x_roll.shape[0]):
+        x_sub.append(_interp_macro_steps(px, x_roll[k], H))
+        s_sub.append(_interp_macro_steps(ps, s_roll[k], H))
+        o_sub.append(_interp_macro_steps(po, o_roll[k], H))
+        px, ps, po = x_roll[k], s_roll[k], o_roll[k]
+    return np.concatenate(x_sub, axis=0), np.concatenate(s_sub, axis=0), np.concatenate(o_sub, axis=0)
+
+
 def autonomous_closure(
     cfg: SpontaneousWorldConfig,
     seed: int = 20261206,
     n_origins: int = 20,
     n_macro_steps: int = 12,
 ) -> Dict[str, Any]:
-    """Short-horizon closed-loop rollout with frame-level reporter substepping."""
+    """Short-horizon closed-loop rollout with true prefix Markov state & semigroup check."""
     rng = np.random.default_rng(seed)
     theta = sample_theta(rng, cfg, epistemic_scale=1.0)
     out = simulate_trajectory(theta, cfg, process_seed=seed + 777)
@@ -385,10 +464,6 @@ def autonomous_closure(
         y_std[fit_end:cal_end], x[fit_end:cal_end], s_fast[fit_end:cal_end], o_slow[fit_end:cal_end],
         dt=cfg.dt,
     )
-    cal_mean, (r_cal_end, o_cal_end) = dec.predict_mean_sequence(
-        chart, y_std[fit_end:cal_end], x[fit_end:cal_end], s_fast[fit_end:cal_end], o_slow[fit_end:cal_end],
-        dt=cfg.dt, s_prev_init=s_fast[fit_end - 1],
-    )
     macro = SlowFastLinearMacro(step_frames=cfg.macro_step_frames).fit(
         x_full=x, s_full=s_fast, o_full=o_slow,
         fit_end=fit_end, cal_end=cal_end, eval_steps=(1, 2, 4, 6),
@@ -398,60 +473,104 @@ def autonomous_closure(
     origins = np.arange(max(test_start, H), test_end - n_macro_steps * H, H, dtype=np.int64)[:n_origins]
     if origins.size == 0:
         return {"n_origins": 0}
-    oracle_preds = []
-    roll_preds = []
-    truth = []
-    from decoder import orthogonal_residual_std
 
     z_full = orthogonal_residual_std(chart, y_std)
-    # Warm the anchor state through observed prefix; use lagged prediction for the mean at u.
-    o_pred_prefix, anchor_state = dec.anchor.predict_sequence(z_full[:test_start], o0=None)
+    r_prefix, _ = dec.stateful.predict_mean_sequence(x[:test_end], s_fast[:test_end], o_slow[:test_end], dt=cfg.dt)
+    o_pred_prefix, _ = dec.anchor.predict_sequence(z_full[:test_end])
+
+    max_lag = min(8, max(n_macro_steps - 2, 1))
+    metrics_oracle: list[dict[str, float]] = []
+    metrics_ou: list[dict[str, float]] = []
+    metrics_persist: list[dict[str, float]] = []
+    semigroup_errs: list[float] = []
+    half = n_macro_steps // 2
+
+    def _window_scores(pred: np.ndarray, truth_w: np.ndarray) -> dict[str, float]:
+        err = pred - truth_w
+        h_half = max(pred.shape[0] // 2, 1)
+        early_v = float(np.mean(np.var(pred[:h_half], axis=0)))
+        late_v = float(np.mean(np.var(pred[h_half:], axis=0)))
+        return {
+            "mse": float(np.mean(err * err)),
+            "acf_mse": float(np.mean((d1._acf_matrix(pred, max_lag=max_lag) - d1._acf_matrix(truth_w, max_lag=max_lag)) ** 2)),
+            "corr_mse": float(np.mean((d1._offdiag_corr_matrix(pred) - d1._offdiag_corr_matrix(truth_w)) ** 2)),
+            "var_drift_ratio": float(late_v / max(early_v, 1e-12)),
+        }
+
     for u in origins:
-        # Oracle: observed macro states at every frame, frame-level reporter substepping.
         idx = u + np.arange(1, n_macro_steps + 1) * H
         frame_idx = np.arange(u + 1, u + n_macro_steps * H + 1)
-        x_o, s_o, o_o = x[frame_idx], s_fast[frame_idx], o_slow[frame_idx]
-        o_perp_o, _ = dec.anchor.predict_sequence(z_full[frame_idx], o0=anchor_state)
-        r_o, _ = dec.stateful.predict_mean_sequence(
-            x_o, s_o, o_o, dt=cfg.dt, r0=r_cal_end, s_prev_init=s_fast[u]
-        )
-        oracle_preds.append(r_o[H - 1 :: H] + o_perp_o[H - 1 :: H])
-        truth.append(y_std[idx])
+        y_true_w = y_std[idx]
+        r_u = r_prefix[u]
+        o_perp_u = dec.anchor.step(o_pred_prefix[u], z_full[u])
 
-        # Rollout: macro states at H steps, then frame-level interpolation for r_t.
+        # Fair Oracle: true macro states, persisted o_perp(u), zero future test-y inside window.
+        r_o, _ = dec.stateful.predict_mean_sequence(
+            x[frame_idx], s_fast[frame_idx], o_slow[frame_idx], dt=cfg.dt, r0=r_u, s_prev_init=s_fast[u]
+        )
+        y_oracle_w = r_o[H - 1 :: H] + o_perp_u[None, :]
+        metrics_oracle.append(_window_scores(y_oracle_w, y_true_w))
+
+        # Direct 2*half autonomous rollout with true r_u and o_perp_u.
         x_roll, s_roll, o_roll = macro.rollout_autonomous(
             x[u], x[u - H], s_fast[u], s_fast[u - H], o_slow[u], n_steps=n_macro_steps
         )
-        x_sub, s_sub, o_sub = [], [], []
-        prev_x, prev_s, prev_o = x[u], s_fast[u], o_slow[u]
-        for k in range(n_macro_steps):
-            x_sub.append(_interp_macro_steps(prev_x, x_roll[k], H))
-            s_sub.append(_interp_macro_steps(prev_s, s_roll[k], H))
-            o_sub.append(_interp_macro_steps(prev_o, o_roll[k], H))
-            prev_x, prev_s, prev_o = x_roll[k], s_roll[k], o_roll[k]
-        x_sub = np.concatenate(x_sub, axis=0)
-        s_sub = np.concatenate(s_sub, axis=0)
-        o_sub = np.concatenate(o_sub, axis=0)
-        o_perp_roll = dec.anchor.rollout(anchor_state, n_macro_steps * H, rng=None, persist=False)
+        x_sub, s_sub, o_sub = _substep_macro(x[u], s_fast[u], o_slow[u], x_roll, s_roll, o_roll, H)
         r_roll, _ = dec.stateful.predict_mean_sequence(
-            x_sub, s_sub, o_sub, dt=cfg.dt, r0=r_cal_end, s_prev_init=s_fast[u]
+            x_sub, s_sub, o_sub, dt=cfg.dt, r0=r_u, s_prev_init=s_fast[u]
         )
-        roll_preds.append(r_roll[H - 1 :: H] + o_perp_roll[H - 1 :: H])
-        _, anchor_state = dec.anchor.predict_sequence(z_full[u + 1 : u + H + 1], o0=anchor_state)
+        o_perp_ou = dec.anchor.rollout(o_perp_u, n_macro_steps * H, rng=None, persist=False)
+        y_ou_w = (r_roll + o_perp_ou)[H - 1 :: H]
+        y_persist_w = r_roll[H - 1 :: H] + o_perp_u[None, :]
+        metrics_ou.append(_window_scores(y_ou_w, y_true_w))
+        metrics_persist.append(_window_scores(y_persist_w, y_true_w))
 
-    y_true = np.concatenate(truth, axis=0)
-    y_oracle = np.concatenate(oracle_preds, axis=0)
-    y_roll = np.concatenate(roll_preds, axis=0)
+        # Semigroup composition check: roll half steps then half steps vs direct 2*half steps.
+        if half >= 2 and 2 * half == n_macro_steps:
+            x1, s1, o1 = macro.rollout_autonomous(
+                x[u], x[u - H], s_fast[u], s_fast[u - H], o_slow[u], n_steps=half
+            )
+            xs1, ss1, os1 = _substep_macro(x[u], s_fast[u], o_slow[u], x1, s1, o1, H)
+            r1, r1_last = dec.stateful.predict_mean_sequence(
+                xs1, ss1, os1, dt=cfg.dt, r0=r_u, s_prev_init=s_fast[u]
+            )
+            o_perp_1 = dec.anchor.rollout(o_perp_u, half * H, rng=None, persist=False)
+
+            x2, s2, o2 = macro.rollout_autonomous(
+                x1[-1], x1[-2], s1[-1], s1[-2], o1[-1], n_steps=half
+            )
+            xs2, ss2, os2 = _substep_macro(x1[-1], s1[-1], o1[-1], x2, s2, o2, H)
+            r2, _ = dec.stateful.predict_mean_sequence(
+                xs2, ss2, os2, dt=cfg.dt, r0=r1_last, s_prev_init=ss1[-1]
+            )
+            o_perp_2 = dec.anchor.rollout(o_perp_1[-1], half * H, rng=None, persist=False)
+            composed_second_half = (r2 + o_perp_2)[H - 1 :: H]
+            direct_second_half = y_ou_w[half:]
+            rel_err = float(
+                np.linalg.norm(composed_second_half - direct_second_half)
+                / max(np.linalg.norm(direct_second_half), 1e-12)
+            )
+            semigroup_errs.append(rel_err)
+
+    def _avg(lst: list[dict[str, float]], key: str) -> float:
+        return float(np.mean([row[key] for row in lst]))
+
     return {
         "n_origins": int(origins.size),
         "n_macro_steps": int(n_macro_steps),
-        "oracle_mse": float(np.mean((y_oracle - y_true) ** 2)),
-        "rollout_mse": float(np.mean((y_roll - y_true) ** 2)),
-        "oracle_acf_mse": float(np.mean((d1._acf_matrix(y_oracle) - d1._acf_matrix(y_true)) ** 2)),
-        "rollout_acf_mse": float(np.mean((d1._acf_matrix(y_roll) - d1._acf_matrix(y_true)) ** 2)),
-        "oracle_corr_mse": float(np.mean((d1._offdiag_corr_matrix(y_oracle) - d1._offdiag_corr_matrix(y_true)) ** 2)),
-        "rollout_corr_mse": float(np.mean((d1._offdiag_corr_matrix(y_roll) - d1._offdiag_corr_matrix(y_true)) ** 2)),
-        "var_drift_ratio": float(np.var(y_roll[len(y_roll) // 2 :]) / max(np.var(y_roll[: len(y_roll) // 2]), 1e-12)),
+        "oracle_mse": _avg(metrics_oracle, "mse"),
+        "rollout_ou_mse": _avg(metrics_ou, "mse"),
+        "rollout_persist_mse": _avg(metrics_persist, "mse"),
+        "oracle_acf_mse": _avg(metrics_oracle, "acf_mse"),
+        "rollout_ou_acf_mse": _avg(metrics_ou, "acf_mse"),
+        "rollout_persist_acf_mse": _avg(metrics_persist, "acf_mse"),
+        "oracle_corr_mse": _avg(metrics_oracle, "corr_mse"),
+        "rollout_ou_corr_mse": _avg(metrics_ou, "corr_mse"),
+        "rollout_persist_corr_mse": _avg(metrics_persist, "corr_mse"),
+        "var_drift_ratio_ou": _avg(metrics_ou, "var_drift_ratio"),
+        "var_drift_ratio_persist": _avg(metrics_persist, "var_drift_ratio"),
+        "semigroup_rel_error_mean": float(np.mean(semigroup_errs)) if semigroup_errs else None,
+        "semigroup_rel_error_max": float(np.max(semigroup_errs)) if semigroup_errs else None,
     }
 
 
@@ -472,9 +591,16 @@ def main() -> None:
     res = run(SpontaneousWorldConfig(), seed=args.seed)
     args.output.write_text(json.dumps(res, indent=2), encoding="utf-8")
     tr = res["tau_recovery"]
-    print(f"tau recovery: median={tr['median_rel_error']:.3f} q90={tr['q90_rel_error']:.3f} pass={tr['passes_20pct']}")
+    print(
+        f"tau recovery: stateful_clean={tr['median_rel_error_stateful_clean']:.3f} "
+        f"clean_profile={tr['median_rel_error_clean_profile']:.3f} "
+        f"stateful_full={tr['median_rel_error_stateful_full']:.3f} pass={tr['passes_20pct']}"
+    )
     for comp, v in res["variance_decomposition"].items():
-        print(f"  {comp}: monotone={v['monotone']} vals={[round(r[comp+'_var'], 5) for r in v['rows']]}")
+        print(
+            f"  {comp}: monotone={v['monotone']} cross_inv={v['cross_invariant']} "
+            f"vals={[round(r[comp+'_var'], 5) for r in v['rows']]}"
+        )
     print("closure:", res["autonomous_closure"])
 
 

@@ -23,11 +23,12 @@ for p in (REPO_ROOT, H6_DIR):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-from decoder.c22_event_calibration import EventHeteroscedasticScale, latest_matured_q
+from decoder.c22_event_calibration import EventHeteroscedasticScale, latest_matured_q, rank_auc
+import h6_c20_probabilistic_and_event_locked_card as c20
 
 DEFAULT_RAW_PATH = ROUND_DIR / "d2_c22_residuals.npz"
 DEFAULT_OUT_PATH = ROUND_DIR / "d2_c22_event_results.json"
-FIXED_ONSET_BETA2 = 0.25  # pre-registered conservative onset inflation; q/b0/b1 are causal
+FIXED_ONSET_BETA2 = 0.25  # exploratory sensitivity grid; b2=0.0 is purely pre-test calibrated
 ONSET_BETA2_GRID = (0.0, 0.25, 0.50, 0.75)
 
 
@@ -134,12 +135,14 @@ def _mean_or_none(values: Sequence[float]) -> float | None:
 def analyze(raw_path: Path = DEFAULT_RAW_PATH, out_path: Path = DEFAULT_OUT_PATH) -> dict[str, Any]:
     records = _load_records(raw_path)
     rows = []
-    sensitivity: dict[str, dict[str, Any]] = {}
+    sensitivity: dict[str, dict[str, dict[str, list[dict[str, Any]]]]] = {}
     for rec in records:
         H = rec["H_step"]
+        cycle_frames = rec["cycle_frames"]
         origins = rec["origins"]
         stream_o = rec["stream_origins"]
         onset = rec["onset_kept"]
+        all_mask = rec["all"]
         if not np.any(onset):
             continue
         active_test = (np.asarray(rec["stim_risk"], dtype=np.float64) > 0.0).astype(np.float64)
@@ -147,82 +150,120 @@ def analyze(raw_path: Path = DEFAULT_RAW_PATH, out_path: Path = DEFAULT_OUT_PATH
             e_stream = payload["e_stream"]
             e_test = payload["e_test"]
             sigma0 = payload["sigma0"]
+            chol = np.linalg.cholesky(sigma0)
             q_stream, valid_stream = latest_matured_q(stream_o, stream_o, e_stream, H, maturity_steps=6)
             q_test, valid_test = latest_matured_q(origins, stream_o, e_stream, H, maturity_steps=6)
-            if np.count_nonzero(valid_stream) < 8:
+            # Strictly pre-test matured stream origins ONLY: zero overlap with test period!
+            pre_mask = valid_stream & ((stream_o + 6 * H) <= int(origins.min()))
+            if np.count_nonzero(pre_mask) < 8:
                 continue
-            q_fill = float(np.nanmedian(q_stream[valid_stream]))
-            q_stream = np.where(valid_stream, q_stream, q_fill)
-            q_test = np.where(valid_test, q_test, q_fill)
+            q_fill = float(np.nanmedian(q_stream[pre_mask]))
+            q_test_filled = np.where(valid_test, q_test, q_fill)
+
             event = EventHeteroscedasticScale().fit(
-                q_stream[valid_stream],
-                np.zeros(int(np.count_nonzero(valid_stream)), dtype=np.float64),
-                e_stream[valid_stream],
+                q_stream[pre_mask],
+                np.zeros(int(np.count_nonzero(pre_mask)), dtype=np.float64),
+                e_stream[pre_mask],
                 sigma0,
             )
-            # b0/b1 are causal (stream), b2 is the pre-registered conservative onset prior.
+            beta_pretest = event.beta.copy()
+
+            online_scales = c20.compute_causal_online_scale_stream(
+                stream_origins=stream_o,
+                e_stream_9d=e_stream,
+                chol_sigma0=chol,
+                eval_origins=origins,
+                cycle_frames=cycle_frames,
+                H_step=H,
+            )
+
             cal_err2 = np.sum(payload["e_cal"] ** 2, axis=1)
             cal_p90 = float(np.quantile(cal_err2, 0.90)) if cal_err2.size else None
             test_err2 = np.sum(e_test * e_test, axis=1)
             labels = test_err2 > cal_p90 if cal_p90 is not None else None
-            static = EventHeteroscedasticScale.scores(
-                e_test[onset], sigma0, np.ones(int(np.count_nonzero(onset))), labels=labels[onset] if labels is not None else None, cal_p90=cal_p90
-            )
-            chosen = None
-            for b2 in ONSET_BETA2_GRID:
-                event.beta = np.array([event.beta[0], event.beta[1], float(b2)])
-                scales = event.scale(q_test, active_test)
-                fitted = EventHeteroscedasticScale.scores(
-                    e_test[onset], sigma0, scales[onset], labels=labels[onset] if labels is not None else None, cal_p90=cal_p90
+
+            layer_results: dict[str, Any] = {}
+            for layer_name, mask in (("onset_kept", onset), ("all", all_mask)):
+                lbl_m = labels[mask] if labels is not None else None
+                static_m = EventHeteroscedasticScale.scores(
+                    e_test[mask], sigma0, np.ones(int(np.count_nonzero(mask))), labels=lbl_m, cal_p90=cal_p90
                 )
-                sensitivity.setdefault(arm, {}).setdefault(f"{b2:g}", []).append(fitted)
-                if abs(float(b2) - FIXED_ONSET_BETA2) < 1e-12:
-                    chosen = {
-                        "event_scale": fitted,
-                        "mean_scale_onset": float(np.mean(scales[onset])),
-                    }
-            if chosen is None:
-                raise RuntimeError("fixed onset beta2 missing from grid")
+                online_m = EventHeteroscedasticScale.scores(
+                    e_test[mask], sigma0, online_scales[mask], labels=lbl_m, cal_p90=cal_p90
+                )
+                q_auc = rank_auc(q_test_filled[mask], lbl_m) if lbl_m is not None else None
+
+                # Pure data-driven pre-test fit (b2=0.0) and exploratory fixed-b2 sensitivity.
+                event_b0 = None
+                event_b25 = None
+                for b2 in ONSET_BETA2_GRID:
+                    event.beta = np.array([beta_pretest[0], beta_pretest[1], float(b2)])
+                    scales = event.scale(q_test_filled, active_test)
+                    fitted = EventHeteroscedasticScale.scores(
+                        e_test[mask], sigma0, scales[mask], labels=lbl_m, cal_p90=cal_p90
+                    )
+                    sensitivity.setdefault(layer_name, {}).setdefault(arm, {}).setdefault(f"{b2:g}", []).append(fitted)
+                    if abs(float(b2)) < 1e-12:
+                        event_b0 = fitted
+                    if abs(float(b2) - FIXED_ONSET_BETA2) < 1e-12:
+                        event_b25 = fitted
+
+                layer_results[layer_name] = {
+                    "n": int(np.count_nonzero(mask)),
+                    "static": static_m,
+                    "online_scale": online_m,
+                    "latest_matured_q_auroc": q_auc,
+                    "event_scale_pretest_b0": event_b0,
+                    "event_scale_exploratory_b25": event_b25,
+                }
+
             rows.append(
                 {
                     "record_id": rec["record_id"],
                     "arm": arm,
+                    "n_pretest_matured": int(np.count_nonzero(pre_mask)),
                     "n_onset": int(np.count_nonzero(onset)),
-                    "beta_stream": np.array([event.beta[0], event.beta[1], 0.0]).tolist(),
-                    "fixed_onset_beta2": float(FIXED_ONSET_BETA2),
-                    "static": static,
-                    "event_scale": chosen["event_scale"],
-                    "mean_scale_onset": chosen["mean_scale_onset"],
+                    "n_all": int(np.count_nonzero(all_mask)),
+                    "beta_pretest": [float(beta_pretest[0]), float(beta_pretest[1]), 0.0],
+                    "layers": layer_results,
                 }
             )
 
     summary = {}
     for arm in ("NoDriver", "IsoKnown"):
         arm_rows = [r for r in rows if r["arm"] == arm]
-        summary[arm] = {
+        arm_summary: dict[str, Any] = {
             "n_records": len(arm_rows),
+            "n_pretest_matured_median": float(np.median([r["n_pretest_matured"] for r in arm_rows])) if arm_rows else 0.0,
             "n_onset_total": int(np.sum([r["n_onset"] for r in arm_rows])),
-            "static": {
-                key: _mean_or_none([r["static"].get(key) for r in arm_rows])
-                for key in ("nll", "marginal90", "joint90", "width90", "auroc_high_error")
-            },
-            "event_scale": {
-                key: _mean_or_none([r["event_scale"].get(key) for r in arm_rows])
-                for key in ("nll", "marginal90", "joint90", "width90", "auroc_high_error")
-            },
-            "mean_beta_stream": np.mean([r["beta_stream"] for r in arm_rows], axis=0).tolist() if arm_rows else None,
-            "sensitivity_fixed_beta2": {
-                b2: {
-                    key: _mean_or_none([r.get(key) for r in vals])
+            "mean_beta_pretest": np.mean([r["beta_pretest"] for r in arm_rows], axis=0).tolist() if arm_rows else None,
+            "layers": {},
+        }
+        for layer_name in ("onset_kept", "all"):
+            layer_agg: dict[str, Any] = {}
+            for mode in ("static", "online_scale", "event_scale_pretest_b0", "event_scale_exploratory_b25"):
+                layer_agg[mode] = {
+                    key: _mean_or_none([r["layers"][layer_name][mode].get(key) for r in arm_rows])
                     for key in ("nll", "marginal90", "joint90", "width90", "auroc_high_error")
                 }
-                for b2, vals in sensitivity.get(arm, {}).items()
-            },
-        }
+            layer_agg["latest_matured_q_auroc"] = _mean_or_none(
+                [r["layers"][layer_name].get("latest_matured_q_auroc") for r in arm_rows]
+            )
+            layer_agg["sensitivity_fixed_beta2"] = {
+                b2: {
+                    key: _mean_or_none([entry.get(key) for entry in vals])
+                    for key in ("nll", "marginal90", "joint90", "width90", "auroc_high_error")
+                }
+                for b2, vals in sensitivity.get(layer_name, {}).get(arm, {}).items()
+            }
+            arm_summary["layers"][layer_name] = layer_agg
+        summary[arm] = arm_summary
+
     payload = {
-        "schema": "magi_d.d2_c22_event_results.v1",
+        "schema": "magi_d.d2_c22_event_results.v2",
         "raw_path": str(raw_path),
-        "fixed_onset_beta2": float(FIXED_ONSET_BETA2),
+        "strict_pretest_filter": "stream_origins + 6*H_step <= min(origins)",
+        "fixed_onset_beta2_exploratory": float(FIXED_ONSET_BETA2),
         "onset_beta2_grid": list(ONSET_BETA2_GRID),
         "summary": summary,
         "records": rows,
@@ -232,7 +273,7 @@ def analyze(raw_path: Path = DEFAULT_RAW_PATH, out_path: Path = DEFAULT_OUT_PATH
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="D2 C22 W24 onset event-scale check.")
+    parser = argparse.ArgumentParser(description="D2 C22 W24 onset event-scale check (strict pre-test).")
     parser.add_argument("--capture", action="store_true")
     parser.add_argument("--raw", type=Path, default=DEFAULT_RAW_PATH)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUT_PATH)
@@ -242,9 +283,14 @@ def main() -> None:
         return
     res = analyze(args.raw, args.output)
     for arm, s in res["summary"].items():
-        print(f"{arm}: n={s['n_records']} onset={s['n_onset_total']}")
-        print(f"  static  joint90={s['static']['joint90']:.4f} marg90={s['static']['marginal90']:.4f} nll={s['static']['nll']:.4f} auroc={s['static']['auroc_high_error']}")
-        print(f"  event   joint90={s['event_scale']['joint90']:.4f} marg90={s['event_scale']['marginal90']:.4f} nll={s['event_scale']['nll']:.4f} auroc={s['event_scale']['auroc_high_error']}")
+        print(f"{arm}: n={s['n_records']} pretest_med={s['n_pretest_matured_median']:.0f} onset={s['n_onset_total']}")
+        for lname in ("onset_kept", "all"):
+            l = s["layers"][lname]
+            print(f"  [{lname}]")
+            for m in ("static", "online_scale", "event_scale_pretest_b0", "event_scale_exploratory_b25"):
+                v = l[m]
+                print(f"    {m:28s} joint90={v['joint90']:.4f} marg90={v['marginal90']:.4f} nll={v['nll']:.4f} auroc={v['auroc_high_error']}")
+            print(f"    latest_matured_q_auroc       = {l['latest_matured_q_auroc']}")
 
 
 if __name__ == "__main__":

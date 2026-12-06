@@ -169,3 +169,68 @@ def test_d2_decoders_fit_and_predict():
         ll = dist.log_prob_sequence(y_std[cal_end:], mean_seq=mean)
         assert np.isfinite(ll).all()
         assert np.mean(ll) < 0.0
+
+
+def test_slow_variance_ratio_by_tau_varies_with_tau():
+    rng = np.random.default_rng(7)
+    T, C = 250, 6
+    y = np.cumsum(0.1 * rng.standard_normal((T, C)), axis=0) + rng.standard_normal((T, C))
+    chart = CausalPCAChart(dim=2).fit(y[:120])
+    y_std = chart.standardize(y)
+    anchor = CausalOrthogonalAnchor(tau_grid=(2.0, 20.0, 80.0), kappa_grid=(1.5,)).fit(
+        chart, y_std[:120], y_std[120:180], dt=0.5
+    )
+    from brain_moe_pinn.decoder import orthogonal_residual_std
+
+    z = orthogonal_residual_std(chart, y_std[180:])
+    ratios = anchor.slow_variance_ratio_by_tau(z)
+    vals = [ratios["tau_2"], ratios["tau_20"], ratios["tau_80"]]
+    assert vals[0] > vals[1] > vals[2]
+
+
+def test_factor_kalman_with_ar1_matches_dense_gaussian():
+    rng = np.random.default_rng(13)
+    C, R, T = 3, 2, 8
+    Phi = np.array([[0.50, 0.08], [-0.04, 0.30]])
+    Q = np.array([[0.09, 0.01], [0.01, 0.06]])
+    B = rng.standard_normal((C, R))
+    d = np.array([0.3, 0.35, 0.25])
+    phi = np.array([0.85, 0.40, 0.70])
+    stat_scale = np.sqrt(1.0 - phi * phi)
+    Sigma = fit_stationary_factor_cov(Phi, Q)
+    dist = FactorStateSpaceDistribution(
+        mean=np.zeros((T, C)),
+        diag_std=d,
+        B=B,
+        Phi=Phi,
+        Q=Q,
+        f0_cov=Sigma,
+        ar1_phi=phi,
+    )
+    # Build linear map M such that e = M u where u ~ N(0, dense_u).
+    M = np.zeros((T * C, T * C), dtype=np.float64)
+    for t in range(T):
+        for s in range(t + 1):
+            weight = np.diag((phi ** (t - s)) / (stat_scale if s == 0 else 1.0))
+            M[t * C : (t + 1) * C, s * C : (s + 1) * C] = weight
+    dense_u = _dense_factor_cov(B, Phi, Q, d * d, T)
+    dense_e = M @ dense_u @ M.T
+    e = rng.standard_normal((T, C))
+    ll = dist.log_prob_sequence(e)
+    ref = multivariate_normal(mean=np.zeros(T * C), cov=dense_e, allow_singular=True).logpdf(e.reshape(-1))
+    assert np.isclose(float(np.sum(ll)), float(ref), rtol=1e-6, atol=1e-6)
+
+    samples = dist.sample_sequence(np.zeros((T, C)), rng=np.random.default_rng(19), num_samples=4000)
+    assert samples.shape == (4000, T, C)
+    assert np.isfinite(samples).all()
+
+
+def test_event_scale_marginal90_uses_observation_basis():
+    from brain_moe_pinn.decoder.c22_event_calibration import Z_90
+
+    sigma0 = np.array([[1.0, 0.8], [0.8, 1.0]], dtype=np.float64)
+    errors = np.array([[1.0, -1.0], [2.0, 2.0], [0.5, 0.5]], dtype=np.float64)
+    scales = np.array([1.0, 1.5, 0.5], dtype=np.float64)
+    out = EventHeteroscedasticScale.scores(errors, sigma0, scales)
+    expected = float(np.mean(np.abs(errors) / np.sqrt(scales[:, None] * np.diag(sigma0)[None, :]) <= Z_90))
+    assert np.isclose(out["marginal90"], expected, atol=1e-12)

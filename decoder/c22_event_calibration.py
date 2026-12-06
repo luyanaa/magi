@@ -144,10 +144,12 @@ class EventHeteroscedasticScale:
         quad = np.sum(z * z, axis=1)
         logdet = 2.0 * float(np.sum(np.log(np.diag(chol))))
         nll = 0.5 * (d * np.log(2.0 * np.pi) + logdet + d * np.log(scales) + quad / scales)
-        abs_z = np.abs(z) / np.sqrt(scales)[:, None]
+        diag_sigma0 = np.maximum(np.diag(np.asarray(sigma0, dtype=np.float64)), 1e-12)
+        marginal_sd = np.sqrt(scales[:, None] * diag_sigma0[None, :])
+        abs_z = np.abs(errors) / np.maximum(marginal_sd, 1e-12)
         marginal90 = float(np.mean(abs_z <= Z_90))
         joint90 = float(np.mean(quad / scales <= float(chi2.ppf(0.90, df=d))))
-        width90 = float(np.mean(2.0 * Z_90 * np.sqrt(scales[:, None] * np.diag(sigma0)[None, :])))
+        width90 = float(np.mean(2.0 * Z_90 * marginal_sd))
         out = {
             "n": int(n),
             "nll": float(np.mean(nll)),

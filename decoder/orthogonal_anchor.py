@@ -159,6 +159,7 @@ class CausalOrthogonalAnchor:
         self,
         z_perp: np.ndarray,
         o0: Optional[np.ndarray] = None,
+        alpha: Optional[float] = None,
     ) -> Tuple[np.ndarray, np.ndarray]:
         """Return lagged one-step anchor predictions o_{t-1} for the mean at t.
 
@@ -168,13 +169,14 @@ class CausalOrthogonalAnchor:
         """
         if self.alpha_ is None or self.thr_ is None or self.mu_ is None:
             raise RuntimeError("CausalOrthogonalAnchor must be fitted before predict")
+        a = float(self.alpha_) if alpha is None else float(alpha)
         z = np.asarray(z_perp, dtype=np.float64)
         T, C = z.shape
         out = np.empty((T, C), dtype=np.float64)
         state = self.mu_.copy() if o0 is None else np.asarray(o0, dtype=np.float64).copy()
         for t in range(T):
             out[t] = state
-            state = state + float(self.alpha_) * np.clip(z[t] - state, -self.thr_, self.thr_)
+            state = state + a * np.clip(z[t] - state, -self.thr_, self.thr_)
         return out, state
 
     def step(self, o_prev: np.ndarray, z_t: np.ndarray) -> np.ndarray:
@@ -220,7 +222,7 @@ class CausalOrthogonalAnchor:
         out: dict[str, float] = {}
         for tau in self.tau_grid:
             alpha = 1.0 - float(np.exp(-float(self.dt_) / max(float(tau), 1e-9)))
-            o, _ = self.predict_sequence(z)
+            o, _ = self.predict_sequence(z, alpha=alpha)
             ratio = np.var(o, axis=0) / var
             out[f"tau_{tau:g}"] = float(np.mean(ratio))
         return out

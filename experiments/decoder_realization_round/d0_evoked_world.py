@@ -158,10 +158,12 @@ def _single_target_stim(n_neurons: int, T: int, targets: Sequence[int], width: i
 
 def _multi_target_stim(n_neurons: int, T: int, targets: Sequence[int], width: int = 10, spacing: int = 52, amp: float = 2.0) -> np.ndarray:
     stim = np.zeros((T, n_neurons), dtype=np.float32)
-    for k in range(0, len(targets) - 2, 3):
-        t0 = 40 + (k // 3) * spacing
+    n_pulses = max(1, (T - 40 - width) // spacing + 1)
+    for k in range(n_pulses):
+        t0 = 40 + k * spacing
         if t0 + width <= T:
-            for tidx in targets[k : k + 3]:
+            idxs = [targets[(3 * k + j) % len(targets)] for j in range(3)]
+            for tidx in idxs:
                 stim[t0 : t0 + width, int(tidx)] = amp
     return stim
 
@@ -255,13 +257,14 @@ def _run_evoked_inner(n_draws: int, T: int, seed: int, device) -> Dict[str, Any]
     stim_multi = _multi_target_stim(n_neurons, T, targets)
 
     med_off = _conditional_median(hoff)
+    med_on = _conditional_median(hon)
     draws_off = _posterior_draws(hoff, n_draws, seed=seed)
     draws_on = _posterior_draws(hon, n_draws, seed=seed + 1)
 
     # World A: fixed median theta, deterministic, single-target pulses.
     yA, vA, caA = _rollout(hoff, stim_single, [med_off], use_ssm_eps=False, seed=seed)
-    # World B: median theta, process-noise draws, matched multi-target pulses.
-    yB, vB, caB = _rollout(hon, stim_multi, [med_off] * n_draws, use_ssm_eps=True, seed=seed + 2)
+    # World B: H/on median theta, process-noise draws, matched multi-target pulses.
+    yB, vB, caB = _rollout(hon, stim_multi, [med_on] * n_draws, use_ssm_eps=True, seed=seed + 2)
     # World C: posterior theta draws, deterministic, matched multi-target pulses.
     yC, vC, caC = _rollout(hoff, stim_multi, draws_off, use_ssm_eps=False, seed=seed + 3)
     # World D: theta draws + process noise + 20% causal dropout + measurement noise.
@@ -314,18 +317,35 @@ def _run_evoked_inner(n_draws: int, T: int, seed: int, device) -> Dict[str, Any]
             "delta_corr_mse": float(np.mean([r["static"]["corr_mse"] - r["stateful"]["corr_mse"] for r in per_draw])),
         }
 
-    # V/Ca/Y ACF hierarchy on World A.
+    # V/Ca/Y ACF hierarchy and quantitative V->Ca->Y ACF gap coverage on World A test window.
+    test_start_eval = int(0.70 * T)
+    vA_mean = np.mean(vA[0, :fit_end], axis=0, keepdims=True)
+    vA_scale = np.maximum(np.std(vA[0, :fit_end], axis=0, keepdims=True), 1e-6)
+    vA_std = (vA[0] - vA_mean) / vA_scale
+    v_vs_y_acf_mse = float(np.mean((d1._acf_matrix(vA_std[test_start_eval:], max_lag=10) - d1._acf_matrix(y_std[test_start_eval:], max_lag=10)) ** 2))
+    delta_acf_over_vy_gap = float(worlds["A"]["delta_acf_mse"] / max(v_vs_y_acf_mse, 1e-12))
     acf_hierarchy = {
         "V": {f"lag_{lag}": float(np.mean(d1._acf_matrix(vA[0], max_lag=lag)[-1])) for lag in (1, 5, 10, 20)},
         "Ca": {f"lag_{lag}": float(np.mean(d1._acf_matrix(caA[0], max_lag=lag)[-1])) for lag in (1, 5, 10, 20)},
         "Y": {f"lag_{lag}": float(np.mean(d1._acf_matrix(yA[0], max_lag=lag)[-1])) for lag in (1, 5, 10, 20)},
+        "v_vs_y_test_acf_mse": v_vs_y_acf_mse,
+        "delta_acf_over_vy_gap": delta_acf_over_vy_gap,
     }
 
-    # 1-hop coupling kernels: single-target intact vs shuffled-target control.
+    # Epistemic variance convergence across posterior draws in World C and World D (test window).
+    ks = [k for k in (2, 4, n_draws) if 2 <= k <= n_draws]
+    epistemic_var_conv = {
+        "C": {f"k_{k}": float(np.mean(np.var(yC[:k, test_start_eval:, :], axis=0, ddof=1))) for k in ks},
+        "D": {f"k_{k}": float(np.mean(np.var(yD[:k, test_start_eval:, :], axis=0, ddof=1))) for k in ks},
+    }
+
+    # 1-hop coupling kernels: single-target intact vs shuffled-target control,
+    # including ground-truth simulator controls and strictly held-out test pulses.
     yA_pred, _ = stateful.predict_mean_sequence(x, s, o, dt=0.5)
     k_true, used_targets = _response_kernels(y_std, stim_single, targets)
     k_hat, _ = _response_kernels(yA_pred, stim_single, targets)
     intact_corr = _kernel_corr(k_true, k_hat, used_targets) if k_true.size else None
+
     shuffled_targets = np.roll(np.asarray(targets), 3)
     stim_shuffled = _single_target_stim(n_neurons, T, shuffled_targets)
     yS, _, _ = _rollout(hoff, stim_shuffled, [med_off], use_ssm_eps=False, seed=seed + 6)
@@ -333,27 +353,46 @@ def _run_evoked_inner(n_draws: int, T: int, seed: int, device) -> Dict[str, Any]
     xS = chart.project_std(yS_std)
     sS, oS = huber.transform(xS)
     yS_pred, _ = stateful.predict_mean_sequence(xS, sS, oS, dt=0.5)
+    k_true_shuf, _ = _response_kernels(yS_std, stim_shuffled, shuffled_targets)
     k_shuf, _ = _response_kernels(yS_pred, stim_shuffled, shuffled_targets)
     shuffled_corr = _kernel_corr(k_true, k_shuf, used_targets) if k_true.size else None
+    true_shuffled_corr = _kernel_corr(k_true, k_true_shuf, used_targets) if k_true.size else None
 
-    # Target-channel contrast: the intact decoder should put the response on the
-    # stimulated channel; the shuffled-target control should not.
+    heldout_mask = np.asarray([(40 + k * 52) >= cal_end for k in range(len(used_targets))], dtype=bool)
+    test_only_intact_corr = (
+        _kernel_corr(k_true[heldout_mask], k_hat[heldout_mask], used_targets[heldout_mask])
+        if np.any(heldout_mask)
+        else None
+    )
+    test_only_shuffled_corr = (
+        _kernel_corr(k_true[heldout_mask], k_shuf[heldout_mask], used_targets[heldout_mask])
+        if np.any(heldout_mask)
+        else None
+    )
+
+    # Target-channel contrast: check BOTH ground-truth simulator (k_true) and decoder (k_hat).
     target_contrast = None
     if k_true.size and k_hat.size and k_shuf.size:
-        peaks, intact_target, intact_off, shuf_target, shuf_off = [], [], [], [], []
+        peaks, true_target, true_off, intact_target, intact_off, shuf_target, shuf_off = [], [], [], [], [], [], []
         for i, tgt in enumerate(used_targets):
             peak = int(np.argmax(np.abs(k_true[i, tgt, :])))
             off = np.ones(k_true.shape[1], dtype=bool)
             off[tgt] = False
             peaks.append(peak)
+            true_target.append(float(np.mean(np.abs(k_true[i, tgt, peak]))))
+            true_off.append(float(np.mean(np.abs(k_true[i, off, peak]))))
             intact_target.append(float(np.mean(np.abs(k_hat[i, tgt, peak]))))
             intact_off.append(float(np.mean(np.abs(k_hat[i, off, peak]))))
             shuf_target.append(float(np.mean(np.abs(k_shuf[i, tgt, peak]))))
             shuf_off.append(float(np.mean(np.abs(k_shuf[i, off, peak]))))
+        true_ratio = float(np.mean(true_target) / max(np.mean(true_off), 1e-12))
         intact_ratio = float(np.mean(intact_target) / max(np.mean(intact_off), 1e-12))
         shuffled_ratio = float(np.mean(shuf_target) / max(np.mean(shuf_off), 1e-12))
         target_contrast = {
             "peak_lags": peaks,
+            "true_target_abs": float(np.mean(true_target)),
+            "true_off_abs": float(np.mean(true_off)),
+            "true_target_over_off": true_ratio,
             "intact_target_abs": float(np.mean(intact_target)),
             "intact_off_abs": float(np.mean(intact_off)),
             "intact_target_over_off": intact_ratio,
@@ -373,12 +412,17 @@ def _run_evoked_inner(n_draws: int, T: int, seed: int, device) -> Dict[str, Any]
         "n_draws": int(n_draws),
         "worlds": worlds,
         "acf_hierarchy": acf_hierarchy,
+        "epistemic_variance_convergence": epistemic_var_conv,
         "coupling": {
             "intact_kernel_corr": intact_corr,
             "shuffled_target_kernel_corr": shuffled_corr,
+            "true_shuffled_target_kernel_corr": true_shuffled_corr,
+            "test_only_intact_kernel_corr": test_only_intact_corr,
+            "test_only_shuffled_kernel_corr": test_only_shuffled_corr,
             "channel_permuted_kernel_corr": channel_perm_corr,
             "target_contrast": target_contrast,
             "n_pulses": int(k_true.shape[0]) if k_true.size else 0,
+            "n_heldout_pulses": int(np.count_nonzero(heldout_mask)),
         },
         "finite": bool(all(np.isfinite(a).all() for a in (yA, yB, yC, yD, vA, caA))),
     }

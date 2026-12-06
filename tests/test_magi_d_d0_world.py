@@ -89,3 +89,35 @@ def test_response_kernel_shapes():
     kernels, used = _response_kernels(y, stim, targets, width=5, spacing=52, n_lags=5, baseline=3)
     assert kernels.shape == (3, C, 5)
     assert np.array_equal(used, targets)
+
+
+def test_variance_decomposition_cross_invariance():
+    from brain_moe_pinn.experiments.decoder_realization_round.d0_spontaneous_world import (  # type: ignore
+        SpontaneousWorldConfig,
+        variance_decomposition_run,
+    )
+
+    cfg = SpontaneousWorldConfig(C=6, d=2, T=80, r_perp=2, r_obs=2, macro_step_frames=5)
+    base = variance_decomposition_run(cfg, obs_scale=1.0, dyn_scale=1.0, epi_scale=1.0, seed=5, M=6, P=4, O=3)
+    obs_hi = variance_decomposition_run(cfg, obs_scale=2.0, dyn_scale=1.0, epi_scale=1.0, seed=5, M=6, P=4, O=3)
+    dyn_hi = variance_decomposition_run(cfg, obs_scale=1.0, dyn_scale=2.0, epi_scale=1.0, seed=5, M=6, P=4, O=3)
+    epi_hi = variance_decomposition_run(cfg, obs_scale=1.0, dyn_scale=1.0, epi_scale=2.0, seed=5, M=6, P=4, O=3)
+
+    assert obs_hi["obs_var"] > base["obs_var"]
+    assert abs(obs_hi["dyn_var"] - base["dyn_var"]) < 1e-12
+    assert abs(obs_hi["epi_var"] - base["epi_var"]) < 1e-12
+
+    assert dyn_hi["dyn_var"] > base["dyn_var"]
+    assert abs(dyn_hi["obs_var"] - base["obs_var"]) < 1e-12
+
+    assert epi_hi["epi_var"] > base["epi_var"]
+
+
+def test_multi_target_stim_covers_test_window():
+    from brain_moe_pinn.experiments.decoder_realization_round.d0_evoked_world import (  # type: ignore
+        _multi_target_stim,
+    )
+
+    targets = np.linspace(10, 290, 10, dtype=int)
+    stim = _multi_target_stim(300, 600, targets)
+    assert stim[420:].sum() > 0.0

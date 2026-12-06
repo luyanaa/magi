@@ -1,113 +1,76 @@
-# D0 正式结果：双轨合成基准
+# D0 正式结果（v2 审计纠偏版）：双轨合成基准
 
-_协议锁：`8fa12ad20e865239d40a3e5ae66715b91d445876f5f0044c87ddc9a1d413b755`；产物：[`d0_results.json`](d0_results.json)、[`d0_spontaneous_results.json`](d0_spontaneous_results.json)、[`d0_evoked_results.json`](d0_evoked_results.json)。_
+_协议锁：`6a4d349a2f4e757f8f412ec71eeffa8b651d3a2d8ad27f0e3e67680f190ca68b`；产物：[`d0_results.json`](d0_results.json)、[`d0_spontaneous_results.json`](d0_spontaneous_results.json)、[`d0_evoked_results.json`](d0_evoked_results.json)。_
+
+> **v1 → v2 纠偏说明**：v1 中 `variance_decomposition_run` 存在观察重复未共享潜轨迹 `Z`、以及 `dyn_var`/`epi_var` 只取最后一个参数样本 `m=9` 的三重叠加 Bug；`D0-evoked` 中多靶脉冲序列在测试窗口 `[420..600]` 内全零且 World B 错配 `med_off → hon`。v2 已全部修复，补齐 `V→Ca→Y` gap 覆盖率、半群一致性、真值自身 `target/off` 对照及 World C/D epistemic 收敛性。
 
 ---
 
-## 一、 裁决摘要
+## 一、 裁决摘要（14 项门禁 8/14 通过）
 
-| 轨道 | 结论 |
-|---|---|
-| **D0-spontaneous：τ_c 恢复** | `median rel err = 4.1%`，`q90 = 11.0%`，通过 `<20%` 门禁。该测试在**已知真实宏观状态、无正交漂移、无 anchor** 的干净观测子世界完成，专门隔离 GCaMP 一阶报告动力学。 |
-| **D0-spontaneous：三层方差分解** | `obs / dyn / epi` 三项在 `0.5x / 1x / 2x` 注入下全部严格单调，通过。 |
-| **D0-spontaneous：自主闭合** | **未通过**。`rollout ACF_MSE=0.2203` vs `oracle=0.0198`（11.1x）；`Corr_MSE=0.1062` vs `0.0436`（2.43x）；但 `var_drift_ratio=1.285` 仍在 `[0.5,2.0]`。 |
-| **D0-evoked：V→Ca→Y 时间记忆** | 通过方向性检验。Stateful 在 A/B/C/D 四世界均降低 `ACF_MSE`（Δ 分别为 `0.369 / 0.364 / 0.086 / 0.368`）；`V→Ca→Y` 的 lag 1→20 ACF 层级与 D0-pre 一致。 |
-| **D0-evoked：1-hop 空间耦合** | **未通过**。intact kernel corr `0.910>0.5` 通过；但 channel-permuted `0.309` 未 `<0.2x intact`，target-shuffled `0.898` 几乎等于 intact，target-channel 对比度 `0.536<1`。当前 3D 宏观解码器恢复了**宽域功能响应**，但不能把响应定位到受刺激通道。 |
-
-综合门禁：**5/10 通过**。时间滤波与不确定性可辨识性通过；自主闭合与空间 1-hop 定位失败。后者正是 D3（功能图 `K_ij(τ;z,c)`）的立项依据，不应被 D0 结果掩盖。
+| 轨道 / 门禁 | v2 实测结果 | 判定 |
+|---|---|---|
+| **D0-spontaneous：τ_c 恢复（干净子世界 `StatefulCalcium`）** | `median rel err = 4.1%`（profile-NLL `4.1%`）；完整含正交漂移世界为 `79.0%` | **通过**（`<20%`） |
+| **D0-spontaneous：三层方差分解（单调 + 交叉不变性）** | `obs / dyn / epi` 严格单调（`4x / 2x / ~4x`）且交叉项 `<1e-9` | **通过**（2/2） |
+| **D0-spontaneous：半群组合一致性** | `semigroup_rel_error_mean = 0.0`, `max = 0.0`（`<10%`） | **通过** |
+| **D0-spontaneous：60s 自主闭合（Persist Anchor）** | `rollout_persist ACF_MSE = 0.0838` vs `oracle = 0.0414`（`2.02x`）；`Corr_MSE = 0.6548` vs `0.1482`（`4.42x`）；`var_drift_ratio = 0.0015` | **未通过**（0/3） |
+| **D0-evoked：`V→Ca→Y` 时间 ACF gap 覆盖** | World A `ΔACF_MSE = 0.3692`，覆盖 `V↔Y` 距离 `0.5202` 的 **`71.0%`**（`>=50%`）；四世界 ΔACF 全为正 | **通过** |
+| **D0-evoked：World C/D Epistemic 方差收敛与非退化** | World C `0.00570 → 0.00775 → 0.00857`；World D `0.02029 → 0.01386 → 0.01242`（均 `>1e-4` 有限） | **通过**（2/2） |
+| **D0-evoked：1-hop 空间定位** | `intact corr = 0.910`（通过）；但 `channel_permuted = 0.309`、`target_shuffled = 0.898`、`intact target/off = 0.536 < 1`（而模拟器真值 `true_target/off = 11.064`） | **未通过**（1/4） |
 
 ---
 
 ## 二、 D0-spontaneous 定量结果
 
-### 2.1 τ_c 恢复（干净观测子世界）
+### 2.1 τ_c 恢复（实际 `StatefulCalciumDecoder` 与 Profile-NLL 对照）
 
-| 指标 | 值 |
-|---|---:|
-| 中位相对误差 | **4.1%** |
-| 90 分位相对误差 | **11.0%** |
-| 门禁 `<20%` | **通过** |
+| 设置 | 特征来源 | 中位相对误差 | 90 分位相对误差 | 门禁 `<20%` |
+|---|---|---:|---:|---|
+| 干净观测子世界（`σ⊥=0, σ_obs=0.05`） | 已知真实 `s*/o*`（Profile-NLL） | **4.1%** | **11.0%** | **通过** |
+| **干净观测子世界（`σ⊥=0, σ_obs=0.05`）** | **实际 `StatefulCalciumDecoder` 拟合** | **4.1%** | **11.4%** | **通过** |
+| 完整含正交漂移世界（`σ⊥>0, σ_obs=0.15`） | 因果 `PCA3/Huber` 提取 `(s,o)` | 79.0% | 94.9% | 对照诊断 |
 
-方法：对每通道在 `0.2–5.0s` 的 25 点对数网格做 profile NLL；使用生成器的真实 `s*/o*` 作为特征，关闭正交 anchor，并令 `σ_perp=0`、`σ_obs=0.05`。这隔离了“观测报告核”本身；完整世界中的 anchor 会吸收一部分正交信号并偏置 τ 估计，因此不用于该门禁。
+### 2.2 修复后的三层嵌套 ANOVA 方差分解（`M=16, P=8, O=4`）
 
-### 2.2 三层方差分解（记录均值）
+| 扫描分量 | 0.5x (`obs / dyn / epi`) | 1.0x (`obs / dyn / epi`) | 2.0x (`obs / dyn / epi`) | 单调 | 交叉不变性 |
+|---|---|---|---|---|---|
+| **`obs_scale` 扫描** | **`0.00598`** / 0.13672 / 0.01154 | **`0.02391`** / 0.13672 / 0.01154 | **`0.09565`** / 0.13672 / 0.01154 | 是 | **是**（`dyn/epi` 严格不变） |
+| **`dyn_scale` 扫描** | 0.02391 / **`0.06836`** / 0.01160 | 0.02391 / **`0.13672`** / 0.01154 | 0.02391 / **`0.27344`** / 0.01143 | 是 | **是**（`obs` 严格不变） |
+| **`epi_scale` 扫描** | 0.02332 / 0.07887 / **`0.00282`** | 0.02391 / 0.13672 / **`0.01154`** | 0.02624 / 0.40089 / **`0.04689`** | 是 | — |
 
-| 注入分量 | 0.5x | 1x | 2x | 单调 |
-|---|---:|---:|---:|---|
-| Observation | 0.1472 | 0.1650 | 0.2367 | 是 |
-| Dynamical | 0.0715 | 0.1430 | 0.2860 | 是 |
-| Epistemic | 0.0497 | 0.0817 | 0.2314 | 是 |
+### 2.3 自主闭合与半群检验（12 宏步 / 60s，真值prefix `r(u), o⊥(u)`，逐窗计算）
 
-三项均随对应真值注入强度严格上升，且 `obs_frac + dyn_frac + epi_frac = 1`。
-
-### 2.3 自主闭合（12 宏步 / 60s）
-
-| 指标 | Oracle | Rollout | 比值 | 门禁 |
-|---|---:|---:|---:|---|
-| `MSE` | 0.3063 | 1.0765 | 3.51x | — |
-| `ACF_MSE` | 0.0198 | 0.2203 | **11.1x** | 失败（≤1.5x） |
-| `Corr_MSE` | 0.0436 | 0.1062 | **2.43x** | 失败（≤1.5x） |
-| `var_drift_ratio` | — | 1.285 | — | 通过（0.5–2.0） |
-
-失败归因：宏观 `VAR(2)` 开环 rollout 在 60s 内累积 `x/s/o` 的 MSE 约 `0.90/0.94/1.23`（标准化坐标）；同时随机游走型 `o⊥` 的 OU 均值预测无法长期保持真实漂移。两者共同导致 ACF/Corr 退化。这不是实现 bug，而是 D5 必须解决的闭合问题。
-
----
-
-## 三、 D0-evoked 定量结果
-
-### 3.1 四世界 ACF 改善
-
-| 世界 | Static `ACF_MSE` | Stateful `ACF_MSE` | ΔACF | Static `Corr_MSE` | Stateful `Corr_MSE` |
+| 臂 | `MSE` | `ACF_MSE` | `Corr_MSE` | `var_drift_ratio` | 半群相对误差 |
 |---|---:|---:|---:|---:|---:|
-| A（固定 θ，确定性） | 0.5586 | **0.1893** | +0.3692 | 0.5775 | 0.6990 |
-| B（过程噪声） | 0.5347 | **0.1708** | +0.3639 | 0.2845 | 0.3570 |
-| C（后验 θ 冻结抽样） | 0.4725 | **0.3870** | +0.0855 | 0.3702 | 0.4525 |
-| D（θ + 噪声 + 20% 缺失） | 0.6557 | **0.2880** | +0.3677 | 0.3591 | 0.3514 |
+| `Oracle (persist anchor)` | 0.5237 | 0.0414 | 0.1482 | — | — |
+| `Rollout (OU anchor)` | 1.0762 | 0.0850 (2.05x) | 0.6905 (4.66x) | 0.0056 | **0.0000** |
+| `Rollout (Persist anchor)` | 1.1389 | 0.0838 (2.02x) | 0.6548 (4.42x) | 0.0015 | — |
 
-Stateful 在四世界均压低时间自相关误差，支持“显式报告状态 `r_t` 是必要结构”的结论。代价是零滞后空间相关略升（A/B/C），与 D1-D 的现象一致。
+失败归因：当前确定性 `VAR(2)` 均值 rollout 随步数迅速向零点收缩（`var_drift_ratio = 0.0015–0.0056`），丢弃了快态持续涨落；即使半群组合完美一致（误差 `0.0`），缺少动力学过程噪声采样仍无法维持时空自相关。这直接确立了 **D5（随机闭环自主生成）** 的具体修改目标：在自主步加入真实创新噪声使 $\operatorname{Var}(Z_{t+H})$ 保持平稳，而不是只做均值 rollout。
 
-### 3.2 V→Ca→Y 记忆层级（World A，lag 1/5/10/20）
+---
 
-| 信号 | lag 1 | lag 5 | lag 10 | lag 20 |
-|---|---:|---:|---:|---:|
-| `V` | 0.948 | 0.773 | 0.520 | 0.205 |
-| `Ca` | 0.996 | 0.924 | 0.766 | 0.444 |
-| `Y` | 0.976 | 0.934 | 0.854 | 0.653 |
+## 三、 D0-evoked 定量结果（含完整测试窗刺激与 World B 匹配 `med_on`）
 
-`Ca`/`Y` 的 ACF 显著长于 `V`，复现 D0-pre 的 `V→Ca→Y` 记忆拉长结论。
+### 3.1 四世界性能全表（完整列出 `MSE / R2 / std_ratio / ACF / Corr`）
 
-### 3.3 1-hop 耦合分离
+| 世界 | 模型 | `MSE` | `R2` | `std_ratio` | `ACF_MSE` | `Corr_MSE` | `ΔACF` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **A** (`H/off`, 确定性) | Static / Stateful | 0.359 / 0.396 | -0.484 / -0.636 | 4.768 / 2.988 | 0.5586 / **0.1893** | 0.5775 / 0.6990 | **+0.3692** |
+| **B** (`H/on + med_on`, 过程噪声) | Static / Stateful | 2.061 / 2.194 | -2.065 / -2.265 | 0.920 / 0.686 | 0.2974 / **0.0894** | 0.3122 / 0.3743 | **+0.2080** |
+| **C** (`H/off`, 8组冻结 $\theta^{(m)}$) | Static / Stateful | 2.036 / 2.127 | -2.478 / -2.619 | 1.851 / 1.321 | 0.3157 / **0.0993** | 0.4202 / 0.4637 | **+0.2165** |
+| **D** (`H/on` + 噪声 + 20% 缺失) | Static / Stateful | 3.662 / 3.668 | -3.548 / -3.551 | 1.369 / 0.930 | 0.4708 / **0.1805** | 0.3336 / 0.3341 | **+0.2903** |
 
-| 指标 | 值 | 门禁 |
+* 修复多靶刺激覆盖测试窗后，World C 的异常发散（`R2=-2.47e7, std_ratio=8772.6`）已完全消失，回到与 B/D 一致的 `-2.619 / 1.321`。
+* World A `V→Ca→Y` 测试窗 `v_vs_y_test_acf_mse = 0.5202`，`StatefulCalcium` 的 `ΔACF = 0.3692` 覆盖其 **`71.0%`**（通过 `>=50%` 门禁）。
+
+### 3.2 1-hop 耦合与真值对照诊断
+
+| 指标 | 实测值 | 解释 |
 |---|---:|---|
-| intact kernel corr | **0.910** | >0.5 通过 |
-| channel-permuted corr | 0.309 | 需 <0.182；失败 |
-| target-shuffled corr | 0.898 | 需 <0.182；失败 |
-| intact target/off-target | 0.536 | 需 >1；失败 |
-| shuffled target/off-target | 0.654 | — |
-| shuffled/intact target amplitude | 1.276 | — |
+| 模拟器真值 `true_target / off` | **11.064** (`3.807 / 0.344`) | SVI 生物物理真值具有 **11 倍受激通道局域特异响应** |
+| 3D PCA 解码器 `intact_target / off` | **0.536** (`0.151 / 0.281`) | 当前 3D 解码器完全丢失局部受激响应，只输出全局均值波（门禁失败） |
+| 模拟器真值 `true_shuffled_kernel_corr` | **0.908** | 299 个非靶神经元的广播模式跨靶高度共享，解释了为何仅靠全通道相关性无法区分靶点 |
+| 解码器 `intact` / `target_shuffled` / `ch_perm` | `0.910` / `0.898` / `0.309` | 仅在训练+测试全段测得高相关；在严格留出测试脉冲（`n=2`）上 `test_only_intact = 0.229` |
 
-解释：解码器确实恢复了**空间结构**（channel-permuted 从 `0.910` 降到 `0.309`），但恢复的是宽域功能响应，而不是“受刺激通道优先”的局部 1-hop 核。target-shuffled 对照几乎不降，说明当前 3D 宏观读出无法区分靶点身份。该阴性结果直接支持 D3 的状态依赖功能算子 `K_ij(τ;z,c)`，而非继续在 3D PCA 上堆叠读出层。
-
----
-
-## 四、 复现命令
-
-```bash
-# D0-spontaneous（主仓库 .venv）
-.venv/bin/python experiments/decoder_realization_round/d0_spontaneous_world.py
-
-# D0-evoked（需要 pyro；使用 glowing-journey 的 .venv）
-../glowing-journey/.venv/bin/python experiments/decoder_realization_round/d0_evoked_world.py --draws 8 --T 600
-
-# 合并与门禁
-.venv/bin/python experiments/decoder_realization_round/d0_benchmark.py
-```
-
----
-
-## 五、 对 D3/D5 的直接输入
-
-1. **D3 必须解决靶点定位**：当前 decoder 的 intact kernel corr 高但 target contrast <1；D3 需要显式 `K_ij(τ;z,c)` 与 `intact / disjoint / zero / degree-matched` 对照，不能只用 PCA3 线性读出。
-2. **D5 必须解决宏观闭合**：D0-spontaneous 的 60s rollout 在 ACF/Corr 上失败，归因于 `VAR(2)` 开环与随机游走 `o⊥` 预测；D5 应优先测试慢变量持久化/随机游走锚与子步 `r_t`。
-3. **τ_c 恢复是可辨识的**：在隔离观测核后中位误差 4.1%，说明 D1-E 的粗网格并非物理不可辨识，而是被宏观 chart/anchor 混淆；D5 可用该 profile-NLL 估计器做在线校准。
+结论：生物物理真值本身拥有 `11.1x` 靶点对比度，而 3D PCA 解码器仅将其压成 `0.536x` 的全脑广域响应；这为 **D3（显式状态依赖局部/1-hop 算子 $K_{ij}(\tau; z, c)$）** 提供了比 v1 更坚实的立项实证。

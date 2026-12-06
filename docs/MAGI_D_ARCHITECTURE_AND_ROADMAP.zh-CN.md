@@ -114,28 +114,47 @@ flowchart TD
 3. **跨尺度记忆分离实证**：在 `H/off` 诱发滚动中，`lag_1 / lag_5 / lag_10 / lag_20` ACF 从膜电位 $V(t)$（`0.835 → 0.562 → 0.372 → 0.113`）经胞内钙 $Ca(t)$（`0.994 → 0.898 → 0.710 → 0.384`）显著拉长，直接解释了 `D1-E` 为什么只加一阶报告状态 $r_t$ 就能压低全脑误差。
 4. **裁决**：冻结的 [`D0_DESIGN.zh-CN.md`](../experiments/decoder_realization_round/D0_DESIGN.zh-CN.md) 强制将 `D0` 拆分为 **`D0-evoked`（SVI 生物物理诱发粗粒化）** 与 **`D0-spontaneous`（可控慢快 + GCaMP 合成真值）** 双轨。
 
-### 4.3 `D2`（Orthogonal Slow Anchor & Coupled Residual，`41/41` 记录）
+### 4.3 `D2`（Orthogonal Slow Anchor & Coupled Residual，v2 审计纠偏版）
 
-完整结果见 [`D2_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D2_RESULTS.zh-CN.md)（协议锁 `6d3354c3…`）。关键定量结论：
+完整结果见 [`D2_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D2_RESULTS.zh-CN.md)（协议锁 `f7ae26bf…`）。v2 明确拆分为两类信息集与一组严格 pre-test 校验：
 
-| 队列 (`n`, `mean_C`, `EV`) | `D2-0` D1-E `MSE / R2` | **`D2-A`** `MSE / R2` | `D2-A` `Corr_MSE / ACF_MSE / NLL/ch` | `D2-B` 全因子 `NLL/ch / ACF_MSE` |
-|---|---|---|---|---|
-| **`Toyoshima_Benchmark5`** (`5`, `67.6`, `0.397`) | `0.6641 / 0.1404` | **`0.2716 / 0.6132`** | `0.0043 / 0.0081 / 0.4392` | `0.6732 / 0.0194` |
-| **`HF_Venkatachalam2024`** (`22`, `187.3`, `0.571`) | `6.1379 / -2.2008` | **`0.2351 / 0.8868`** | `0.0199 / 0.0019 / -1.5633` | `0.9174 / 0.0467` |
-| **`RawRandi_clean14`** (`14`, `116.9`, `0.362`) | `8.6694 / -0.1436` | **`1.9604 / 0.7592`** | `0.0029 / 0.0122 / 21.726 *` | `66.372 / 0.0167` |
+* **Track A（1 步全通道滤波，与 `NaiveLag1` / `PCA3+Lag1Perp` 同场对比）**：
+  * `D2-A`（`MSE`: `Toyoshima 0.2716 / Venkat 0.2351 / RawRandi 1.9604`）在 1 步 `MSE` 上因 $\tau=2\text{ s}$ 滞后劣于 `PCA3+Lag1Perp`（`0.1969 / 0.0097 / 0.1091`），但在 `Toyoshima`（`0.4392 vs 0.5204`）与 `Venkatachalam`（`-1.5633 vs -1.5372`）的 1 步 `NLL/ch` 及 `ACF_MSE` 上更优。
+  * 修复 `FactorStateSpaceDistribution` 缺逐通道 `ar1_phi` 后，**`D2-B` 与 `D2-A` 基本打平**（`Venkat NLL/ch = -1.5651` 略优于 `D2-A` `-1.5633`，19/22 胜；`Toyoshima 0.4435 vs 0.4392`）；净收益有限，仍选用轻量化 `D2-A` 作观测层基线。
+* **Track B（`W_46` 6H 零未来观测开环展开）**：
+  * 在原点 `u` 后彻底切断 $y$ 输入的开环下，`Venkatachalam` `D2-A_AutoRollout_PersistAnchor` 取得 **`MSE=0.7658 / R2=+0.5924 / Corr_MSE=0.0222`**，消除 `D2-0`（`6.2456 / -2.4134`）的负 $R^2$ 并优于原点持久化 `NaiveOriginPersist_W46`（`0.9008 / +0.5231`）；而在基线更平稳的 `Toyoshima` 与多数 `RawRandi` 记录（中位）上，`OUAnchor`（`0.8268` / 中位 `1.6329, R2=+0.0670`）优于 `PersistAnchor`（`1.0165` / 中位 `1.8610`）。
+* **C22 W24 onset 严格 pre-test 校验（阴性结果）**：
+  * 排除测试期重叠的 `stream_origins` 后（每条记录中位数 `121` 个 pre-test 样本），`event_scale` 在 `onset_kept` 上仅达 `joint90 = 0.6596 / 0.6637`（加固定先验 `b2=0.25` 为 `0.7710 / 0.7701`），未进 `85–95%` 目标带且 `NLL`（`7.22 / 6.95`）全面差于原 `OnlineScale`（`6.48 / 6.29`，`joint90=0.768 / 0.772`），`AUROC < 0.5`。C22 校准缺口仍未解决。
 
-\* RawRandi 的均值 NLL 被单条异常记录 `94` 主导；D2-A 配对 NLL 胜率 8/14，去掉记录 94 后中位数与 D1-E 同量级。
+### 4.4 `D0`（双轨合成基准，v2 审计纠偏版）
 
-* **裁决**：`D2-A`（`o⊥` + `StatefulCalcium` + 对角 AR(1) + 低秩空间创新）是唯一在 41/41 记录上同时改善 `MSE/Corr_MSE/ACF_MSE`、并取得 `NLL` 35/41 配对胜率的结构；全因子 `D2-B` 因近单位根 `Φ` 的条件协方差误配而失败，保留为负结果。`D2-A` 的采样极端幅值率仍偏高，列为 D2.5/D5 修复项。
-* **C22 事件异方差**：固定 onset prior `β2=0.25`、`β0/β1` 仅用 pre-test stream 拟合，W24 onset `joint90` 从 `67.25% → 90.61%`（NoDriver）/ `66.07% → 91.41%`（IsoKnown），AUROC `0.555/0.565`，进入 `85–95%` 目标带。
+完整结果见 [`D0_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D0_RESULTS.zh-CN.md)（协议锁 `6a4d349a…`）。14 项门禁 **8/14 通过**：
 
-### 4.4 `D0`（双轨合成基准）
+* **通过（8/14）**：干净子世界实际 `StatefulCalciumDecoder` 恢复 `τ_c` 中位误差 **`4.1%`**（完整含正交漂移世界为 `79.0%`）；三层嵌套 ANOVA 方差分解在 `0.5x/1x/2x` 全部严格单调且交叉不变（`<1e-9`）；半群组合误差 **`0.0`（`<10%`）**；`D0-evoked` World A `ΔACF` 覆盖 `V→Ca→Y` gap 的 **`71.0%`**（`>=50%`）；`intact kernel corr = 0.910 > 0.5`；World C/D epistemic 方差非退化；全轨迹有限。
+* **未通过（6/14）**：
+  1. `D0-spontaneous` 60s 确定性均值自主闭合：`rollout_persist ACF_MSE = 0.0838`（oracle `0.0414`）、`Corr_MSE = 0.6548`（`0.1482`），因均值展开方差快速塌缩（`var_drift_ratio = 0.0015`）——**直接要求 D5 引入自主动力学过程噪声采样与 $\phi_\perp$ 慢锚闭合**。
+  2. `D0-evoked` 1-hop 空间定位：修正多靶脉冲覆盖测试窗后 World C 不再发散（`R2 = -2.619, std_ratio = 1.321`），同时对照显示 SVI 生物物理真值自身具有 **`true_target/off = 11.064`** 的 11 倍靶点对比度，而 3D PCA 解码器将其压平为 **`0.536`**（且在严格留出测试脉冲上相关降至 `0.229`）——**为 D3 功能图算子 $K_{ij}(\tau; z, c)$ 提供决定性立项依据**。
 
-完整结果见 [`D0_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D0_RESULTS.zh-CN.md)（协议锁 `8fa12ad2…`）。门禁 **5/10 通过**：
+### 4.5 D3（Functional Graph Decoder，已完成：`7/8` 门禁）
 
-* **通过**：干净观测子世界 `τ_c` 中位误差 `4.1%`；三层方差分解在 `0.5x/1x/2x` 下全部单调；`var_drift_ratio` 在 `[0.5,2.0]`；D0-evoked intact kernel corr `0.910>0.5`；全部世界有限。
-* **未通过**：D0-spontaneous 60s 自主闭合 `ACF_MSE 0.2203 vs oracle 0.0198`、`Corr_MSE 0.1062 vs 0.0436`；D0-evoked target-shuffled 对照未下降（`0.898 vs intact 0.910`），target-channel 对比度 `0.536<1`。
-* **解释**：时间滤波/不确定性可辨识性已建立；**自主闭合与 1-hop 空间定位**是 D3/D5 的硬缺口。D0 的阴性结果直接支持 D3 功能图算子与 D5 慢锚闭合，而不是继续堆叠 3D PCA 线性读出。
+* **代码实现**：[`decoder/functional_graph.py`](../decoder/functional_graph.py)、[`d3_functional_graph_decoder.py`](../experiments/decoder_realization_round/d3_functional_graph_decoder.py)、[`D3_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D3_RESULTS.zh-CN.md)。严格隔离 SVI 后验权重读取与硬编码极性，零值屏蔽空白/重复标签，并执行 `Intact / Disjoint / DegreeMatched / DataDriven` 配对对照。
+* **合成闭环**：
+  * `repeated_target_hoff`：`D3-0` `dirMSE = 5.4056` $\to$ `D3-A` `0.3444`（`dir/off = 116.03`）；加入解剖约束有向图后，`D3-C1_SignedConnectomeGraph__Intact` 将 1-hop MSE 从 `0.04345` 降至 **`0.02996`**（相对 `ZeroGraph` `-31.0%`，`hop1Corr = 0.704`），显著优于 `Disjoint`（`0.04345`）、`DegreeMatched`（`0.04306`）与 `D3-D_DataDrivenGraph`（`0.04005`）；状态依赖扩展 `D3-C2` 仅 `0.02995`，未采纳。
+  * `repeated_target_hon`：`D3-C1 Intact` `hop1MSE = 0.18920`（`hop1Corr = 0.633`），同样优于 `ZeroGraph / Disjoint`（`0.21508`）、`DegreeMatched`（`0.20689`）与 `D3-D`（`0.20937`）。
+  * `unseen_target_hoff`：`D3-0` `dirMSE = 22.6827` $\to$ `D3-A` `12.7903`（`dir/off = 39.18`）；共享图算子 `D3-B_SharedGraph__Intact` 在未见靶点上保持泛化（`hop1MSE = 0.46170`, `hop1Corr = 0.403` vs `Disjoint 0.47093 / 0.362`）。
+* **真实光遗传（`RawRandi_top26`，26/26 eligible）**：`D3-A` 在 `24/26`（`92.3%`）记录上直接刺激 MSE 优于 `D3-0`（`3.1326 vs 3.2880`，`dir/off = 2.459 vs 1.214`）；`D3-B_SharedGraph__Intact` 取得最低 `hop1MSE = 1.1034`（优于 `ZeroGraph / Disjoint 1.1135` 与 `DegreeMatched 1.1111`），而逐边独立 `D3-C1 / D3-C2` 在稀疏单脉冲边缘上过拟合（`1.1198 / 1.1681`），因此唯一未通过 `real_hop1_intact_beats_disjoint_and_degreematched` 门禁。结论：**`D3-A` + `D3-C1`（合成/高覆盖靶点）与 `D3-B`（真实稀疏脉冲跨靶共享）成为诱发因果基线**。
+
+### 4.6 D5（Autonomous Slow-Fast Realization，已完成：`17/21` 门禁；`D5-B` 选定）
+
+* **代码实现**：[`decoder/autonomous_realization.py`](../decoder/autonomous_realization.py)、[`d5_autonomous_realization.py`](../experiments/decoder_realization_round/d5_autonomous_realization.py)、[`D5_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D5_RESULTS.zh-CN.md)。实现零观测 `Simulate` 模式下的随机宏观生成元 `StochasticSlowFastMacro` 与自适应正交慢锚 `AdaptiveOrthogonalAnchor`（记录级 `lambda_shrink` 混合 OU 回归与持续漂移）。
+* **合成多尺度闭环（60s / 180s）**：`D5-B_StochMacro_AdaptiveAnchor` 通过全部 8 项长程轨迹闭合门禁：`60s` `ACF_MSE = 0.0401`（Oracle `0.0471`）、`Corr_MSE = 0.0753`（Oracle `0.0864`）、`StdRatio = 1.047`、`VDR = 1.031`；`180s` `ACF_MSE = 0.0261`（Oracle `0.0366`）、`Corr_MSE = 0.0448`（Oracle `0.0938`）、`StdRatio = 1.119`、`VDR = 0.995`；确定性均值半群相对误差 `0.0`，`M = 64` 随机二阶矩相对误差 `std_rel_error = 0.1040`（仅微弱未达 `< 0.10`）。
+* **全队列真实自主闭环（`41/41` 记录）**：自适应锚在 `Toyoshima` 与 `RawRandi` 收敛于 OU（中位 `lambda_shrink = 1.00`），而在 `HF_Venkatachalam2024` 移向持续漂移（中位 `lambda_shrink = 0.50`），`W_46` 零观测 `R2` 从 `D5-0 = 0.2976` 升至 `D5-B = 0.4878`（中位 `0.5224`；未及 `0.55` 门禁）。在 `W_46` 上，`D5-B` 于 `41/41`（`100%`）记录的 `ES_norm`、`ACF_MSE` 与 `Corr_MSE` 全部击败确定性均值 `D5-0`，在 `|StdRatio - 1|` 上击败 `23/41`（`Toyoshima 5/5`, `RawRandi 14/14`, `Venkatachalam 4/22`）。`180s` 完全自主自由运行中 `41/41` 全部有限，各队列中位 `StdRatio = 1.109 / 0.988 / 0.820`、`VDR = 0.982 / 0.910 / 0.951`、`excess_ext <= 0`（而 `D5-0` 方差塌缩至 `StdRatio 0.167–0.407`, `VDR 0.004–0.062`）。`D5-C`（C22 状态方差缩放）与 `D5-B` 差异 `< 0.5%`，故**正式选定 `D5-B`**。
+
+### 4.7 D4（Bayesian Functional Distillation，已完成：`10/12` 门禁；`D4-B / D4-R3 / D4-X2` 选定）
+
+* **代码实现**：[`decoder/bayesian_distillation.py`](../decoder/bayesian_distillation.py)、[`d4_bayesian_distillation.py`](../experiments/decoder_realization_round/d4_bayesian_distillation.py)、[`D4_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D4_RESULTS.zh-CN.md)。严格执行纯功能输入–输出蒸馏（零 SVI 权重/雅可比读取）、逐轨迹参数冻结与共享正值 `g_scale > 0`。
+* **合成蒸馏闭环（7/8 门禁）**：$M=8$ 冻结蒸馏学生前向耗时 `81.03 ms`（相对 SVI `2162.61 ms` 加速 **`26.69x`**）；零样本未见单靶 + 双靶叠加 `D4-B_FrozenEnsemble_ZeroShot` 在 `seed42_heldout` 与 `seed43_cross_seed` 均严格胜过 `NoOpto / Disjoint / Shuffled / SignFlip`（`hop1MSE = 0.00355 / 0.00474`, `h1Corr = 0.8138 / 0.7934`），保留相关 Epistemic 扩展（Spearman $r = 0.5805$）并大幅优于 `D4-A_MeanTeacher`（`ES 0.3538 vs 0.4113`）与每步重采反例（`acfMSE 0.00911 vs 0.09347`）；`H/on` 三重 ANOVA 残差 `0.00e+00`。稀疏单脉冲下 `D4-C` 虽改进并击败全负对照但未及 `-15%` 门限（`-3.6%`）。
+* **真实光遗传与跨协议验证**：`RawRandi_top26` 上 `D4-R2` 胜/平 `D3-C1` 达 `80.8%`（`1.1154 vs 1.1198`），未见子集（`n=8`）胜出 `87.5%` 且击败全部负对照；全集下仅因无共享底座未胜 `Disjoint/Shuffled`，而组合共享图基的 **`D4-R3_SharedPlusSVIPrior`** 取得全集 `1.1056` / 未见 `1.1063`（同时击败 `D3-C1` 与全负对照）。跨协议队列（`Toyoshima` / `RawRandi_clean14` / 无标签 `Venkatachalam`）经 `D4-X2_Gated_Bayesian_Transfer` 实现精确零负迁移。
 
 ---
 
@@ -146,12 +165,12 @@ flowchart TD
 | 实验卡 | 名称 | 核心验证问题与晋升门禁 | 当前状态 |
 |---|---|---|---|
 | **`D0-pre`** | SVI 稳定性与谱审计 | 验证 `c4_ep8`/`H/off` 自发衰减与 `V→Ca→Y` 记忆层级 | **已完成** |
-| **`D0`** | Controlled Coarse-Graining Benchmark | 分 `D0-evoked` + `D0-spontaneous` 四世界（A–D）验证三类不确定性与 $\tau_c$ 辨识 | **已完成（5/10 门禁）** |
+| **`D0`** | Controlled Coarse-Graining Benchmark | 分 `D0-evoked` + `D0-spontaneous` 四世界（A–D）验证三类不确定性与 $\tau_c$ 辨识 | **已完成（v2：8/14 门禁）** |
 | **`D1`** | Real-State Whole-Brain Oracle Bake-off | 41 记录确立 `StatefulCalcium` 增益与正交漂移主导瓶颈 | **已完成** |
-| **`D2`** | Orthogonal Slow Anchor & Coupled Residual | 加入因果正交慢锚 $o_{\perp,t}$ 与低秩时空耦合残差，消除 `Venkatachalam` 负 $R^2$ 与零滞后 `Corr_MSE` 退化；同步校验 `C22` 事件异方差缩放 | **已完成；D2-A 选定** |
-| **`D3`** | Functional Graph Decoder | 引入状态依赖功能算子 $K_{ij}(\tau; z, c)$ 与中尺度 $a_t$，强制配对 `intact / disjoint / zero / degree-matched` 对照 | **下一步优先**（D0 空间定位缺口） |
-| **`D4`** | Bayesian Functional Distillation | 逐轨迹冻结抽样 $\theta^{(m)} \sim q_\varphi$ 蒸馏 ensemble；必设 $\lambda_{\text{SVI}}=0$ 基线与同/跨协议隔离 | 待 `D3` 后开启 |
-| **`D5`** | Autonomous Slow-Fast Realization | 关闭观测同化（`Simulate` 模式），检验慢变量 $o_t, o_{\perp,t}$ 自主动力学闭合及子步级 $r_t$ 展开 | 可与 `D3` 并行（D0 闭合缺口） |
+| **`D2`** | Orthogonal Slow Anchor & Coupled Residual | 分 Track A（1 步滤波）与 Track B（`W_46` 6H 零观测开环）；加入 `o⊥` 消除 `Venkatachalam` 负 $R^2$；严格 pre-test `C22` 事件缩放未达标 | **已完成（v2 纠偏）；`D2-A` 选定；`C22` 阴性** |
+| **`D3`** | Functional Graph Decoder | 引入有向功能图算子 $K_{ij}(\tau; c)$ 与共享结构基，配对 `intact / disjoint / degree-matched / data-driven` 对照（[`D3_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D3_RESULTS.zh-CN.md)） | **已完成（7/8 门禁）；`D3-A/C1(sim)/B(real)` 选定** |
+| **`D4`** | Bayesian Functional Distillation | 纯功能输入–输出蒸馏 $M=8$ 轨迹冻结集成（26.69x 加速）；必设 $\lambda_{\text{SVI}}=0$ 与同/跨协议隔离（[`D4_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D4_RESULTS.zh-CN.md)） | **已完成（10/12 门禁）；`D4-B / D4-R3 / D4-X2` 选定** |
+| **`D5`** | Autonomous Slow-Fast Realization | 零观测 `Simulate` 模式随机宏观生成元 + 桥接子步 + 自适应 $\phi_\perp$ 慢锚（[`D5_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D5_RESULTS.zh-CN.md)） | **已完成（17/21 门禁）；`D5-B` 选定** |
 | **`D6`** | Optional Latent Memory & Causal KDA | 仅在 `D2–D5` 天花板明确后，对比 `h_t`（3D/6D）与显式暴露状态 `kda_mem` 的边际闭合收益 | 后置按需 |
 | **`D7`** | Equivariant Multi-Animal Generator | 跨动物图表、未见靶点与经身份/时钟 provenance 核验后的确认性迁移 | 受 `C23` 身份门控 |
 | **`D8`** | Assimilation & Conditional Intervention | 闭环 `predict / simulate / assimilate` 统一接口及反事实刺激评估 | 长期目标 |

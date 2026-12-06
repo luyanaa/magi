@@ -22,10 +22,14 @@ from decoder import (
     CausalHuberDecomposer,
     CausalPCAChart,
     CoupledNoAnchorDecoder,
+    ObservationDistribution,
     OrthogonalCoupledDecoder,
     OrthogonalStatefulDecoder,
+    SlowFastLinearMacro,
     StatefulCalciumDecoder,
+    orthogonal_residual_std,
 )
+from decoder.dynamical_decoder import _fit_ar1_and_lowrank_noise
 import h6_core
 import h6_c15_long_cohort_batch1_card as h6_c15
 import h6_late_path_replication_card as h6_late
@@ -37,7 +41,7 @@ DEFAULT_BUDGET_PATH = ROUND_DIR / "d2_variance_budget.json"
 
 def frozen_protocol_descriptor() -> dict[str, Any]:
     spec = {
-        "schema": "magi_d.d2_orthogonal_coupled.v1",
+        "schema": "magi_d.d2_orthogonal_coupled.v2",
         "fold": 2,
         "cohorts": ["Toyoshima_Benchmark5", "HF_Venkatachalam2024", "RawRandi_clean14"],
         "arms": [
@@ -45,6 +49,16 @@ def frozen_protocol_descriptor() -> dict[str, Any]:
             "D2-A_OrthogonalStateful",
             "D2-B_OrthogonalCoupled",
             "D2-B-noanchor",
+            "NaiveLag1",
+            "PCA3_Plus_Lag1Perp",
+        ],
+        "w46_arms": [
+            "NaiveOriginPersist_W46",
+            "D2-0_OracleMacro_W46",
+            "D2-0_AutoRollout_W46",
+            "D2-A_OracleMacro_PersistAnchor_W46",
+            "D2-A_AutoRollout_PersistAnchor_W46",
+            "D2-A_AutoRollout_OUAnchor_W46",
         ],
         "num_trajectory_draws": 16,
         "acf_max_lag": 10,
@@ -218,16 +232,63 @@ def _fit_and_predict_d2(p, cls, seed: int):
     return mean, dec, cal_mean
 
 
+def _interp_macro_steps(prev: np.ndarray, curr: np.ndarray, n_sub: int) -> np.ndarray:
+    """Linear interpolation from prev (exclusive) to curr (inclusive) over n_sub frames."""
+    frac = np.arange(1, n_sub + 1, dtype=np.float64)[:, None] / float(n_sub)
+    return prev[None, :] + frac * (curr - prev)[None, :]
+
+
+def _substep_macro(
+    x0: np.ndarray,
+    s0: np.ndarray,
+    o0: np.ndarray,
+    x_roll: np.ndarray,
+    s_roll: np.ndarray,
+    o_roll: np.ndarray,
+    H: int,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    x_sub, s_sub, o_sub = [], [], []
+    px, ps, po = x0, s0, o0
+    for k in range(x_roll.shape[0]):
+        x_sub.append(_interp_macro_steps(px, x_roll[k], H))
+        s_sub.append(_interp_macro_steps(ps, s_roll[k], H))
+        o_sub.append(_interp_macro_steps(po, o_roll[k], H))
+        px, ps, po = x_roll[k], s_roll[k], o_roll[k]
+    return np.concatenate(x_sub, axis=0), np.concatenate(s_sub, axis=0), np.concatenate(o_sub, axis=0)
+
+
+def _w46_summary(pred: np.ndarray, y_true: np.ndarray) -> dict[str, float]:
+    mse = float(np.mean((pred - y_true) ** 2))
+    tot = float(np.mean((y_true - np.mean(y_true, axis=0, keepdims=True)) ** 2))
+    C_loc = y_true.shape[1]
+    eye_mask = ~np.eye(C_loc, dtype=bool)
+    cm = d1._offdiag_corr_matrix(pred)
+    ct = d1._offdiag_corr_matrix(y_true)
+    corr_mse = float(np.mean((cm[eye_mask] - ct[eye_mask]) ** 2)) if C_loc > 1 else 0.0
+    return {"mse": mse, "r2": float(1.0 - mse / max(tot, 1e-12)), "corr_mse": corr_mse}
+
+
 def _evaluate_record(rec: Mapping[str, Any], fold_spec: Mapping[str, Any], cohort: str, seed: int) -> dict[str, Any]:
     p = _prepare_record(rec, fold_spec)
-    ts, te = p["test_start"], p["test_end"]
+    fs, fe, cs, ce, ts, te = (
+        p["fit_start"], p["fit_end"], p["cal_start"], p["cal_end"], p["test_start"], p["test_end"]
+    )
     y_test = p["y_std"][ts:te]
+    true_extreme_rate = float(np.mean(np.abs(y_test) > 5.0))
     arms: dict[str, Any] = {}
 
+    def _stability_fields(mean_pred: np.ndarray, dist: Any, metrics: dict[str, Any]) -> None:
+        samples = dist.sample_sequence(mean_pred, rng=np.random.default_rng(seed), num_samples=16)
+        metrics["true_extreme_rate"] = true_extreme_rate
+        metrics["excess_extreme_rate"] = float(metrics["extreme_rate"] - true_extreme_rate)
+        metrics["residual_extreme_rate"] = float(np.mean(np.abs(samples - mean_pred[None, :, :]) > 5.0))
+
     mean0, dec0 = _fit_and_predict_baseline(p, seed)
+    dist0 = dec0.distribution(mean0)
     arms["D2-0_StatefulBaseline"] = d1._evaluate_whole_brain_arm(
-        y_test, mean0, dec0.distribution(mean0), rng=np.random.default_rng(seed), num_draws=16, acf_max_lag=10
+        y_test, mean0, dist0, rng=np.random.default_rng(seed), num_draws=16, acf_max_lag=10
     )
+    _stability_fields(mean0, dist0, arms["D2-0_StatefulBaseline"])
     arms["D2-0_StatefulBaseline"].update(
         {
             "median_tau_s": float(np.median(dec0.tau_per_channel_)),
@@ -237,15 +298,19 @@ def _evaluate_record(rec: Mapping[str, Any], fold_spec: Mapping[str, Any], cohor
         }
     )
 
+    fitted_d2: dict[str, Any] = {}
     for arm_name, cls in (
         ("D2-A_OrthogonalStateful", OrthogonalStatefulDecoder),
         ("D2-B_OrthogonalCoupled", OrthogonalCoupledDecoder),
         ("D2-B-noanchor", CoupledNoAnchorDecoder),
     ):
         mean, dec, _ = _fit_and_predict_d2(p, cls, seed)
+        fitted_d2[arm_name] = dec
+        dist = dec.distribution(mean)
         metrics = d1._evaluate_whole_brain_arm(
-            y_test, mean, dec.distribution(mean), rng=np.random.default_rng(seed), num_draws=16, acf_max_lag=10
+            y_test, mean, dist, rng=np.random.default_rng(seed), num_draws=16, acf_max_lag=10
         )
+        _stability_fields(mean, dist, metrics)
         metrics.update(
             {
                 "median_tau_s": float(np.median(dec.tau_per_channel_)),
@@ -257,16 +322,105 @@ def _evaluate_record(rec: Mapping[str, Any], fold_spec: Mapping[str, Any], cohor
         )
         arms[arm_name] = metrics
 
-    # Test-split orthogonal variance diagnostics for this fitted D2-B arm.
-    from decoder import orthogonal_residual_std
+    # Track A matched-information 1-step full-channel baselines.
+    y_fit = p["y_std"][fs:fe]
+    y_cal = p["y_std"][cs:ce]
+    lag1_fit = np.vstack([y_fit[:1], y_fit[:-1]])
+    lag1_cal = p["y_std"][cs - 1 : ce - 1] if cs > 0 else np.vstack([y_cal[:1], y_cal[:-1]])
+    lag1_test = p["y_std"][ts - 1 : te - 1] if ts > 0 else np.vstack([y_test[:1], y_test[:-1]])
+    d_naive, _, _, _ = _fit_ar1_and_lowrank_noise(
+        y_fit - lag1_fit, y_cal - lag1_cal,
+        rank_grid=(0,), temp_grid=(0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0), use_ar1=False,
+    )
+    dist_naive = ObservationDistribution(mean=lag1_test, diag_std=d_naive)
+    arms["NaiveLag1"] = d1._evaluate_whole_brain_arm(
+        y_test, lag1_test, dist_naive, rng=np.random.default_rng(seed), num_draws=16, acf_max_lag=10
+    )
+    _stability_fields(lag1_test, dist_naive, arms["NaiveLag1"])
+    arms["NaiveLag1"].update({"median_tau_s": 0.0, "selected_rank": 0, "orthogonal_variance_ratio": 0.0, "phi_spectral_radius": 0.0})
 
+    z_full = orthogonal_residual_std(p["chart"], p["y_std"])
+    pca_fit = p["chart"].inverse_standard(p["x"][fs:fe])
+    pca_cal = p["chart"].inverse_standard(p["x"][cs:ce])
+    pca_test = p["chart"].inverse_standard(p["x"][ts:te])
+    z_lag_fit = np.vstack([z_full[fs : fs + 1], z_full[fs : fe - 1]])
+    z_lag_cal = z_full[cs - 1 : ce - 1] if cs > 0 else np.vstack([z_full[cs : cs + 1], z_full[cs : ce - 1]])
+    z_lag_test = z_full[ts - 1 : te - 1] if ts > 0 else np.vstack([z_full[ts : ts + 1], z_full[ts : te - 1]])
+    p3l1_fit = pca_fit + z_lag_fit
+    p3l1_cal = pca_cal + z_lag_cal
+    p3l1_test = pca_test + z_lag_test
+    d_p3l1, _, _, _ = _fit_ar1_and_lowrank_noise(
+        y_fit - p3l1_fit, y_cal - p3l1_cal,
+        rank_grid=(0,), temp_grid=(0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0), use_ar1=False,
+    )
+    dist_p3l1 = ObservationDistribution(mean=p3l1_test, diag_std=d_p3l1)
+    arms["PCA3_Plus_Lag1Perp"] = d1._evaluate_whole_brain_arm(
+        y_test, p3l1_test, dist_p3l1, rng=np.random.default_rng(seed), num_draws=16, acf_max_lag=10
+    )
+    _stability_fields(p3l1_test, dist_p3l1, arms["PCA3_Plus_Lag1Perp"])
+    arms["PCA3_Plus_Lag1Perp"].update({"median_tau_s": 0.0, "selected_rank": 0, "orthogonal_variance_ratio": 0.0, "phi_spectral_radius": 0.0})
+
+    # Track B: strictly open-loop W_46 (6H ahead) evaluation with ZERO test-y assimilation inside (u, u+6H].
+    H = int(rec.get("H_step", h6_core.H))
+    origins = np.arange(max(ts, H), te - 6 * H, H, dtype=np.int64)
+    w46_open_loop: dict[str, Any] = {}
+    if origins.size > 0:
+        macro = SlowFastLinearMacro(step_frames=H).fit(
+            x_full=p["x"], s_full=p["s"], o_full=p["o"], fit_end=fe, cal_end=ce, eval_steps=(4, 5, 6)
+        )
+        dec_A = fitted_d2["D2-A_OrthogonalStateful"]
+        r_prefix_0, _ = dec0.predict_mean_sequence(p["x"][:te], p["s"][:te], p["o"][:te], dt=p["dt"])
+        r_prefix_A, _ = dec_A.stateful.predict_mean_sequence(p["x"][:te], p["s"][:te], p["o"][:te], dt=p["dt"])
+        o_perp_pred_prefix, _ = dec_A.anchor.predict_sequence(z_full[:te])
+        w46_local = np.array([4 * H - 1, 5 * H - 1, 6 * H - 1], dtype=np.int64)
+        w46_offsets = np.array([4 * H, 5 * H, 6 * H], dtype=np.int64)
+        preds_w46: dict[str, list[np.ndarray]] = {
+            "NaiveOriginPersist_W46": [],
+            "D2-0_OracleMacro_W46": [],
+            "D2-0_AutoRollout_W46": [],
+            "D2-A_OracleMacro_PersistAnchor_W46": [],
+            "D2-A_AutoRollout_PersistAnchor_W46": [],
+            "D2-A_AutoRollout_OUAnchor_W46": [],
+        }
+        truth_w46 = []
+        for u in origins:
+            truth_w46.append(p["y_std"][u + w46_offsets])
+            preds_w46["NaiveOriginPersist_W46"].append(np.repeat(p["y_std"][u : u + 1], 3, axis=0))
+
+            x_o = p["x"][u + 1 : u + 6 * H + 1]
+            s_o = p["s"][u + 1 : u + 6 * H + 1]
+            o_o = p["o"][u + 1 : u + 6 * H + 1]
+            o_perp_u = dec_A.anchor.step(o_perp_pred_prefix[u], z_full[u])
+
+            r0_o, _ = dec0.predict_mean_sequence(x_o, s_o, o_o, dt=p["dt"], r0=r_prefix_0[u], s_prev_init=p["s"][u])
+            rA_o, _ = dec_A.stateful.predict_mean_sequence(x_o, s_o, o_o, dt=p["dt"], r0=r_prefix_A[u], s_prev_init=p["s"][u])
+            preds_w46["D2-0_OracleMacro_W46"].append(r0_o[w46_local])
+            preds_w46["D2-A_OracleMacro_PersistAnchor_W46"].append(rA_o[w46_local] + o_perp_u[None, :])
+
+            x_roll, s_roll, o_roll = macro.rollout_autonomous(
+                p["x"][u], p["x"][u - H], p["s"][u], p["s"][u - H], p["o"][u], n_steps=6
+            )
+            x_sub, s_sub, o_sub = _substep_macro(
+                p["x"][u], p["s"][u], p["o"][u], x_roll, s_roll, o_roll, H
+            )
+            r0_r, _ = dec0.predict_mean_sequence(x_sub, s_sub, o_sub, dt=p["dt"], r0=r_prefix_0[u], s_prev_init=p["s"][u])
+            rA_r, _ = dec_A.stateful.predict_mean_sequence(x_sub, s_sub, o_sub, dt=p["dt"], r0=r_prefix_A[u], s_prev_init=p["s"][u])
+            o_perp_ou = dec_A.anchor.rollout(o_perp_u, 6 * H, rng=None, persist=False)
+            preds_w46["D2-0_AutoRollout_W46"].append(r0_r[w46_local])
+            preds_w46["D2-A_AutoRollout_PersistAnchor_W46"].append(rA_r[w46_local] + o_perp_u[None, :])
+            preds_w46["D2-A_AutoRollout_OUAnchor_W46"].append((rA_r + o_perp_ou)[w46_local])
+
+        y_w46_true = np.concatenate(truth_w46, axis=0)
+        for k_arm, chunks in preds_w46.items():
+            w46_open_loop[k_arm] = _w46_summary(np.concatenate(chunks, axis=0), y_w46_true)
+
+    # Test-split orthogonal variance diagnostics.
     z_test = orthogonal_residual_std(p["chart"], y_test)
-    anchor = OrthogonalStatefulDecoder().anchor
-    anchor.fit(p["chart"], p["y_std"][p["fit_start"]:p["fit_end"]], p["y_std"][p["cal_start"]:p["cal_end"]], dt=p["dt"])
-    z_fit = orthogonal_residual_std(p["chart"], p["y_std"][p["fit_start"]:p["fit_end"]])
-    z_cal = orthogonal_residual_std(p["chart"], p["y_std"][p["cal_start"]:p["cal_end"]])
-    o_fit, state_fit = anchor.predict_sequence(z_fit)
-    o_cal, state_cal = anchor.predict_sequence(z_cal, o0=state_fit)
+    anchor = fitted_d2["D2-A_OrthogonalStateful"].anchor
+    z_fit = orthogonal_residual_std(p["chart"], p["y_std"][fs:fe])
+    z_cal = orthogonal_residual_std(p["chart"], p["y_std"][cs:ce])
+    _, state_fit = anchor.predict_sequence(z_fit)
+    _, state_cal = anchor.predict_sequence(z_cal, o0=state_fit)
     o_test, _ = anchor.predict_sequence(z_test, o0=state_cal)
     budget = {
         "orthogonal_variance_ratio_test": float(np.mean(np.var(o_test, axis=0) / np.maximum(np.var(z_test, axis=0), 1e-12))),
@@ -279,10 +433,13 @@ def _evaluate_record(rec: Mapping[str, Any], fold_spec: Mapping[str, Any], cohor
         "cohort": cohort,
         "channels": int(y_test.shape[1]),
         "rate_hz": float(rec["rate_hz"]),
+        "H_step": H,
         "pca3_ev_fit": p["pca3_ev_fit"],
         "test_frames": int(te - ts),
+        "w46_origins": int(origins.size),
         "variance_budget": budget,
         "arms": arms,
+        "w46_open_loop": w46_open_loop,
     }
 
 
@@ -308,18 +465,42 @@ def _aggregate(records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
             "n": len(diffs),
         }
 
+    w46_recs = [r for r in records if r.get("w46_open_loop")]
+    w46_agg: dict[str, Any] = {}
+    if w46_recs:
+        w46_arms = list(w46_recs[0]["w46_open_loop"].keys())
+        for warm in w46_arms:
+            w46_agg[warm] = {
+                mk: {
+                    "mean": float(np.mean([r["w46_open_loop"][warm][mk] for r in w46_recs])),
+                    "median": float(np.median([r["w46_open_loop"][warm][mk] for r in w46_recs])),
+                }
+                for mk in ("mse", "r2", "corr_mse")
+            }
+
     return {
         "n_records": len(records),
         "mean_channels": float(np.mean([r["channels"] for r in records])),
         "mean_pca3_ev_fit": float(np.mean([r["pca3_ev_fit"] for r in records])),
         "arms": agg,
+        "w46_open_loop": w46_agg,
         "paired": {
+            "D2-A_vs_D2-0_mse": _paired("D2-A_OrthogonalStateful", "D2-0_StatefulBaseline", "mse"),
+            "D2-A_vs_D2-0_nll": _paired("D2-A_OrthogonalStateful", "D2-0_StatefulBaseline", "nll_per_ch"),
+            "D2-A_vs_D2-0_corr_mse": _paired("D2-A_OrthogonalStateful", "D2-0_StatefulBaseline", "corr_mse"),
+            "D2-A_vs_D2-0_acf_mse": _paired("D2-A_OrthogonalStateful", "D2-0_StatefulBaseline", "acf_mse"),
+            "D2-A_vs_NaiveLag1_mse": _paired("D2-A_OrthogonalStateful", "NaiveLag1", "mse"),
+            "D2-A_vs_NaiveLag1_nll": _paired("D2-A_OrthogonalStateful", "NaiveLag1", "nll_per_ch"),
+            "D2-A_vs_PCA3PlusLag1Perp_mse": _paired("D2-A_OrthogonalStateful", "PCA3_Plus_Lag1Perp", "mse"),
+            "D2-A_vs_PCA3PlusLag1Perp_nll": _paired("D2-A_OrthogonalStateful", "PCA3_Plus_Lag1Perp", "nll_per_ch"),
             "D2-B_vs_D2-0_mse": _paired("D2-B_OrthogonalCoupled", "D2-0_StatefulBaseline", "mse"),
             "D2-B_vs_D2-A_mse": _paired("D2-B_OrthogonalCoupled", "D2-A_OrthogonalStateful", "mse"),
             "D2-B_vs_D2-0_corr_mse": _paired("D2-B_OrthogonalCoupled", "D2-0_StatefulBaseline", "corr_mse"),
             "D2-B_vs_D2-A_corr_mse": _paired("D2-B_OrthogonalCoupled", "D2-A_OrthogonalStateful", "corr_mse"),
             "D2-B_vs_D2-0_acf_mse": _paired("D2-B_OrthogonalCoupled", "D2-0_StatefulBaseline", "acf_mse"),
+            "D2-B_vs_D2-A_acf_mse": _paired("D2-B_OrthogonalCoupled", "D2-A_OrthogonalStateful", "acf_mse"),
             "D2-B_vs_D2-0_nll": _paired("D2-B_OrthogonalCoupled", "D2-0_StatefulBaseline", "nll_per_ch"),
+            "D2-B_vs_D2-A_nll": _paired("D2-B_OrthogonalCoupled", "D2-A_OrthogonalStateful", "nll_per_ch"),
         },
         "variance_budget": {
             "mean_orthogonal_variance_ratio_test": float(np.mean([r["variance_budget"]["orthogonal_variance_ratio_test"] for r in records])),
