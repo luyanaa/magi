@@ -48,6 +48,13 @@ from .stochastic_baselines import (
     StochasticPersistenceBaseline,
     evaluate_path_calibration,
 )
+from .support_selector import DataSupportModelSelector, compute_support_diagnostics
+from .uncertainty_calibration import (
+    AnisotropicMacroCalibrator,
+    HeavyTailConformalCalibrator,
+    NISAdaptiveAssimilator,
+    rollout_student_t_macro,
+)
 
 __all__ = [
     "RealizationState",
@@ -103,4 +110,10 @@ __all__ = [
     "rank_auc",
     "AssimilationConfig",
     "CausalAssimilationAdapter",
+    "AnisotropicMacroCalibrator",
+    "HeavyTailConformalCalibrator",
+    "NISAdaptiveAssimilator",
+    "rollout_student_t_macro",
+    "DataSupportModelSelector",
+    "compute_support_diagnostics",
 ]
