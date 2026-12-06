@@ -686,7 +686,7 @@ class MAGIDDigitalTwin:
             P_ch[:, 0, 0] = np.maximum(P_ch[:, 0, 0], 1e-9)
             P_ch[:, 1, 1] = np.maximum(P_ch[:, 1, 1], 1e-9)
 
-        # 3. Optional Bayesian parameter posterior update when D4 members are active and stimulus is nonzero
+        # 3. Optional Bayesian parameter posterior update p(theta | F_{k+1}) \propto p(theta | F_k) p(Y_{k+1} | F_k, theta)
         theta_post = prior_belief.theta_weights.copy()
         if self.gen.evoked_bayes is not None and theta_post.size > 1:
             u_arr = np.zeros((H, C), dtype=np.float64) if u_block is None else np.asarray(u_block, dtype=np.float64)
@@ -694,13 +694,13 @@ class MAGIDDigitalTwin:
                 psi_seq = causal_lag_basis(u_arr, dt=self.dt, tau_bins_s=self.tau_bins_s, psi0=belief.psi)
                 a_mem = self.gen._compute_evoked_drive_seq(psi_seq, M=theta_post.size, epistemic_ens_indices=np.arange(theta_post.size))
                 r_ev_mem = self._evoked_r_sequence(a_mem)  # (M_th, H, C)
-                # Compare against residual evoked observation y_obs - r_spon_post - (o_p + e)
-                base_ev = pred_mom["r_sub_mean"] - pred_mom["r_evoked_mean"] + o_p_curr[None, :] + e_curr[None, :]
-                obs_var = np.maximum(self.nu_var + self.eps_var_tot, 1e-4)
+                # Score Y_{k+1} strictly under prior predictive mean & variance (before channel KF absorbs evoked residual)
+                base_ev_prior = pred_mom["y_mean"] - pred_mom["r_evoked_mean"]
+                pred_var = np.maximum(pred_mom["y_var_diag"], 1e-4)
                 ll_mem = np.zeros(theta_post.size, dtype=np.float64)
                 for m_i in range(theta_post.size):
-                    diff_m = y_obs - (base_ev + r_ev_mem[m_i])
-                    ll_mem[m_i] = -0.5 * float(np.sum((diff_m * diff_m) / obs_var[None, :]))
+                    diff_m = y_obs - (base_ev_prior + r_ev_mem[m_i])
+                    ll_mem[m_i] = -0.5 * float(np.sum((diff_m * diff_m) / pred_var))
                 log_w = np.log(np.maximum(theta_post, 1e-12)) + ll_mem
                 log_w -= float(np.max(log_w))
                 w_new = np.exp(log_w)

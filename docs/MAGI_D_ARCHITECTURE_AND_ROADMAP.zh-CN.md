@@ -210,6 +210,7 @@ $$b_t(X, \theta) = p(X_t = X, \theta \mid \mathcal{F}_t), \qquad X_t = (z_t, z_{
 
 | 阶段 | 实验卡 | 核心目标与依赖关系 | 优先级 |
 |---|---|---|---|
-| **Phase A** | **`D5.5` + `D7-pre` + `D8.0`** | `D5.5` 41 开发记录 9D 协方差几何审计（前置指导 `D8.2`）；`D7-pre` 元数据全量清查（设 0.5 天退出边界）；`D8.0` 落地 `decoder/belief_state.py` 并通过 6 项统一状态转移契约门禁 | **P0（当前执行）** |
-| **Phase B** | **`D8.1` + `D8.2` + `D8.3`** | `D8.1` 60s 观测黑窗中断与后验恢复；`D8.2` 受控分离 $P_0 / Q / R / \theta$ 的 $(Q,R)$ 原理性预算修复；`D8.3` 前缀×校准长度扫描与 $\rho = N_{\text{eff}}/d_{\text{eff}}$ 自适应降级 | **P0–P1** |
-| **Phase C** | **`D8.4` + `D8.5`（+ 条件 `D7.1/D7.2`）** | `D8.4` 基于冻结 `SharedGraph` 检验状态条件反事实与双脉冲叠加误差 $\Gamma(u_1,u_2;X_t)$；`D8.5` 评测 Observability / Synchronizability / Controllability；若 `D7-pre` 确认动物 ID 绿灯则并行开展非干预 `D7.1/D7.2` | **P1–P2** |
+| **Phase A** | **`D5.5` + `D7-pre` + `D8.0`** | [`D5.5`](../experiments/decoder_realization_round/D5_5_COVARIANCE_GEOMETRY_AUDIT.zh-CN.md) 41 开发记录 9D 协方差几何审计；[`D7-pre`](../experiments/decoder_realization_round/D7_PRE_PROVENANCE_AUDIT.zh-CN.md) 元数据清查（Toyoshima 21 动物绿灯）；[`D8.0`](../experiments/decoder_realization_round/D8_0_BELIEF_STATE_CONTRACT.zh-CN.md) `BeliefState`（`7/7` 契约通过） | **已完成（`e2ae088`）** |
+| **Phase B (B1)** | **`D8.1` + `D8.2-sim`** | [`D8.1`](../experiments/decoder_realization_round/D8_1_INTERRUPTION_RECOVERY_RESULTS.zh-CN.md) 60s 观测黑窗中断与后验恢复（`7/8` 门禁，41 记录全胜开环/标准 KF/硬重置）；[`D8.2-sim`](../experiments/decoder_realization_round/D8_2_CONTROLLED_UNCERTAINTY_AUDIT.zh-CN.md) 受控 5 源不确定性分离审计（`5/5` 通过，`H/on` `8/8` 成员识别） | **已完成（待提交）** |
+| **Phase B (B2)** | **`D8.2-dev` + `D8.3`** | `D8.2-dev` 基于 `D5.5` 与 `NIS` 的分 PC 各向异性 $(Q_z)$、厚尾/Conformal 校准（仅限 41 开发集）；`D8.3` $(\text{fit},\text{cal})$ 支持度扫描与 $\rho = N_{\text{eff}}/d_{\text{eff}}$ 自适应降级 | **P0–P1（下一步）** |
+| **Phase C** | **`D8.4` + `D8.5`（+ 条件 `D7.1/D7.2`）** | `D8.4` 基于冻结 `SharedGraph` 检验状态条件反事实与双脉冲叠加误差 $\Gamma(u_1,u_2;X_t)$；`D8.5` 评测 Observability / Synchronizability / Controllability；并可在 `Toyoshima` 21 独立动物上开展非干预 `D7.1/D7.2` | **P1–P2** |
