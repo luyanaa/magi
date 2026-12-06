@@ -63,12 +63,20 @@ from .core.active_inference import (
     ClosedLoopFeedback,
     ActiveInferenceController,
 )
-from .decoder.modality_decoder import EEGDecoder, fMRIDecoder, MEGDecoder, ModalityDecoderRouter
-from .decoder.kda_decoder import (
-    KDATemporalDecoder,
-    EEGKDADecoder,
-    fMRIKDADecoder,
-    KIMIKDAMoDeCoderRouter,
+from .decoder import (
+    AssimilationConfig,
+    CausalAssimilationAdapter,
+    CausalHuberDecomposer,
+    CausalPCAChart,
+    EquivariantTargetOptoKernel,
+    IndependentGaussianDecoder,
+    LowRankColoredDecoder,
+    ObservationDistribution,
+    PCAInverseDecoder,
+    RealizationState,
+    RidgeLinearDecoder,
+    SlowFastLinearMacro,
+    StatefulCalciumDecoder,
 )
 from .training.losses import TotalLoss
 from .training.training_phases import LossWeights
@@ -135,14 +143,20 @@ __all__ = [
     "PrecisionGate",
     "ClosedLoopFeedback",
     "ActiveInferenceController",
-    # Decoders
-    "EEGDecoder",
-    "fMRIDecoder",
-    "ModalityDecoderRouter",
-    "KDATemporalDecoder",
-    "EEGKDADecoder",
-    "fMRIKDADecoder",
-    "KIMIKDAMoDeCoderRouter",
+    # Decoders (MAGI-D)
+    "RealizationState",
+    "ObservationDistribution",
+    "CausalPCAChart",
+    "CausalHuberDecomposer",
+    "SlowFastLinearMacro",
+    "EquivariantTargetOptoKernel",
+    "PCAInverseDecoder",
+    "RidgeLinearDecoder",
+    "IndependentGaussianDecoder",
+    "LowRankColoredDecoder",
+    "StatefulCalciumDecoder",
+    "AssimilationConfig",
+    "CausalAssimilationAdapter",
     # Utils
     "TotalLoss",
     "EEGDataset",
@@ -318,7 +332,10 @@ class BrainMoEPINN(nn.Module):
             self.meg_projection = None
             num_modalities = 2
         else:
-            eeg_kwargs = {"in_channels": eeg_channels}
+            raise RuntimeError(
+                "Legacy human EEG/fMRI modality decoders were removed in MAGI-D; "
+                "use decoder.* modules or generic_observation_only=True."
+            )
             if use_mamba2:
                 eeg_kwargs["use_mamba2"] = True
                 if mamba2_kwargs:
@@ -502,20 +519,10 @@ class BrainMoEPINN(nn.Module):
 
         if generic_observation_only:
             self.decoder_router = None
-        elif use_kda_decoder:
-            self.decoder_router = KIMIKDAMoDeCoderRouter(
-                latent_dim=latent_dim,
-                output_channels=eeg_channels,
-                num_regions=fmri_regions,
-                meg_channels=meg_channels,
-                num_layers=4,
-                use_meg=use_meg,
-            )
         else:
-            self.decoder_router = ModalityDecoderRouter(
-                latent_dim=latent_dim,
-                use_meg=use_meg,
-                meg_channels=meg_channels,
+            raise RuntimeError(
+                "Legacy human EEG/fMRI modality decoders were removed in MAGI-D; "
+                "use decoder.* modules or generic_observation_only=True."
             )
 
         if use_imagination:
