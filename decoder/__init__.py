@@ -64,6 +64,7 @@ from .stochastic_baselines import (
 from .support_selector import DataSupportModelSelector, compute_support_diagnostics
 from .counterfactual_twin import (
     NonlinearBiophysicalCounterfactualWorld,
+    MacroFeedbackTwinWrapper,
     StateConditionedEvokedOperator,
     compute_double_pulse_superposition,
     run_paired_counterfactual,
@@ -73,6 +74,8 @@ from .twin_diagnostics import (
     compute_observability_diagnostics,
     compute_synchronizability_diagnostics,
     extract_evoked_coupling_matrix,
+    select_channels_by_strategy,
+    static_matched_filter_predict,
 )
 from .uncertainty_calibration import (
     AnisotropicMacroCalibrator,
@@ -144,6 +147,7 @@ __all__ = [
     "DataSupportModelSelector",
     "compute_support_diagnostics",
     "NonlinearBiophysicalCounterfactualWorld",
+    "MacroFeedbackTwinWrapper",
     "StateConditionedEvokedOperator",
     "compute_double_pulse_superposition",
     "run_paired_counterfactual",
@@ -151,6 +155,8 @@ __all__ = [
     "compute_observability_diagnostics",
     "compute_synchronizability_diagnostics",
     "extract_evoked_coupling_matrix",
+    "select_channels_by_strategy",
+    "static_matched_filter_predict",
     "MultiAnimalChartAtlas",
     "SharedMacroDynamicsPrior",
     "align_loadings_procrustes",

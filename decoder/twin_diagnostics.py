@@ -369,3 +369,88 @@ def extract_evoked_coupling_matrix(
         return np.mean(B_mems, axis=0), B_mems
 
     return np.zeros((C, C), dtype=np.float64), None
+
+
+def select_channels_by_strategy(
+    twin: MAGIDDigitalTwin,
+    n_select: int,
+    strategy: str,
+    horizon_blocks: int = 6,
+    seed: int = 0,
+) -> np.ndarray:
+    """Select ``k`` observed channels via 'random', 'pca_loading', or 'gramian_greedy'."""
+    C, d = twin.C, twin.d
+    k = max(min(int(n_select), C), 1)
+    mask = np.zeros(C, dtype=bool)
+    if k >= C:
+        mask[:] = True
+        return mask
+
+    if strategy == "random":
+        idx = np.random.default_rng(int(seed)).choice(C, size=k, replace=False)
+        mask[idx] = True
+        return mask
+
+    if strategy == "pca_loading":
+        scores = np.sum(twin.V * twin.V, axis=1)
+        idx = np.argsort(scores)[::-1][:k]
+        mask[idx] = True
+        return mask
+
+    if strategy == "gramian_greedy":
+        # Precompute per-channel additive multi-step macro observability Gramian W_i in S_+^d
+        F = twin.F_macro
+        L_h = max(int(horizon_blocks), 1)
+        F_pows = [np.eye(5 * d, dtype=np.float64)]
+        for _ in range(1, L_h):
+            F_pows.append(F @ F_pows[-1])
+
+        G_all = twin._r_map_m0[-1] + twin._r_map_m1[-1] @ F  # (C, 5d)
+        r_var = np.maximum(twin.eps_var_tot + twin.nu_var + twin.d_zeta ** 2, 1e-5)
+
+        W_x_list = np.empty((C, d, d), dtype=np.float64)
+        for i in range(C):
+            g_i = G_all[i]
+            w_full = np.zeros((5 * d, 5 * d), dtype=np.float64)
+            info_i = np.outer(g_i, g_i) / float(r_var[i])
+            for Fp in F_pows:
+                w_full += Fp.T @ info_i @ Fp
+            wx = 0.5 * (w_full[0:d, 0:d] + w_full[0:d, 0:d].T)
+            W_x_list[i] = wx
+
+        W_cur = np.eye(d, dtype=np.float64) * 1e-4
+        remaining = list(range(C))
+        for _ in range(k):
+            best_i = remaining[0]
+            best_ld = float("-inf")
+            for ci in remaining:
+                _, ld = np.linalg.slogdet(W_cur + W_x_list[ci])
+                if float(ld) > best_ld:
+                    best_ld = float(ld)
+                    best_i = ci
+            mask[best_i] = True
+            W_cur = W_cur + W_x_list[best_i]
+            remaining.remove(best_i)
+        return mask
+
+    raise ValueError(f"Unknown channel selection strategy: {strategy!r}")
+
+
+def static_matched_filter_predict(
+    V: np.ndarray,
+    y_obs_seq: np.ndarray,
+    obs_channel_mask: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Static zero-memory least-squares matched filter on masked channels."""
+    V_arr = np.asarray(V, dtype=np.float64)
+    y_arr = np.asarray(y_obs_seq, dtype=np.float64)
+    m = np.asarray(obs_channel_mask, dtype=bool)
+    d = int(V_arr.shape[1])
+    V_obs = V_arr[m, :]
+    if V_obs.shape[0] == 0:
+        T = int(y_arr.shape[0])
+        return np.zeros_like(y_arr), np.zeros((T, d), dtype=np.float64)
+    L_obs = np.linalg.solve(V_obs.T @ V_obs + np.eye(d, dtype=np.float64) * 1e-4, V_obs.T)
+    x_hat = y_arr[:, m] @ L_obs.T
+    y_hat = x_hat @ V_arr.T
+    return y_hat, x_hat

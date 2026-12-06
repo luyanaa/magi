@@ -403,3 +403,250 @@ class NonlinearBiophysicalCounterfactualWorld:
             "a_eff": a_eff_seq,
             "noise": noise,
         }
+
+    def simulate_macro_coupled(
+        self,
+        u_seq: np.ndarray,
+        T: int,
+        x0: Optional[np.ndarray] = None,
+        beta_macro_feedback: float = 0.35,
+        member_idx: int = 0,
+        obs_noise_std: float = 0.03,
+        rng: Optional[np.random.Generator] = None,
+        use_disjoint: bool = False,
+    ) -> dict[str, np.ndarray]:
+        """Simulate coupled spontaneous-evoked macro world; beta=0 reduces identically to DecoderOnly."""
+        T_len = int(T)
+        C = self.C
+        d = self.d_macro
+        r_loc = np.random.default_rng(0) if rng is None else rng
+        A = np.diag([0.94, 0.90, 0.86][:d])
+        x_init = np.zeros(d, dtype=np.float64) if x0 is None else np.asarray(x0, dtype=np.float64).copy()
+        eps_x = r_loc.standard_normal((T_len, d)) * 0.16
+        noise = np.zeros((T_len, C), dtype=np.float64) if obs_noise_std <= 0.0 else r_loc.standard_normal((T_len, C)) * float(obs_noise_std)
+
+        u_arr = np.asarray(u_seq, dtype=np.float64)[:T_len]
+        a_lin = self.linear_pre_drive(u_arr, member_idx=member_idx, use_disjoint=use_disjoint)
+        # Project evoked pre-drive onto macro state directions
+        proj = self.g_state.T / 2.5
+        a_macro = a_lin @ proj
+
+        x_zero = np.empty((T_len, d), dtype=np.float64)
+        x_stim = np.empty((T_len, d), dtype=np.float64)
+        xz = x_init.copy()
+        xs = x_init.copy()
+        beta = float(beta_macro_feedback)
+        for t in range(T_len):
+            xz = xz @ A.T + eps_x[t]
+            xs = xs @ A.T + eps_x[t] + beta * a_macro[t]
+            x_zero[t] = xz
+            x_stim[t] = xs
+
+        W_b = self.g_state * 0.65
+        rb_zero = _filter_evoked_drive_seq(x_zero @ W_b, self.decay)
+        rb_stim = _filter_evoked_drive_seq(x_stim @ W_b, self.decay)
+
+        dec_h = float(np.exp(-self.dt / max(self.refrac_tau_s, 1e-3)))
+        h_curr = np.zeros(C, dtype=np.float64)
+        r_ev = np.zeros(C, dtype=np.float64)
+        r_ev_seq = np.empty((T_len, C), dtype=np.float64)
+        om = 1.0 - self.decay
+        for t in range(T_len):
+            gate_t = 1.0 + self.state_gate_strength * np.tanh(x_stim[t] @ self.g_state)
+            a_pre = (a_lin[t] * gate_t) / (1.0 + h_curr)
+            a_eff = self.sat_cap * np.tanh(a_pre / self.sat_cap)
+            r_ev = self.decay * r_ev + om * a_eff
+            h_curr = dec_h * h_curr + self.refrac_gain * np.abs(a_lin[t])
+            r_ev_seq[t] = r_ev
+
+        return {
+            "y_zero": rb_zero + noise,
+            "y_stim": rb_stim + r_ev_seq + noise,
+            "x_zero": x_zero,
+            "x_stim": x_stim,
+            "delta_x": x_stim - x_zero,
+            "r_evoked": r_ev_seq,
+        }
+
+
+class MacroFeedbackTwinWrapper:
+    """D8.8: Causal intervention -> macroscopic state transition feedback wrapper over MAGIDDigitalTwin."""
+
+    def __init__(self, twin: MAGIDDigitalTwin):
+        self.twin = twin
+        self.B_macro_: np.ndarray = np.zeros((twin.d, twin.d), dtype=np.float64)
+        self.best_ridge_: float = float("inf")
+
+    def _block_macro_drive(self, u_seq: Optional[np.ndarray], n_blocks: int) -> np.ndarray:
+        H, d = self.twin.H, self.twin.d
+        out = np.zeros((int(n_blocks), d), dtype=np.float64)
+        if u_seq is None or not np.any(u_seq != 0.0):
+            return out
+        T_tot = int(n_blocks) * H
+        u_arr = np.asarray(u_seq, dtype=np.float64)[:T_tot]
+        psi = causal_lag_basis(u_arr, dt=self.twin.dt, tau_bins_s=self.twin.gen.tau_bins_s)
+        a_lin = self.twin.gen._compute_evoked_drive_seq(psi, M=1)[0]
+        a_mac = a_lin @ self.twin.V  # (T_tot, d)
+        return a_mac.reshape(int(n_blocks), H, d).sum(axis=1)
+
+    def fit_macro_feedback(
+        self,
+        y_std_fit: np.ndarray,
+        x_fit: np.ndarray,
+        u_fit: np.ndarray,
+        y_std_cal: np.ndarray,
+        x_cal: np.ndarray,
+        u_cal: np.ndarray,
+        ridge_grid: Sequence[float] = (1.0, 4.0, 15.0, 60.0, float("inf")),
+    ) -> "MacroFeedbackTwinWrapper":
+        """Fit causal block-level macro feedback matrix B_macro with cal-selected ridge shrinkage."""
+        H, d = self.twin.H, self.twin.d
+
+        def _design_and_res(x_seq: np.ndarray, u_seq: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+            n_b = int(x_seq.shape[0] // H)
+            if n_b < 4:
+                return np.zeros((0, d), dtype=np.float64), np.zeros((0, d), dtype=np.float64)
+            T_tot = n_b * H
+            u_arr = np.asarray(u_seq, dtype=np.float64)[:T_tot]
+            if np.any(u_arr != 0.0):
+                psi = causal_lag_basis(u_arr, dt=self.twin.dt, tau_bins_s=self.twin.gen.tau_bins_s)
+                a_lin = self.twin.gen._compute_evoked_drive_seq(psi, M=1)[0]
+                r_ev_dec = _filter_evoked_drive_seq(a_lin, self.twin.decay)
+                x_clean = np.asarray(x_seq[:T_tot], dtype=np.float64) - r_ev_dec @ self.twin.V
+            else:
+                x_clean = np.asarray(x_seq[:T_tot], dtype=np.float64)
+
+            drv = self._block_macro_drive(u_arr, n_b)  # (n_b, d)
+            idx = np.arange(1, n_b - 1, dtype=np.int64)
+            x_prev_b = x_clean[(idx - 1) * H]
+            x_curr_b = x_clean[idx * H]
+            x_next_b = x_clean[(idx + 1) * H]
+            A1_r, A2_r, b_r = self.twin.gen.macro.raw_params_
+            pred_auto = x_curr_b @ A1_r.T + x_prev_b @ A2_r.T + b_r[None, :]
+            res = x_next_b - pred_auto
+            return drv[idx], res
+
+        Xf, Yf = _design_and_res(np.asarray(x_fit, dtype=np.float64), np.asarray(u_fit, dtype=np.float64))
+        Xc, Yc = _design_and_res(np.asarray(x_cal, dtype=np.float64), np.asarray(u_cal, dtype=np.float64))
+        if Xf.shape[0] < d + 1 or not np.any(np.linalg.norm(Xf, axis=1) > 1e-4):
+            self.B_macro_ = np.zeros((d, d), dtype=np.float64)
+            self.best_ridge_ = float("inf")
+            return self
+
+        xc_norms = np.linalg.norm(Xc, axis=1) if Xc.shape[0] > 0 else np.zeros(0, dtype=np.float64)
+        xc_thresh = max(0.35 * float(np.max(xc_norms)) if xc_norms.size > 0 else 0.0, 1e-4)
+        act_c = xc_norms >= xc_thresh
+        Xc_eval = Xc[act_c] if int(np.sum(act_c)) >= 2 else Xf
+        Yc_eval = Yc[act_c] if int(np.sum(act_c)) >= 2 else Yf
+
+        xtx_s = float(np.sum(Xf * Xf))
+        xty_s = float(np.sum(Xf * Yf))
+        xty_eval = float(np.sum(Xc_eval * Yc_eval))
+        mse_zero = float(np.mean(Yc_eval ** 2))
+        best_mse = 0.985 * mse_zero
+        best_B = np.zeros((d, d), dtype=np.float64)
+        best_r = float("inf")
+
+        eye_d = np.eye(d, dtype=np.float64)
+        if xty_eval > 0.0 and xty_s > 0.0:
+            for lam in ridge_grid:
+                if not np.isfinite(float(lam)):
+                    continue
+                g_cand = float(np.clip(xty_s / max(xtx_s + float(lam), 1e-12), 0.0, 2.5))
+                B_cand = g_cand * eye_d
+                mse_c = float(np.mean((Yc_eval - Xc_eval * g_cand) ** 2))
+                if mse_c < best_mse:
+                    best_mse = mse_c
+                    best_B = B_cand
+                    best_r = float(lam)
+
+        self.B_macro_ = best_B
+        self.best_ridge_ = best_r
+        return self
+
+    def simulate_counterfactual(
+        self,
+        belief: BeliefState,
+        u_seq: Optional[np.ndarray],
+        n_macro_steps: int,
+        num_samples: int = 8,
+        seed: int = 0,
+        stochastic: bool = False,
+    ) -> dict[str, Any]:
+        """Paired CRN rollout comparing u=0 vs u=u_seq with persistent macro transition feedback."""
+        n_steps = int(n_macro_steps)
+        H, C, d = self.twin.H, self.twin.C, self.twin.d
+        T_out = n_steps * H
+        has_u = u_seq is not None and bool(np.any(u_seq != 0.0))
+
+        st0, ens_idx = self.twin.sample_initial_states(belief, num_samples=int(num_samples), rng=np.random.default_rng(int(seed)))
+        curr0 = st0.copy()
+        rng0 = np.random.default_rng(int(seed) + 1)
+        y_zero = np.empty((int(num_samples), T_out, C), dtype=np.float64)
+        x_end_z = np.empty((int(num_samples), n_steps, d), dtype=np.float64)
+        for k in range(n_steps):
+            blk0 = self.twin._step_single_block(
+                curr0, rng=rng0, u_block=None, stochastic=stochastic,
+                substep_bridge=True, epistemic_ens_indices=ens_idx,
+            )
+            curr0 = blk0["end_state"]
+            y_zero[:, k * H : (k + 1) * H, :] = blk0["y"]
+            x_end_z[:, k, :] = curr0.x
+
+        if not has_u or not np.any(self.B_macro_ != 0.0):
+            u_arr = None if not has_u else np.asarray(u_seq, dtype=np.float64)[:T_out]
+            curr_s = st0.copy()
+            rng_s = np.random.default_rng(int(seed) + 1)
+            y_stim = np.empty((int(num_samples), T_out, C), dtype=np.float64)
+            x_end_s = np.empty((int(num_samples), n_steps, d), dtype=np.float64)
+            for k in range(n_steps):
+                u_b = None if u_arr is None else u_arr[k * H : (k + 1) * H]
+                blks = self.twin._step_single_block(
+                    curr_s, rng=rng_s, u_block=u_b, stochastic=stochastic,
+                    substep_bridge=True, epistemic_ens_indices=ens_idx,
+                )
+                curr_s = blks["end_state"]
+                y_stim[:, k * H : (k + 1) * H, :] = blks["y"]
+                x_end_s[:, k, :] = curr_s.x
+            x_z = self.twin.gen.chart.project_std(y_zero.reshape(-1, C)).reshape(int(num_samples), T_out, d)
+            x_s = self.twin.gen.chart.project_std(y_stim.reshape(-1, C)).reshape(int(num_samples), T_out, d)
+            return {
+                "y_zero": y_zero,
+                "y_stim": y_stim,
+                "delta_y": y_stim - y_zero,
+                "delta_x": x_s - x_z,
+                "delta_latent_x": x_end_s - x_end_z,
+                "x_end_stim": x_end_s,
+            }
+
+        u_arr = np.asarray(u_seq, dtype=np.float64)[:T_out]
+        drv_blk = self._block_macro_drive(u_arr, n_steps)
+        curr = st0.copy()
+        rng_s = np.random.default_rng(int(seed) + 1)
+        y_stim = np.empty((int(num_samples), T_out, C), dtype=np.float64)
+        x_end_s = np.empty((int(num_samples), n_steps, d), dtype=np.float64)
+
+        for k in range(n_steps):
+            u_b = u_arr[k * H : (k + 1) * H]
+            blk = self.twin._step_single_block(
+                curr, rng=rng_s, u_block=u_b, stochastic=stochastic,
+                substep_bridge=True, epistemic_ens_indices=ens_idx,
+            )
+            curr = blk["end_state"]
+            dx_k = drv_blk[k] @ self.B_macro_.T
+            if np.any(dx_k != 0.0):
+                curr.x = curr.x + dx_k[None, :]
+                curr.s = curr.s + dx_k[None, :]
+            y_stim[:, k * H : (k + 1) * H, :] = blk["y"]
+            x_end_s[:, k, :] = curr.x
+
+        x_z = self.twin.gen.chart.project_std(y_zero.reshape(-1, C)).reshape(int(num_samples), T_out, d)
+        x_s = self.twin.gen.chart.project_std(y_stim.reshape(-1, C)).reshape(int(num_samples), T_out, d)
+        return {
+            "y_zero": y_zero,
+            "y_stim": y_stim,
+            "delta_y": y_stim - y_zero,
+            "delta_x": x_s - x_z,
+            "delta_latent_x": x_end_s - x_end_z,
+            "x_end_stim": x_end_s,
+        }
