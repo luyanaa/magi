@@ -176,13 +176,40 @@ flowchart TD
 | **`D5.4`** | Independent Replication | 开发／外部三折三种子，按来源与真实长跑支持报告；外部 ES 非劣，Venkat 方差与紧凑轨联合覆盖未达标（[结果](../experiments/decoder_realization_round/D5_4_RESULTS.zh-CN.md)） | **已完成（6/8）；保留 `D5-B` 默认** |
 | **`D6-pre`** | Full-state History Admission | 完整状态条件下，外部 `W_46` 与有真值的 180s 自由运行必须同时取得跨记录正增益（[裁决](../experiments/decoder_realization_round/D6_PRE_RESULTS.zh-CN.md)） | **已完成：`NO_GO`** |
 | **`D6`** | Optional Latent Memory & Causal KDA | 不进入 `h_t` / `kda_mem` 隐状态记忆开发 | **本轮终止** |
-| **`D7`** | Equivariant Multi-Animal Generator | 跨动物图表、未见靶点与经身份/时钟 provenance 核验后的确认性迁移 | 受 `C23` 身份门控 |
-| **`D8`** | Assimilation & Conditional Intervention | 闭环 `predict / simulate / assimilate` 统一接口及反事实刺激评估 | 长期目标 |
+| **`D5.5`** | Covariance Geometry Audit | 仅在 41 条开发记录上诊断 9D 广义特征谱、均值偏置、跨时域协方差与重尾性，为 `D8.2` 提供先验结构（防外部集二次泄露） | **Phase A 进行中** |
+| **`D7-pre`** | Identity & Clock Provenance Audit | 分拆审计动物身份、神经元标签与硬件时钟：明确非干预 vs 干预跨动物任务的可行性门控 | **Phase A 进行中** |
+| **`D7`** | Equivariant Multi-Animal Generator | 跨动物共享动力学、等变图表对齐（`D7.1 / D7.2`），确认性干预迁移仍受 `C23` 门控 | **按 `D7-pre` 门控分层解锁** |
+| **`D8`** | Unified Belief State Digital Twin | 从 `D8.0` 统一概率状态 $b_t(X,\theta)$ 出发，分 `D8.0–D8.5` 推进同化恢复、原理性方差预算、支持度自适应、状态条件干预与系统同步 | **下一阶段主线（Phase A–C）** |
 
-Batch 3 后的研究优先级转向多动物身份／时钟核验与受控干预；确认性迁移仍受 `C23` 门控。
+Batch 3 后的研究重点转向以 **`D8` 统一概率数字孪生（Belief State Dynamics）**为主线、`D5.5` 方差几何诊断与 `D7-pre` 分拆式 provenance 审计前置护航的新阶段；`D6` 保持暂停。
 
 ### 5.2 统一 8 维评价面板与跨物种扩展接口
 
 所有 `D0–D8` 实验统一按以下 8 维（并在各自严格切分 `fit/cal/test` 内）评估：**Observation**（`MSE`, `R2`, `NLL/ch`, `ES_norm`）、**Marginal**（`StdRatio`, `Wasserstein-1`）、**Spatial**（`Corr_MSE`）、**Temporal**（`ACF_MSE`, `PSD_MSE`）、**Motif**（受控 TDE-RICA W1/KL/coverage，明确声明参考拟合范围）、**Dynamics**（多步 path score）、**Stability**（极端幅值率、方差漂移比）、**Closure**（纯自主 rollout 与复合半群一致性）。
 
 向 Zebrafish / Mouse / Human 缩放时，**跨物种共享的是“Macro 慢快动力学 + Meso 功能连接算子 $K_{ij}(\tau; z, c)$ + Explicit Observation Dynamical Operator（GCaMP / 电压 / HRF）+ 显式同化分离”的建模形式**，而非强行迁移线虫单神经元生理参数；目前 `C24`、`C0.3`、`C0.4` 继续保持 `HOLD`。
+
+---
+
+### 5.3 下一阶段 Digital Twin 路线图（Phase A / B / C）
+
+`D8` 不再仅作为三态软件接口，而是基于统一概率信念状态（Belief State）：
+$$b_t(X, \theta) = p(X_t = X, \theta \mid \mathcal{F}_t), \qquad X_t = (z_t, z_{t-1}, o_t, o_t^\perp, r_t, e_t, m_t^u)$$
+使 **`Predict`（先验传播）、`Simulate`（轨迹采样，参数 $\theta^{(m)}$ 逐轨迹冻结）与 `Assimilate`（新观测到达时的后验校准更新）** 共用同一套底层生成转移核与精确分块线性高斯结构（低维宏观 Kalman + 正交/低秩 Woodbury 通道块 + 离散 $D4$ 参数后验）。
+
+#### 1. 严格数据防火墙
+* **`D5.5`、`D8.2`（$(Q,R)$ 联合不确定性预算）与 `D8.3`（数据支持度自适应 $\rho = N_{\text{eff}} / d_{\text{eff}}$）**：仅在合成受控世界（`D0-spontaneous`、`SVI H/on`）及 41 条开发记录上诊断、设计与冻结，严禁针对 `D5.4` 的 136 条外部记录做任何事后超参调节。
+
+#### 2. `D7-pre` 分拆式阻塞判定
+* 不再将 `D7` 全部问题绑定于硬件触发时钟，而按任务需求分别核验：
+  * 非干预任务（`D7.1` 自发共享动力学、`D7.2` 无监督流形对齐）：仅要求**独立动物 ID 核验**；
+  * 解剖图条件生成：要求**动物 ID + 规范神经元标签**；
+  * 刺激响应迁移与确认性实时干预：额外要求**刺激硬件时钟与 sham/光学伪影对照**（延续 `C23` 门控）。
+
+#### 3. 三阶段执行计划（Phase A → B → C）
+
+| 阶段 | 实验卡 | 核心目标与依赖关系 | 优先级 |
+|---|---|---|---|
+| **Phase A** | **`D5.5` + `D7-pre` + `D8.0`** | `D5.5` 41 开发记录 9D 协方差几何审计（前置指导 `D8.2`）；`D7-pre` 元数据全量清查（设 0.5 天退出边界）；`D8.0` 落地 `decoder/belief_state.py` 并通过 6 项统一状态转移契约门禁 | **P0（当前执行）** |
+| **Phase B** | **`D8.1` + `D8.2` + `D8.3`** | `D8.1` 60s 观测黑窗中断与后验恢复；`D8.2` 受控分离 $P_0 / Q / R / \theta$ 的 $(Q,R)$ 原理性预算修复；`D8.3` 前缀×校准长度扫描与 $\rho = N_{\text{eff}}/d_{\text{eff}}$ 自适应降级 | **P0–P1** |
+| **Phase C** | **`D8.4` + `D8.5`（+ 条件 `D7.1/D7.2`）** | `D8.4` 基于冻结 `SharedGraph` 检验状态条件反事实与双脉冲叠加误差 $\Gamma(u_1,u_2;X_t)$；`D8.5` 评测 Observability / Synchronizability / Controllability；若 `D7-pre` 确认动物 ID 绿灯则并行开展非干预 `D7.1/D7.2` | **P1–P2** |

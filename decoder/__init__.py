@@ -6,6 +6,7 @@ from .autonomous_realization import (
     AutonomousState,
     StochasticSlowFastMacro,
 )
+from .belief_state import BeliefState, MAGIDDigitalTwin
 from .bayesian_distillation import (
     BayesianFunctionalGraphDecoder,
     CrossProtocolCouplingAdapter,
@@ -95,6 +96,8 @@ __all__ = [
     "evaluate_path_calibration",
     "IntegratedState",
     "IntegratedMAGIDGenerator",
+    "BeliefState",
+    "MAGIDDigitalTwin",
     "EventHeteroscedasticScale",
     "latest_matured_q",
     "rank_auc",
