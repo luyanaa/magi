@@ -40,6 +40,12 @@ from .functional_graph import (
 )
 from .integrated_magi_d import IntegratedMAGIDGenerator, IntegratedState
 from .macro_dynamics import EquivariantTargetOptoKernel, SlowFastLinearMacro
+from .multi_animal import (
+    MultiAnimalChartAtlas,
+    SharedMacroDynamicsPrior,
+    align_loadings_procrustes,
+    canonical_neuron_label,
+)
 from .orthogonal_anchor import CausalOrthogonalAnchor, orthogonal_residual_std
 from .state import ObservationDistribution, RealizationState, woodbury_gaussian_log_prob
 from .stochastic_baselines import (
@@ -138,4 +144,8 @@ __all__ = [
     "compute_observability_diagnostics",
     "compute_synchronizability_diagnostics",
     "extract_evoked_coupling_matrix",
+    "MultiAnimalChartAtlas",
+    "SharedMacroDynamicsPrior",
+    "align_loadings_procrustes",
+    "canonical_neuron_label",
 ]
