@@ -572,6 +572,7 @@ class MAGIDDigitalTwin:
         belief: BeliefState,
         y_obs_block: Optional[np.ndarray] = None,
         u_block: Optional[np.ndarray] = None,
+        obs_channel_mask: Optional[np.ndarray] = None,
     ) -> Tuple[BeliefState, dict[str, Any]]:
         """Propagate b_k -> b_{k+1}^- and, if y_obs_block arrives, update to b_{k+1}^+."""
         prior_belief, pred_mom = self.predict_block(belief, u_block=u_block)
@@ -588,53 +589,101 @@ class MAGIDDigitalTwin:
         if y_obs.shape != (H, C):
             raise ValueError(f"Expected y_obs_block shape {(H, C)}, got {y_obs.shape}")
 
-        # 1. Exact macro endpoint Kalman update in PCA3 coordinates V^T y
-        y_no_u = y_obs - pred_mom["r_evoked_mean"]
-        # Direct sensitivity of V^T r_spon[-1] w.r.t. m_k and xi_k (since o_perp perp to V)
-        Hm_k = self.V.T @ self._r_map_m0[-1]  # (d, 5d)
-        H_xi = self.V.T @ self._r_map_m1[-1]  # (d, 5d)
-        G_y_m = Hm_k + H_xi @ self.F_macro
+        if obs_channel_mask is None:
+            mask_2d: Optional[np.ndarray] = None
+        else:
+            m_arr = np.asarray(obs_channel_mask, dtype=bool)
+            if m_arr.ndim == 1 and m_arr.shape == (C,):
+                mask_2d = np.broadcast_to(m_arr[None, :], (H, C)).copy()
+            elif m_arr.shape == (H, C):
+                mask_2d = m_arr.copy()
+            else:
+                raise ValueError(f"Expected obs_channel_mask shape {(C,)} or {(H, C)}, got {m_arr.shape}")
+            if not np.any(mask_2d):
+                return prior_belief, {
+                    "assimilated": False,
+                    "nis_macro": None,
+                    "nis_channel": None,
+                    "log_lik": 0.0,
+                }
+            if bool(np.all(mask_2d)):
+                mask_2d = None
 
-        # Predicted macro-subspace observation covariance S_y & cross-cov Cov(m_{k+1}, y_macro)
+        # 1. Exact macro endpoint Kalman update in PCA3 coordinates (full or masked subset)
         Sigma_e_res = np.diag(self.eps_var_tot + self.sig_nu ** 2) + self.B_eps @ self.B_eps.T
-        R_macro = self.V.T @ Sigma_e_res @ self.V + np.eye(d, dtype=np.float64) * 1e-5
-        # Add orthogonal component mean observation in y_no_u[-1] (project out r_spon + e)
-        y_macro_obs = self.V.T @ y_no_u[-1]
-        y_macro_hat = self.V.T @ (pred_mom["r_sub_mean"][-1] - pred_mom["r_evoked_mean"][-1] + pred_mom["e_sub_mean"][-1])
-        innov_m = y_macro_obs - y_macro_hat
+        if mask_2d is None:
+            y_no_u_end = y_obs[-1] - pred_mom["r_evoked_mean"][-1]
+            Hm_k = self.V.T @ self._r_map_m0[-1]  # (d, 5d)
+            H_xi = self.V.T @ self._r_map_m1[-1]  # (d, 5d)
+            G_y_m = Hm_k + H_xi @ self.F_macro
+            R_macro = self.V.T @ Sigma_e_res @ self.V + np.eye(d, dtype=np.float64) * 1e-5
+            y_macro_obs = self.V.T @ y_no_u_end
+            y_macro_hat = self.V.T @ (
+                pred_mom["r_sub_mean"][-1] - pred_mom["r_evoked_mean"][-1] + pred_mom["e_sub_mean"][-1]
+            )
+            do_macro = True
+        else:
+            end_obs = np.flatnonzero(mask_2d[-1])
+            if end_obs.size >= 1:
+                V_obs = self.V[end_obs, :]
+                L_obs = np.linalg.solve(V_obs.T @ V_obs + np.eye(d, dtype=np.float64) * 1e-4, V_obs.T)
+                y_no_u_obs = y_obs[-1, end_obs] - pred_mom["r_evoked_mean"][-1, end_obs]
+                Hm_k = L_obs @ self._r_map_m0[-1, end_obs, :]
+                H_xi = L_obs @ self._r_map_m1[-1, end_obs, :]
+                G_y_m = Hm_k + H_xi @ self.F_macro
+                R_macro = (
+                    L_obs @ (Sigma_e_res[np.ix_(end_obs, end_obs)] + np.diag(prior_belief.channel_cov[end_obs, 0, 0])) @ L_obs.T
+                    + np.eye(d, dtype=np.float64) * 1e-5
+                )
+                y_macro_obs = L_obs @ y_no_u_obs
+                y_macro_hat = L_obs @ (
+                    pred_mom["r_sub_mean"][-1, end_obs]
+                    - pred_mom["r_evoked_mean"][-1, end_obs]
+                    + pred_mom["o_perp_sub_mean"][-1, end_obs]
+                    + pred_mom["e_sub_mean"][-1, end_obs]
+                )
+                do_macro = True
+            else:
+                do_macro = False
 
-        S_macro = (
-            G_y_m @ belief.macro_cov @ G_y_m.T
-            + H_xi @ self.Q_macro @ H_xi.T
-            + R_macro
-        )
-        S_macro = _sym_psd(S_macro, min_eig=1e-7)
-        cross_my = self.F_macro @ belief.macro_cov @ G_y_m.T + self.Q_macro @ H_xi.T  # (5d, d)
-        K_macro = np.linalg.solve(S_macro, cross_my.T).T  # (5d, d)
+        if do_macro:
+            innov_m = y_macro_obs - y_macro_hat
+            S_macro = (
+                G_y_m @ belief.macro_cov @ G_y_m.T
+                + H_xi @ self.Q_macro @ H_xi.T
+                + R_macro
+            )
+            S_macro = _sym_psd(S_macro, min_eig=1e-7)
+            cross_my = self.F_macro @ belief.macro_cov @ G_y_m.T + self.Q_macro @ H_xi.T  # (5d, d)
+            K_macro = np.linalg.solve(S_macro, cross_my.T).T  # (5d, d)
 
-        m_post = prior_belief.macro_mean + K_macro @ innov_m
-        P_post = _sym_psd(prior_belief.macro_cov - K_macro @ S_macro @ K_macro.T, min_eig=1e-8)
+            m_post = prior_belief.macro_mean + K_macro @ innov_m
+            P_post = _sym_psd(prior_belief.macro_cov - K_macro @ S_macro @ K_macro.T, min_eig=1e-8)
 
-        # Normalized Innovation Squared (NIS) & macro log-likelihood
-        S_inv_innov = np.linalg.solve(S_macro, innov_m)
-        nis_macro = float((innov_m @ S_inv_innov) / float(max(d, 1)))
-        _, log_det_S = np.linalg.slogdet(S_macro)
-        log_lik = -0.5 * float(d * np.log(2.0 * np.pi) + log_det_S + (innov_m @ S_inv_innov))
+            S_inv_innov = np.linalg.solve(S_macro, innov_m)
+            nis_macro: Optional[float] = float((innov_m @ S_inv_innov) / float(max(d, 1)))
+            _, log_det_S = np.linalg.slogdet(S_macro)
+            log_lik = -0.5 * float(d * np.log(2.0 * np.pi) + log_det_S + (innov_m @ S_inv_innov))
 
-        # Recompute posterior spontaneous reporter sequence using posterior m_post
-        r_spon_post_end = (
-            self._r_map_m0[-1] @ belief.macro_mean
-            + self._r_map_m1[-1] @ m_post
-            + self._r_map_r0[-1] * belief.r_mean
-            + self._r_map_const[-1]
-        )
-        r_mean_post = r_spon_post_end + pred_mom["r_evoked_mean"][-1]
-        # Simple analytical posterior r_var using P_post on endpoint sensitivity
-        r_var_post = np.maximum(
-            np.einsum("ij,jk,ik->i", self._r_map_m1[-1], P_post, self._r_map_m1[-1])
-            + (self._r_map_r0[-1] ** 2) * belief.r_var_diag,
-            1e-9,
-        )
+            r_spon_post_end = (
+                self._r_map_m0[-1] @ belief.macro_mean
+                + self._r_map_m1[-1] @ m_post
+                + self._r_map_r0[-1] * belief.r_mean
+                + self._r_map_const[-1]
+            )
+            r_mean_post = r_spon_post_end + pred_mom["r_evoked_mean"][-1]
+            r_var_post = np.maximum(
+                np.einsum("ij,jk,ik->i", self._r_map_m1[-1], P_post, self._r_map_m1[-1])
+                + (self._r_map_r0[-1] ** 2) * belief.r_var_diag,
+                1e-9,
+            )
+        else:
+            m_post = prior_belief.macro_mean.copy()
+            P_post = prior_belief.macro_cov.copy()
+            nis_macro = None
+            log_lik = 0.0
+            r_mean_post = pred_mom["r_sub_mean"][-1].copy()
+            r_var_post = pred_mom["r_sub_var"][-1].copy()
 
         # 2. Exact per-channel 2x2 Kalman filter updates over the H frames of y_obs_block
         o_p_curr = belief.o_perp_mean.copy()
@@ -652,22 +701,31 @@ class MAGIDDigitalTwin:
         r_diff_ratio = np.linspace(0.0, 1.0, H)
         r_shift_end = r_mean_post - pred_mom["r_sub_mean"][-1]
         for t in range(H):
-            # Predict 1 frame
             o_p_pred = self.gen._project_perp(self.mu_p + self.phi_p * (o_p_curr - self.mu_p))
             e_pred = self.R_phi * e_curr
             P_pred = np.einsum("cij,cjk,clk->cil", A_ch, P_ch, A_ch) + Q_ch
             P_pred = 0.5 * (P_pred + np.swapaxes(P_pred, 1, 2))
 
-            # Residual target y_obs - r_post_t observed as H_c [o_perp, e] + nu, H_c = [1, 1]
             r_est_t = pred_mom["r_sub_mean"][t] + r_diff_ratio[t] * r_shift_end
-            res_obs = y_obs[t] - r_est_t
-            innov_c = res_obs - (o_p_pred + e_pred)
             S_c = np.maximum(P_pred[:, 0, 0] + P_pred[:, 1, 1] + 2.0 * P_pred[:, 0, 1] + R_obs_ch, 1e-8)
-            nis_ch_vals.append(float(np.mean((innov_c * innov_c) / S_c)))
+            K0_raw = (P_pred[:, 0, 0] + P_pred[:, 0, 1]) / S_c
+            K1_raw = (P_pred[:, 1, 0] + P_pred[:, 1, 1]) / S_c
 
-            # K_c[:, 0] = (P_00 + P_01) / S_c, K_c[:, 1] = (P_10 + P_11) / S_c
-            K0 = (P_pred[:, 0, 0] + P_pred[:, 0, 1]) / S_c
-            K1 = (P_pred[:, 1, 0] + P_pred[:, 1, 1]) / S_c
+            if mask_2d is None:
+                innov_c = (y_obs[t] - r_est_t) - (o_p_pred + e_pred)
+                nis_ch_vals.append(float(np.mean((innov_c * innov_c) / S_c)))
+                K0 = K0_raw
+                K1 = K1_raw
+            else:
+                mt = mask_2d[t]
+                innov_c = np.zeros(C, dtype=np.float64)
+                if np.any(mt):
+                    innov_obs = (y_obs[t, mt] - r_est_t[mt]) - (o_p_pred[mt] + e_pred[mt])
+                    innov_c[mt] = innov_obs
+                    nis_ch_vals.append(float(np.mean((innov_obs * innov_obs) / S_c[mt])))
+                K0 = np.where(mt, K0_raw, 0.0)
+                K1 = np.where(mt, K1_raw, 0.0)
+
             o_p_curr = self.gen._project_perp(o_p_pred + K0 * innov_c)
             e_curr = e_pred + K1 * innov_c
 
@@ -694,13 +752,17 @@ class MAGIDDigitalTwin:
                 psi_seq = causal_lag_basis(u_arr, dt=self.dt, tau_bins_s=self.tau_bins_s, psi0=belief.psi)
                 a_mem = self.gen._compute_evoked_drive_seq(psi_seq, M=theta_post.size, epistemic_ens_indices=np.arange(theta_post.size))
                 r_ev_mem = self._evoked_r_sequence(a_mem)  # (M_th, H, C)
-                # Score Y_{k+1} strictly under prior predictive mean & variance (before channel KF absorbs evoked residual)
                 base_ev_prior = pred_mom["y_mean"] - pred_mom["r_evoked_mean"]
                 pred_var = np.maximum(pred_mom["y_var_diag"], 1e-4)
                 ll_mem = np.zeros(theta_post.size, dtype=np.float64)
                 for m_i in range(theta_post.size):
-                    diff_m = y_obs - (base_ev_prior + r_ev_mem[m_i])
-                    ll_mem[m_i] = -0.5 * float(np.sum((diff_m * diff_m) / pred_var))
+                    pred_m = base_ev_prior + r_ev_mem[m_i]
+                    if mask_2d is None:
+                        diff_m = y_obs - pred_m
+                        ll_mem[m_i] = -0.5 * float(np.sum((diff_m * diff_m) / pred_var))
+                    else:
+                        diff_obs = y_obs[mask_2d] - pred_m[mask_2d]
+                        ll_mem[m_i] = -0.5 * float(np.sum((diff_obs * diff_obs) / pred_var[mask_2d]))
                 log_w = np.log(np.maximum(theta_post, 1e-12)) + ll_mem
                 log_w -= float(np.max(log_w))
                 w_new = np.exp(log_w)
@@ -721,7 +783,7 @@ class MAGIDDigitalTwin:
         return post_belief, {
             "assimilated": True,
             "nis_macro": nis_macro,
-            "nis_channel": float(np.mean(nis_ch_vals)),
+            "nis_channel": float(np.mean(nis_ch_vals)) if nis_ch_vals else None,
             "log_lik": log_lik,
         }
 

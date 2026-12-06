@@ -49,8 +49,21 @@ from .stochastic_baselines import (
     evaluate_path_calibration,
 )
 from .support_selector import DataSupportModelSelector, compute_support_diagnostics
+from .counterfactual_twin import (
+    NonlinearBiophysicalCounterfactualWorld,
+    StateConditionedEvokedOperator,
+    compute_double_pulse_superposition,
+    run_paired_counterfactual,
+)
+from .twin_diagnostics import (
+    compute_controllability_diagnostics,
+    compute_observability_diagnostics,
+    compute_synchronizability_diagnostics,
+    extract_evoked_coupling_matrix,
+)
 from .uncertainty_calibration import (
     AnisotropicMacroCalibrator,
+    DecoupledFilterAssimilator,
     HeavyTailConformalCalibrator,
     NISAdaptiveAssimilator,
     rollout_student_t_macro,
@@ -111,9 +124,18 @@ __all__ = [
     "AssimilationConfig",
     "CausalAssimilationAdapter",
     "AnisotropicMacroCalibrator",
+    "DecoupledFilterAssimilator",
     "HeavyTailConformalCalibrator",
     "NISAdaptiveAssimilator",
     "rollout_student_t_macro",
     "DataSupportModelSelector",
     "compute_support_diagnostics",
+    "NonlinearBiophysicalCounterfactualWorld",
+    "StateConditionedEvokedOperator",
+    "compute_double_pulse_superposition",
+    "run_paired_counterfactual",
+    "compute_controllability_diagnostics",
+    "compute_observability_diagnostics",
+    "compute_synchronizability_diagnostics",
+    "extract_evoked_coupling_matrix",
 ]

@@ -446,3 +446,133 @@ class NISAdaptiveAssimilator:
             "q_scale_next": self.q_scale,
             "eta_bar": self.eta_bar,
         }
+
+
+class DecoupledFilterAssimilator:
+    """Decouples open-loop rollout diffusion budget from closed-loop Kalman filter Q/R.
+
+    In D8.2-dev, compressing anchor_budget_scale_ / res_budget_scale_ to fix open-loop
+    StdRatio shrank filter channel process variance and caused steady cov90 undercoverage.
+    DecoupledFilterAssimilator leaves ``open_loop_twin`` untouched for Simulate/Predict,
+    while restoring unshrunk channel noise baselines and applying dual NIS-gated adaptive
+    inflation over macro Q_macro and channel (d_zeta, eps_var_tot) during Assimilate.
+    """
+
+    def __init__(
+        self,
+        open_loop_twin: MAGIDDigitalTwin,
+        filter_base_twin: Optional[MAGIDDigitalTwin] = None,
+        ema_decay: float = 0.35,
+        macro_nis_threshold: float = 1.15,
+        ch_nis_threshold: float = 1.15,
+        beta_macro: float = 0.85,
+        beta_ch: float = 0.65,
+        max_macro_scale: float = 5.0,
+        max_ch_scale: float = 3.5,
+        channel_floor_gain: float = 1.0,
+    ):
+        self.open_loop_twin = open_loop_twin
+        self.twin = open_loop_twin
+        self.ema_decay = float(ema_decay)
+        self.macro_nis_threshold = float(macro_nis_threshold)
+        self.ch_nis_threshold = float(ch_nis_threshold)
+        self.beta_macro = float(beta_macro)
+        self.beta_ch = float(beta_ch)
+        self.max_macro_scale = float(max_macro_scale)
+        self.max_ch_scale = float(max_ch_scale)
+        self.channel_floor_gain = float(channel_floor_gain)
+
+        self._ol_Q_macro = open_loop_twin.Q_macro.copy()
+        self._ol_d_zeta = open_loop_twin.d_zeta.copy()
+        self._ol_eps_var_tot = open_loop_twin.eps_var_tot.copy()
+        self._ol_nu_var = open_loop_twin.nu_var.copy()
+
+        if filter_base_twin is not None:
+            self._base_d_zeta = np.maximum(filter_base_twin.d_zeta.copy(), self._ol_d_zeta) * self.channel_floor_gain
+            self._base_eps_var_tot = np.maximum(filter_base_twin.eps_var_tot.copy(), self._ol_eps_var_tot) * (self.channel_floor_gain ** 2)
+            self._base_nu_var = np.maximum(filter_base_twin.nu_var.copy(), self._ol_nu_var)
+        else:
+            ab = max(float(open_loop_twin.gen.anchor_budget_scale_), 0.35)
+            rb = max(float(open_loop_twin.gen.res_budget_scale_), 0.50)
+            self._base_d_zeta = (self._ol_d_zeta / ab) * self.channel_floor_gain
+            self._base_eps_var_tot = (self._ol_eps_var_tot / (rb * rb)) * (self.channel_floor_gain ** 2)
+            self._base_nu_var = self._ol_nu_var / (rb * rb)
+
+        self._base_Q_macro = self._ol_Q_macro.copy()
+        self.eta_macro: float = 1.0
+        self.eta_ch: float = 1.0
+        self.q_macro_scale: float = 1.0
+        self.q_ch_scale: float = 1.0
+
+    def reset(self) -> None:
+        self.eta_macro = 1.0
+        self.eta_ch = 1.0
+        self.q_macro_scale = 1.0
+        self.q_ch_scale = 1.0
+
+    def _apply_filter_params(self) -> None:
+        self.twin.Q_macro = self._base_Q_macro * float(self.q_macro_scale)
+        self.twin.d_zeta = self._base_d_zeta * float(np.sqrt(self.q_ch_scale))
+        self.twin.eps_var_tot = self._base_eps_var_tot * float(self.q_ch_scale)
+        self.twin.nu_var = self._base_nu_var
+
+    def _restore_open_loop_params(self) -> None:
+        self.twin.Q_macro = self._ol_Q_macro
+        self.twin.d_zeta = self._ol_d_zeta
+        self.twin.eps_var_tot = self._ol_eps_var_tot
+        self.twin.nu_var = self._ol_nu_var
+
+    def predict_block(
+        self,
+        belief: BeliefState,
+        u_block: Optional[np.ndarray] = None,
+    ) -> Tuple[BeliefState, dict[str, np.ndarray]]:
+        self._apply_filter_params()
+        try:
+            return self.twin.predict_block(belief, u_block=u_block)
+        finally:
+            self._restore_open_loop_params()
+
+    def assimilate_block(
+        self,
+        belief: BeliefState,
+        y_obs_block: Optional[np.ndarray] = None,
+        u_block: Optional[np.ndarray] = None,
+        obs_channel_mask: Optional[np.ndarray] = None,
+    ) -> Tuple[BeliefState, dict[str, Any]]:
+        qm_used = float(self.q_macro_scale)
+        qc_used = float(self.q_ch_scale)
+        self._apply_filter_params()
+        try:
+            post, info = self.twin.assimilate_block(
+                belief, y_obs_block=y_obs_block, u_block=u_block, obs_channel_mask=obs_channel_mask
+            )
+        finally:
+            self._restore_open_loop_params()
+
+        if y_obs_block is not None and info.get("assimilated", False):
+            if info.get("nis_macro") is not None:
+                nm = float(np.clip(info["nis_macro"], 0.2, 14.0))
+                self.eta_macro = (1.0 - self.ema_decay) * self.eta_macro + self.ema_decay * nm
+            if info.get("nis_channel") is not None:
+                nc = float(np.clip(info["nis_channel"], 0.2, 14.0))
+                self.eta_ch = (1.0 - self.ema_decay) * self.eta_ch + self.ema_decay * nc
+        else:
+            self.eta_macro = (1.0 - 0.15) * self.eta_macro + 0.15 * 1.0
+            self.eta_ch = (1.0 - 0.15) * self.eta_ch + 0.15 * 1.0
+
+        self.q_macro_scale = float(
+            np.clip(1.0 + self.beta_macro * max(self.eta_macro - self.macro_nis_threshold, 0.0), 1.0, self.max_macro_scale)
+        )
+        self.q_ch_scale = float(
+            np.clip(1.0 + self.beta_ch * max(self.eta_ch - self.ch_nis_threshold, 0.0), 1.0, self.max_ch_scale)
+        )
+        return post, {
+            **info,
+            "q_macro_scale_used": qm_used,
+            "q_ch_scale_used": qc_used,
+            "q_macro_scale_next": self.q_macro_scale,
+            "q_ch_scale_next": self.q_ch_scale,
+            "eta_macro": self.eta_macro,
+            "eta_ch": self.eta_ch,
+        }
