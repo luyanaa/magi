@@ -743,12 +743,18 @@ def test_sde_forecast_allows_only_center_and_sampled_crps():
 
 
 class _CheckpointModel(torch.nn.Module):
-    def __init__(self, with_transition: bool):
+    def __init__(self, with_transition: bool, with_spectral: bool = False):
         super().__init__()
         self.backbone = torch.nn.Linear(2, 2)
         if with_transition:
             self.transition_diffusion = torch.nn.Linear(2, 2)
-
+        if with_spectral:
+            self.spectral_bridge = torch.nn.Module()
+            self.spectral_bridge.register_parameter(
+                "raw_basis", torch.nn.Parameter(torch.ones(2, 1)))
+            self.spectral_transition = torch.nn.Module()
+            self.spectral_transition.register_buffer(
+                "decay", torch.tensor([0.7]))
 
 def _checkpoint_trainer(model, optimizer):
     trainer = BrainMoETrainer.__new__(BrainMoETrainer)
@@ -905,6 +911,65 @@ def test_old_checkpoint_loads_with_new_sde_parameters_and_optimizer_slots(
     assert new_model.backbone.weight in new_optimizer.state
     assert new_model.transition_diffusion.weight not in new_optimizer.state
 
+
+
+def test_kda_checkpoint_warm_start_and_downgrade_migrate_spectral_state(
+        tmp_path):
+    signal = torch.ones(1, 2)
+    old_model = _CheckpointModel(with_transition=False)
+    old_optimizer = torch.optim.AdamW(old_model.parameters(), lr=1e-2)
+    old_model.backbone(signal).square().mean().backward()
+    old_optimizer.step()
+    old_path = tmp_path / "old_ode_for_kda.pt"
+    torch.save({
+        "model_state": old_model.state_dict(),
+        "optimizer_state": old_optimizer.state_dict(),
+        "step": 10,
+        "phase": "forecast",
+    }, old_path)
+
+    kda_model = _CheckpointModel(
+        with_transition=True, with_spectral=True)
+    fresh_basis = kda_model.spectral_bridge.raw_basis.detach().clone()
+    fresh_decay = kda_model.spectral_transition.decay.detach().clone()
+    kda_optimizer = torch.optim.AdamW(kda_model.parameters(), lr=1e-2)
+    kda_trainer = _checkpoint_trainer(kda_model, kda_optimizer)
+
+    assert kda_trainer.load_checkpoint(str(old_path)) == (10, "forecast")
+    assert torch.equal(kda_model.backbone.weight, old_model.backbone.weight)
+    assert torch.equal(kda_model.spectral_bridge.raw_basis, fresh_basis)
+    assert torch.equal(kda_model.spectral_transition.decay, fresh_decay)
+    assert len(kda_optimizer.param_groups[0]["params"]) == 5
+    assert kda_model.backbone.weight in kda_optimizer.state
+    assert kda_model.transition_diffusion.weight not in kda_optimizer.state
+    assert kda_model.spectral_bridge.raw_basis not in kda_optimizer.state
+
+    kda_optimizer.zero_grad(set_to_none=True)
+    loss = (
+        kda_model.backbone(signal).square().mean()
+        + kda_model.transition_diffusion(signal).square().mean()
+        + kda_model.spectral_bridge.raw_basis.square().mean()
+    )
+    loss.backward()
+    kda_optimizer.step()
+    kda_path = tmp_path / "kda_checkpoint.pt"
+    torch.save({
+        "model_state": kda_model.state_dict(),
+        "optimizer_state": kda_optimizer.state_dict(),
+        "step": 11,
+        "phase": "forecast",
+    }, kda_path)
+
+    sde_model = _CheckpointModel(with_transition=True)
+    sde_optimizer = torch.optim.AdamW(sde_model.parameters(), lr=1e-2)
+    sde_trainer = _checkpoint_trainer(sde_model, sde_optimizer)
+    assert sde_trainer.load_checkpoint(str(kda_path)) == (11, "forecast")
+    assert torch.equal(sde_model.backbone.weight, kda_model.backbone.weight)
+    assert torch.equal(
+        sde_model.transition_diffusion.weight,
+        kda_model.transition_diffusion.weight)
+    assert len(sde_optimizer.param_groups[0]["params"]) == 4
+    assert set(sde_optimizer.state) == set(sde_model.parameters())
 
 def test_trainable_prefix_freezes_other_parameters_and_modes():
     class Model(torch.nn.Module):

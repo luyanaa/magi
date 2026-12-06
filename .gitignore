@@ -30,3 +30,39 @@ env/
 
 # Deepwork session state
 .slim/deepwork/
+
+# Foundry PDK / foreign sync artifacts (CONFIDENTIAL - NEVER COMMIT)
+models/
+
+# Local agent / tool state
+.workbuddy/
+.ignore
+
+# Large archives, binary arrays, and run artifacts
+*.tar
+*.tar.gz
+*.gz
+*.npz
+*.npy
+*.xlsx
+
+# Experiments: track source scripts (*.py) and reports (*.md) only; ignore heavy run outputs/JSON/arrays/logs
+experiments/**
+!experiments/**/
+!experiments/**/*.py
+!experiments/**/*.md
+
+# Results: ignore heavy closure/blocker dumps (keep small summaries, markdown, and reproducibility ledger)
+results/closure/**
+!results/closure/**/
+!results/closure/**/*.md
+results/blocker_b/
+results/toyoshima_cross_worm_audit.json
+
+# Keep caches and OS junk ignored even inside un-ignored subdirectories
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.DS_Store
+._*

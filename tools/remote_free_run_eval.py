@@ -37,7 +37,8 @@ if str(ROOT.parent) not in sys.path:
 from brain_moe_pinn import BrainMoEPINNConfig
 from brain_moe_pinn.diagnostics.free_run_metrics import (
     encoded_transition_residual_diagnostics, run_free_run_suite,
-    sde_transition_diagnostics, tderica_biological_report,
+    sde_transition_diagnostics, spectral_kda_transition_diagnostics,
+    tderica_biological_report,
 )
 from brain_moe_pinn.training.training_loop import partition_generic_batch
 from brain_moe_pinn.training.losses import (
@@ -1043,6 +1044,9 @@ def main() -> None:
         model, args.checkpoint, device, config_path=args.config)
 
     is_sde = getattr(model, "transition_mode", "ode") == "sde"
+    is_spectral_kda = (
+        getattr(model, "spectral_transition_mode", "off")
+        == "stochastic_kda")
     if args.sde_samples is not None and args.sde_samples < 2:
         raise ValueError("--sde-samples must be at least 2")
     if args.sde_samples is not None and not is_sde:
@@ -1467,25 +1471,49 @@ def main() -> None:
             }
             if is_sde:
                 sampled_output = path_outputs["sampled_paths"]
-                transition_diagnostics = sde_transition_diagnostics(
-                    sampled_output["z_global"].detach().float().cpu().numpy(),
-                    sampled_output[
-                        "z_next_substep_sequence_samples"
-                    ].detach().float().cpu().numpy(),
-                    sampled_output[
-                        "transition_mean_sequence_samples"
-                    ].detach().float().cpu().numpy(),
-                    sampled_output[
-                        "transition_factor_sequence_samples"
-                    ].detach().float().cpu().numpy(),
-                    sampled_output[
-                        "transition_diag_std_sequence_samples"
-                    ].detach().float().cpu().numpy(),
-                    model.transition_diffusion.factor_basis
-                    .detach().float().cpu().numpy(),
-                    dt=(window_dt / latent_substeps_per_window)
-                    .detach().float().cpu().numpy(),
-                )
+                if is_spectral_kda:
+                    transition_diagnostics = (
+                        spectral_kda_transition_diagnostics(
+                            sampled_output["z_global"]
+                            .detach().float().cpu().numpy(),
+                            sampled_output[
+                                "z_next_substep_sequence_samples"
+                            ].detach().float().cpu().numpy(),
+                            sampled_output[
+                                "transition_mean_sequence_samples"
+                            ].detach().float().cpu().numpy(),
+                            sampled_output[
+                                "spectral_transition_state_sequence_samples"
+                            ].detach().float().cpu().numpy(),
+                            sampled_output[
+                                "spectral_transition_mean_sequence_samples"
+                            ].detach().float().cpu().numpy(),
+                            sampled_output[
+                                "spectral_transition_covariance_sequence_samples"
+                            ].detach().float().cpu().numpy(),
+                            dt=(window_dt / latent_substeps_per_window)
+                            .detach().float().cpu().numpy(),
+                        ))
+                else:
+                    transition_diagnostics = sde_transition_diagnostics(
+                        sampled_output["z_global"].detach().float().cpu().numpy(),
+                        sampled_output[
+                            "z_next_substep_sequence_samples"
+                        ].detach().float().cpu().numpy(),
+                        sampled_output[
+                            "transition_mean_sequence_samples"
+                        ].detach().float().cpu().numpy(),
+                        sampled_output[
+                            "transition_factor_sequence_samples"
+                        ].detach().float().cpu().numpy(),
+                        sampled_output[
+                            "transition_diag_std_sequence_samples"
+                        ].detach().float().cpu().numpy(),
+                        model.transition_diffusion.factor_basis
+                        .detach().float().cpu().numpy(),
+                        dt=(window_dt / latent_substeps_per_window)
+                        .detach().float().cpu().numpy(),
+                    )
             horizon_reports = _sampled_horizon_reports(
                 real, sampled_paths_raw, transition_mean, args.rollout)
             tderica_by_horizon = {
@@ -1501,6 +1529,8 @@ def main() -> None:
                 "source": _source_label(str(sample_id), str(origin)),
                 "validation_window_sha256": validation_window_sha256,
                 "transition_mode": "sde" if is_sde else "ode",
+                "spectral_transition_mode": (
+                    getattr(model, "spectral_transition_mode", "off")),
                 "channels_scored": int(real.shape[1]),
                 "channels_available": int(real_all.shape[1]),
                 "frames": int(real.shape[0]), "frame_dt_s": frame_dt_s,
@@ -1736,6 +1766,29 @@ def main() -> None:
             "motif_roughness_mean": ("model", "motif_roughness_mean"),
             "motif_spatial_coherence_mean": ("model", "motif_spatial_coherence_mean"),
         })
+    if is_spectral_kda:
+        for metric_name in (
+                "sde_drift_power_pf",
+                "sampler_drift_increment_rms",
+                "sde_diffusion_rms",
+                "sampler_noise_increment_rms",
+                "sampler_noise_to_drift_rms_ratio",
+                "sde_trace_q",
+                "sampler_standardized_noise_rms",
+                "sampler_noise_lag_autocorr_rms_1",
+                "sampler_noise_lag_autocorr_rms_2",
+                "sampler_noise_lag_autocorr_rms_4"):
+            aggregate_paths.pop(metric_name, None)
+        for metric_name in (
+                "spectral_kda_drift_power_per_unit_time",
+                "spectral_kda_sampler_drift_increment_rms",
+                "spectral_kda_sampler_latent_innovation_rms",
+                "spectral_kda_sampler_spectral_innovation_rms",
+                "spectral_kda_integrated_covariance_trace_mean",
+                "spectral_kda_integrated_covariance_rms",
+                "spectral_kda_whitened_innovation_rms"):
+            aggregate_paths[metric_name] = (
+                "transition_diagnostics", metric_name)
     by_source: Dict[str, List[Dict[str, Any]]] = {}
     for report in reports:
         by_source.setdefault(str(report.get("source", "unknown")), []).append(report)
@@ -1743,6 +1796,14 @@ def main() -> None:
         "checkpoint": str(args.checkpoint), "split": args.split,
         "device": str(device), "rollout_windows": args.rollout,
         "transition_mode": "sde" if is_sde else "ode",
+        "spectral_transition_mode": (
+            getattr(model, "spectral_transition_mode", "off")),
+        "spectral_transition_basis_semantics": (
+            "learned orthonormal MAGI latent subspace; not TDE-RICA aligned"
+            if is_spectral_kda else None),
+        "spectral_transition_covariance_semantics": (
+            "integrated finite-step covariance Q_h; no additional sqrt(dt)"
+            if is_spectral_kda else None),
         "sde_samples": sde_sample_count if is_sde else None,
         "seed": args.seed,
         "max_samples": args.max_samples,

@@ -220,6 +220,11 @@ class FeatureConfig:
     BrainMoEPINN docstring; default preserves deterministic steps)."""
     transition_mode: str = "ode"
     """Latent transition law: deterministic Euler ODE or sampled SDE."""
+    spectral_transition_mode: str = "off"
+    """Optional low-dimensional stochastic KDA transition; off preserves the
+    existing ODE/SDE transition path."""
+    spectral_dim: int = 14
+    spectral_decay: float = 0.7
     diffusion_rank: Optional[int] = None
     diffusion_floor: float = 1e-4
     diffusion_scale: float = 1e-2
@@ -421,6 +426,25 @@ class ExperimentConfig:
             raise ValueError("noise_mode must be off|rollout|train|always")
         if self.features.transition_mode not in {"ode", "sde"}:
             raise ValueError("transition_mode must be 'ode' or 'sde'")
+        if self.features.spectral_transition_mode not in {
+                "off", "stochastic_kda"}:
+            raise ValueError(
+                "spectral_transition_mode must be off|stochastic_kda")
+        if (self.features.spectral_transition_mode == "stochastic_kda"
+                and self.features.transition_mode != "sde"):
+            raise ValueError(
+                "stochastic_kda requires transition_mode='sde'")
+        if (self.features.spectral_transition_mode == "stochastic_kda"
+                and (not isinstance(self.features.spectral_dim, int)
+                     or isinstance(self.features.spectral_dim, bool)
+                     or not 1 <= self.features.spectral_dim
+                     <= min(self.latent_dim, 64))):
+            raise ValueError(
+                "spectral_dim must be in 1..min(latent_dim, 64)")
+        if (not math.isfinite(self.features.spectral_decay)
+                or self.features.spectral_decay < 0):
+            raise ValueError(
+                "spectral_decay must be finite and non-negative")
         if self.features.scale_anchor not in {"off", "context"}:
             raise ValueError("scale_anchor must be 'off' or 'context'")
         if self.features.observation_decoder_mode not in {
@@ -534,6 +558,10 @@ class ExperimentConfig:
             "scale_anchor": self.features.scale_anchor,
             "noise_mode": self.features.noise_mode,
             "transition_mode": self.features.transition_mode,
+            "spectral_transition_mode": (
+                self.features.spectral_transition_mode),
+            "spectral_dim": self.features.spectral_dim,
+            "spectral_decay": self.features.spectral_decay,
             "diffusion_rank": self.features.diffusion_rank,
             "diffusion_floor": self.features.diffusion_floor,
             "diffusion_scale": self.features.diffusion_scale,

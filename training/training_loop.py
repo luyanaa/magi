@@ -1877,8 +1877,16 @@ class BrainMoETrainer:
         model: torch.nn.Module,
         checkpoint_state: Dict[str, Any],
     ):
-        """Load state, ignoring legacy batch-shaped KDA runtime buffers."""
-        transition_prefix = "transition_diffusion."
+        """Load state, ignoring legacy buffers and mode-specific transition state."""
+        transition_state_prefixes = (
+            "transition_diffusion.",
+            "spectral_bridge.",
+            "spectral_transition.",
+        )
+        spectral_state_prefixes = (
+            "spectral_bridge.",
+            "spectral_transition.",
+        )
         legacy_runtime_keys = {
             "velocity_brain.mt_kda.state_a",
             "velocity_brain.mt_kda.state_b",
@@ -1887,17 +1895,31 @@ class BrainMoETrainer:
         model_state = model.state_dict()
         model_keys = set(model_state)
         checkpoint_keys = set(checkpoint_state)
-        model_transition_keys = {
-            key for key in model_keys if key.startswith(transition_prefix)
+        for prefix in transition_state_prefixes:
+            model_transition_keys = {
+                key for key in model_keys if key.startswith(prefix)
+            }
+            checkpoint_transition_keys = {
+                key for key in checkpoint_keys if key.startswith(prefix)
+            }
+            if (model_transition_keys and checkpoint_transition_keys
+                    and model_transition_keys != checkpoint_transition_keys):
+                raise RuntimeError(
+                    "checkpoint contains a partial or incompatible "
+                    f"{prefix[:-1]} state")
+        model_spectral_keys = {
+            key for key in model_keys
+            if key.startswith(spectral_state_prefixes)
         }
-        checkpoint_transition_keys = {
-            key for key in checkpoint_keys if key.startswith(transition_prefix)
+        checkpoint_spectral_keys = {
+            key for key in checkpoint_keys
+            if key.startswith(spectral_state_prefixes)
         }
-        if (model_transition_keys and checkpoint_transition_keys
-                and model_transition_keys != checkpoint_transition_keys):
+        if (model_spectral_keys and checkpoint_spectral_keys
+                and model_spectral_keys != checkpoint_spectral_keys):
             raise RuntimeError(
                 "checkpoint contains a partial or incompatible "
-                "transition_diffusion state")
+                "spectral KDA state")
 
         converted = {}
         shape_mismatches = []
@@ -1923,11 +1945,11 @@ class BrainMoETrainer:
         unexpected = checkpoint_keys - model_keys - legacy_runtime_keys
         invalid_missing = [
             key for key in missing
-            if not key.startswith(transition_prefix)
+            if not key.startswith(transition_state_prefixes)
         ]
         invalid_unexpected = [
             key for key in unexpected
-            if not key.startswith(transition_prefix)
+            if not key.startswith(transition_state_prefixes)
         ]
         if shape_mismatches or invalid_missing or invalid_unexpected:
             details = []
@@ -1952,20 +1974,23 @@ class BrainMoETrainer:
         model: torch.nn.Module,
         checkpoint_model_state: Dict[str, Any],
     ):
-        """Migrate optimizer IDs when adding or removing the diffusion head."""
+        """Migrate optimizer IDs when adding or removing stochastic transitions."""
         saved_groups = optimizer_state.get("param_groups", ())
         current_groups = optimizer.param_groups
         if len(saved_groups) != len(current_groups):
             raise RuntimeError(
                 "checkpoint optimizer parameter-group count does not match")
 
-        transition_prefix = "transition_diffusion."
+        transition_parameter_prefixes = (
+            "transition_diffusion.",
+            "spectral_bridge.",
+        )
         checkpoint_transition_count = sum(
-            key.startswith(transition_prefix)
+            key.startswith(transition_parameter_prefixes)
             for key in checkpoint_model_state)
         model_parameters = list(model.named_parameters())
         current_transition_count = sum(
-            name.startswith(transition_prefix)
+            name.startswith(transition_parameter_prefixes)
             for name, _ in model_parameters)
 
         migrated = dict(optimizer_state)
@@ -1995,10 +2020,6 @@ class BrainMoETrainer:
             saved_count = len(saved_group["params"])
             current_params = current_group["params"]
             if saved_count > len(current_params):
-                if current_transition_count or not checkpoint_transition_count:
-                    raise RuntimeError(
-                        "checkpoint optimizer contains parameters absent "
-                        f"from current group {index}")
                 excess_ids = saved_group["params"][len(current_params):]
                 saved_group["params"] = saved_group["params"][
                     :len(current_params)]
@@ -2009,8 +2030,9 @@ class BrainMoETrainer:
                 parameter_names.get(id(parameter), "")
                 for parameter in new_params
             ]
-            if any(not name.startswith(transition_prefix)
-                   for name in new_names):
+            if any(
+                    not name.startswith(transition_parameter_prefixes)
+                    for name in new_names):
                 raise RuntimeError(
                     "checkpoint optimizer is missing non-transition "
                     f"parameters from group {index}")
@@ -2019,10 +2041,12 @@ class BrainMoETrainer:
                 next_id += 1
                 added += 1
         if removed_ids:
-            if len(removed_ids) != checkpoint_transition_count:
+            expected_removed = (
+                checkpoint_transition_count - current_transition_count)
+            if expected_removed <= 0 or len(removed_ids) != expected_removed:
                 raise RuntimeError(
                     "checkpoint optimizer extra parameter count does not "
-                    "match transition diffusion state")
+                    "match removed transition parameters")
             for parameter_id in removed_ids:
                 migrated["state"].pop(parameter_id, None)
         return migrated, added
@@ -2039,12 +2063,12 @@ class BrainMoETrainer:
             model, checkpoint["model_state"])
         if self.is_main_process and missing:
             print(
-                "[Checkpoint] Initializing newly added transition diffusion "
+                "[Checkpoint] Initializing newly added stochastic transition "
                 "parameters")
         if self.is_main_process and unexpected:
             print(
-                "[Checkpoint] Ignoring transition diffusion parameters "
-                "for the deterministic ODE model")
+                "[Checkpoint] Ignoring transition parameters not used by "
+                "the active model")
         return missing, unexpected
 
     def load_checkpoint(self, path: str) -> Tuple[int, str]:
@@ -2078,12 +2102,12 @@ class BrainMoETrainer:
             model, checkpoint["model_state"])
         if self.is_main_process and missing:
             print(
-                "[Checkpoint] Initializing newly added transition diffusion "
+                "[Checkpoint] Initializing newly added stochastic transition "
                 "parameters")
         if self.is_main_process and unexpected:
             print(
-                "[Checkpoint] Ignoring transition diffusion parameters "
-                "for the deterministic ODE model")
+                "[Checkpoint] Ignoring transition parameters not used by "
+                "the active model")
         if self.ds_engine is None and "optimizer_state" in checkpoint:
             if self.optimizer is None:
                 self._pending_resume_optimizer_checkpoint = (
@@ -2096,8 +2120,8 @@ class BrainMoETrainer:
                 if self.is_main_process and added:
                     print(
                         "[Checkpoint] Added "
-                        f"{added} fresh optimizer slots for transition "
-                        "diffusion parameters")
+                        f"{added} fresh optimizer slots for stochastic "
+                        "transition parameters")
                 self.optimizer.load_state_dict(optimizer_state)
 
         self._restore_resume_rng_state(checkpoint.get("rng_state"))
@@ -3998,7 +4022,8 @@ class BrainMoETrainer:
         from ..diagnostics.causal_dynamics import forward_reverse_prediction_gap
         from ..diagnostics.free_run_metrics import (
             intrinsic_rollout_stats, run_free_run_suite,
-            sde_transition_diagnostics)
+            sde_transition_diagnostics,
+            spectral_kda_transition_diagnostics)
 
         model_was_training = model.training
         model.eval()
@@ -4275,24 +4300,50 @@ class BrainMoETrainer:
                             diagnostic_dt = (
                                 float(diagnostic_dt)
                                 / self.latent_substeps_per_window)
-                        transition_metrics = sde_transition_diagnostics(
-                            sde_outputs["z_global"].detach().cpu().numpy(),
-                            sde_outputs[
-                                "z_next_substep_sequence_samples"
-                            ].detach().cpu().numpy(),
-                            sde_outputs[
-                                "transition_mean_sequence_samples"
-                            ].detach().cpu().numpy(),
-                            sde_outputs[
-                                "transition_factor_sequence_samples"
-                            ].detach().cpu().numpy(),
-                            sde_outputs[
-                                "transition_diag_std_sequence_samples"
-                            ].detach().cpu().numpy(),
-                            target_model.transition_diffusion.factor_basis
-                            .detach().cpu().numpy(),
-                            dt=diagnostic_dt,
-                        )
+                        if getattr(
+                                target_model,
+                                "spectral_transition_mode", "off"
+                        ) == "stochastic_kda":
+                            transition_metrics = (
+                                spectral_kda_transition_diagnostics(
+                                    sde_outputs["z_global"]
+                                    .detach().cpu().numpy(),
+                                    sde_outputs[
+                                        "z_next_substep_sequence_samples"
+                                    ].detach().cpu().numpy(),
+                                    sde_outputs[
+                                        "transition_mean_sequence_samples"
+                                    ].detach().cpu().numpy(),
+                                    sde_outputs[
+                                        "spectral_transition_state_sequence_samples"
+                                    ].detach().cpu().numpy(),
+                                    sde_outputs[
+                                        "spectral_transition_mean_sequence_samples"
+                                    ].detach().cpu().numpy(),
+                                    sde_outputs[
+                                        "spectral_transition_covariance_sequence_samples"
+                                    ].detach().cpu().numpy(),
+                                    dt=diagnostic_dt,
+                                ))
+                        else:
+                            transition_metrics = sde_transition_diagnostics(
+                                sde_outputs["z_global"].detach().cpu().numpy(),
+                                sde_outputs[
+                                    "z_next_substep_sequence_samples"
+                                ].detach().cpu().numpy(),
+                                sde_outputs[
+                                    "transition_mean_sequence_samples"
+                                ].detach().cpu().numpy(),
+                                sde_outputs[
+                                    "transition_factor_sequence_samples"
+                                ].detach().cpu().numpy(),
+                                sde_outputs[
+                                    "transition_diag_std_sequence_samples"
+                                ].detach().cpu().numpy(),
+                                target_model.transition_diffusion.factor_basis
+                                .detach().cpu().numpy(),
+                                dt=diagnostic_dt,
+                            )
                         for name, value in transition_metrics.items():
                             # Training validation and its logger consume only
                             # scalar metrics; lag availability is metadata.

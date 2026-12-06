@@ -756,15 +756,21 @@ class SpeciesSignalDataset(Dataset):
                         modality: str) -> Tuple[torch.Tensor, torch.Tensor, List[str]]:
         union = self._global_ids
         position = {cid: i for i, cid in enumerate(union)}
-        rows = [position[cid] for cid in ids if cid in position]
-        if not rows:
+        source_rows, target_rows = [], []
+        for source_index, cid in enumerate(ids):
+            target_index = position.get(cid)
+            if target_index is not None:
+                source_rows.append(source_index)
+                target_rows.append(target_index)
+        if not target_rows:
             raise ValueError(f"sample {sample_id} has no channels in the union")
-        C, T = window.shape
-        aligned = torch.zeros(len(union), T, dtype=window.dtype)
-        aligned_mask = torch.zeros(len(union), T, dtype=torch.bool)
-        idx = torch.tensor(rows, dtype=torch.long)
-        aligned[idx] = window[: len(rows)]
-        aligned_mask[idx] = mask[: len(rows)]
+        aligned = torch.zeros(len(union), window.shape[1], dtype=window.dtype)
+        aligned_mask = torch.zeros(
+            len(union), window.shape[1], dtype=torch.bool)
+        source = torch.tensor(source_rows, dtype=torch.long)
+        target = torch.tensor(target_rows, dtype=torch.long)
+        aligned[target] = window[source]
+        aligned_mask[target] = mask[source]
         return aligned, aligned_mask, list(union)
 
 

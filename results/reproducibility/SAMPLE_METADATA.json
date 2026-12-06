@@ -1,0 +1,185 @@
+{
+  "sample_id": "toyoshima_salt__1",
+  "source": {
+    "dataset": "toyoshima",
+    "origin": "cleandata_smoothened2",
+    "source_frames": "6000",
+    "source_fps": "4.121473",
+    "session": "1",
+    "condition": "salt"
+  },
+  "source_files": {
+    "calcium_file": {
+      "path": "../c_elegans_salt/calcium/1.npy",
+      "sha256_32": "27421536c4d1484cd21e06e64f149e4d",
+      "exists": true
+    },
+    "calcium_ids_file": {
+      "path": "../c_elegans_salt/calcium_ids/1.txt",
+      "sha256_32": "b18c79236f551416b2e3d1cc8d5a9cc6",
+      "exists": true
+    },
+    "stimulus_file": {
+      "path": "../c_elegans_salt/stimulus/1.npy",
+      "sha256_32": "bfeb63f3adbcaecbd7148a29eeb9a2db",
+      "exists": true
+    },
+    "stimulus_trials_file": {
+      "path": "../c_elegans_salt/stimulus_trials/1.json",
+      "sha256_32": "9f2b4b1b12f4e0deec769fac259fce2b",
+      "exists": true
+    }
+  },
+  "shapes": {
+    "calcium": [
+      50,
+      6000
+    ],
+    "channels": 50,
+    "stimulus_samples": 6000
+  },
+  "dt_s": 0.24263170833333336,
+  "preprocessing": {
+    "loader": "analytic_projection_oracle._load_recording_local",
+    "calcium": "np.load(calcium_file) as float64, shape (channels, frames); no extra normalization in the loader; the upstream file is the 'cleandata_smoothened2' release",
+    "channel_ids": "calcium_ids_file, one name per line, order = calcium row order",
+    "stimulus": "np.load(stimulus_file) float64, continuous waveform (6000 samples); 1-D after squeezing a leading singleton axis",
+    "trials": "stimulus_trials_file JSON: list of (lo, hi) integer RAW-frame intervals"
+  },
+  "trials_available": {
+    "count": 48,
+    "first_three": [
+      [
+        123,
+        247
+      ],
+      [
+        247,
+        370
+      ],
+      [
+        370,
+        494
+      ]
+    ],
+    "semantics": "raw-frame [lo, hi) intervals from stimulus_trials_file; NOT carried into segment_drift_audit.json"
+  },
+  "stimulus_available": {
+    "kind": "continuous waveform",
+    "segment_means": {
+      "train": 0.000119515,
+      "calibration": -7.08703e-05,
+      "test": 0.0204786159
+    },
+    "segment_fraction_positive": {
+      "train": 0.4787196623,
+      "calibration": 0.5,
+      "test": 0.5122153209
+    }
+  },
+  "segments": {
+    "raw": {
+      "train": [
+        0,
+        2843
+      ],
+      "calibration": [
+        2843,
+        3585
+      ],
+      "test": [
+        3585,
+        6000
+      ]
+    },
+    "occurrence_end_range": {
+      "train": [
+        29,
+        2842
+      ],
+      "calibration": [
+        2872,
+        3584
+      ],
+      "test": [
+        3614,
+        5999
+      ]
+    },
+    "occurrence_counts": {
+      "train": 2814,
+      "calibration": 713,
+      "test": 2386
+    }
+  },
+  "tderica": {
+    "call": "decompose(data, dim_embed=30, n_components=14, subsample=1, cache_dir=None, lambda_=0.001, max_iter=2000, tol=1e-6, whiten=False, random_state=42)",
+    "fit_frames": 2843,
+    "channels": 50,
+    "profile_file": "configs/data/c_elegans_toyoshima_fixed_basis.json",
+    "profile_embed_width": 300,
+    "cli_override": "--width 30 (the profile ships embed_width=300; every analysis in this package passed 30 explicitly, so a replay from the profile alone would differ)"
+  },
+  "shared_channels_in_projector_column_order": [
+    "ADLR",
+    "AFDL",
+    "AFDR",
+    "AIBR",
+    "AINR",
+    "AIZR",
+    "ASER",
+    "ASGR",
+    "ASHR",
+    "ASIL",
+    "ASIR",
+    "ASJR",
+    "ASKL",
+    "ASKR",
+    "AUAR",
+    "AVAR",
+    "AVBR",
+    "AVEL",
+    "AVJR",
+    "AWAR",
+    "AWBR",
+    "AWCR",
+    "BAGL",
+    "BAGR",
+    "I6",
+    "IL2DR",
+    "IL2R",
+    "OLLL",
+    "OLLR",
+    "OLQDR",
+    "RIAL",
+    "RIAR",
+    "RIBR",
+    "RICR",
+    "RID",
+    "RIMR",
+    "RIR",
+    "RMDL",
+    "RMDR",
+    "RMDVL",
+    "RMDVR",
+    "RMED",
+    "RMEL",
+    "SMBVR",
+    "SMDDL",
+    "SMDVR",
+    "URXL",
+    "URXR",
+    "URYDL",
+    "URYDR"
+  ],
+  "projector": {
+    "shape": [
+      1500,
+      14
+    ],
+    "rank": 14,
+    "condition_number": 2.5021255134226688,
+    "row_layout": "CHANNEL-MAJOR: window entry n*width + d pairs with x_{t+d, channel n} (verified numerically to 1.25e-16 against the production projection)"
+  },
+  "window_convention": "forward delay window [x_t, ..., x_{t+29}]; the fitted projector is channel-major, so Z_t = sum_d sum_n x_{t+d,n} * projector[n*width + d]"
+}

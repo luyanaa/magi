@@ -146,6 +146,110 @@ def sde_transition_diagnostics(
     }
 
 
+def spectral_kda_transition_diagnostics(
+    initial_state: np.ndarray,
+    z_next_samples: np.ndarray,
+    transition_mean_samples: np.ndarray,
+    spectral_state_samples: np.ndarray,
+    spectral_mean_samples: np.ndarray,
+    integrated_covariance_samples: np.ndarray,
+    dt=1.0,
+) -> Dict[str, object]:
+    """Summarize sampled KDA transitions using their integrated covariance.
+
+    State and mean arrays have shape ``(S,B,T,D)``; spectral arrays have
+    shape ``(S,B,T,K)`` and covariances have shape ``(S,B,T,K,K)``.
+    ``integrated_covariance_samples`` is the already-integrated ``Q_h`` from
+    the KDA kernel. This function whitens innovations with ``Q_h`` directly;
+    it must not multiply or divide that covariance by the step duration.
+    """
+    initial = np.asarray(initial_state, dtype=float)
+    z_next = np.asarray(z_next_samples, dtype=float)
+    mean = np.asarray(transition_mean_samples, dtype=float)
+    spectral_state = np.asarray(spectral_state_samples, dtype=float)
+    spectral_mean = np.asarray(spectral_mean_samples, dtype=float)
+    covariance = np.asarray(integrated_covariance_samples, dtype=float)
+    if z_next.ndim != 4 or mean.shape != z_next.shape:
+        raise ValueError("state and mean samples must share shape (S,B,T,D)")
+    sample_count, batch_size, steps, latent_dim = z_next.shape
+    if sample_count < 1 or steps < 1:
+        raise ValueError("KDA diagnostics require samples and rollout steps")
+    if initial.shape != (batch_size, latent_dim):
+        raise ValueError("initial_state must have shape (B,D)")
+    if spectral_state.ndim != 4 or spectral_mean.shape != spectral_state.shape:
+        raise ValueError(
+            "spectral state and mean samples must share shape (S,B,T,K)")
+    if spectral_state.shape[:3] != (sample_count, batch_size, steps):
+        raise ValueError("spectral sample dimensions must match latent states")
+    spectral_dim = spectral_state.shape[-1]
+    if (spectral_dim < 1
+            or covariance.shape != (
+                sample_count, batch_size, steps, spectral_dim, spectral_dim)):
+        raise ValueError(
+            "integrated covariance samples must have shape (S,B,T,K,K)")
+    step_dt = np.asarray(dt, dtype=float)
+    if step_dt.ndim == 0:
+        step_dt = np.full(batch_size, float(step_dt))
+    elif step_dt.shape == (batch_size, 1):
+        step_dt = step_dt[:, 0]
+    if (step_dt.shape != (batch_size,)
+            or not np.isfinite(step_dt).all()
+            or np.any(step_dt <= 0.0)):
+        raise ValueError("dt must be positive and scalar or shaped (B,)")
+    if not all(np.isfinite(value).all() for value in (
+            initial, z_next, mean, spectral_state, spectral_mean, covariance)):
+        raise ValueError("KDA transition inputs must be finite")
+    asymmetry = covariance - covariance.swapaxes(-1, -2)
+    covariance_scale = np.maximum(
+        np.linalg.norm(covariance, axis=(-2, -1)), 1e-12)
+    if np.any(
+            np.linalg.norm(asymmetry, axis=(-2, -1))
+            > 1e-5 * covariance_scale):
+        raise ValueError("integrated covariance samples must be symmetric")
+    covariance = 0.5 * (covariance + covariance.swapaxes(-1, -2))
+    eigenvalues = np.linalg.eigvalsh(covariance)
+    eigenvalue_scale = np.maximum(
+        np.max(np.abs(eigenvalues), axis=-1, keepdims=True), 1e-12)
+    if np.any(eigenvalues < -1e-6 * eigenvalue_scale):
+        raise ValueError("integrated covariance samples must be PSD")
+
+    previous = np.empty_like(z_next)
+    previous[:, :, 0, :] = initial[None, :, :]
+    if steps > 1:
+        previous[:, :, 1:, :] = z_next[:, :, :-1, :]
+    drift_increment = mean - previous
+    latent_innovation = z_next - mean
+    spectral_innovation = spectral_state - spectral_mean
+    covariance_flat = covariance.reshape(-1, spectral_dim, spectral_dim)
+    try:
+        covariance_root = np.linalg.cholesky(covariance_flat)
+    except np.linalg.LinAlgError as exc:
+        raise ValueError(
+            "integrated covariance must be positive definite to whiten "
+            "sampled innovations") from exc
+    innovation_flat = spectral_innovation.reshape(-1, spectral_dim, 1)
+    whitened = np.linalg.solve(covariance_root, innovation_flat).reshape(
+        sample_count, batch_size, steps, spectral_dim)
+    integrated_trace = np.trace(covariance, axis1=-2, axis2=-1)
+    drift_rate = drift_increment / step_dt[None, :, None, None]
+    return {
+        "spectral_kda_drift_power_per_unit_time": float(
+            np.mean(np.square(drift_rate).sum(axis=-1))),
+        "spectral_kda_sampler_drift_increment_rms": float(
+            np.sqrt(np.mean(np.square(drift_increment)))),
+        "spectral_kda_sampler_latent_innovation_rms": float(
+            np.sqrt(np.mean(np.square(latent_innovation)))),
+        "spectral_kda_sampler_spectral_innovation_rms": float(
+            np.sqrt(np.mean(np.square(spectral_innovation)))),
+        "spectral_kda_integrated_covariance_trace_mean": float(
+            np.mean(integrated_trace)),
+        "spectral_kda_integrated_covariance_rms": float(
+            np.sqrt(np.mean(integrated_trace / spectral_dim))),
+        "spectral_kda_whitened_innovation_rms": float(
+            np.sqrt(np.mean(np.square(whitened)))),
+    }
+
+
 def encoded_transition_residual_diagnostics(
     observed_next_states: np.ndarray,
     predictive_endpoint_samples: np.ndarray,

@@ -54,6 +54,38 @@ def test_declared_channel_order_is_shared_by_each_dataset_split(tmp_path):
 
     assert dataset._global_ids == ["B", "A"]
 
+def test_channel_alignment_drops_unknown_ids_without_shifting_values(tmp_path):
+    calcium = tmp_path / "calcium"
+    calcium.mkdir()
+    ids_dir = tmp_path / "calcium_ids"
+    ids_dir.mkdir()
+    np.save(
+        calcium / "worm.npy",
+        np.array([[999.0, 999.0], [20.0, 21.0], [10.0, 11.0]],
+                 dtype=np.float32),
+    )
+    (ids_dir / "worm.txt").write_text("UNKNOWN\nB\nA\n")
+    dataset = SpeciesSignalDataset(
+        tmp_path,
+        modalities=("calcium",),
+        seq_len=2,
+        rows=[{"sample_id": "worm"}],
+        align_channels=True,
+        channel_order=("A", "B"),
+        load_ids=True,
+        random_windows=False,
+        use_trials=False,
+    )
+
+    sample = dataset[0]
+
+    assert torch.equal(
+        sample["calcium"],
+        torch.tensor([[10.0, 11.0], [20.0, 21.0]]),
+    )
+    assert sample["calcium_ids"] == ["A", "B"]
+    assert bool(sample["calcium_mask"].all())
+
 def test_fixed_projector_matches_tderica_delay_order():
     projector = FixedComponentProjector(_projection(), 2, 2)
     signal = torch.tensor([[[1.0, 2.0, 3.0], [10.0, 20.0, 30.0]]])

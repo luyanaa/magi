@@ -1,0 +1,37 @@
+{
+  "schema": "toyoshima_pattern_window_gate2_reference_v1",
+  "status": "blocked_missing_saved_artifacts",
+  "technical_gate2_decision": null,
+  "reference_execution": {
+    "command": ".venv/bin/python experiments/toyoshima_pattern_window_round/review/gate2_reference.py",
+    "python_exit_code": 1,
+    "comparison_check_count": 0,
+    "numeric_array_comparison_count": 0,
+    "numeric_failure_count": 0,
+    "maximum_absolute_numeric_error": null,
+    "real_neural_arrays_decoded": false,
+    "failure": "FileNotFoundError for runs/record6_pattern_window/outer_1_H30.npz at the pre-decode artifact gate"
+  },
+  "missing_artifacts_observed": [
+    "runs/record6_pattern_window/outer_1_H30.npz",
+    "runs/record4_pattern_window/outer_1_H10.npz",
+    "runs/record4_pattern_window/outer_1_H30.npz",
+    "runs/record4_pattern_window/outer_2_H30.npz"
+  ],
+  "artifacts_listed_present_at_inspection": {
+    "record6_pattern_window": ["outer_1_H10.npz", "outer_2_H10.npz", "outer_2_H30.npz"],
+    "record4_pattern_window": ["outer_2_H10.npz"]
+  },
+  "launcher_scope_evidence": {
+    "path": "experiments/toyoshima_pattern_window_round/README.zh-CN.md:36-48",
+    "assessment": "The recorded sample6 and sample4 launcher strings set only r.RELEASE_PATH to the Gate1 approval path before calling r.main(args); no model/scoring/RNG globals are assigned.",
+    "execution": "Read for audit only; neither launcher was re-executed."
+  },
+  "gate1_pins": {
+    "protocol_sha256": "751d0cede9b54f2560377be77a8a91ae8b1cb335b1c425a73e6ff440063be735",
+    "core_sha256": "4b234a4d331078340c2e31384f34118deaeaf8beff33f42eb82a7d90efa826bd",
+    "runner_sha256": "852cac618e991995b795ed237e781a20754099202b2b6f5743dc0d1709df12e5",
+    "approval_sha256": "5d65735eadfe3a7b0bdc184666385bd7fac45b39b45228589f26ae90709d45a7"
+  },
+  "scope_note": "No producer run was repeated and no producer/model/protocol source was modified. Restore the four missing saved NPZ artifacts before a numerical replay can be completed."
+}

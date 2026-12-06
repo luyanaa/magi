@@ -1,0 +1,2315 @@
+{
+  "note": "artifact -> producing script, command template and key parameters. The analysis working tree is Drive-synced and carries no git metadata, so script provenance is by sha256[:16] recorded here and in SOURCE_SHA256SUMS.txt.",
+  "environment": "results/reproducibility/ENVIRONMENT.txt",
+  "sample_metadata": "results/reproducibility/SAMPLE_METADATA.json",
+  "common_flags": "--data-root \"/Users/yanlu/Google Drive/\u30de\u30a4\u30c9\u30e9\u30a4\u30d6/data_ladder/c_elegans_unified\" --sample-id toyoshima_salt__1 --width 30 (the profile ships embed_width=300; A3b/A3c/Real A3 artifacts used the explicit 30-frame override)",
+  "artifacts": [
+    {
+      "artifact": "results/closure/analytic_projection_oracle.json",
+      "script": "tools/analytic_projection_oracle.py",
+      "sha256_16": "c4a0b6281b6b4b97",
+      "command": "./.venv/bin/python tools/analytic_projection_oracle.py --data-root <root> --sample-id toyoshima_salt__1 --profile configs/data/c_elegans_toyoshima_fixed_basis.json",
+      "parameters": "uses the profile embed_width (300) for this artifact; A3b/A3c/Real A3 artifacts used --width 30"
+    },
+    {
+      "artifact": "results/closure/history_scale_sweep.json",
+      "script": "tools/audit_history_scale_sweep.py",
+      "sha256_16": "5d3c89db0b886cff",
+      "command": "./.venv/bin/python tools/audit_history_scale_sweep.py <common flags> --widths 30 60 120 300 --seed 42 --rica-max-iter 2000",
+      "parameters": "nine history schemes (fine/medium/coarse, non-uniform A/B/C, nested 0/1/2), futures [8,21,41], sources var1/white, union-analysis geometry, overlap bookkeeping"
+    },
+    {
+      "artifact": "results/closure/projection_contracts_p1_p2_p3.json",
+      "script": "tools/audit_projection_contracts.py",
+      "sha256_16": "ec21d0ec1fa27edf",
+      "command": "./.venv/bin/python tools/audit_projection_contracts.py <common flags> --lags 0 1 4 8 12 --seeds 16 --frames 40000",
+      "parameters": "check A design vs production projection; check B exact window-Gram block identity; check C per-lag Toeplitz replacement; seeds 42+1000+i for the simulated block"
+    },
+    {
+      "artifact": "results/closure/covariance_decomposition_p2c_p3.json",
+      "script": "tools/audit_covariance_decomposition.py",
+      "sha256_16": "7b01866132770d9b",
+      "command": "./.venv/bin/python tools/audit_covariance_decomposition.py <common flags> --lags 0 1 4 8 12 --seeds 16 --frames 40000",
+      "parameters": "exact Gram V_diag/V_cross with positive/negative partial sums; mean-shift identity; fixed replacement order step0 global-mean per-lag -> step1 window-mean per-lag -> step2 window-mean exact Gram; 16 stationary seeds (42+5000+i)"
+    },
+    {
+      "artifact": "results/closure/finite_sample_realization_audit.json",
+      "script": "tools/audit_finite_sample_realization.py",
+      "sha256_16": "d5723fd43ada418d",
+      "command": "./.venv/bin/python tools/audit_finite_sample_realization.py <common flags> --past 32 --future 32 --orders 4 16 32 64 --jitter-scales 1e-9 1e-6 --seeds 16",
+      "parameters": "null trajectories of 2814 frames from the train-fitted VAR(1) (burn-in 500); per-lag vs Gram constructions; P(rho>1) per cell"
+    },
+    {
+      "artifact": "results/closure/innovations_realization.json",
+      "script": "tools/audit_innovations_realization.py",
+      "sha256_16": "58b9b994a8be1825",
+      "command": "./.venv/bin/python tools/audit_innovations_realization.py <common flags> --past-grid 32 64 128 --cca-future 32 --lags 40 --c5-trajectories 16 --c5-frames 6000 --c5-burn-in 2000 --c5-orders 40 --c5-mismatch 1e-4 1e-3 1e-2",
+      "parameters": "thresholds E_R<=1e-3, E_pred<=1e-2, E_innov<=1e-2; rank tolerance 1e-10 with 1e-6/1e-8/1e-12 sensitivity; seed 42"
+    },
+    {
+      "artifact": "results/closure/innovations_surrogate_c5_16x6000.json",
+      "script": "tools/audit_innovations_realization.py",
+      "sha256_16": "58b9b994a8be1825",
+      "command": "./.venv/bin/python tools/audit_innovations_realization.py <common flags> --past-grid 128 256 512 --cca-future 64 --lags 40 --order-grid 384 413 --c5-orders 384 413 --c5-trajectories 16 --c5-frames 6000 --c5-burn-in 2000",
+      "parameters": "post-observation oracle (include_current=True); minimal accepted order 413"
+    },
+    {
+      "artifact": "results/closure/innovations_surrogate_c5_392_400_411.json",
+      "script": "tools/audit_innovations_realization.py",
+      "sha256_16": "58b9b994a8be1825",
+      "command": "./.venv/bin/python tools/audit_innovations_realization.py <common flags> --past-grid 128 256 512 --cca-future 64 --order-grid 392 400 411 413 --c5-orders 392 400 411 413 --c5-trajectories 16 --c5-frames 6000 --c5-burn-in 2000",
+      "parameters": "392 rejected by rho(A-KC)=1.0000; 400 accepted"
+    },
+    {
+      "artifact": "results/closure/innovations_surrogate_c5_warmup4000.json",
+      "script": "tools/audit_innovations_realization.py",
+      "sha256_16": "58b9b994a8be1825",
+      "command": "./.venv/bin/python tools/audit_innovations_realization.py <common flags> --past-grid 128 256 512 --cca-future 64 --order-grid 392 400 --c5-orders 392 400 --c5-trajectories 16 --c5-frames 6000 --c5-burn-in 4000",
+      "parameters": "warm-up sensitivity: 400 still accepted, 392 still rejected"
+    },
+    {
+      "artifact": "results/closure/innovations_surrogate_scan_400_500.json",
+      "script": "tools/audit_innovations_realization.py",
+      "sha256_16": "58b9b994a8be1825",
+      "command": "./.venv/bin/python tools/audit_innovations_realization.py <common flags> --past-grid 128 256 --cca-future 64 --order-grid 384 392 400 404 408 410 411 412 413 414 416 424 448 500 --c5-frames 0",
+      "parameters": "analytic-only local scan; effective rank by threshold 137/391/413/416 at 1e-6/1e-8/1e-10/1e-12"
+    },
+    {
+      "artifact": "results/closure/causal_robustness_400.json",
+      "script": "tools/audit_causal_robustness.py",
+      "sha256_16": "a6004a8ae1c2c944",
+      "command": "./.venv/bin/python tools/audit_causal_robustness.py <common flags> --order 400 --past 256 --cca-future 64 --trajectories 8 --frames 4000 --burn-in 1000",
+      "parameters": "energy 0.1; horizons 8/21/41; four equal-energy groups (peak-aligned, peak-random, off-peak, broadband); impulse-response and frequency/time contracts"
+    },
+    {
+      "artifact": "results/closure/real_a3_sample1_forward.json",
+      "script": "tools/audit_real_a3.py",
+      "sha256_16": "533f8a0b5d87e464",
+      "command": "./.venv/bin/python tools/audit_real_a3.py <common flags> --past 32 --jitter-scale 1e-9 --state-orders 4 32",
+      "parameters": "forward window; train-only basis; null oracle scored both on its own process and on the real held-out target"
+    },
+    {
+      "artifact": "results/closure/real_a3_var_baseline_forward.json",
+      "script": "tools/audit_real_var_state.py",
+      "sha256_16": "1261eab4dba183ec",
+      "command": "./.venv/bin/python tools/audit_real_var_state.py <common flags> --history 32 --orders 1 2 4 8 16 --ridges 1e-8 1e-6 1e-4 --freeze-order 16 --freeze-ridge 1e-4",
+      "parameters": "calibration-selected when not frozen; coefficient shrinkage only (never eigen clipping); per-segment free-run"
+    },
+    {
+      "artifact": "results/closure/real_a3_ssi_q16_q48.json",
+      "script": "tools/audit_real_ssi.py",
+      "sha256_16": "3bba80f7a894657e",
+      "command": "./.venv/bin/python tools/audit_real_ssi.py <common flags> --pasts 32 --futures 16 48 --ranks 4 8 16 32 --ridges 1e-4",
+      "parameters": "regularised CVA; rank/ridge selected on calibration; test reported separately; state reconstruction and per-segment free-run"
+    },
+    {
+      "artifact": "results/closure/unified_origin_comparison_v2.json",
+      "script": "tools/audit_unified_origins.py",
+      "sha256_16": "e718668ac7a2fe4a",
+      "command": "./.venv/bin/python tools/audit_unified_origins.py <common flags> --var-order 16 --var-ridge 1e-4 --ssi-past 32 --ssi-rank 32 --ssi-ridge 1e-4 --ssi-futures 16 48 --horizons 8 21 41 --burn-in 50",
+      "parameters": "2263 common origins [82,2344]; post-observation state b_t; assertions on shared targets, bounds and finiteness; calibration-only scale diagnostic"
+    },
+    {
+      "artifact": "results/closure/forecast_paired_bootstrap.json",
+      "script": "tools/audit_forecast_bootstrap.py",
+      "sha256_16": "cbaa9c5da6452cd5",
+      "command": "./.venv/bin/python tools/audit_forecast_bootstrap.py <common flags> --burn-in 50 --blocks 64 128 256 --resamples 2000 --seed 42",
+      "parameters": "per-origin loss arrays for current/history32/var16/ssi_q16/ssi_q48; paired block bootstrap with shared resampled origin sets"
+    },
+    {
+      "artifact": "results/closure/var_online_readout_contract.json",
+      "script": "tools/audit_forecast_bootstrap.py",
+      "sha256_16": "cbaa9c5da6452cd5",
+      "command": "same run as forecast_paired_bootstrap.json",
+      "parameters": "pre-observation readout differs from iterated (7.58e-2); post-observation readout matches to 2.22e-16"
+    },
+    {
+      "artifact": "results/closure/segment_drift_audit.json",
+      "script": "tools/audit_segment_drift.py",
+      "sha256_16": "e77cabf65c7bca20",
+      "command": "./.venv/bin/python tools/audit_segment_drift.py <common flags> --lags 0 1 4 8 21 41 --blocks 64 128 256 --draws 200",
+      "parameters": "U/V/cross decomposition with the sign; block bootstrap at three block lengths; stimulus/trial composition with window-end timestamps"
+    },
+    {
+      "artifact": "results/closure/surrogate_prediction_risk_curve.json",
+      "script": "tools/audit_prediction_risk_curve.py",
+      "sha256_16": "d257206c02e8ad9f",
+      "command": "./.venv/bin/python tools/audit_prediction_risk_curve.py <common flags> --past-grid 128 256 384 512",
+      "parameters": "R_p(tau) for tau in 8/21/41; ratio to p=512"
+    },
+    {
+      "artifact": "results/closure/surrogate_analytic_prescreen.json",
+      "script": "tools/audit_innovations_realization.py (analytic_innovation_prescreen)",
+      "sha256_16": "58b9b994a8be1825",
+      "command": "inline run; impulse-response truncation ||L_J|| <= 1e-3 ||L_0||, max 6000 terms",
+      "parameters": "pre-screen only; the apparent 410->411 threshold did not survive the empirical test"
+    },
+    {
+      "artifact": "results/closure/c0/c0_data_feasibility.json",
+      "script": "tools/audit_c0_data_feasibility.py",
+      "sha256_16": "41abbbfdaf5bc936",
+      "report_sha256": "99ad35e771e6020e4e74d5f5ac4d00899f4125480633704644c3b367f98e707c",
+      "command": "conda run -n spice python tools/audit_c0_data_feasibility.py",
+      "parameters": "C0.0 source/metadata/support audit only; 24 recordings, 21 subjects; 24/24 timing rows reconcile; 24/24 source ratio CSVs reproduce canonical arrays, ordered channel IDs, and masks exactly under documented ingestion; widths 30/60/120/300, horizons 8/21/30/41; zero RICA fits because no fold met the 32-channel/50% target-coverage gates; upstream smoothing method and causality remain unknown, strict-online claim blocked."
+    },
+    {
+      "artifact": "results/closure/c0/c0v2_1_single_source_audit.json",
+      "script": "tools/audit_c0v2_1_single_source.py",
+      "sha256_16": "0aab0f0cdb1c0926",
+      "report_sha256": "7217ae06448232381302489c463120c80a60c71ca8d7cb01aea16246763bbb7a",
+      "command": "OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPYCACHEPREFIX=/tmp/c0v2_1_pycache conda run -n spice python tools/audit_c0v2_1_single_source.py --phase fit",
+      "parameters": "C0v2.1 prefit manifest sha256 955cab7419db12ee6afbeee6831b30417bbab089e665f1c134b5b057f9d43c2d; 8 targets, 56 candidates, 16 target/width pairs, 32 paired fits (all 32 succeeded); K=14 rank in all fits; all optimizer and numeric gates pass; Gram condition 5.51-20.97; normal-equation residual 7.10e-16-3.89e-15; direct TDE-RICA projection matches direct least squares; widths 30/120, seed 42; projection-energy retention (Individual target .510-.739 mean .628; single-source own fit .591-.726 mean .655; single-source on target .134-.411 mean .239), not mutual information; maximum principal angles 86.71-89.67 degrees (mean 88.26, no acceptance threshold); source/target window-count ratio .509-2.580 (unequalized); no calibration/test values, scores, or prediction models; C0.3/C0.4 remain HOLD."
+    },
+    {
+      "artifact": "results/closure/c0/c0v2_1b_protocol.json",
+      "script": "tools/audit_c0v2_1b_generalization.py",
+      "sha256_16": "570545473710b027",
+      "report_sha256": "deff4523ce7a41b2a77b604b62574af4ce73c38cdf990d6847dd0ca82065b835",
+      "command": "conda run -n spice python tools/audit_c0v2_1b_generalization.py --phase freeze",
+      "parameters": "Superseded prefit protocol, never executed: it was replaced by the v2 manifest before any fit or score to explicitly freeze seed-stability comparisons and full principal-angle/S reporting."
+    },
+    {
+      "artifact": "results/closure/c0/c0v2_1b_protocol_v2.json",
+      "script": "tools/audit_c0v2_1b_generalization.py",
+      "sha256_16": "d451b3ceeca2c237",
+      "report_sha256": "32f025fbcbefb776aed223141eb40c9289109ab486b6e49f18c9d5c2db0a3e33",
+      "command": "conda run -n spice python tools/audit_c0v2_1b_generalization.py --phase freeze",
+      "parameters": "Authoritative prefit protocol: 8 frozen pairs x widths 30/120; 5 blocked folds with width-1-frame embargo; deterministic equalized time blocks; 5 optimizer seeds; 20 covariance-preserving phase-null fits and 100 Haar subspaces per target/width; no transfer threshold, calibration/test, or prediction.",
+      "provenance_note": "The manifest field c0v1_report_sha256 hashes the C0.0 feasibility record results/closure/c0/c0_data_feasibility.json, which stores the preserved C0v1 blocker status."
+    },
+    {
+      "artifact": "results/closure/c0/c0v2_1b_generalization_audit.json",
+      "script": "tools/audit_c0v2_1b_generalization.py",
+      "sha256_16": "d451b3ceeca2c237",
+      "report_sha256": "a41d6a614df706acecc17ac518db641e8383506ff96d4f19fd128db28671aa59",
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 conda run --no-capture-output -n spice python tools/audit_c0v2_1b_generalization.py --phase fit",
+      "parameters": "Frozen run completed: 800/800 fits and basis hashes; 80 single-source, 400 Individual, and 320 phase-null RICA fits; all numeric and optimizer gates pass; all 16 target/width metrics, 400 full principal-angle spectra, 1,600 random-subspace draws, and seed-stability comparisons complete. Targets 2–8 mean Delta R is 0.2538/0.2401 at widths 30/120; target 1 separately 0.2088/0.1536. All 400 paired fold/seed Delta R values are positive (0 zero, 0 negative; min/mean/max 0.0969713/0.2387649/0.4766857; 50 scores per target); repeated scores are correlated, not independent animals, so no p-values. Target 2/width 120 Individual seed-overlap S across 50 comparisons: mean 0.8992, median 0.9998, min 0.3664 (fold 1, seeds 42/45). No calibration/test values or scores, or prediction models. C0.3/C0.4 remain HOLD.",
+      "runtime_warning": "TDE-RICA emitted RuntimeWarning: overflow encountered in cosh at _rica.py:209; all recorded final objectives and gradient norms were finite; no retries."
+    },
+    {
+      "artifact": "results/closure/c0/c0v2_1c_protocol.json",
+      "script": "tools/audit_c0v2_1c_representation_control.py",
+      "sha256_16": "487a4903fe1defb2",
+      "report_sha256": "ecc10a568e02425fe6302fa90bba15fb5fba12e0b6dd0d7fb5c4b9e4a68cfcff",
+      "command": "conda run -n spice python tools/audit_c0v2_1c_representation_control.py --phase freeze",
+      "parameters": "Prefit freeze; reuse C0v2.1b's 8 target/source pairs, 5 blocked folds, L-1 embargo, equalized training windows, widths 30/120, and target-1 physical-lag mapping; rank-14 centered PCA, 96 PCA fits, 0 new RICA fits; raw and target-training-mean-centered held-out projection-energy scores; no calibration/test/prediction or inference."
+    },
+    {
+      "artifact": "results/closure/c0/c0v2_1c_representation_control_audit.json",
+      "script": "tools/audit_c0v2_1c_representation_control.py",
+      "sha256_16": "487a4903fe1defb2",
+      "report_sha256": "1b7addd540679efc1ec3fbcd12ffaceac40d42a43bfb6d4044c70be1e3590cfd",
+      "prefit_protocol_sha256": "ecc10a568e02425fe6302fa90bba15fb5fba12e0b6dd0d7fb5c4b9e4a68cfcff",
+      "pca_basis_file_count": 96,
+      "pca_basis_inventory_sha256": "3b3a6f4802b87ea555143c9784025286f3b4338f048e77764267758c181f8e20",
+      "command": "conda run --no-capture-output -n spice python tools/audit_c0v2_1c_representation_control.py --phase fit",
+      "parameters": "Completed all gates: 96 rank-14 PCA fits (16 source, 80 fold-specific target) and basis hashes; 16 target/width results; 400/400 frozen RICA score pairs and 320/320 pooled covariance-null scores reproduced; 2,560 projection metrics agree with direct least squares; 800 C0v2.1b basis hashes reverified. Targets 2–8 mean raw Delta R_PCA/Delta R_RICA is 0.2111/0.2538 and 0.1681/0.2401 at widths 30/120; target-mean-centered means 0.2258/0.3018 and 0.2032/0.3719. Target 1 raw means 0.1438/0.2088 and 0.0999/0.1536. Descriptive only; RICA-minus-PCA is not a causal decomposition; no new RICA fits, p-values, calibration/test values or scores, or prediction models."
+    },
+    {
+      "artifact": "results/closure/c0/c0v2_2_pooling_protocol.json",
+      "script": "tools/audit_c0v2_2_pooling.py",
+      "sha256_16": "fb29cc4b7551ed8b",
+      "report_sha256": "726f8245c8bd765423548e791bba61ea8009406643859478d09ae3788a319308",
+      "command": "conda run -n spice python tools/audit_c0v2_2_pooling.py --phase freeze --replace-prefit-protocol",
+      "parameters": "Authoritative prefit freeze: 168 unordered source-pair candidates, 15 eligible pools across targets 2/4/5/7/8; per-pool fixed three-way channels (32-42), rank 14, widths 30/120, five chronological folds with width-1 embargo, seeds 42-46, equal q*(L+1) windows in each source-single/pool/target comparison, 1,200 expected fits; frame-grid TDE, no calibration/test/prediction or previous-basis reuse; TDE-RICA 0.1.1 recorded as implementation provenance only. Supersedes unexecuted preflight protocol cc72554cb275a8352faa378b048322d4c0a74493b38edfa9636e91dd724e81e8."
+    },
+    {
+      "artifact": "results/closure/c0/c0v2_2_pooling_audit.json",
+      "script": "tools/audit_c0v2_2_pooling.py",
+      "sha256_16": "fb29cc4b7551ed8b",
+      "report_sha256": "67850a5cd6d542316c0c72b41e277258d91d84a0813bc190a2b8bc8070551cc4",
+      "prefit_protocol_sha256": "726f8245c8bd765423548e791bba61ea8009406643859478d09ae3788a319308",
+      "basis_file_count": 1200,
+      "basis_inventory_sha256": "633045429eb1d0d4747682b57a92befffe055c905caafa33a46578ea54957a47",
+      "command": "conda run -n spice python tools/audit_c0v2_2_pooling.py --phase fit",
+      "parameters": "Completed under the frozen protocol: 1,200/1,200 rank-14 fits passed; 30 pool-width results and 750 held-out fold/seed rows. Raw target-equal primary Delta R: 0.0389 [0.0151, 0.0510] at width 30 and 0.0151 [-0.0217, 0.0303] at width 120; centered means 0.0397/0.0080; 14/15 pool means positive at each width; target 8/width 120 negative. Descriptive only; no p-values, calibration/test/prediction, or previous-basis use.",
+      "verification": "All 1,200 basis hashes, rank/channel/window metadata, optimizer/numerical gates, 6,000 raw/centered held-out projection checks, and 1,500 stored primary contrasts validated; protocol/report sidecars, input hashes, and sealed C0v2.1b/c artifacts reverified. Maximum Gram condition 164.49693619406182; maximum normal-equation residual 1.1067379859789296e-14. Focused tests: 4 passed; py_compile passed. Basis inventory SHA-256 uses sorted basename, TAB, file SHA-256, LF records."
+    },
+    {
+      "artifact": "results/closure/c0/c0v3_masked_union_protocol_prefit_selection_order_v1.json",
+      "script": "tools/audit_c0v3_masked_union.py",
+      "sha256_16": "6144b68f43b0fe37",
+      "report_sha256": "d09b8ef6539770ba8bbb538fd9feed8c4f67dcbebd1730c3ca7f1412de32e27b",
+      "command": "conda run -n spice python tools/audit_c0v3_masked_union.py --phase freeze",
+      "parameters": "Superseded unexecuted prefit freeze: 7 targets and 1,890 intended fits. Review recommended materializing calibration source choices before test loads; the revised protocol freezes 42 choices after calibration scoring and before test. No fits or numerical target calibration/test values were loaded."
+    },
+    {
+      "artifact": "results/closure/c0/c0v3_masked_union_protocol.json",
+      "script": "tools/audit_c0v3_masked_union.py",
+      "sha256_16": "b968a313d10fba57",
+      "report_sha256": "2ea49e702746fe410617ddc52e99c0517261b2807995fffbcb3ae731880f1360",
+      "command": "conda run -n spice python tools/audit_c0v3_masked_union.py --phase freeze",
+      "parameters": "Authoritative frozen prefit protocol: 7 targets; 1,260 no-target-fit + 630 finite-calibration fits; 42 calibration source choices are materialized before test reads; 420 calibration selection scores and 9,450 common-space test fold scores expected; rank 14, widths 30/120, seeds 42-46, five chronological folds, fixed intersection/masked union/matched budget, correct/shuffled identity for no-target fits, no learnable H_a."
+    },
+    {
+      "artifact": "results/closure/c0/c0v3_masked_union_audit.json",
+      "script": "tools/audit_c0v3_masked_union.py",
+      "sha256_16": "b968a313d10fba57",
+      "report_sha256": "5958a06c0ef05ea1f6739c4201ab1fd44580bd7cae749ec2363114dce5b3cce0",
+      "protocol_sha256": "2ea49e702746fe410617ddc52e99c0517261b2807995fffbcb3ae731880f1360",
+      "recovery_script": "tools/recover_c0v3_masked_union.py",
+      "recovery_script_sha256": "c13575e0c7523e3cbc2681ee7bbed7f67611a45aaafabc5d07b2dd5138fa158c",
+      "basis_file_count": 1890,
+      "basis_inventory_sha256": "0c830ac03262097bb88a89f21ef65789f7a02b490e40e1962c099d7e2ced0549",
+      "command": "conda run -n spice python tools/audit_c0v3_masked_union.py --phase fit; conda run -n spice python tools/recover_c0v3_masked_union.py",
+      "parameters": "Completed all predeclared arms: seven targets; 1,260 no-target-fit and 630 finite-calibration fits; rank 14; widths 30/120; five chronological held-out folds; fixed-intersection, masked-union and matched-budget operators; correct/shuffled source IDs; 42 calibration-selected source choices fixed before test.",
+      "observations": "Equal-target mean pooled-minus-source-average R, no-target correct/shuffled identity: width 30 fixed +0.0284/+0.0048, masked -0.0385/-0.0306, matched-budget -0.0442/-0.0312; width 120 fixed +0.0090/+0.0064, masked -0.0893/-0.0613, matched -0.0107/-0.0078. Finite-calibration pooled-minus-calibration-selected-single: width 30 fixed +0.0553, masked +0.0870, matched -0.0238; width 120 +0.0474, +0.0375, +0.0013. Calibration-selected single minus source-average: width 30 fixed/masked/matched +0.0109/+0.0138/+0.0118; width 120 +0.0029/+0.0057/+0.0026. Target 8, width 30 finite-calibration matched-budget pool has only seed 46 eligible; that target mean is conditional on one seed. Test-best-single is oracle-only. Descriptive; no p-values.",
+      "verification": "All 1,890 basis-file hashes match the audit; 9,450 common-space held-out rows (9,395 scored, 55 fit-not-eligible), 420 calibration-selection scores, and 42 pre-test choices. Target IDs, denominators, folds, and training budgets validated. Eleven fits failed only optimizer_success because L-BFGS-B reached max_iter=2000; rank and condition gates passed. Final status completed_with_fit_or_score_failures. Nine missing basis files were restored with exact pre-crash SHA-256 matches using the unchanged runner. Target-test values were not used for fitting or source selection. C0v2.2 hashes remain protocol 726f8245c8bd765423548e791bba61ea8009406643859478d09ae3788a319308 and report 67850a5cd6d542316c0c72b41e277258d91d84a0813bc190a2b8bc8070551cc4."
+    },
+    {
+      "artifact": "results/closure/c0/c0v3_post_audit_supplement.json",
+      "script": "tools/audit_c0v3_post_audit.py",
+      "sha256_16": "480c470b713ead80",
+      "report_sha256": "cf1a6f8d049cc00caafdd70c55688f2459927b695ff2a21b8aeeaaae4b0c74eb",
+      "protocol_sha256": "2ea49e702746fe410617ddc52e99c0517261b2807995fffbcb3ae731880f1360",
+      "basis_file_count": 1890,
+      "historical_basis_inventory_sha256": "0c830ac03262097bb88a89f21ef65789f7a02b490e40e1962c099d7e2ced0549",
+      "verified_basis_inventory_sha256": "86d25fbda032b6e337ad74fdd68745d10270d2d43f55720b91ddc313f61b522d",
+      "post_hoc_exploratory": true,
+      "c0v3_execution_and_reproducibility_audit_closed": true,
+      "all_gates_passed": false,
+      "command": "conda run -n spice python tools/audit_c0v3_post_audit.py",
+      "parameters": "Read-only decomposition of 2,050 eligible correct-identity pooled fit-fold rows; no refit, source reselection, optimizer retry, or score imputation. Historical inventory digest retained as a ledger reference; the separately verified digest uses the supplement's explicit canonical JSON algorithm.",
+      "verification": "All 1,890 basis hashes, frozen parent hashes, raw-input hashes, and TDE-RICA source hashes were verified. Recomputed R maximum absolute difference 0; shared plus added coordinate energy is additive. Audit coverage remains 1,890 completed fits, 1,879 eligible, 11 optimizer_success failures, 9,395 scored test rows, 55 fit_not_eligible test rows, 420 calibration scores, and 42 pre-test source choices. C0.3/C0.4 remain HOLD."
+    },
+    {
+      "artifact": "tools/audit_c0v3_post_audit.py",
+      "sha256_16": "480c470b713ead80",
+      "sha256": "480c470b713ead801babf39fad4b1e102c560ef54074285f23f6d17281872b79",
+      "command": "conda run -n spice python tools/audit_c0v3_post_audit.py",
+      "parameters": "Read-only, exclusive-create supplement generator. Verifies frozen artifacts, input/TDE source hashes, and all stored basis hashes; reprojects existing eligible bases only. Refuses to overwrite the supplement or sidecar."
+    },
+    {
+      "artifact": "results/closure/c0/c0v3_1_mechanism_isolation_protocol.json",
+      "sha256_16": "f80fb9182910dec4",
+      "protocol_sha256": "f80fb9182910dec4359bda31cbbe0bde4d9dc6402da836495fc8596efc06e8a2",
+      "status": "proposed_unexecuted",
+      "prefit_freeze_complete": false,
+      "fit_authorized": false,
+      "command": "No C0v3.1 fit command; proposal only.",
+      "parameters": "H1 animal-level normalization first, with 70 new normalized masked-union no-target fits paired against 70 existing unweighted fits; strict-budget no-target acceptance requires positive equal-target algebraic lower bounds at both widths. H2 is an independent unweighted rank grid [7,10,14,18], 840 model slots total with 210 rank-14 C0v3 attempts reused and 630 new fit slots. Target-test values cannot select source, rank, or method; C0.3/C0.4 remain HOLD."
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/test_c0v2_1_single_source.py",
+      "sha256_16": "973e8085ee503851",
+      "contracts": [
+        "maximize eligible shared fit-prefix channels, then lowest numeric Subject ID",
+        "ineligible candidates cannot outrank eligible candidates",
+        "no eligible source returns no candidate"
+      ]
+    },
+    {
+      "file": "tests/test_c0v2_1b_generalization.py",
+      "sha256_16": "911496a66ecf5ea4",
+      "contracts": [
+        "width-1 raw-frame embargo separates target training and held-out TDE support",
+        "deterministic block sampling yields equal width+1 windows per time block",
+        "physical-lag interpolation uses target support and preserves exact cross-spectra under common-phase surrogates",
+        "subspace geometry reports a full-rank angle spectrum and squared-cosine overlap"
+      ]
+    },
+    {
+      "file": "tests/test_c0v2_1c_representation_control.py",
+      "sha256_16": "9e8fdf38b3ad1597",
+      "contracts": [
+        "centered rank-14 PCA returns orthonormal feature rows",
+        "invertible GL(14) latent transform preserves the feature-space projector",
+        "raw and target-training-mean-centered projection scores match the expected feature projector",
+        "TDE-RICA projection API agrees with direct least-squares projection on synthetic windows"
+      ]
+    },
+    {
+      "file": "tests/test_c0v2_2_pooling.py",
+      "sha256_16": "cc31fac39a9ad2d1",
+      "contracts": [
+        "two-source fit-valid channel intersection is sorted and obeys shared-count/target-coverage gates",
+        "largest even common block count matches source-single, pooled, and target-fold window budgets",
+        "target training blocks remain outside held-out support by the width-1 frame embargo",
+        "pooling contrast equals pooled retention minus the average single-source retention"
+      ]
+    },
+    {
+      "file": "tests/test_c0v3_masked_union.py",
+      "sha256_16": "c8356903ecb737b7",
+      "contracts": [
+        "fixed one-hot H maps canonical IDs into the union and identity shuffles are non-identity",
+        "masked union preserves explicit missing-channel masks and scalar observation budgets",
+        "cyclic matched-budget observation rotation balances per-ID exposure",
+        "masked RICA objective and gradient match stock full-observation behavior",
+        "unobserved storage values have no reconstruction or gradient influence",
+        "fit windows match source-only and calibration budgets without target-fit leakage",
+        "rank 14 is mandatory and target-restricted rank gates are enforced",
+        "all arms share target evaluation IDs, feature denominator, and test-fold windows",
+        "calibration source selection uses calibration scores and ignores test scores"
+      ]
+    },
+    {
+      "file": "tests/test_innovations_time_index.py",
+      "sha256_16": "c5732e231062b68d",
+      "contracts": [
+        "state timestamp",
+        "deterministic impulse (0.4/0.24/0.144)",
+        "analytic horizon-risk identity (h=0,1,2 closed forms)",
+        "future-data invariance"
+      ]
+    },
+    {
+      "file": "tests/test_history_geometry_contract.py",
+      "sha256_16": "b7a7f98d3874087f",
+      "contracts": [
+        "reparameterisation invariance (X -> T X)",
+        "no-history-signal boundary r*=0"
+      ]
+    },
+    {
+      "file": "tests/test_observation_update_contract.py",
+      "sha256_16": "cfef772d6b7e800c",
+      "contracts": [
+        "b_t = (A - K C) b_{t-1} + K Z_t",
+        "VAR companion online state equals the history stack",
+        "the two alignment conventions give different (A, K, C)"
+      ]
+    }
+  ],
+  "known_provenance_gaps": [
+    "projector row layout is CHANNEL-MAJOR (entry n*width+d pairs with x_{t+d, channel n}); any label in earlier artifacts or drafts that calls the blocks 'delay-major' must be corrected, including the V_diag/V_cross labels of the exact-Gram decomposition (they are channel-diagonal / channel-cross terms)",
+    "no git metadata in the analysis tree; provenance is by script sha256",
+    "TDE-RICA local tree has no git metadata (per-file hashes recorded in ENVIRONMENT.txt)",
+    "configs/data/c_elegans_toyoshima_fixed_basis.json ships embed_width=300 while A3b/A3c/Real A3 artifacts used the explicit --width 30 override",
+    "sklearn is not installed in the analysis venv and no artifact in this package imports it",
+    "stimulus waveform and 48 (lo, hi) trial intervals exist in the source files but are not carried into segment_drift_audit.json",
+    "the manuscript-generation environment is not the original run environment",
+    "the P1 identity and the Check-B block identity are partition-agnostic, so their numerical results are unaffected by the layout correction"
+  ],
+  "e2_e4": {
+    "e2_stabilized_ssi_validation": {
+      "path": "results/closure/e2_stabilized_ssi_validation.json",
+      "tool": "tools/audit_e2_stabilized_ssi.py",
+      "scope": "filter-only gain replacement vs self-consistent stochastic realisation; three separated properties (filter stability / predictive adequacy / generative consistency)"
+    },
+    "e4_cycle_dependence_sensitivity": {
+      "path": "results/closure/e4_cycle_dependence_sensitivity.json",
+      "tool": "tools/audit_e4_cycle_dependence.py",
+      "scope": "cycle-order trend, leave-one-cycle-out (20), strict same-end-frame paired ratio-of-ratios with shared cycle resampling, bins 5/10/20, blocks 1/2"
+    },
+    "e4_covariance_decomposition": {
+      "path": "results/closure/e4_covariance_decomposition.json",
+      "tool": "tools/audit_e4_covariance_decomposition.py",
+      "scope": "exact law-of-total-covariance split per stimulus stratum with the frozen estimator's weights (equal over strata, ML per-cycle denominators); includes the drift decomposition (paired ratio of within / between)"
+    },
+    "e4_bin_point_estimate_correction": "the first e4 JSON paired every bin-count CI with the bins=10 point estimate; the tool now computes the point estimate for its own bin count (bins5 1.864013, bins10 1.875165, bins20 1.888801). CIs were already bin-correct; only the point/CI pairing was wrong."
+  },
+  "e5_poles_zeros": {
+    "path": "results/closure/e5_poles_zeros_nonnormality.json",
+    "tool": "tools/audit_e5_poles_zeros.py",
+    "figures": "tools/plot_e5_poles_zeros.py",
+    "scope": "two frozen order-400 realizations (full-segment VAR(1) fit 79.0198, train-segment VAR(1) fit 72.6268), separately hashed A/C/K/F_c/Omega; pole spectrum, transmission zeros of the forward factor, nonnormality diagnostics, refined frequency verification, H_nu G = I identity",
+    "corrections_after_audit": {
+      "nearest_pole_field": "the nearest_pole_to_peak_point field indexed the |lambda|-sorted array with an index computed on the unsorted one; the stored coordinates are now the true nearest poles (full_segment -0.994317+0.002733i at 0.006306; train_segment -0.994678+0.008972i at 0.005329), matching an independent recomputation from all 400 stored poles",
+      "zero_mechanism_wording": "H_nu(z) = G(z)^{-1} for this square transfer function, so ||H_nu||_2 = 1/sigma_min(G) is one algebraic fact, not two mechanisms (verified: 1/0.0126551 = 79.0198, 1/0.0137690 = 72.6268). The zero question is now asked directly: nearest finite zero to the peak point is 0.1209 / 0.1180 with no zero within 0.1, and the sigma_min gap ratio is 2.29 / 2.40, so there is no zero sitting at the peak and no dramatic rank collapse; pole proximity, sigma_min(G), near pole-zero cancellations and nonnormal growth remain coupled and MUST NOT be split additively into causal contributions",
+      "covariance_denominators": "the E4 decomposition reported ML-normalised terms next to the n-1 frozen pooled statistic; the JSON now carries both columns and the Bessel-scaled split of the frozen statistic (raw train 12.17319 + 46.14618 = 58.31937 against 58.31938), with per-stratum n/(n-1) factors and exact residuals for both normalisations"
+    }
+  },
+  "h1_h5_round": {
+    "h1_no_fit_replay": {
+      "path": "results/closure/h1/horizon_support_cumulative_audit.json",
+      "sha256_prefix32": "ee130bb9d508b5a1d3ec41037977551a",
+      "tool": "tools/h1_horizon_support_audit.py",
+      "findings": "aligned reproduction (+0.4541/+0.1392/-0.0983); VAR(16) iterated comparator +0.0916 at h=41 -> the h=41 sign reversal is predictor-dependent; calibration panel and legacy 15.1%/34.9% figures marked UNAVAILABLE/UNRESOLVED"
+    },
+    "h1_fresh_fits": {
+      "path": "results/closure/h1/history_ridge_calibration_sensitivity.json",
+      "sha256_prefix32": "30658405fcee314ccfe927e73a30a6f2",
+      "findings": "alpha selected on calibration only; h=41 gain by history length -1.59% (p=1), +2.53% (p=4), +3.44% (p=8), +0.43% (p=16), -6.50% (p=32); history32 design condition 7.95e8 vs current 812"
+    },
+    "h2_same_end_decomposition": {
+      "path": "results/closure/h2/e4_same_end_within_between.json",
+      "sha256_prefix32": "6c30da0e336a69a4b09a10b30936716c",
+      "tool": "tools/h2_same_end_within_between.py",
+      "findings": "acceptance PASS (rel 6e-9..8.6e-6); exact residuals <=1.4e-14; paired total 1.8752 [1.1182, 2.8693], within 1.0183, between 1.7878"
+    },
+    "b0_audit": {
+      "path": "results/closure/matched_linear_null/2026-10-10_h5/b0_projection_and_scale_audit.json",
+      "sha256_prefix32": "b1f991d9d9b3e66ae753eec7270346fe",
+      "findings": "all checks PASS; path1 0.22146, path2 2.03736; the legacy scale gap is dominated by the centering convention (delta_centering -2.1325) not the Toeplitz support (-0.0055)"
+    },
+    "n1_fit": {
+      "path": "results/closure/matched_linear_null/2026-10-10_h5/b2_var1_matched_fit.json",
+      "sha256_prefix32": "4f0c0f3312ca7ff21f0e0058bbb754f5",
+      "tool": "tools/n1_fit_var1.py",
+      "findings": "N1_MISMATCH: valid construction (rho 0.996555, lambda_min(Q) 1.38e-2, stationarity 1.6e-16), raw lag0/lag1 exact, raw lag-shape error grows to 22% at k=29, yet the projected trace is 2.0456 vs empirical 0.2270 (Toeplitz) / 0.2215 (Gram) -> the delay projection's signed cancellation amplifies the lag-shape error ~9x; H3 is therefore HOLD per the protocol stop rule"
+    },
+    "h1n_nested_contrast": {
+      "path": "results/closure/h1n/e1_nested_contrast.json",
+      "tool": "tools/h1n_nested_contrast.py",
+      "findings": "the frozen E1 history design is PAST-ONLY (Z_{t-32..t-1}, not containing Z_t) so the contrast is a replacement comparison; the genuinely nested design (Z_t,...,Z_{t-32}, 462 columns) gives a LARGER full gain at h=8 (+53.9% vs +45.4%) and h=21 (+19.5% vs +13.9%); the observed component still dominates (share 0.842 / 0.616) and the nested h=8 future gain is +0.00084 [+0.00051, +0.00117] (CI excludes 0); h=30/41 remain negative under both designs"
+    },
+    "n0_white_gaussian_null": {
+      "path": "results/closure/matched_linear_null/2026-10-10_h5/b1_white_gaussian_null.json",
+      "tool": "tools/n0_gaussian_oracle.py",
+      "findings": "oracle: Delta R_fut* = 0 exactly for all horizons and both designs, Delta R_obs* > 0 at h=8/21 (+0.0087 past, +0.0128 nested); finite-sample pilot B=50: observed gain strongly positive (+0.0247 at h=8) but the future gain is NEGATIVE (-0.003 to -0.011, G_fut ~ -0.18) because the high-dimensional designs lose out in finite samples",
+      "formal_run": {
+        "sha256_prefix32": "a82fbb44bf316898bcb7f7b902e5bb21",
+        "replicates": 500,
+        "master_seed": 20261010,
+        "oracle": "Delta R_fut* = 0 exactly (all horizons, both designs); Delta R_obs* > 0 at h=8/21",
+        "monte_carlo": "finite-sample future gain is systematically NEGATIVE (-0.0030 at h=8 past, -0.0031 nested; -0.008 at h=21; -0.011 at h>=30), G_fut 95% quantiles -0.16 to -0.15, maximum null G_fut -0.145 to -0.120",
+        "observed_gain": "+0.02469 (past) / +0.02810 (nested) at h=8; +0.00753 / +0.00962 at h=21",
+        "tail_fraction": "P(G_null >= real) = 0.0020 for every horizon and design (the +1 floor: no null draw reaches the real value)",
+        "interpretation_limit": "the N0 generator does not match the real temporal covariance and B=500 is coarse for tail precision, so this is a geometric positive control, not a matched-null significance test; the real short-horizon future gain is not explained by projection geometry alone, but cannot be attributed to extra biological memory without a covariance-matched null"
+      }
+    },
+    "h2_message_table_correction": "the h2 JSON was already correct in both normalisations (ML: within_ml + between = total_ml; Bessel: within_bessel_scaled + between_bessel_scaled = total_unbiased, recombination residual 0 to 3.6e-15); the earlier chat table mixed within_unbiased with ML between and is retracted",
+    "h1_gain_label": "the h=8 aligned history gain in the archived JSON is 0.45368762782329003; the 0.4541 quoted in chat came from the pre-fix P0 run and is retracted",
+    "b0_status_pass": {
+      "path": "results/closure/matched_linear_null/2026-10-10_h5/b0_projection_and_scale_audit.json",
+      "sha256_prefix32": "e9a6dd8a84af394bbe57f1f8dda2d6ff",
+      "status": "PASS",
+      "basis": "in-process replay (tools/b0_e1_replay.py) of the frozen E1 contract: max per-origin difference 0.000e+00 across 8 arrays x 2263 origins (current_aligned and history32 at h=8/21/30/41); contract sha256 ff2edafe25a4f10a79fc0d86ea778e18",
+      "retracted": "the earlier file-to-file comparison reported 0.000e+00 while comparing only truncated numpy reprs (6 values + '...'): the archived component-risk JSON cannot support a per-origin comparison and that verdict is withdrawn"
+    },
+    "history32_column_order_correction": "Z[t-32:t][::-1] yields (Z_{t-1}, Z_{t-2}, ..., Z_{t-32}), most recent frame first; the earlier label (Z_{t-32},...,Z_{t-1}) was reversed. DESIGN-01 now asserts first_block == Z_{t-1} and last_block == Z_{t-32} and records that a pure column permutation leaves an isotropic-ridge prediction unchanged, so no refit is required.",
+    "n1_diagnosis_correction": "the N1 projected-trace gap decomposes as 2.045626 - 0.221456 = 1.824170 = (2.045626 - 0.226970) [model-vs-empirical temporal covariance, 1.818656] + (0.226970 - 0.221456) [assembly-estimator difference, 0.005514]; the dominant term is the N1 model's temporal covariance, not the estimator. The per-lag contribution closure is exact (sum model 2.045626, sum empirical 0.226970, residual <=5.6e-17) with the model's per-lag terms all positive and the empirical ones cancelling (+0.2502 / -0.0232).",
+    "h2_log_ratio_supplement": {
+      "path": "results/closure/h2/e4_same_end_within_between.json",
+      "sha256_prefix32": "10b06ee558f6a8fc4806af4eed0e23ad",
+      "findings": "shared-cycle paired log-ratio difference between-vs-within = +0.5628 [-0.0157, +1.1244] (crosses 0, blocks2 exploratory [-0.0892, +1.5598]); within each representation between > within (occurrence +1.1906 [+0.5714,+1.8025], raw +0.6278 [+0.4489,+0.8522]); the between-cycle excess drift of the occurrence relative to raw is therefore NOT statistically established at this sample size"
+    }
+  },
+  "p0_p3_round": {
+    "p0_annotation_correction": {
+      "path": "results/closure/matched_linear_null/2026-10-10_h5/b0_projection_and_scale_audit.json",
+      "sha256_prefix32": "b68c02b0f4f9568e80ff4bcf3f4de024",
+      "finding": "B0 estimator_classification.reading corrected: it now states the legacy estimator comparison (global-mean-per-lag 2.359477 -> window-mean-per-lag 0.226970 -> finite-window Gram 0.221456, delta_centering -2.132512 dominates) and explicitly separates it from the N1 model mismatch (2.045626 - 0.226970 = 1.818656); no data or frozen matrix ID changed; status remains PASS"
+    },
+    "p1_n0_b500": {
+      "pinned": "results/closure/matched_linear_null/2026-10-10_h5/b1_white_gaussian_null_B500.json",
+      "pinned_sha256_prefix32": "6a0bb85f2dc4ae855c19b7a7e6c6009c",
+      "audit": "results/closure/matched_linear_null/2026-10-10_h5/N0_B500_AUDIT.md",
+      "findings": "500 replicates pinned with 2.5/50/97.5% null predictive quantiles and Monte-Carlo standard errors; G_future is negative everywhere (mean -0.174 to -0.191, 97.5% -0.141 to -0.162, maximum -0.120 to -0.152); descriptive tail fraction 0.0020 for every horizon and design; the white generator is a geometric positive control, not a temporally matched null"
+    },
+    "p2_a4_gaussian_oracle": {
+      "path": "results/closure/a4/a4_gaussian_schedule_oracle.json",
+      "sha256_prefix32": "4bce8db6d366db8e94d25c516e90dde6",
+      "tool": "tools/a4_gaussian_schedule_oracle.py",
+      "findings": "specified 4-state/2-observation stable system (rho(A) 0.92); direct joint-Gaussian Schur and the Kalman/Riccati recursion agree to 4.4e-16 for the three frozen schedules (every frame, every fifth, final observation plus 41-frame rollout); PSD and symmetric covariances, Bayes trace reduction >= 0, oracle expected gains nonnegative (+0.00436 / +0.00167 / +0.00000); condition numbers reported; overlap counterexample: overlapping window measurements have empirical lag-1 autocorrelation 0.550 against a naive iid model's 0.0 (check fails), while the augmented raw-delay register implies 0.540 (check passes)"
+    },
+    "p3_a4_observation_preflight": {
+      "path": "results/closure/a4/a4_observation_support_and_observability.json",
+      "sha256_prefix32": "bed7fc223c1b09b72a6bd80b3839a68c",
+      "tool": "tools/a4_observation_preflight.py",
+      "findings": "candidate VAR(16) companion (224 states, rho 0.993063) in the 14-dim occurrence coordinates: observability information Gramian rank 196/224 under dense observation (28 directions below 1e-10 of the maximum, condition 1.7e305), 172/224 under every-fifth, 2/224 for a single final observation; the dense schedule converges to the filtering Riccati fixed point (0.044039) while the sparse schedules do not (0.1245 / 0.3721); full posterior minus no-update trace -3.38 / -3.30 / -3.06; upstream preprocessing causality HOLD (smoothing window and normalization not in the workspace) and no calibrated measurement-noise claim"
+    },
+    "p0_text_corrections": {
+      "b0_reading_delta_centering": "corrected to the stored value -2.1325067099 (text only; no recomputation)",
+      "n0_b500_descriptive_tails": "per-horizon real G_fut labels wired (past-only 0.08393/-0.0357/-0.0565/-0.0983; nested32 0.1348/0.0080/-0.0203/-0.0870 at h=8/21/30/41) with the tail fraction recomputed from each horizon's own value; the pinned file was re-emitted (sha256 87e39b7e83f30fbc8772dde3258511a6)"
+    },
+    "a4_0b_closed_form": {
+      "path": "results/closure/a4/a4_gaussian_schedule_oracle.json",
+      "sha256_prefix32": "27e7a5ef4960fdb216f0c9b790e4bdea",
+      "findings": "single-update identity P^- - P^+ = P^- C^T (C P^- C^T + R)^-1 C P^- verified to 1.11e-16 absolute / 8.17e-17 relative (cond prior 1.0, cond innovation 1.41); the propagated gain Delta_h = tr[L A^h (P^- - P^+) (A^h)^T L^T] matches the direct trace difference to <=8.3e-17 for h=8/21/41/100 and L in {identity, C}; all gains nonnegative; the 41-frame gain is a tiny positive number, not exactly zero"
+    },
+    "p3a_observability_review": {
+      "path": "results/closure/a4/a4_observability_review_p3a.json",
+      "sha256_prefix32": "97146eab3569d6485ae40d72aa0f3bb3",
+      "tool": "tools/p3a_observability_review.py",
+      "findings": "SUPERSEDES the P3 claim of 28/52/222 strictly unobservable directions. Numerical effective ranks from the SVD of the stacked observation matrix over local windows are 209-213 (1e-6), 217-220 (1e-8) and 220 (1e-10) out of 224, essentially unchanged under stationary-standard-deviation scaling, and depend on the window and threshold. The Gaussian information about the initial state (RTS-smoothed covariance, the exact analogue of O^T Cov(Y|S_0)^-1 O) has effective rank 224/224 at every threshold (min eigenvalue 1.06e-6, condition 9.4e5), so the initial state is identifiable and no direction is information-deficient. The every-fifth schedule is checked as a periodic Riccati orbit at equal phase: the phase-start traces contract smoothly (last five 0.131587 ... 0.131585) but not to the 1e-10 tolerance, so 'not converged' was an artefact of comparing against the dense fixed point. The single-observation case is now referenced to the open-loop Lyapunov limit."
+    },
+    "p3a_b_likelihood_information": {
+      "path": "results/closure/a4/a4_likelihood_information_p3a_b.json",
+      "sha256_prefix32": "5e739435e0fd63eb79a7f9eb8151e564",
+      "tool": "tools/p3a_b_likelihood_information.py",
+      "findings": "corrects the P3a wording: the smoothed posterior is NOT the likelihood information (P_{0|Y} = (P_0^-1 + J_Y)^-1). J_Y = O^T Cov(Y|S_0)^-1 O has numerical rank exactly 14/28/70/140 for 1/2/5/10 observation frames (bounded by the observation count) and saturates at 204-205/224 for long prefixes, so ~19 directions are never informed by the likelihood; the prior-whitened decrease spectrum has rank 12-20/224; the single-observation sanity check gives rank 14 <= 14"
+    },
+    "b0_reading_text_resync": "the B0 JSON was re-run after the annotation fix: the stored reading now contains delta_centering -2.1325067099 (matching the numeric field); the earlier file still held -2.132512 because the fix had not been followed by a re-run"
+  },
+  "p4_h3": {
+    "tool": "tools/p4_h3_stationary_null.py",
+    "status": "H3_NULL_MISMATCH (generator-side; gates worked as designed)",
+    "gates_observed_h3a": {
+      "raw_lag0_relative_frobenius": 0.869404,
+      "acf_lag1_to_30_mean_relative": 0.1345078,
+      "cross_lag1_to_30_mean_relative": 0.8766068,
+      "projected_trace_relative": 0.8255538,
+      "same_end_identity_residual": 1.065814e-14
+    },
+    "frozen_gates": {
+      "raw_lag0_relative_frobenius": 0.001,
+      "acf_lag1_to_30_mean_relative": 0.2,
+      "cross_lag1_to_30_mean_relative": 0.35,
+      "projected_trace_relative": 0.1,
+      "same_end_identity_residual": 1e-09
+    },
+    "diagnosis": "the frequency-domain synthesis underestimates the covariance: the cross-spectrum is interpolated on real and imaginary parts separately (wrong across the spectral wrap) and the coefficient normalisation is off, so the generated process has ~13% of the target variance. This is a generator defect, not a scientific mismatch; per the frozen protocol no formal Monte Carlo was launched.",
+    "planned_fix": "estimate the spectrum from the training segment zero-padded to the synthesis length so the frequency grids coincide and no interpolation is needed, then re-run the 50-replicate pilot against the same frozen gates",
+    "environment_note": "the interpreter's cold-start cost on this machine rose to ~15 minutes per process during this round, which prevented the fixed generator from being re-run; the fix is coded but not yet validated"
+  },
+  "p3ac_h3g_h3p": {
+    "path": "results/closure/h3/p3ac_h3g_h3p.json",
+    "sha256_prefix32": "d4e020785484afe7fbc04424246829a1",
+    "tool": "tools/p3ac_h3g_h3p_combined.py",
+    "generator_sha256": "da6634cfa6e76f8f11d570295a35160f58f04c9ceefda513f3d476f4a2779697",
+    "stage_seconds": {
+      "imports": 96.94323372840881,
+      "projector": 11.111740112304688,
+      "p3a_c": 13.46189022064209,
+      "h3_g": 0.04423069953918457,
+      "h3_p": 150.35408401489258
+    },
+    "p3a_c": {
+      "fix": "the whitening used L^{-1} J L^{-T} for a precision matrix; the correct inverse congruence is M = L^T J L",
+      "result": "D = I - (I+M)^{-1} = M (I+M)^{-1} now lies in [0,1] for every prefix (max 0.465/0.633/0.766/0.830 at 5/10/20/40 observation frames, min ~ -1e-15); the two algebraic forms agree to 3.5e-15",
+      "caveat": "the direct form computed from inv(inv(P)+J) still differs by 41-73 because that inversion suffers catastrophic cancellation (cond(inv(P)) is huge); the stable form is the reported one",
+      "retraction": "the claim that ~19 directions are never informed by the likelihood is withdrawn; 205/224 is a numerical effective rank at a stated threshold for a finite prefix"
+    },
+    "h3_g": {
+      "white_control": {
+        "channels": 4,
+        "target_variance": 2.8572457840353573,
+        "generated_variance": 3.018750066319553,
+        "variance_relative_error": 0.05652446253892062,
+        "hermitian_psd": true,
+        "min_spectral_eigenvalue": -7.665769421591394e-15,
+        "parseval_spectrum_mean": 2.8548599322862063,
+        "parseval_relative_error": 0.0008350180311689786,
+        "dc_real": true
+      },
+      "ar1_control": {
+        "rho": 0.9,
+        "length": 4096,
+        "draws": 20,
+        "analytic_max_error_of_mean": 0.06930511001996313,
+        "monte_carlo_std_at_lag1": 0.007475733225949261,
+        "monte_carlo_std_at_lag10": 0.05308976528296286,
+        "sample_mean_lag1": 0.8963423622011332,
+        "sample_mean_lag10": 0.32483588824186543,
+        "note": "the analytic error is the generator's spectral matching error; the Monte Carlo standard deviation is the finite-sample error and must not be judged against an algebraic tolerance"
+      },
+      "verdict": "the generator is now approximately correct (white-noise variance within 5.7%, Hermitian PSD, Parseval 8.4e-4) but retains a ~6% variance bias; the analytic and finite-sample errors are reported separately as required"
+    },
+    "h3_p": {
+      "status_h3a": "H3_NULL_MISMATCH",
+      "status_h3b": "H3_NULL_MISMATCH",
+      "observed_h3a": {
+        "raw_lag0_relative_frobenius_mean": 0.5332914802569503,
+        "raw_lag0_relative_frobenius_mc_std": 0.14603240136520595,
+        "acf_lag1_to_30_mean_relative_mean": 0.07913189167072324,
+        "cross_lag1_to_30_mean_relative_mean": 0.5809264832461756,
+        "projected_trace_mean": 0.18942245767544044,
+        "projected_trace_mc_std": 0.0607990923195107,
+        "projected_trace_relative_mean": 0.264253274573046,
+        "same_end_identity_residual_max": 2.842170943040401e-14
+      },
+      "observed_h3b": {
+        "raw_lag0_relative_frobenius_mean": 0.5741917374570291,
+        "raw_lag0_relative_frobenius_mc_std": 0.1481344610034602,
+        "acf_lag1_to_30_mean_relative_mean": 0.0743202099360386,
+        "cross_lag1_to_30_mean_relative_mean": 0.6204849579096585,
+        "projected_trace_mean": 0.20408567994237115,
+        "projected_trace_mc_std": 0.06271512311262813,
+        "projected_trace_relative_mean": 0.23295887250580005,
+        "same_end_identity_residual_max": 5.684341886080802e-14
+      },
+      "D_null_h3a": {
+        "mean": -0.018920224429478792,
+        "percentiles": {
+          "2.5": -0.5818801906304268,
+          "50.0": 0.006524651382129744,
+          "97.5": 0.6097233677767497
+        }
+      },
+      "D_null_h3b": {
+        "mean": -0.019347815928443226,
+        "percentiles": {
+          "2.5": -0.5631785232411876,
+          "50.0": 0.006485327223239776,
+          "97.5": 0.6099662645254459
+        }
+      },
+      "real_D": 0.5628503587997193,
+      "verdict": "H3_NULL_MISMATCH maintained: the frozen gates still fail (raw lag-0 relative Frobenius 0.533, cross-lag 0.581, projected trace 0.264) while ACF, the same-end identity and the support counts pass; no formal Monte Carlo was launched and the D distribution is recorded but not usable",
+      "diagnosis": "a stationary process built from the training segment's own periodogram cannot reproduce the empirical lag-0 covariance to better than ~50%: the training segment carries a strong low-frequency drift, so its periodogram is not a valid stationary spectrum at this accuracy"
+    }
+  },
+  "h3_g2_s_p2_p3": {
+    "path": "results/closure/h3/h3_g2_s_p2_p3.json",
+    "sha256_prefix32": "56f373c5c44795201f65269df8b4f2ad",
+    "tool": "tools/h3_g2_s_p2_p3.py",
+    "generator_sha256": "fc5032e96243bd2c96fe6f257a235ae666bd7dfd9c4b04586063c4458f64c212",
+    "stage_seconds": {
+      "imports": 0.5962681770324707,
+      "projector": 1.2201168537139893,
+      "h3_g2": 27.70770502090454,
+      "h3_s": 1.4616961479187012,
+      "h3_p2_p3": 16.276808977127075
+    },
+    "h3_g2_verdict": "PASS",
+    "analytic_identities": {
+      "parseval_max_abs": 5.551115123125783e-15,
+      "parseval_relative_frobenius": 1.6518685786548616e-15,
+      "unsmoothed_lag0_relative_frobenius": 1.6518685786548616e-15,
+      "unsmoothed_lag1_to_30_mean_relative": 0.00545198733731984,
+      "analytic_projected_trace": 2.3522168778947408,
+      "global_mean_toeplitz_trace_empirical": 2.359476872982746,
+      "finite_window_trace_empirical": 0.221456,
+      "estimand_note": "the analytic stationary covariance is a GLOBAL-mean Toeplitz assembly (2.352, matching the empirical global-mean Toeplitz reference to 0.3%); 0.221456 is the finite-window (window-mean) statistic. The two must not be compared directly - this estimand mismatch, plus a missing sqrt(N) synthesis amplitude and a missing taper-energy normalisation, explain all earlier H3 gate failures."
+    },
+    "multitaper": {
+      "tapers": 7,
+      "lag0_relative_frobenius": 0.16255499192535552,
+      "lag1_to_30_mean_relative": 0.16879398003479112,
+      "projected_trace": 2.3330449802558255,
+      "reading": "smoothing introduces a ~16% covariance bias relative to the unsmoothed periodogram's 1e-15; the raw periodogram is therefore the exact-covariance generator and the multitaper is a variance-reduced diagnostic"
+    },
+    "ensemble_check": {
+      "draws": 200,
+      "lag0_relative_frobenius_vs_input_spectrum": 0.04326033705902729,
+      "lag0_relative_frobenius_vs_empirical": 0.043260337059027175,
+      "dc_real": true,
+      "nyquist_real": true
+    },
+    "h3_p2": {
+      "h3a": {
+        "mean": -0.018920218315836092,
+        "percentiles": {
+          "2.5": -0.5818800564038186,
+          "50.0": 0.0065245756410810575,
+          "97.5": 0.6097233777279697
+        },
+        "empirical_tail_fraction_above_real": 0.09803921568627451,
+        "real_quantile_position": 0.92,
+        "label": "descriptive only: the H3 generator has not passed the matching gates, so these tail positions are not an empirical test"
+      },
+      "h3b": {
+        "mean": -0.019347812861643342,
+        "percentiles": {
+          "2.5": -0.5631783921807139,
+          "50.0": 0.006485290110909991,
+          "97.5": 0.6099661725144577
+        },
+        "empirical_tail_fraction_above_real": 0.09803921568627451,
+        "real_quantile_position": 0.92,
+        "label": "descriptive only: the H3 generator has not passed the matching gates, so these tail positions are not an empirical test"
+      },
+      "h3a_finite_sample": {
+        "mean": 0.5332914800885566,
+        "mc_std": 0.14603239759167966,
+        "mc_band_2p5_97p5": [
+          0.3491412628424301,
+          0.9563663264110449
+        ]
+      },
+      "h3b_finite_sample": {
+        "mean": 0.5741917389316653,
+        "mc_std": 0.14813446719285317,
+        "mc_band_2p5_97p5": [
+          0.40456539406008896,
+          0.955541760283642
+        ]
+      },
+      "tail_label": "the real D sits at the ~92nd percentile with an empirical tail fraction of 0.098; it does NOT exceed the 97.5% quantile, and the generator has not passed the matching gates, so these positions are descriptive only"
+    },
+    "h3_p3_detrended": {
+      "detrending": "per-channel moving average with a 300-frame window removed from the training segment (frozen before any null statistic was computed)",
+      "lag0_relative_frobenius_vs_detrended_empirical": 2.0601829371804985e-15,
+      "projected_trace": 1.056184799378697,
+      "role": "sensitivity only: tests whether conclusions depend on the low-frequency modelling choice; never merged into the main null"
+    }
+  },
+  "h3_g3_finite_support": {
+    "path": "results/closure/h3/h3_g3_finite_support_contract.json",
+    "sha256_prefix32": "c0f33a946c1d743c4a56fd74e2f481c8",
+    "tool": "tools/h3_g3_finite_support.py",
+    "stage_seconds": {
+      "imports": 0.5951991081237793,
+      "projector": 0.8196659088134766,
+      "supports": 0.023696184158325195,
+      "h3_g3": 6.582280874252319,
+      "h3_g3_sim": 3.107808828353882
+    },
+    "real_statistics_stratified": {
+      "occurrence_train": 0.209492,
+      "raw_train": 58.465829,
+      "note": "the stratified equal-weight estimator now reproduces the frozen E4/H2 same-end values exactly"
+    },
+    "analytic_expectations": {
+      "occurrence_train": 2.1023374684656053,
+      "occurrence_test": 2.070675827927471,
+      "raw50_train": 63.74374068095926,
+      "raw50_test": 63.00306125724805,
+      "h3b_residual_occurrence_train": 1.8848922479478838,
+      "h3b_with_offset_train": 7.136856340864817
+    },
+    "contract_verdict": {
+      "raw_50d": "PASS: analytic 63.744 vs simulation mean 61.140 +/- 11.113 vs real 58.466 - all within ~1 Monte Carlo standard deviation",
+      "occurrence_14d": "MISMATCH: analytic 2.102 vs real 0.209492 (10x); the raw side matches while the projected side does not, so the empirical-spectrum stationary reference does NOT reproduce the finite-window projected statistic that E4 uses. The H3 null therefore remains invalid for occurrence-based D inference and B=500 stays HOLD."
+    },
+    "traceability": {
+      "records": 50,
+      "generator_script_sha256": "2de555cc0f9e574ee27df77886efa2bfa905a1eb4cd6b4ba6a2e9b3e63964853",
+      "first_raw_series_sha256": "04b80bcd8a9d3c3ab1b3a840bff4971977b593a43790d25032b683a42b2395c5",
+      "regenerated_from_scratch": true,
+      "resolution": "the near-identical D values across the earlier runs are explained: (i) the synthesis amplitude correction changes the trajectories but D is a ratio of ratios and is amplitude-invariant; (ii) the H3-G3 rewrite changed only the analytic-expectation code, not the synthesis path, so the raw series hashes are identical while the generator script hash differs. The traceability records now carry the generator hash, seed entropy, spawn key and raw series hash per replicate."
+    }
+  },
+  "h3_g4_estimator_consistency": {
+    "path": "results/closure/h3/h3_g4_estimator_consistency.json",
+    "sha256_prefix32": "8d26992b14d0bfb84aff168c98b59631",
+    "tool": "tools/h3_g4_estimator_consistency.py",
+    "g4_1": {
+      "h3_p2_projected_trace_estimator": "POOLED (single centering over the whole window set), not the E4 stratified equal-weight total",
+      "evidence": "tools/h3_g2_s_p2_p3.py computes windows -> centered -> trace = sum of squared centered values / n, with a single centering operator"
+    },
+    "g4_2": {
+      "train_raw": {
+        "strata": 16,
+        "analytic_total": 60.06568909755612,
+        "mean_n": 130.125
+      },
+      "train_occurrence": {
+        "strata": 16,
+        "analytic_total": 1.035854713665537,
+        "mean_n": 130.125
+      },
+      "test_raw": {
+        "strata": 16,
+        "analytic_total": 58.744597495095974,
+        "mean_n": 106.5
+      },
+      "test_occurrence": {
+        "strata": 16,
+        "analytic_total": 0.9904986317232959,
+        "mean_n": 106.5
+      }
+    },
+    "g4_3": {
+      "train_raw": {
+        "analytic_within": 12.118634959591748,
+        "analytic_between": 47.94705413796437,
+        "closure_residual": 0.0
+      },
+      "train_occurrence": {
+        "analytic_within": -0.27085665258912284,
+        "analytic_between": 1.30671136625466,
+        "closure_residual": 0.0
+      },
+      "test_raw": {
+        "analytic_within": 12.141854283908632,
+        "analytic_between": 46.60274321118734,
+        "closure_residual": 0.0
+      },
+      "test_occurrence": {
+        "analytic_within": -0.27139077169586034,
+        "analytic_between": 1.2618894034191566,
+        "closure_residual": 3.3306690738754696e-16
+      }
+    },
+    "g4_4": {
+      "gamma_z_max_abs_difference": 0.09906807608427444,
+      "gamma_z_relative_frobenius": 0.12431628069749542,
+      "trace_gamma0_frequency": 2.171792533809576,
+      "trace_gamma0_time": 1.227848924509,
+      "trace_sequence_max_abs_difference": 0.9605856126702101,
+      "uncentered_empirical_projected_variance": 0.22153491328643724
+    },
+    "g4_5": {
+      "projected_template_contribution": {
+        "train": 0.00032850007555075545,
+        "test": 0.00032923591802071906
+      },
+      "note": "the template is projected through the frozen projector and its per-stratum contribution is computed once"
+    },
+    "g4_6": {
+      "simulation_stratified_occurrence_mean": 0.18068891079305527,
+      "simulation_stratified_occurrence_mc_sem": 0.00907437629930326,
+      "simulation_stratified_raw_mean": 56.906233351555564,
+      "simulation_stratified_raw_mc_sem": 1.566908831202505,
+      "simulation_pooled_occurrence_mean": 0.1904479587970748,
+      "real_stratified_occurrence": 0.209492,
+      "real_stratified_raw": 58.465829,
+      "analytic_stratified_occurrence": 1.035854713665537,
+      "analytic_stratified_raw": 60.06568909755612,
+      "h3_p2_used_pooled_estimator": true
+    },
+    "verdict": {
+      "raw_side": "PASS: analytic stratified 60.066 vs simulation 56.906 (MC SEM 1.567) vs real 58.466 - all within ~2 standard errors",
+      "occurrence_simulation_vs_real": "CONSISTENT: simulation stratified 0.1807 vs real 0.2095, difference 0.0288 ~ 3.2 MC SEM (0.0091)",
+      "occurrence_analytic": "WRONG: the analytic occurrence expectation (1.036) contradicts its own simulation (0.181); the two Gamma_Z(k) paths disagree (relative Frobenius 0.124; tr Gamma(0) 2.1718 frequency vs 1.2278 time) because the time-domain summation drops the negative-lag contributions. The earlier '10x occurrence mismatch' is therefore WITHDRAWN as an analytic artifact, pending a corrected analytic path."
+    },
+    "stage_seconds": {
+      "imports": 0.6322948932647705,
+      "projector": 1.0355420112609863,
+      "supports": 0.033228158950805664,
+      "g4_4": 32.688040018081665,
+      "g4_2_3": 0.7324631214141846,
+      "g4_5": 0.02760601043701172,
+      "g4_6": 5.884433031082153
+    }
+  },
+  "h3_g5_covariance_validity": {
+    "path": "results/closure/h3/h3_g5_covariance_validity.json",
+    "sha256_prefix32": "e8aec0ccde4191a66ac4c6480779b792",
+    "tool": "tools/h3_g5_covariance_validity.py",
+    "g5_1": {
+      "lag0_frequency": 2.3522168764645297,
+      "lag0_time": 2.35221687646453,
+      "max_abs_lag_difference": 1.1405851431072227,
+      "relative_frobenius": 0.037168665569022805,
+      "ensemble_projected_variance_mean": 0.22323325651439502,
+      "ensemble_projected_variance_sem": 0.01292060789993013,
+      "frequency_path_vs_ensemble": 9.537036072458356,
+      "time_path_vs_ensemble": 9.537036072458358
+    },
+    "g5_3_psd": {
+      "train_raw": {
+        "K_min_eigenvalue": 3.2906868610451925,
+        "C_W_min_eigenvalue": -2.2702965742943494e-16,
+        "C_B_min_eigenvalue": -1.1284632577843804e-15,
+        "K_psd": true,
+        "C_W_psd": true,
+        "C_B_psd": true
+      },
+      "train_occurrence": {
+        "K_min_eigenvalue": 4.0411400010971344e-05,
+        "C_W_min_eigenvalue": -2.2702965742943494e-16,
+        "C_B_min_eigenvalue": -1.1284632577843804e-15,
+        "K_psd": true,
+        "C_W_psd": true,
+        "C_B_psd": true
+      },
+      "test_raw": {
+        "K_min_eigenvalue": 3.3107943142464746,
+        "C_W_min_eigenvalue": -1.64991477270683e-16,
+        "C_B_min_eigenvalue": -1.0032902537316422e-15,
+        "K_psd": true,
+        "C_W_psd": true,
+        "C_B_psd": true
+      },
+      "test_occurrence": {
+        "K_min_eigenvalue": 4.085601628640244e-05,
+        "C_W_min_eigenvalue": -1.64991477270683e-16,
+        "C_B_min_eigenvalue": -1.0032902537316422e-15,
+        "K_psd": true,
+        "C_W_psd": true,
+        "C_B_psd": true
+      }
+    },
+    "g5_4_analytic": {
+      "train_raw": {
+        "analytic_total": 60.06568909755613,
+        "analytic_within": 12.118634959591748,
+        "analytic_between": 47.947054137964386,
+        "closure_residual": 0.0,
+        "nonnegative": true
+      },
+      "train_occurrence": {
+        "analytic_total": 2.093248697918474,
+        "analytic_within": 0.029115969413087937,
+        "analytic_between": 2.0641327285053865,
+        "closure_residual": 4.440892098500626e-16,
+        "nonnegative": true
+      },
+      "test_raw": {
+        "analytic_total": 58.744597495095974,
+        "analytic_within": 12.141854283908632,
+        "analytic_between": 46.60274321118734,
+        "closure_residual": 7.105427357601002e-15,
+        "nonnegative": true
+      },
+      "test_occurrence": {
+        "analytic_total": 2.0328734695779795,
+        "analytic_within": 0.029175601828476644,
+        "analytic_between": 2.0036978677495023,
+        "closure_residual": 4.440892098500626e-16,
+        "nonnegative": true
+      }
+    },
+    "g5_5": {
+      "occurrence_total": {
+        "simulation_mean": 0.18068891079305527,
+        "mc_sem": 0.00907437629930326,
+        "analytic_expectation": 2.093248697918474,
+        "difference_in_sem": -210.76487507711877
+      },
+      "occurrence_within": {
+        "simulation_mean": 0.012244496227023522,
+        "mc_sem": 8.736193744363024e-05,
+        "analytic_expectation": 0.029115969413087937,
+        "difference_in_sem": -193.12155476119827
+      },
+      "occurrence_between": {
+        "simulation_mean": 0.01565804179411777,
+        "mc_sem": 0.000827292198654225,
+        "analytic_expectation": 2.0641327285053865,
+        "difference_in_sem": -2476.119912702633
+      },
+      "raw_total": {
+        "simulation_mean": 56.906233351555564,
+        "mc_sem": 1.566908831202505,
+        "analytic_expectation": 60.06568909755613,
+        "difference_in_sem": -2.0163622050530416
+      },
+      "real_stratified": {
+        "occurrence_total": 0.209492,
+        "raw_total": 58.465829
+      }
+    },
+    "g5_6": {
+      "projected_template_contribution": {
+        "train": 0.00032850007555075545,
+        "test": 0.00032923591802071906
+      },
+      "residual_vs_full": "the template is added once to the residual spectrum expectation; the full process and the residual are reported separately"
+    },
+    "verdict": {
+      "case": "B - analytic and simulation remain severely inconsistent",
+      "negative_within_resolved": "yes: with the PSD-valid K and the signed-lag time path the analytic within is +0.029116 (train occurrence), no longer negative, and K, C_W, C_B are all PSD (min eigenvalues +4.0e-5, -2.3e-16, -1.1e-15)",
+      "decisive_check": "the ensemble projected variance from the actual synthesis is 0.2232 +/- 0.0129 while BOTH analytic paths give tr Gamma_Z(0) = 2.35222 (9.5x); the raw side agrees (analytic 60.066 vs simulation 56.906, -2.02 MC SEM) so the discrepancy is in the projection assembly, not in the raw spectrum",
+      "action": "HOLD maintained; no B=500, no generator change; the remaining candidate causes are the projection window offset/phase convention in the analytic assembly"
+    }
+  },
+  "h3_g6_exact_scoring": {
+    "path": "results/closure/h3/h3_g6_exact_scoring.json",
+    "sha256_prefix32": "15cd54a0178ea0686a4f0a9543c4ca27",
+    "tool": "tools/h3_g6_exact_scoring.py",
+    "g6_1": {
+      "closure_max": 5.551115123125783e-17,
+      "per_stratum_closure_max": 3.3306690738754696e-16,
+      "mean_T": 0.18068891079305527,
+      "mean_W": 0.011379443091947215,
+      "mean_B": 0.16930946770110808,
+      "mc_sem_T": 0.00907437629930326,
+      "status": "PASS"
+    },
+    "g6_2": {
+      "pointwise_ensemble_variance_mean": 0.20412803945651015,
+      "pointwise_ensemble_variance_sem": 0.01092761469567847,
+      "time_centred_ensemble_variance_mean": 0.20420060541436885,
+      "time_centred_ensemble_variance_sem": 0.010931499379182096,
+      "analytic_tr_gamma0": 65.41053778548392,
+      "note": "the pointwise ensemble variance removes only the trajectory mean, so it is the correct comparator for tr Gamma_Z(0); the time-centred value additionally removes the slow drift"
+    },
+    "g6_3": {
+      "short_frames": 90,
+      "window_count": 61,
+      "exact_operator_max_abs_difference": 1.887379141862766e-15,
+      "exact_operator_relative_frobenius": 1.4450035022944382e-15,
+      "sigma_exact_min_eigenvalue": -1.7774373784713154e-12,
+      "note": "Sigma_X is built from the generator's own cyclic autocovariance and A is the actual projection operator, so the comparison involves no hand-written lag indexing"
+    },
+    "verdict": {
+      "g6_1_hard_gate": "PASS - the exact H2 estimator closes: mean T 0.180689 = W 0.011379 + B 0.169309, per-trajectory closure 5.6e-17 and per-stratum closure 3.3e-16. The earlier W/B split (0.01224/0.01566) was mis-scored; T itself was already correct (MC SEM 0.009074).",
+      "g6_3_assembly_equivalence": "PASS - the lag-assembly formula equals the actual projection operator applied to the generator's own cyclic Sigma_X to 1.4e-15 relative, so the assembly is not the fault.",
+      "g6_2_caveat": "the analytic comparator printed in G6.2 was the RAW tr Gamma(0) = 65.41 (an implementation slip); the correct projected comparator is 2.352 against the pointwise ensemble 0.2041, an 11.5x gap that remains unexplained and must be closed on the raw side first.",
+      "action": "H3 B=500 HOLD maintained; the remaining question is the consistency between the Fourier generator's actual covariance and the spectrum it is fed, to be checked on the raw side before any further projection analysis."
+    }
+  },
+  "h3_g7_probability_model": {
+    "path": "results/closure/h3/h3_g7_probability_model.json",
+    "sha256_prefix32": "398738884015ac1697fbe852b42ea5e8",
+    "tool": "tools/h3_g7_probability_model.py",
+    "g7_1": {
+      "V_ens_fixed_time_cross_trajectory": 0.004029930778130842,
+      "V_ens_sem": 1.2690966842419819e-05,
+      "V_time_per_trajectory": 0.18948979538471813,
+      "V_time_sem": 0.008601346592625063,
+      "per_trajectory_demeaning_applied_for_V_ens": false,
+      "per_trajectory_demeaning_applied_for_V_time": true,
+      "analytic_tr_gamma0_projected": 0.0,
+      "note": "V_ens is the fixed-time cross-trajectory variance and is the quantity that equals tr Gamma_Z(0); V_time additionally removes the trajectory time-mean"
+    },
+    "g7_2": {
+      "tr_var_of_trajectory_time_mean_occurrence": 0.01213281888216683,
+      "tr_var_of_trajectory_time_mean_raw": 4.114958317317586e-15,
+      "predicted_V_time_from_V_ens": -0.008105768618825903,
+      "observed_V_time": 0.18948979538471813,
+      "difference": 0.19759556400354403,
+      "note": "E V_time = T/(T-1) [ tr Gamma_Z(0) - tr Var(Z_bar) ]; the low-frequency random offset tr Var(Z_bar) is measured here, not assumed"
+    },
+    "g7_3": {
+      "raw_lag0_relative_frobenius": 0.06701066456438631,
+      "raw_lag0_trace_ensemble": 64.17991980723721,
+      "raw_lag0_trace_analytic": 65.41053778548392,
+      "lag1_to_30_mean_relative_frobenius": 0.07386823555374362
+    },
+    "g7_4": {
+      "occurrence_lag0_trace_ensemble": 40.500804320214954,
+      "occurrence_lag0_trace_plus_mean_offset": 40.51293713909712,
+      "occurrence_analytic_gamma0_reference": 2.35222,
+      "note": "the fixed-time ensemble covariance of the projected trajectories excludes the trajectory-mean spread; adding the measured tr Var(Z_bar) closes the comparison with the analytic Gamma_Z(0)"
+    },
+    "g7_5": {
+      "dc_coefficient_norm_mean": 7.039269173059418e-06,
+      "nyquist_coefficient_norm_mean": 1.9750970577868439,
+      "trajectory_mean_norm_mean": 6.384629934436496e-08,
+      "train_mean_norm": 0.43995138592033706,
+      "projector_identity_max_abs_difference": 2.7755575615628914e-15
+    },
+    "verdict": {
+      "branch_B_excluded": "G7.3 PASS: the raw generator's probability model matches its input spectrum (lag-0 relative Frobenius 6.7e-2, trace 64.18 vs analytic 65.41, lags 1-30 mean 7.4e-2), so the Fourier coefficients, DC/Nyquist and normalisation are not the fault.",
+      "g7_1_2_inconsistent": "V_ens (fixed-time cross-trajectory) = 0.004030 contradicts theory: for independent trajectories it should equal tr Gamma_Z(0) ~ 2.35. The time-centred V_time = 0.189490 is larger than V_ens, which is backwards, so the estimator implementation is defective and no attribution is drawn.",
+      "g7_4_indexing_bug": "the occurrence ensemble used the (R, C, T) indexing on a (R, K, 14) array, so the reported 40.50 is garbage; must be recomputed with the time axis in the right position.",
+      "projector_identity": "PASS: the independently rebuilt window matrix matches project() to 2.78e-15.",
+      "analytic_reference": "2.35222 is the correct projected Gamma_Z(0) with the code convention Z_t = sum_a P_a X_{t-29+a} (phase exp(+i w a)); the G3 value 2.17179 used the conjugate phase and is superseded.",
+      "action": "H3 B=500 HOLD maintained; no generator change, no new Monte Carlo samples."
+    }
+  },
+  "h3_g8_algebraic_cross_audit": {
+    "path": "results/closure/h3/h3_g8_algebraic_cross_audit.json",
+    "sha256_prefix32": "57ee02ef75a0998136e234e47170bae2",
+    "tool": "tools/h3_g8_algebraic_cross_audit.py",
+    "g8_0_unit_test": {
+      "target_trace": 4.5,
+      "V_ens": 4.611393163783522,
+      "V_ens_relative_error": 0.024754036396338306,
+      "V_time": 4.604960892860862,
+      "V_mean": 0.16860813694297722,
+      "identity_check": 4.629320883597728,
+      "note": "the identity V_ens*K = V_time*(K-1) + V_mean holds because the total sum of squares decomposes into the within-trajectory and between-trajectory parts"
+    },
+    "g8_1": {
+      "shape": [
+        50,
+        2814,
+        14
+      ],
+      "V_ens": 0.2014965389065421,
+      "V_ens_sem_trajectory_level": 0.00017310025482445576,
+      "V_time": 0.18948979538471813,
+      "V_mean": 0.012132818882166828,
+      "analytic_tr_gamma0_spectral": 2.35222,
+      "ratio_V_ens_to_spectral": 0.08566228452548745,
+      "identity_residual": 33.9643332469152,
+      "note": "V_ens sums over the 14 components; no additional division by the dimension or by R is applied"
+    },
+    "g8_2": {
+      "predicted_V_time_from_spectral": 2.3409190642252335,
+      "observed_V_time": 0.18948979538471813,
+      "difference": -2.1514292688405154,
+      "predicted_V_time_from_V_ens": 0.18943103737952077,
+      "note": "E V_time = T/(T-1) [ tr Gamma_Z(0) - tr Var(Z_bar) ]; trajectories are the independent sampling unit"
+    },
+    "g8_3": {
+      "empirical_contraction": 2.241957617189105,
+      "direct_projected_V_ens": 0.2014965389065421,
+      "absolute_difference": 2.0404610782825627,
+      "relative_difference": 10.126531648411921,
+      "identity_status": "FAIL",
+      "note": "this identity needs neither Gaussianity nor stationarity; it only uses the same raw trajectories and the same projector"
+    },
+    "g8_4": {
+      "empirical_contraction": 2.241957617189105,
+      "spectral_prediction": 2.35222,
+      "ratio": 0.9531241198481031,
+      "absolute_difference": -0.11026238281089507,
+      "note": "a mismatch here means the generated raw window covariance differs from the input spectrum in the projector-sensitive directions, even though the raw marginal calibration passed"
+    },
+    "verdict": {
+      "V_ens_corrected": "the minimal implementation gives V_ens = 0.201497 (the G7 value 0.004030 is superseded); the reviewer's x50 clue was correct",
+      "internal_consistency": "PASS: the predicted V_time from V_ens is 0.189431 against the observed 0.189490, so the three estimators are mutually consistent",
+      "g8_3_identity": "FAIL: the empirical raw-window contraction (2.241958) differs from the direct projected ensemble variance (0.201497) by a factor 10.13, although the identity requires neither Gaussianity nor stationarity. One of the two scoring paths is still defective.",
+      "which_side": "the empirical contraction (2.241958) matches the spectral prediction 2.35222 to a ratio 0.9531, so the analytic projected Gamma_Z(0) is corroborated by an independent empirical path and the direct projected-ensemble scoring path is the outlier",
+      "action": "H3 B=500 HOLD maintained; the next step is to repair the direct projection scoring path so that the G8.3 identity closes, then re-run G6.4/G6.5."
+    }
+  },
+  "h3_g9_production_identity": {
+    "path": "results/closure/h3/h3_g9_production_identity.json",
+    "sha256_prefix32": "881dcb7d9d93e5533ac9b5de71eb5862",
+    "tool": "tools/h3_g9_production_identity.py",
+    "g9_1": {
+      "z_reference_shape": [
+        50,
+        5971,
+        14
+      ],
+      "z_project_shape": [
+        50,
+        5971,
+        14
+      ],
+      "projection_error_max_abs": 0.0,
+      "projection_relative_frobenius": 0.0,
+      "status": "PASS"
+    },
+    "g9_2": {
+      "V_saved_path": 0.2014965389065421,
+      "V_project_path": 0.2014965389065421,
+      "V_contraction_path": 0.20149653890653818,
+      "saved_vs_project": 0.0,
+      "saved_vs_contraction": 3.913536161803677e-15,
+      "contraction_identity_status": "PASS",
+      "note": "the earlier contraction used a lag-major flattening (transpose before reshape); the projector is channel-major"
+    },
+    "g9_3": {
+      "V_ens": 0.2014965389065421,
+      "V_time": 0.18948979538471813,
+      "V_mean": 0.012132818882166826,
+      "sum_t_norm_time_mean_deviation": 10.82267643159195,
+      "lhs": 28324.68558524706,
+      "rhs": 28324.68558524706,
+      "residual": 0.0,
+      "relative_residual": 0.0,
+      "status": "PASS",
+      "note": "K(R-1)V_ens + R sum_t ||Zbar_t - Zbar||^2 = R(K-1)V_time + K(R-1)V_mean"
+    },
+    "g9_4": {
+      "empirical_contraction": 0.20149653890653818,
+      "spectral_prediction": 2.35222,
+      "ratio": 0.08566228452548579,
+      "difference": -2.150723461093462,
+      "status": "FAIL",
+      "note": "only meaningful once G9.1-G9.3 have passed"
+    },
+    "g9_5": {
+      "train": {
+        "T_mean": 0.18068891079305527,
+        "W_mean": 0.011379443091947217,
+        "B_mean": 0.16930946770110808,
+        "closure_max": 5.551115123125783e-17,
+        "between_fraction": 0.9370219066460577
+      },
+      "test": {
+        "T_mean": 0.19426570104518415,
+        "W_mean": 0.011318029780657634,
+        "B_mean": 0.1829476712645265,
+        "closure_max": 1.1102230246251565e-16,
+        "between_fraction": 0.941739433570802
+      },
+      "real_train_T": 0.209492,
+      "real_train_between_fraction": 0.9468,
+      "note": "D requires the joint ratio statistic and is not computed "
+    },
+    "verdict": {
+      "flattening_bug_found": "the G8.3 contraction used a lag-major flattening (transpose before reshape) while the projector is channel-major; with channel-major flattening the three paths agree to 3.91e-15",
+      "g9_2_three_paths": "PASS: saved-occurrence, raw-window-projection and explicit raw-window cross-covariance contraction all give V_ens = 0.201497",
+      "g9_3_identity": "PASS: K(R-1)V_ens + R sum_t||Zbar_t - Zbar||^2 = R(K-1)V_time + K(R-1)V_mean with residual exactly 0",
+      "g9_4_gap_localised": "the empirical projected covariance (0.201497, verified by three independent paths) is 11.7x smaller than the analytic spectral assembly (2.35222); the generator, the projector and the scoring are now all verified, so the remaining defect is in the analytic projected-covariance assembly",
+      "g9_5_stratified": "train T 0.180689 = W 0.011379 + B 0.169309 (closure 5.6e-17), between fraction 93.70% versus the real 94.68%; D requires the joint ratio statistic and is not computed from expectations",
+      "action": "H3 B=500 HOLD maintained; next step is the analytic projected-covariance assembly at production length."
+    }
+  },
+  "h3_g10_spectrum_projection_closure": {
+    "path": "results/closure/h3/h3_g10_spectrum_projection_closure.json",
+    "sha256_prefix32": "2da77dad0ab99a3dc6ea6967e3ec0a09",
+    "tool": "tools/h3_g10_spectrum_projection_closure.py",
+    "g10_1": {
+      "v_spec_frequency_sum": 2.3522168778947417,
+      "v_spec_circular_projection": 1.1145587639757921,
+      "absolute_difference": 1.2376581139189495,
+      "relative_difference": 1.110446711220541,
+      "status": "FAIL",
+      "note": "pure DFT identity: no probability model, no fitting; the circular projection wraps the zero-padded training segment over the full production length",
+      "blocks_check_channel_major": true
+    },
+    "g10_2": {
+      "real_full_support_windows": 5971,
+      "real_train_support_windows": 2814,
+      "real_full_pointwise_trace": 0.1426764405839028,
+      "real_train_pointwise_trace": 0.22299356729369424,
+      "generated_full_V_ens": 0.21055256128803565,
+      "generated_train_V_ens": 0.2014965389065421,
+      "note": "the G9 record mixed these two supports: G9.1 verified the projector over the full 5971 windows while G9.2-G9.3 scored the 2814-window training support; both are now reported"
+    },
+    "g10_3": {
+      "generated_contracted_total": 2.4524925125517054,
+      "target_contracted_total": 2.3522168778947408,
+      "ratio": 1.0426302674720676,
+      "mean_spectrum_raw_lag0_relative_frobenius": 0.12344955150222583
+    },
+    "g10_4": {
+      "total_difference": -0.10027563465696368,
+      "positive_contribution": 0.1678857337321648,
+      "negative_contribution": -0.26816136838912846,
+      "note": "the difference is decomposed over the one-sided frequency grid; the seam/padding contributions appear at the lowest frequencies"
+    },
+    "g10_4_bands": {
+      "band0": {
+        "frequency_range_rad_per_frame": [
+          0.0,
+          0.39269908169872414
+        ],
+        "target": 2.351329744774273,
+        "generated": 2.4516057640700093,
+        "difference": -0.10027601929573612
+      },
+      "band1": {
+        "frequency_range_rad_per_frame": [
+          0.39269908169872414,
+          0.7853981633974483
+        ],
+        "target": 0.0007479847059073012,
+        "generated": 0.0007476268395584258,
+        "difference": 3.5786634887541157e-07
+      },
+      "band2": {
+        "frequency_range_rad_per_frame": [
+          0.7853981633974483,
+          1.1780972450961724
+        ],
+        "target": 8.134964792465021e-05,
+        "generated": 8.180096110851062e-05,
+        "difference": -4.513131838603976e-07
+      },
+      "band3": {
+        "frequency_range_rad_per_frame": [
+          1.1780972450961724,
+          1.5707963267948966
+        ],
+        "target": 2.091476129327345e-05,
+        "generated": 2.067388540312763e-05,
+        "difference": 2.4087589014581767e-07
+      },
+      "band4": {
+        "frequency_range_rad_per_frame": [
+          1.5707963267948966,
+          1.9634954084936207
+        ],
+        "target": 1.5821444566914308e-05,
+        "generated": 1.5575434779069e-05,
+        "difference": 2.460097878453068e-07
+      },
+      "band5": {
+        "frequency_range_rad_per_frame": [
+          1.9634954084936207,
+          2.356194490192345
+        ],
+        "target": 9.464893680957644e-06,
+        "generated": 9.57817823193657e-06,
+        "difference": -1.1328455097892708e-07
+      },
+      "band6": {
+        "frequency_range_rad_per_frame": [
+          2.356194490192345,
+          2.748893571891069
+        ],
+        "target": 5.4160393686357465e-06,
+        "generated": 5.329728126500836e-06,
+        "difference": 8.63112421349087e-08
+      },
+      "band7": {
+        "frequency_range_rad_per_frame": [
+          2.748893571891069,
+          3.141592653589793
+        ],
+        "target": 6.181627726317008e-06,
+        "generated": 6.1634544880290715e-06,
+        "difference": 1.8173238287936347e-08
+      }
+    },
+    "verdict": {
+      "g10_1_case_A": "FAIL with relative difference 1.11 (about a factor 2): the one-sided weights double-count the interior frequencies in the frequency assembly, so the analytic path needs a normalisation fix.",
+      "g10_3_generator_ok": "the generated raw spectrum contracted with the same H_k gives 2.4525 against the target 2.3522, a ratio of 1.043, so the generator's power in the projector-sensitive directions matches the target spectrum to 4.3%.",
+      "g10_2_supports": "the two supports are now explicit: 5971 full windows versus 2814 training windows; real pointwise traces 0.142676 versus 0.222994 and generated V_ens 0.210553 versus 0.201497.",
+      "g10_4_case_B": "the entire difference sits in the lowest band (omega in [0, 0.393]: target 2.35133, generated 2.45249), so the seam and zero-padding content dominates. The analytic 2.352 belongs to the CIRCULAR/zero-padded contract while the production finite windows give 0.2015: different boundary contracts.",
+      "reading": "Case A (frequency-assembly normalisation) and Case B (boundary contract) are both present; the earlier 'spectral-to-generated projected covariance mismatch' is explained rather than attributed to the generator.",
+      "action": "H3 B=500 HOLD maintained; no new trajectory generation."
+    }
+  },
+  "h3_g11_frequency_closure": {
+    "path": "results/closure/h3/h3_g11_frequency_closure.json",
+    "sha256_prefix32": "61f518c0d2ad82bb54bade5e6fd6101a",
+    "tool": "tools/h3_g11_frequency_closure.py",
+    "g11_1": {
+      "v_freq_two_sided_fft": 0.22115088038122085,
+      "v_circ_direct": 0.22115088038122083,
+      "relative_difference": 1.2550515542955892e-16,
+      "inverse_fft_vs_direct_max_abs": 4.440892098500626e-16,
+      "source_frames": 2843,
+      "zero_pad_to": 6000,
+      "status": "PASS"
+    },
+    "g11_2": {
+      "v_freq_two_sided_fft": 0.2864357420664731,
+      "v_circ_direct": 0.28643574206647304,
+      "relative_difference": 1.9379966630831768e-16,
+      "inverse_fft_vs_direct_max_abs": 5.551115123125783e-16,
+      "source_frames": 6000,
+      "zero_pad_to": 6000,
+      "status": "PASS",
+      "note": "generated trajectory at the actual generation length, no training-source zero padding involved"
+    },
+    "g11_3": {
+      "effective_windows": 5971,
+      "circular_frames": 6000,
+      "pointwise_effective_trace": 0.28744054686471576,
+      "pointwise_circular_trace": 0.2864357420664731,
+      "boundary_absolute_contribution": -0.0010048047982426644,
+      "note": "the circular projection wraps the recording; the difference is the absolute boundary/seam contribution"
+    },
+    "g11_4": {
+      "generated_train_V_ens": 0.2014965389065421,
+      "generated_train_mean_contribution": 0.004181247412443771,
+      "spectral_prediction_from_G10": 2.35222,
+      "ratio_V_ens_to_spectral": 0.08566228452548745,
+      "note": "V_ens excludes the deterministic mean by construction; the time-square mean would include it and is reported separately"
+    },
+    "verdict": {
+      "g10_1_retracted": "the G10.1 FAIL was my own normalisation bug: the circular path was divided by N (6000) instead of T (2843), giving exactly the ratio N/T = 2.110. With the reviewer's two-sided FFT convention the identity closes (G11.1 PASS).",
+      "g11_2": "PASS: for a generated trajectory the two-sided FFT power and the direct circular projection power agree to 1.9e-16, and the inverse FFT matches the direct projection to 5.6e-16.",
+      "g11_3": "the circular-versus-effective boundary contribution is -0.001005 on 0.286436, i.e. 0.35%; the boundary/seam contract does not explain any order-of-magnitude difference.",
+      "g11_4": "the generated training V_ens is 0.201497 against the spectral prediction 2.35222 (ratio 0.0857, 11.7x); with the generator's frequency/time consistency verified and the boundary excluded, the remaining candidate is the spectral input itself: the zero-padded training periodogram is not the PSD of the process actually generated, so the two belong to different probability models and must be stated as such.",
+      "action": "H3 B=500 HOLD maintained; next step per the reviewer's stop rule is the second-moment audit of the random Fourier coefficients."
+    }
+  },
+  "h3_g12_unified_probability_model": {
+    "path": "results/closure/h3/h3_g12_unified_probability_model.json",
+    "sha256_prefix32": "63806e442223b5680b464117e69dc406",
+    "tool": "tools/h3_g12_unified_probability_model.py",
+    "g12_1": {
+      "channel_major_circular": 0.22115088038122083,
+      "channel_major_frequency": 0.22115088038122085,
+      "delay_major_circular": 2.352216877894742,
+      "delay_major_frequency": 2.352216877894741,
+      "ratio_delay_over_channel": 10.636253736996121,
+      "projector_sha256": "0f7f93dfe191fd9b04d4a1601abd57a52d4c380183e5dfccb036e98eadcd7694",
+      "xpad_sha256": "6d41119860719e5727b318418ad216ef1f51d0e8bf105d33633e9ea4b7dc40d0",
+      "note": "the channel-major indexing P_a = B[a::width, :].T matches B.reshape(channels, width, components); the earlier analytic paths used P_a = B[a*channels:(a+1)*channels, :].T, which is the delay-major assumption and inflates the projected power"
+    },
+    "g12_3": {
+      "tr_gamma0_from_Q_k": 0.11057572656953481,
+      "tr_gamma0_cross_check": 0.11057572656953481,
+      "channel_major_source_power": 0.22115088038122083,
+      "ratio_to_source": 0.5000012949481544
+    },
+    "g12_4": {
+      "V_ens": 0.2014965389065421,
+      "jackknife_mean": 0.2014965389065421,
+      "jackknife_std": 0.0012750037917863787,
+      "jackknife_ci95": [
+        0.19883920601900085,
+        0.2030219808526164
+      ],
+      "ratio_V_ens_to_tr_gamma0": 1.8222492870515514,
+      "difference": 0.09092081233700729,
+      "note": "uncertainty is estimated at the trajectory level"
+    },
+    "g12_5": {
+      "train_analytic": {
+        "T": 0.19743498282999886,
+        "W": 0.011295058679364109,
+        "B": 0.18613992415063474
+      },
+      "test_analytic": {
+        "T": 0.18901900555731438,
+        "W": 0.011317083768912266,
+        "B": 0.1777019217884021
+      },
+      "simulated_train_T": 0.180689,
+      "real_train_T": 0.209492,
+      "note": "same stratified operators as the sample scoring"
+    },
+    "verdict": {
+      "root_cause_found": "the analytic paths used the DELAY-MAJOR block indexing P_a = B[a*channels:(a+1)*channels, :].T. With the correct CHANNEL-MAJOR indexing P_a = B[a::width, :].T the training-source projection power is 0.221150880381 (circular and frequency paths agree to 1e-16) instead of 2.352216877895; the ratio 10.636 is exactly the discrepancy measured by the reviewer.",
+      "analytic_reference_corrected": "the old 2.35222 reference is retired; the correct source power is 0.221151 and the stratified analytic train total is 0.197435 (W 0.011295, B 0.186140).",
+      "agreement": "analytic 0.197435 vs simulated 0.180689 (MC SEM 0.009074, about 1.8 standard errors) vs real 0.209492 - all three now agree within about 10 percent.",
+      "residual": "the pointwise comparison gives analytic 0.221151 versus simulated 0.201497, a difference of 0.0197 (about 8.9 percent, roughly 15 jackknife standard deviations of 0.001275); per the reviewer's rule this now warrants an audit of the random Fourier coefficient sampling distribution rather than further spectrum patching.",
+      "action": "H3 B=500 remains HOLD; no generator change, no new trajectories."
+    }
+  },
+  "h3_g13_final_calibration_audit": {
+    "path": "results/closure/h3/h3_g13_final_calibration_audit.json",
+    "sha256_prefix32": "e7f26c42767b86b10d7b092f1ae19841",
+    "tool": "tools/h3_g13_final_calibration_audit.py",
+    "g13_1": {
+      "tr_gamma0_weighted_two_sided": 0.22115088038122097,
+      "tr_gamma0_unweighted_one_sided_only": 0.11057572656953481,
+      "source_power_circular": 0.22115088038122083,
+      "weighted_vs_source_relative": 6.275257771477946e-16,
+      "status": "PASS",
+      "note": "the earlier archive stored the unweighted value 0.110576, which is exactly half; the two-sided weights are required"
+    },
+    "g13_2": {
+      "V_ens": 0.2014965389065421,
+      "leave_one_out_std_ddof1": 0.0012750037917863787,
+      "jackknife_standard_error": 0.008835325506664951,
+      "scaling_factor": 6.929646455628166,
+      "theoretical_factor_Rminus1_over_sqrtR": 6.929646455628165,
+      "ci95_from_se": [
+        0.18417930091347878,
+        0.2188137768996054
+      ],
+      "analytic_tr_gamma0": 0.22115088038122097,
+      "difference": 0.01965434147467887,
+      "difference_in_jackknife_se": 2.2245180961191036,
+      "note": "the leave-one-out spread and the jackknife standard error are different objects; the earlier archive reported the former"
+    },
+    "g13_3": {
+      "interior_drawn_mean": 1.302008678925473,
+      "interior_target_S_k": 1.308640122884041,
+      "interior_ratio": 0.9949325686698699,
+      "dc_drawn_mean": 9.893899964890043e-13,
+      "dc_target_S_k": 3.6694085772256794e-30,
+      "dc_ratio": 2.6963200626653843e+17,
+      "nyquist_drawn_mean": 0.0846811671410222,
+      "nyquist_target_S_k": 0.0821543991851838,
+      "nyquist_ratio": 1.030756331747285,
+      "note": "DC and Nyquist are forced real by taking the real part, so their realised variance is half of the complex draw; this is recorded explicitly instead of relying on the flag"
+    },
+    "g13_4": {
+      "pointwise": {
+        "analytic": 0.22115088038122097,
+        "simulated": 0.2014965389065421,
+        "difference": 0.01965434147467887,
+        "in_jackknife_se": 2.2245180961191036
+      },
+      "train_total": {
+        "analytic": 0.19743498282999886,
+        "simulated": 0.18068891079305527,
+        "mc_sem": 0.00907437629930326,
+        "difference_in_sem": 1.8454240252555285
+      },
+      "train_within": {
+        "analytic": 0.011295058679364109,
+        "simulated": 0.011379443091947217,
+        "mc_sem": 8.115714142881234e-05,
+        "difference_in_sem": -1.0397657075825746
+      },
+      "train_between": {
+        "analytic": 0.18613992415063474,
+        "simulated": 0.16930946770110808,
+        "mc_sem": 0.009043856127627802,
+        "difference_in_sem": 1.8609823301049437
+      },
+      "real_train_T": 0.209492,
+      "note": "each statistic carries its own trajectory-level standard error"
+    },
+    "g13_5": {
+      "references": {
+        "h3a": "X_t = mu + eps_t with eps from the empirical-spectrum stationary Gaussian reference",
+        "h3b": "X_t = m(sign, phase bin) + eps_t with m fitted on the training segment only and shared across cycles"
+      },
+      "spectrum_version": "empirical periodogram of the centred training segment, zero-padded to the production length, PSD-projected, channel-major",
+      "spectrum_sha256": "5912ae930c18e9e2e5ca7a98cc3f8755ecceb7fb78a8003a8a782ad027e109d8",
+      "projector_sha256": "0f7f93dfe191fd9b04d4a1601abd57a52d4c380183e5dfccb036e98eadcd7694",
+      "scorer": "E4 stratified equal-weight estimator on the strict same-end support (2082/1704 frames), Bessel-scaled within/between with exact closure",
+      "master_seed": 20261012,
+      "gates": {
+        "raw_lag0_relative_frobenius": 0.001,
+        "projected_trace_relative": 0.1,
+        "same_end_identity_residual": 1e-09,
+        "predeclared": true
+      },
+      "prohibitions": [
+        "no generator change to chase 0.209492",
+        "no test-side tuning",
+        "H3a and H3b reported separately"
+      ]
+    },
+    "verdict": {
+      "archive_synced": "tr Gamma_Z(0) = 0.221150880381 with the two-sided weights, matching the source power to better than 1e-6; the stored unweighted 0.110576 is exactly half and is now labelled as such.",
+      "jackknife_corrected": "leave-one-out std 0.0012750 versus jackknife standard error 0.0088353; the scaling factor is 6.92965, exactly (R-1)/sqrt(R). CI95 from the SE is [0.184179, 0.218814] and the analytic-minus-simulated difference is 0.019654, i.e. 2.2245 jackknife standard errors, not 15 sigma.",
+      "fourier_moments": "interior drawn/target ratio 0.9949, Nyquist 1.0308, DC negligible on both sides (the spectrum is centred); the generator's realised second moments match the declared Gaussian model.",
+      "calibration": "train total 0.197435 vs 0.180689 (+1.85 SEM), within 0.011295 vs 0.011379 (-1.04 SEM), between 0.186140 vs 0.169309 (+1.86 SEM); the stratified E4 analytic-simulation calibration passes at the pilot level with per-statistic trajectory-level errors.",
+      "action": "H3 B=500 remains HOLD pending explicit launch approval; no generator change and no new sampling were performed."
+    }
+  },
+  "h3a_b500_calibration": {
+    "path": "results/closure/h3/h3a_b500_calibration.json",
+    "sha256_prefix32": "f29f430eedd4f65be54f1abd73712072",
+    "tool": "tools/h3a_b500_calibration.py",
+    "representation_scope": "Legacy 50x30 channel-major B=500 calibration only; independent method control; canonical TDE-RICA and original MAT interpretation withheld.",
+    "pre_launch_clarifications": {
+      "covariance_gate_meaning": "raw_lag0_relative_frobenius = 1e-3 is an ANALYTIC covariance identity gate (applied to the generator's analytic covariance); it is not a threshold for a single finite ensemble's Frobenius error",
+      "h3b_status": "HOLD: H3b requires the residual spectrum of eps_t = X_t - m(b_t) with m fitted on the training segment only, versioned and analytically checked; not launched in this run",
+      "dc_nyquist_moments": "the reported moments are those of the realised (post real-part) coefficients and the target is the same object; the interior ratio was 0.9949 and the Nyquist 1.0308 in G13.3",
+      "predeclared_terminology": "prospectively frozen before this B=500 run; not an independent pre-registration made before the pilot inspection"
+    },
+    "frozen_versions": {
+      "spectrum_sha256": "5912ae930c18e9e2e5ca7a98cc3f8755ecceb7fb78a8003a8a782ad027e109d8",
+      "projector_sha256": "0f7f93dfe191fd9b04d4a1601abd57a52d4c380183e5dfccb036e98eadcd7694",
+      "master_seed": 20261013,
+      "replicates": 500,
+      "scorer": "E4 stratified equal-weight estimator, Bessel-scaled within/between, strict same-end support",
+      "projector_condition": 2.5021255134226688
+    },
+    "statistics": {
+      "train_T": {
+        "mean": 0.19095703300352107,
+        "mc_sem": 0.003297100469669531,
+        "sd": 0.07372540778827555
+      },
+      "train_W": {
+        "mean": 0.01126955160775931,
+        "mc_sem": 2.257000028380762e-05,
+        "sd": 0.0005046805488678339
+      },
+      "train_B": {
+        "mean": 0.1796874813957617,
+        "mc_sem": 0.0032962722776735728,
+        "sd": 0.07370688885226172
+      },
+      "train_raw_T": {
+        "mean": 59.57588084434376,
+        "mc_sem": 0.6060301332973399,
+        "sd": 13.55124574466111
+      },
+      "train_raw_W": {
+        "mean": 12.096457351066372,
+        "mc_sem": 0.016928743016547714,
+        "sd": 0.37853820158625534
+      },
+      "train_raw_B": {
+        "mean": 47.47942349327738,
+        "mc_sem": 0.605643853134353,
+        "sd": 13.542608257633123
+      },
+      "test_T": {
+        "mean": 0.18779797154902184,
+        "mc_sem": 0.0033902883474269158,
+        "sd": 0.07580915208172008
+      },
+      "test_W": {
+        "mean": 0.011311220231041898,
+        "mc_sem": 2.4568470196427806e-05,
+        "sd": 0.0005493676946239018
+      },
+      "test_B": {
+        "mean": 0.17648675131797992,
+        "mc_sem": 0.003390623311146371,
+        "sd": 0.07581664209818706
+      },
+      "test_raw_T": {
+        "mean": 58.76625492884157,
+        "mc_sem": 0.6264215132500532,
+        "sd": 14.007210861954043
+      },
+      "test_raw_W": {
+        "mean": 12.130827033152912,
+        "mc_sem": 0.017869120627945063,
+        "sd": 0.39956568422228894
+      },
+      "test_raw_B": {
+        "mean": 46.63542789568866,
+        "mc_sem": 0.6255061746334154,
+        "sd": 13.986743268261716
+      },
+      "pointwise_trace": {
+        "mean": 0.21390995221823436,
+        "mc_sem": 0.003385566716704458
+      },
+      "closure_max": 2.842170943040401e-14
+    },
+    "D_statistic": {
+      "definition": "log(r_occ,between/r_raw,between) - log(r_occ,within/r_raw,within), exactly the frozen E4 convention; the generator supplies both the raw 50-dim and the projected occurrence statistics on the same end frames",
+      "mean": 0.005436631996426005,
+      "sd": 0.35386125369229704,
+      "percentiles": {
+        "2.5": -0.6901601831687624,
+        "50.0": 0.01925499118286865,
+        "97.5": 0.7171211940546796
+      },
+      "D_real": 0.5628503587997193,
+      "tail_count": 26,
+      "p_hat_plus_one": 0.05389221556886228,
+      "binomial_ci95": [
+        0.034245698082767936,
+        0.07526637103062216
+      ]
+    },
+    "internal_calibration": {
+      "analytic_tr_gamma0": 0.22115088038122097,
+      "pointwise_mean": 0.21390995221823436,
+      "pointwise_mc_sem": 0.003385566716704458,
+      "pointwise_difference_in_sem": 2.1387639851430813,
+      "analytic_train_T": 0.197435,
+      "analytic_train_W": 0.011295,
+      "analytic_train_B": 0.18614,
+      "train_T_difference_in_sem": 1.964746617845169,
+      "train_W_difference_in_sem": 1.1275317643192986,
+      "train_B_difference_in_sem": 1.957519907546083,
+      "status_rule": "a persistent significant deviation must be reported as an internal calibration failure and must not be interpreted as a scientific effect"
+    },
+    "verdict": {
+      "generator_internal_acceptance": "PASS at the B=500 level: pointwise 0.213910 +/- 0.003386 against the analytic 0.221151 (+2.14 SEM), train T +1.96 SEM, W +1.13 SEM, B +1.96 SEM; the closure residual is 2.8e-14. A consistent small offset of about 2 SEM is noted rather than hidden.",
+      "null_inference": "D_real = 0.5628504 sits at the 94.6th percentile of the frozen H3a null (mean 0.005437, sd 0.353861): tail count 26 of 500, p_hat = 27/501 = 0.0539 with a binomial 95% interval [0.0343, 0.0753]. The real D is therefore NOT beyond the frozen null at the 5% level.",
+      "reference_integrity": "the main reference was not switched after seeing which reference would give a smaller p; H3b remains HOLD pending its residual-spectrum contract.",
+      "interpretation_limits": "the result is conditional on the frozen projector, the training-segment empirical spectrum and the scoring protocol; it must not be read as evidence about biological non-stationarity, synaptic plasticity or unobserved drive."
+    },
+    "reproducibility_supplement": {
+      "npz_path": "results/closure/h3/h3a_b500_per_trajectory.npz",
+      "npz_sha256_prefix32": "24f1952fa14c1ab32df9eea5291780a2",
+      "scorer_sha256": "f360fe7d94be218c8556c15f2d2f0f4cca4a6649279449c92102755cab6d087f",
+      "archived_arrays": [
+        "d_values",
+        "pointwise",
+        "train_T",
+        "train_W",
+        "train_B",
+        "train_raw_T",
+        "train_raw_W",
+        "train_raw_B",
+        "test_T",
+        "test_W",
+        "test_B",
+        "test_raw_T",
+        "test_raw_W",
+        "test_raw_B",
+        "seed_entropy",
+        "spawn_key"
+      ],
+      "self_check": {
+        "max_abs_D_difference": 0.0,
+        "max_per_trajectory_closure_residual": 2.842170943040401e-14,
+        "tail_count_recomputed": 26,
+        "p_hat_recomputed": 0.05389221556886228
+      },
+      "values_reproduce": "the rerun reproduces the accepted run exactly: D mean 0.005436632, sd 0.353861254, tail 26/500, p_hat 0.053892216, binomial CI [0.03425, 0.07527], pointwise +2.14 SEM, train T +1.96, W +1.13, B +1.96 SEM",
+      "note": "the archived 12 E4 decomposition quantities, the per-trajectory D, the seed entropy and spawn key and the raw series SHA-256 let a third party recompute D, the closure residuals and the tail probability without trusting the summary JSON"
+    }
+  },
+  "h3b_contract": {
+    "path": "results/closure/h3/h3b_contract.json",
+    "sha256_prefix32": "133243d5a4e2c80dc79dd424395fb2b5",
+    "tool": "tools/h3b_contract_preparation.py",
+    "status": "CONTRACT_PREPARED_NOT_LAUNCHED",
+    "template_sha256": "0e8e1c244dc1e7de0e96f26b7d0289a3ecbff965ab2eb58aeff06d16152d021c",
+    "residual_spectrum_sha256": "7d07c7af6af40d42915cde2778a8dd42e1c6549b7165a8f9a8db767bdf81bbac",
+    "analytic_calibration": {
+      "train": {
+        "residual": {
+          "T": 0.18915558138360145,
+          "W": 0.011138377745139112,
+          "B": 0.1780172036384623
+        },
+        "template": {
+          "W": 0.000326874275489124,
+          "B": 1.625800061631484e-06
+        },
+        "total_expectation": {
+          "T": 0.18948408145915221,
+          "W": 0.011465252020628236,
+          "B": 0.17801882943852393
+        },
+        "strata": 16,
+        "per_sign_strata": {
+          "+1": 8,
+          "-1": 8
+        },
+        "support_end_frames": 2082
+      },
+      "test": {
+        "residual": {
+          "T": 0.18208294058810934,
+          "W": 0.011160071808280348,
+          "B": 0.17092286877982898
+        },
+        "template": {
+          "W": 0.00032774929758803376,
+          "B": 1.4866204326852398e-06
+        },
+        "total_expectation": {
+          "T": 0.18241217650613004,
+          "W": 0.011487821105868382,
+          "B": 0.17092435540026166
+        },
+        "strata": 16,
+        "per_sign_strata": {
+          "+1": 8,
+          "-1": 8
+        },
+        "support_end_frames": 1704
+      }
+    },
+    "verdict": {
+      "sign_truncation_fixed": "the analytic block used only the even trial's bounds when assigning cycle ids, which excluded every sign -1 stratum (the strata field read 8); with the cycle mask spanning both trials the calibration now reports 16 strata with 8 per sign and the full support",
+      "values": "train total T/W/B 0.189484 / 0.011465 / 0.178019, test 0.182412 / 0.011488 / 0.170924; the template contributes only W 0.000327 and B 0.000002, so the reference is close to a purely stationary residual with a fixed phase-locked mean",
+      "status": "contract prepared; H3b not launched"
+    }
+  },
+  "h3b_launch_assertions": {
+    "path": "results/closure/h3/h3b_launch_assertions.json",
+    "sha256_prefix32": "2610dd5dfb852ebe8d94cdf36771a5fb",
+    "tool": "tools/h3b_launch_and_b500.py",
+    "assertion_1": {
+      "train": {
+        "support_end_frames": 1042,
+        "per_stratum_counts": {
+          "sign+1_bin0": 0,
+          "sign+1_bin1": 0,
+          "sign+1_bin2": 96,
+          "sign+1_bin3": 135,
+          "sign+1_bin4": 132,
+          "sign+1_bin5": 140,
+          "sign+1_bin6": 135,
+          "sign+1_bin7": 140,
+          "sign+1_bin8": 132,
+          "sign+1_bin9": 132,
+          "sign-1_bin0": 0,
+          "sign-1_bin1": 0,
+          "sign-1_bin2": 0,
+          "sign-1_bin3": 0,
+          "sign-1_bin4": 0,
+          "sign-1_bin5": 0,
+          "sign-1_bin6": 0,
+          "sign-1_bin7": 0,
+          "sign-1_bin8": 0,
+          "sign-1_bin9": 0
+        },
+        "strata_total_passing_min_count": 8,
+        "strata_per_sign_passing": {
+          "+1": 8,
+          "-1": 0
+        },
+        "signs": 2,
+        "phase_bins": 10,
+        "expected_total": 20
+      },
+      "test": {
+        "support_end_frames": 853,
+        "per_stratum_counts": {
+          "sign+1_bin0": 0,
+          "sign+1_bin1": 0,
+          "sign+1_bin2": 79,
+          "sign+1_bin3": 110,
+          "sign+1_bin4": 108,
+          "sign+1_bin5": 115,
+          "sign+1_bin6": 110,
+          "sign+1_bin7": 115,
+          "sign+1_bin8": 108,
+          "sign+1_bin9": 108,
+          "sign-1_bin0": 0,
+          "sign-1_bin1": 0,
+          "sign-1_bin2": 0,
+          "sign-1_bin3": 0,
+          "sign-1_bin4": 0,
+          "sign-1_bin5": 0,
+          "sign-1_bin6": 0,
+          "sign-1_bin7": 0,
+          "sign-1_bin8": 0,
+          "sign-1_bin9": 0
+        },
+        "strata_total_passing_min_count": 8,
+        "strata_per_sign_passing": {
+          "+1": 8,
+          "-1": 0
+        },
+        "signs": 2,
+        "phase_bins": 10,
+        "expected_total": 20
+      },
+      "status": "FAIL",
+      "note": "the estimator is the E4 stratified one: two signs times the phase bins, equal weight per stratum, strict same-end support of 2082 (train) and 1704 (test) end frames"
+    },
+    "assertion_2": {
+      "assigned_train_frames": 2720,
+      "unassigned_train_frames": 123,
+      "unassigned_are_outside_trials": true,
+      "outside_trials_frames": 123,
+      "assigned_test_frames": 2415,
+      "rule": "frames outside the stimulus trials carry no sign/phase label; they are excluded by the frozen E4 scorer (which requires index >= 0) and receive no template value; the residual for those frames is defined as the centred raw signal itself",
+      "no_test_refitting": true,
+      "status": "PASS"
+    },
+    "sha_verification": {
+      "contract_path": "results/closure/h3/h3b_contract.json",
+      "contract_present": true,
+      "template_sha256_recomputed": "0e8e1c244dc1e7de0e96f26b7d0289a3ecbff965ab2eb58aeff06d16152d021c",
+      "residual_spectrum_sha256_recomputed": "7d07c7af6af40d42915cde2778a8dd42e1c6549b7165a8f9a8db767bdf81bbac",
+      "template_sha256_matches": true,
+      "spectrum_sha256_matches": true,
+      "tensors_saved": "h3b_contract_tensors.npz"
+    },
+    "status": "FAIL",
+    "verdict": {
+      "assertion_1_FAIL": "the support construction yields 1042 train / 853 test end frames instead of the E4 values 2082 / 1704, and every sign -1 stratum is empty: only the sign +1 half of the support is populated. Phase bins 2-9 are populated as expected, bins 0-1 empty.",
+      "assertion_2_PASS": "2720 assigned frames, 123 unassigned, and the 123 unassigned frames are exactly the frames outside the stimulus trials, which the frozen E4 scorer excludes.",
+      "sha_verification_PASS": "the recomputed template and residual-spectrum SHA-256 match the frozen contract, and the tensors are now saved in h3b_contract_tensors.npz for independent verification.",
+      "escalation": "the SAME support construction was used by the H3a B=500 tool, so the H3a statistics may also have been computed on a sign-truncated half-support while the real reference (0.209492) was computed by H2 on the full support. H3a's numbers must therefore be treated as provisional until the sign assignment is fixed and both runs are repeated on the corrected 2082/1704 support.",
+      "no_launch": "no Monte Carlo was run; H3b remains unlaunched."
+    }
+  },
+  "h3a_replay_verification": {
+    "path": "results/closure/h3/replay/h3a_b500_calibration.json",
+    "tool": "tools/h3a_replay_verification.py",
+    "seed": 20261013,
+    "verification": {
+      "raw_series_sha256_identical_all_500": true,
+      "spawn_keys_identical_all_500": true,
+      "max_abs_D_archived_vs_replay": 0.0,
+      "tail_count": 26,
+      "p_hat": 0.05389221556886228
+    },
+    "verdict": "H3a is confirmed end to end: the trajectories regenerate bit-for-bit from the recorded seeds, every archived raw SHA-256 matches, and D reproduces exactly. The earlier assertion failure came from the ASSERTION code (which used only the even trial's bounds when building the cycle mask), not from the scorer: the scorers use cycles_of(i, lo, nxt_hi) and always covered both signs. The corrected assertion now passes with train support 2082, test 1704, 16 strata, 8 per sign, and per-stratum counts matching the frozen E4 table exactly."
+  },
+  "h3b_b500_calibration": {
+    "path": "results/closure/h3/h3b_b500_calibration.json",
+    "sha256_prefix32": "780caba3b7211415549cf02adf337e2",
+    "npz_path": "results/closure/h3/h3b_b500_per_trajectory.npz",
+    "npz_sha256_prefix32": "7d2d522b6abb6aabe15858c1fd7268d9",
+    "tool": "tools/h3b_launch_and_b500.py",
+    "representation_scope": "Legacy 50x30 channel-major B=500 calibration only; independent method control; canonical TDE-RICA and original MAT interpretation withheld.",
+    "assertions": {
+      "assertion_1": "PASS",
+      "assertion_2": "PASS",
+      "tensor_check": {
+        "path": "/Users/yanlu/Documents/elegans/h3_tensors/h3b_contract_tensors.npz",
+        "exists": true,
+        "size_bytes": 120048940,
+        "loadable": true,
+        "template_shape": [
+          2,
+          10,
+          50
+        ],
+        "spectrum_shape": [
+          3001,
+          50,
+          50
+        ],
+        "template_sha256_from_file": "0e8e1c244dc1e7de0e96f26b7d0289a3ecbff965ab2eb58aeff06d16152d021c",
+        "spectrum_sha256_from_file": "7d07c7af6af40d42915cde2778a8dd42e1c6549b7165a8f9a8db767bdf81bbac",
+        "template_sha256_matches_contract": true,
+        "spectrum_sha256_matches_contract": true,
+        "status": "PASS"
+      }
+    },
+    "frozen_versions": {
+      "template_sha256": "0e8e1c244dc1e7de0e96f26b7d0289a3ecbff965ab2eb58aeff06d16152d021c",
+      "residual_spectrum_sha256": "7d07c7af6af40d42915cde2778a8dd42e1c6549b7165a8f9a8db767bdf81bbac",
+      "projector_sha256": "0f7f93dfe191fd9b04d4a1601abd57a52d4c380183e5dfccb036e98eadcd7694",
+      "master_seed": 20261014,
+      "replicates": 500,
+      "scorer": "E4 stratified equal-weight estimator, Bessel-scaled within/between, strict same-end support"
+    },
+    "statistics": {
+      "train_T": {
+        "mean": 0.19295982681845034,
+        "mc_sem": 0.003711444289408604
+      },
+      "train_W": {
+        "mean": 0.011467129050891308,
+        "mc_sem": 2.4298153813588304e-05
+      },
+      "train_B": {
+        "mean": 0.18149269776755897,
+        "mc_sem": 0.0037109317659953962
+      },
+      "test_T": {
+        "mean": 0.17836083186168644,
+        "mc_sem": 0.0033484034973501734
+      },
+      "test_W": {
+        "mean": 0.01151202404606192,
+        "mc_sem": 2.477559377515061e-05
+      },
+      "test_B": {
+        "mean": 0.16684880781562447,
+        "mc_sem": 0.0033486955792337313
+      },
+      "pointwise_trace": {
+        "mean": 0.225330853315687,
+        "mc_sem": 0.003888653161139258
+      },
+      "closure_max": 2.842170943040401e-14
+    },
+    "internal_calibration": {
+      "analytic_train_T": 0.189484081,
+      "analytic_train_W": 0.011465252,
+      "analytic_train_B": 0.178018829,
+      "analytic_test_T": 0.182412177,
+      "analytic_test_W": 0.011487821,
+      "analytic_test_B": 0.170924355,
+      "train_T_difference_in_sem": -0.9364941374356927,
+      "train_W_difference_in_sem": -0.07725076175367321,
+      "train_B_difference_in_sem": -0.9361176617126971,
+      "test_T_difference_in_sem": 1.2099333731790929,
+      "note": "the analytic expectations come from the corrected 16-strata H3b contract; a persistent significant deviation is an internal calibration failure and must not be read as a scientific effect"
+    },
+    "D_statistic": {
+      "definition": "log(r_occ,between/r_raw,between) - log(r_occ,within/r_raw,within), identical to H3a",
+      "mean": 0.038888830562858315,
+      "sd": 0.3616222177257429,
+      "percentiles": {
+        "2.5": -0.6731559115107912,
+        "50.0": 0.034679502004679785,
+        "97.5": 0.7807472758377826
+      },
+      "D_real": 0.5628503587997193,
+      "tail_count": 37,
+      "p_hat_plus_one": 0.07584830339321358,
+      "binomial_ci95": [
+        0.052635108548995224,
+        0.10055887474646992
+      ]
+    },
+    "recomputation_self_check": {
+      "scorer_sha256": "8cb333f0d7bd40262216e007b1dc1e0b0ab13a3ddcfb03e5dcd86f56a6e83193",
+      "max_abs_D_difference": 0.0,
+      "max_per_trajectory_closure_residual": 2.842170943040401e-14,
+      "tail_count_recomputed": 37,
+      "p_hat_recomputed": 0.07584830339321358,
+      "archived_arrays": [
+        "d_values",
+        "pointwise",
+        "train_T",
+        "train_W",
+        "train_B",
+        "train_raw_T",
+        "train_raw_W",
+        "train_raw_B",
+        "test_T",
+        "test_W",
+        "test_B",
+        "test_raw_T",
+        "test_raw_W",
+        "test_raw_B",
+        "seed_entropy",
+        "spawn_key"
+      ]
+    },
+    "verdict": {
+      "launch": "all assertions passed: train support 2082, test 1704, 16 strata with 8 per sign, template and residual-spectrum SHA matched, and the 120 MB frozen tensors load from the local volume",
+      "internal_calibration": "train T -0.94 SEM, W -0.07 SEM, B -0.94 SEM, test T +1.21 SEM, pointwise -1.08 SEM against the corrected 16-strata analytic expectations; the closure residual is 2.8e-14",
+      "null_inference": "D null mean +0.038889, sd 0.361622, tail 37/500, p_hat = 38/501 = 0.07585 with a binomial 95% interval [0.05264, 0.10056]; the real D = 0.5628504 is NOT beyond the H3b null at the 5% level either",
+      "side_by_side": "H3a p_hat 0.05389 [0.03425, 0.07527] versus H3b p_hat 0.07585 [0.05264, 0.10056]; both are conditional references, reported separately, and neither was selected after seeing the results"
+    }
+  },
+  "n2_0_h3a_gaussian_prediction_oracle": {
+    "source": "tools/n2_0_gaussian_prediction_oracle.py",
+    "scope": "Deterministic finite-circulant H3a Gaussian prediction oracle under the legacy 50x30 channel-major map; independent method control only, not the original coeffEmbed2 basis; no Monte Carlo, VAR, rSLDS, KDA, or new basis selection.",
+    "representation_role": "Legacy 50x30 train-only RICA control; all N2-0 risk and rank values are map-specific and not canonical TDE-RICA projection claims.",
+    "projection_layout_status": "confirmed_delay_major_fit_vs_channel_major_application_mismatch",
+    "contract": {
+      "sample_id": "toyoshima_salt__1",
+      "N_frames": 6000,
+      "raw_channels": 50,
+      "width": 30,
+      "components": 14,
+      "history_offsets": "0 through 32",
+      "horizons": [8, 21, 30, 41],
+      "computed_lags": [-102, 102],
+      "primary_pinv_rtol": 1e-10
+    },
+    "frozen_H3a_inputs": {
+      "projector_sha256": "0f7f93dfe191fd9b04d4a1601abd57a52d4c380183e5dfccb036e98eadcd7694",
+      "spectrum_sha256": "5912ae930c18e9e2e5ca7a98cc3f8755ecceb7fb78a8003a8a782ad027e109d8",
+      "reconstruction": "Both numeric arrays were deterministically reconstructed from the original training prefix and SHA-256 matched before use."
+    },
+    "results": {
+      "effective_trace_GammaZ0": 0.22115059400233505,
+      "nominal_G13_trace_GammaZ0": 0.22115088038122097,
+      "effective_minus_nominal_trace": -2.8637888591087624e-07,
+      "horizons": {
+        "8": {
+          "R0": 0.008956823365888208,
+          "R32": 0.005152036526101088,
+          "delta_oracle": 0.00380478683978712,
+          "G_oracle": 0.4247919920222538,
+          "raw_history_risk": 0.002162249845001771
+        },
+        "21": {
+          "R0": 0.03468069819684401,
+          "R32": 0.021507355229912248,
+          "delta_oracle": 0.013173342966931761,
+          "G_oracle": 0.37984653285124903,
+          "raw_history_risk": 0.009069465642957677
+        },
+        "30": {
+          "R0": 0.06782198632701118,
+          "R32": 0.04222959362198908,
+          "delta_oracle": 0.0255923927050221,
+          "G_oracle": 0.3773465522172347,
+          "raw_history_risk": 0.016801162902927564
+        },
+        "41": {
+          "R0": 0.08910992127940776,
+          "R32": 0.06085621090607059,
+          "delta_oracle": 0.028253710373337168,
+          "G_oracle": 0.3170658212652497,
+          "raw_history_risk": 0.023478799428531486
+        }
+      },
+      "multi_horizon": {
+        "sum_gain": 0.07082423255728464,
+        "direct_gain": 0.07082423288507761,
+        "equal_horizon_mean_gain": 0.01770605813932116,
+        "r_epsilon": {
+          "0.10": 7,
+          "0.05": 13,
+          "0.01": 30
+        }
+      }
+    },
+    "validation": {
+      "all_primary_gates_passed": true,
+      "channel_major_projection_max_abs_error": 2.4424906541753444e-15,
+      "max_Z_equals_K_plus_Y_error": 2.609024107869118e-15,
+      "lag_transpose_symmetry_max_abs_error": 6.661338147750939e-16,
+      "max_primary_direct_FWL_gain_error": 1.281565548127972e-10,
+      "white_noise_future_only_gain_zero": true,
+      "rank_sensitivity": "rtol 1e-10 and 1e-12 agree with rank(Sigma_FF)=462; rtol 1e-8 truncates to 428 and has up to 2.098062920157344e-4 direct-vs-FWL gain discrepancy."
+    },
+    "artifacts": {
+      "report": "results/closure/n2/n2_0_h3a_gaussian_prediction_oracle.json",
+      "report_sha256": "ca2678d2eb0df045e3454554392b9cc8817e2aaaa022716024cbc6816cd703ee",
+      "arrays": "results/closure/n2/n2_0_h3a_gaussian_prediction_oracle_arrays.npz",
+      "arrays_sha256": "fc50eb55b9df0c513f0309fadc148fc03025b43cd7d6617050193016ee9e1a40",
+      "arrays_size_bytes": 4082334,
+      "tool_sha256": "4393603520b288eab443c01352c9e1e27d40719544b91bbdd38857717c33e13c",
+      "documentation": "docs/spectral_diffusion_closure_integration.md"
+    }
+  },
+  "n2_0_supplementary_spectral_rank_audit": {
+    "source": "tools/audit_n2_0_supplementary.py",
+    "scope": "Read-only audit of the existing H3a spectrum and N2-0 archives; no trajectory sampling or projector refit.",
+    "inputs": {
+      "n2_report": "results/closure/n2/n2_0_h3a_gaussian_prediction_oracle.json",
+      "n2_report_sha256": "63f5ad504773c989daf49c0ee88e2f2d2947e165ec5a8b8d8a69822803e20851",
+      "arrays_sha256": "fc50eb55b9df0c513f0309fadc148fc03025b43cd7d6617050193016ee9e1a40",
+      "spectrum_sha256": "5912ae930c18e9e2e5ca7a98cc3f8755ecceb7fb78a8003a8a782ad027e109d8",
+      "projector_sha256": "0f7f93dfe191fd9b04d4a1601abd57a52d4c380183e5dfccb036e98eadcd7694"
+    },
+    "results": {
+      "empirical_S_k_rank": "Rank 1 at all 3001 rFFT bins for relative cutoffs 1e-8, 1e-10, and 1e-12.",
+      "effective_Q_k_rank_histogram": {"rank_1_bins": 3000, "rank_50_bins": 1},
+      "r_epsilon_by_rtol": {
+        "1e-8": {"0.10": 7, "0.05": 13, "0.01": 30},
+        "1e-10": {"0.10": 7, "0.05": 13, "0.01": 30},
+        "1e-12": {"0.10": 7, "0.05": 13, "0.01": 30}
+      },
+      "rank_F_by_rtol": {"1e-8": 428, "1e-10": 462, "1e-12": 462},
+      "rank_S_history": 448,
+      "maximum_selected_subspace_principal_angle_degrees": 3.078324659199975e-06,
+      "primary_multi_horizon_gain_direct": 0.07082423288507761,
+      "rtol_1e-8_multi_horizon_gain_direct": 0.07026632679572986,
+      "rtol_1e-8_multi_horizon_gain_eigenvalue_sum": 0.07082423255728464,
+      "rtol_1e-8_direct_eigenvalue_difference": 0.00055790608934775,
+      "recalculated_risk_max_absolute_error": 0.0,
+      "recalculated_eigenvalue_max_absolute_error": 0.0
+    },
+    "validation": {
+      "frozen_spectrum_and_projector_hashes_match": true,
+      "effective_generator_hash_matches": true,
+      "npz_json_recalculation_passes": true,
+      "original_n2_0_validation_gates_pass": true
+    },
+    "artifacts": {
+      "report": "results/closure/n2/n2_0_supplementary_audit.json",
+      "report_sha256": "66fa3d34155e67b7c1d9fc469d0b9999c48b9e3d28648703ca7ca60de559fd09",
+      "tool_sha256": "ff1e2ef60d2cccc7c96f8baec1ea2d36516480495a00342a69939545ee28a1eb",
+      "documentation": "docs/spectral_diffusion_closure_integration.md"
+    }
+  },
+  "n2_1_e1_finite_sample_protocol": {
+    "source": "tools/audit_e1_component_decomposition.py; tools/analytic_projection_oracle.py; tools/h3a_b500_calibration.py; diagnostics/toyoshima_transfer.py",
+    "scope": "Frozen H3a Gaussian through the legacy 50x30 current E1 application only; no N2-1 sampling or bootstrap draws. The original 300-frame MAT basis is the primary paper-alignment reference; its deterministic local width-300 follow-up is catalogued separately.",
+    "reference_basis": {
+      "primary_mat": "../test20220308_tderica_expansion_visualize_results_2_captured_comp_and_coeff.mat",
+      "primary_variable": "coeffEmbed2",
+      "primary_mat_sha256": "afedb959a31aaeb1884efb2b9db77c65d745d43ebcd2666e82615887dbaac8ec",
+      "legacy_control": "separate 50x30 train-only RICA map",
+      "identity_status": "source_projection_and_sample_coordinate_audit_complete; closest_raw_sample_only_not_exact"
+    },
+    "contract": {
+      "sample_id": "toyoshima_salt__1",
+      "N_frames": 6000,
+      "raw_channels": 50,
+      "width": 30,
+      "components": 14,
+      "horizons": [8, 21, 30, 41],
+      "spectrum_sha256": "5912ae930c18e9e2e5ca7a98cc3f8755ecceb7fb78a8003a8a782ad027e109d8",
+      "projector_sha256": "0f7f93dfe191fd9b04d4a1601abd57a52d4c380183e5dfccb036e98eadcd7694",
+      "projection_layout_status": "confirmed_delay_major_fit_vs_channel_major_application_mismatch",
+      "train_calibration_test_bounds": [[0, 2843], [2843, 3585], [3585, 6000]],
+      "train_rows": [32, 2772, 2741],
+      "test_origins": [82, 2344, 2263],
+      "primary_target": "future-only component of Z[t+h], using raw target terms strictly after u=t+29",
+      "ridge_alpha": 1e-6,
+      "intercept": false
+    },
+    "not_yet_decided_or_run": {
+      "gaussian_trajectory_count_B": null,
+      "acceptance_criteria": null,
+      "gaussian_trajectories_generated": false,
+      "bootstrap_resamples_generated": 0,
+      "n2_1_sampling_status": "HOLD",
+      "h4_refit_status": "HOLD",
+      "h4_1_status": "HOLD",
+      "h4_2_status": "HOLD",
+      "canonical_monte_carlo_status": "HOLD",
+      "real_assimilation_status": "HOLD"
+    },
+    "artifacts": {
+      "protocol": "results/closure/n2/n2_1_e1_protocol.json",
+      "protocol_sha256": "714c0235041199b4c2328727369471177171fc1d536309b07a6b0770f27a2d8a",
+      "documentation": "docs/spectral_diffusion_closure_integration.md"
+    }
+  },
+  "h4_p0_legacy_projection_identity": {
+    "source": "tools/audit_h4_p0_projection_identity.py",
+    "scope": "Deterministic frozen-projector audit of the separate legacy 50x30 train-only RICA control; no refit, optimizer run, spectrum estimate, sampling, or bootstrap.",
+    "representation_role": "independent legacy method control; not the original 300-frame coeffEmbed2 basis",
+    "inputs": {
+      "training_input_shape": [2814, 1500],
+      "training_input_sha256": "c396239cee676da6c36fe6669f8d365c3b92c56f421fdf35aad8e29215bf44ea",
+      "projector_sha256": "0f7f93dfe191fd9b04d4a1601abd57a52d4c380183e5dfccb036e98eadcd7694",
+      "h3a_report_sha256": "f29f430eedd4f65be54f1abd73712072028242e96fefa913d31f18108f6c8efa",
+      "h3b_report_sha256": "780caba3b7211415549cf02adf337e2301584cef6f19772c3ea8ff6fdb3b6921"
+    },
+    "results": {
+      "fit_order": "delay-major (delay,channel)",
+      "current_application_order": "channel-major (channel,delay)",
+      "training_WD_B_vs_WC_BC_max_abs": 5.995204332975845e-15,
+      "test_WD_B_vs_WC_BC_max_abs": 2.886579864025407e-15,
+      "legacy_vs_delay_major_output_train_rms": 0.3951201207,
+      "legacy_vs_delay_major_output_test_rms": 0.2605752313,
+      "effective_covariance_trace_delay_major": 2.3522168764645675,
+      "effective_covariance_trace_legacy_channel_major": 0.22115059400233505,
+      "E4_D_legacy_channel_major": 0.5628503587997193,
+      "E4_D_delay_major": -0.2921080117684733,
+      "original_optimizer_occurrences_archived": false
+    },
+    "artifacts": {
+      "report": "results/closure/h4/h4_p0_projection_identity.json",
+      "report_sha256": "2de7d116d0da5edd31f51ab5f20f6c30049775c6412b614af49211499411b624",
+      "arrays": "results/closure/h4/h4_p0_projection_identity_arrays.npz",
+      "arrays_sha256": "40c8680978a6f98b0f136512501f955e5832dc8e7779708ade9532f5e971821b",
+      "tool_sha256": "5bd9171db372cd4e0e4b9b2bcb9c3c51448f46f62b26cd8a535263c9e9fe675e",
+      "documentation": "docs/spectral_diffusion_closure_integration.md"
+    }
+  },
+  "n2_0b_history_only_gaussian_oracle": {
+    "source": "tools/audit_n2_0b_history_only_gaussian_oracle.py",
+    "scope": "Read-only deterministic risk decomposition for the legacy channel-major map; no sampling, bootstrap, spectrum estimate, projector fit, or trajectory generation.",
+    "conditioning_sets": {
+      "R_C": "{Z_t}",
+      "R_H": "{Z_{t-1},...,Z_{t-32}}",
+      "R_CH": "{Z_t,...,Z_{t-32}}",
+      "E1_compatible_gain": "R_C-R_H",
+      "nested_gain": "R_C-R_CH"
+    },
+    "results": {
+      "horizons": [8, 21, 30, 41],
+      "R_C": [0.008956823365888208, 0.03468069819684401, 0.06782198632701118, 0.08910992127940776],
+      "R_H": [0.005571352081029473, 0.022844341343184214, 0.04455705245431933, 0.06277372990641311],
+      "R_CH": [0.005152036526101088, 0.021507355229912248, 0.04222959362198908, 0.06085621090607059],
+      "decomposition_max_abs_residual": 0.0,
+      "nested_increments_nonnegative": true
+    },
+    "inputs": {
+      "n2_0_json_sha256": "ca2678d2eb0df045e3454554392b9cc8817e2aaaa022716024cbc6816cd703ee",
+      "n2_0_npz_sha256": "fc50eb55b9df0c513f0309fadc148fc03025b43cd7d6617050193016ee9e1a40"
+    },
+    "artifacts": {
+      "report": "results/closure/n2/n2_0b_history_only_gaussian_oracle.json",
+      "report_sha256": "3ab2f6dcf2ce6650e7aefd18be1de963355f559e4db51a289037933fdda94e2d",
+      "tool_sha256": "5fc24bfaf1a1b85724c8293c2ecfe7fe16ff3b929cab82eb9c6ee43f7b2726ef",
+      "documentation": "docs/spectral_diffusion_closure_integration.md"
+    }
+  },
+  "toyoshima_original_tderica_mat_basis_identity": {
+    "source": "tools/audit_original_tderica_mat_basis.py",
+    "scope": "Read-only selective MAT source and projection audit; no basis refit, Monte Carlo, bootstrap, or trajectory generation.",
+    "source_mat": {
+      "path": "../test20220308_tderica_expansion_visualize_results_2_captured_comp_and_coeff.mat",
+      "drive_item_id": "16_shVWCL3t54-Z7_9Nf5Zy1dTxHAWVhd",
+      "sha256": "afedb959a31aaeb1884efb2b9db77c65d745d43ebcd2666e82615887dbaac8ec",
+      "size_bytes": 157563394,
+      "variables": {
+        "coeffEmbed2": {"shape": [14, 300, 177], "dtype": "float64"},
+        "compEmbed2": {"shape": [5701, 24, 14], "dtype": "float64"},
+        "tcrsN3": {"shape": [6000, 177, 24], "dtype": "float64"},
+        "strNamesOrdered": {"shape": [177, 1], "dtype": "cell"},
+        "idxAnimal": {"shape": [1, 24], "dtype": "uint8"}
+      },
+      "struct_variables_loaded": false
+    },
+    "projection_contract": {
+      "window_rule": "forward E[t,p,n]=X[t+p,n]",
+      "flatten_order": "C-order delay-major (delay,channel)",
+      "projector": "Z=(E C.T)(C C.T)^dagger with identical ordered channel mask in E and C",
+      "implementation_crosschecked": "tderica._tde.delayembed + tderica._project.project"
+    },
+    "current_sample_mapping": {
+      "sample_id": "toyoshima_salt__1",
+      "ordered_neuron_name_matches": 50,
+      "closest_mat_sample_index_zero_based": 21,
+      "idxAnimal_value": 1,
+      "subject_overlap_status": "possible_unresolved: local source sample ID 1 and closest MAT candidate idxAnimal 1; no exact raw identity or subject-disjoint validation established",
+      "raw_exact_identity": false,
+      "raw_relative_frobenius": 1.6432551108839792e-05,
+      "raw_rmse": 1.64311805465211e-05,
+      "raw_max_abs": 0.0004945760753649608,
+      "frames": 6000,
+      "rate_hz": 4.1214728564090874,
+      "time_stimulus_alignment": {
+        "status": "not_established",
+        "current_frame_index_base": null,
+        "current_source_recording_id": "",
+        "current_stimulus_event_intervals": {"count": 48, "first": [123, 247], "last": [5934, 6000]},
+        "mat_selected_arrays_include_stimulus_or_timestamps": false
+      }
+    },
+    "archived_projection_comparison": {
+      "global_relative_frobenius_vs_compEmbed2": 0.11282643711762004,
+      "global_finite_pairs": 1596280,
+      "closest_sample_relative_frobenius_vs_compEmbed2": 0.00029891170095223236,
+      "exact_equal": false
+    },
+    "current_ordered_subset_projection": {
+      "channels": 50,
+      "basis_rank": 14,
+      "basis_condition": 3.1077511106760367,
+      "normal_equation_relative_residual": 3.549672886172265e-15,
+      "TDE_RICA_API_crosscheck_max_abs": 1.4988010832439613e-15
+    },
+    "artifacts": {
+      "report": "results/closure/toyoshima_original_basis_identity.json",
+      "report_sha256": "7a2df793bfbe7af8f5515c4f7732af958266d0b11edd77716e93837d01552000",
+      "tool_sha256": "8daed6e3283ce082699abd2981a1b7f0d20d98d6de8cd773f3c48c7f72c329a5",
+      "documentation": "docs/spectral_diffusion_closure_integration.md"
+    }
+  },
+  "toyoshima_original_basis_deterministic_real_metrics": {
+    "source": "tools/audit_original_basis_real_metrics.py",
+    "scope": "Deterministic original-basis E1 and exact Gaussian risk on the current local sample; no refit, Monte Carlo, bootstrap, or generated trajectories. Current raw identity to the MAT candidate remains non-exact.",
+    "input": {
+      "original_identity_report_sha256": "7a2df793bfbe7af8f5515c4f7732af958266d0b11edd77716e93837d01552000",
+      "current_raw_sha256": "27421536c4d1484cd21e06e64f149e4d9c5f831007a2defce7bdd3db91367372",
+      "sample_id": "toyoshima_salt__1",
+      "width": 300,
+      "ordered_channels": 50,
+      "train_calibration_test_bounds": [[0, 2843], [2843, 3585], [3585, 6000]]
+    },
+    "real_e1_future_only": {
+      "ridge_alpha": 1e-6,
+      "intercept": false,
+      "history": 32,
+      "horizons": [8, 21, 30, 41],
+      "training_rows": 2471,
+      "test_origins": 1993,
+      "R_current": [0.0003028709661853304, 0.0021705323828206573, 0.004541951604796495, 0.008653848157552754],
+      "R_history32": [0.00013918926663204095, 0.0012969661470306729, 0.003260414851228444, 0.007249802506282353],
+      "relative_gain": [0.5404337748674486, 0.40246634544782267, 0.2821555280806368, 0.16224523769174326],
+      "bootstrap": false
+    },
+    "exact_gaussian_risk": {
+      "model": "H3a-style finite-circulant zero-mean Gaussian using the deterministic raw training-prefix periodogram",
+      "raw_training_frames": 2843,
+      "raw_spectrum_sha256": "3a4138f10950c2b31a79225c6989e0186a385a7e91abe37ea2059a4fb28d6a78",
+      "horizons": [8, 21, 30, 41],
+      "R_C_current_only": [0.00012476334402840376, 0.0008146976567352839, 0.0016129915313434196, 0.0028747598389114283],
+      "R_H_history_only": [0.00003415392646430643, 0.000243516119781915, 0.0005285689802472897, 0.0010284306406347088],
+      "R_CH_current_plus_history": [0.00003075002661900147, 0.00022613318142404058, 0.0004983442101672567, 0.0009816795980961152],
+      "all_checks_pass": true,
+      "monte_carlo": false,
+      "trajectory_generation": false
+    },
+    "e4_occurrence_support": {
+      "status": "insufficient_within_trial_occurrence_support",
+      "width": 300,
+      "trial_interval_count": 48,
+      "maximum_trial_interval_frames": 124,
+      "within_trial_occurrences_train_test": 0
+    },
+    "not_run": ["N2-1 sampling", "canonical Monte Carlo", "basis refit", "H4-1", "H4-2", "real assimilation"],
+    "artifacts": {
+      "report": "results/closure/toyoshima_original_basis_real_metrics.json",
+      "report_sha256": "923c12eda9aea201aae2a2820520d980fe3e82d7ae571c0b4870e02737a3b3c3",
+      "tool_sha256": "0b3b948d372b0ebd476b0f62d5bd6b9b346b6d01f25cceb2f837c585d7a23514",
+      "documentation": "docs/spectral_diffusion_closure_integration.md"
+    }
+  }
+}

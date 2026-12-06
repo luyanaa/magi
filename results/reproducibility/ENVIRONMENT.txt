@@ -1,0 +1,32 @@
+Original recorded environment: Python 3.11.15
+platform macOS-27.0.1-arm64-arm-64bit
+numpy 2.4.6
+scipy 1.17.1
+sklearn NOT INSTALLED (no analysis in this package imports it)
+
+pip freeze:
+(pip freeze unavailable)
+
+TDE-RICA source state used by sealed C0v2.1b (no git metadata; per-file sha256[:16]):
+  de606799dc8ae005  __init__.py
+  48ad262d42d513cd  _analysis.py
+  7b1e263bf5868deb  _compare.py
+  3552d2fef4a30253  _decompose.py
+  1052966389140917  _matrix_factorize.py
+  59d449665a00528e  _project.py
+  c4581b88c3585dcf  _rica.py
+  5d9957fd45680825  _select_subset.py
+  d788cb0c0317e325  _similarity.py
+  2e4a31b414e3cd99  _sort_cluster.py
+  87c335e9445678eb  _tde.py
+  f3cec201ebf478ef  _validate.py
+  c68f824f26cf1e26  _visualize.py
+
+TDE-RICA numerical-maintenance source (setup.py version 0.1.1):
+  Python 3.12.12; NumPy 2.5.2; SciPy 1.18.1 (conda environment spice)
+  setup.py SHA-256: 151f62efc251cb8362c56934823bdc21796cbd868a8d5318337620d7a2340ec9
+  tderica/_rica.py SHA-256: ff2dd2ef4ed37cbb061822d890fa4ef6e979e460830f13d8c3e605ef370258a4
+  test_rica_numerics.py SHA-256: 5319d52fd4be6b17e83d68baa28307ec45ff11f12697da15d6396a7fb27500a7
+  sealed C0v2.1b _rica.py SHA-256: c4581b88c3585dcffa91dea0972c58b1790fa1217b2d68b2c5b5058a78715b04
+  Verification: pytest -q test_rica_numerics.py tderica_test.py::test_rica (5 passed)
+  No C0v2.1b/c biological fits or sealed reports were regenerated.

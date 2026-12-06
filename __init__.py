@@ -26,8 +26,10 @@ from .encoders.meg_encoder import MEGEncoderWrapper, MEGProjection
 from .encoders.hub_fusion import HubTokenFusion, CrossModalAdapter
 from .core.velocity_brain import VelocityBrain, MultiTimeScaleKDA, as_step_dt
 from .core.stochastic_transition import LowRankDiffusionHead
+from .core.stochastic_kda import SpectralStochasticKDA
+from .core.spectral_bridge import OrthonormalLatentBridge
 from .physics.stochastic_process import sample_low_rank_transition
-from .runtime.device_utils import safe_epsilon
+from .runtime.device_utils import autocast_context, safe_epsilon
 from .core.moe import (
     MoEVelocityField,
     MoEGenericVelocityField,
@@ -202,6 +204,9 @@ class BrainMoEPINN(nn.Module):
         max_context_length: int = 1024,
         context_expansion_steps: int = 10000,
         transition_mode: str = "ode",
+        spectral_transition_mode: str = "off",
+        spectral_dim: int = 14,
+        spectral_decay: float = 0.7,
         diffusion_rank: Optional[int] = None,
         diffusion_floor: float = 1e-4,
         diffusion_scale: float = 1e-2,
@@ -223,6 +228,21 @@ class BrainMoEPINN(nn.Module):
             raise ValueError("transition_mode must be 'ode' or 'sde'")
         if transition_mode == "sde" and noise_mode != "off":
             raise ValueError("SDE transitions require noise_mode='off'")
+        if spectral_transition_mode not in ("off", "stochastic_kda"):
+            raise ValueError(
+                "spectral_transition_mode must be off|stochastic_kda")
+        if (spectral_transition_mode == "stochastic_kda"
+                and transition_mode != "sde"):
+            raise ValueError("stochastic_kda requires transition_mode='sde'")
+        if (spectral_transition_mode == "stochastic_kda"
+                and (not isinstance(spectral_dim, int)
+                     or isinstance(spectral_dim, bool)
+                     or not 1 <= spectral_dim <= min(latent_dim, 64))):
+            raise ValueError(
+                "spectral_dim must be in 1..min(latent_dim, 64)")
+        if not math.isfinite(spectral_decay) or spectral_decay < 0:
+            raise ValueError(
+                "spectral_decay must be finite and non-negative")
         if scale_anchor not in ("off", "context"):
             raise ValueError("scale_anchor must be 'off' or 'context'")
         self.scale_anchor = scale_anchor
@@ -243,6 +263,9 @@ class BrainMoEPINN(nn.Module):
         if stochastic_samples < 2:
             raise ValueError("stochastic_samples must be at least 2")
         self.transition_mode = transition_mode
+        self.spectral_transition_mode = spectral_transition_mode
+        self.spectral_dim = int(spectral_dim)
+        self.spectral_decay = float(spectral_decay)
         self.diffusion_rank = int(diffusion_rank)
         self.diffusion_floor = float(diffusion_floor)
         self.diffusion_scale = float(diffusion_scale)
@@ -549,6 +572,13 @@ class BrainMoEPINN(nn.Module):
             )
             if transition_mode == "sde" else None
         )
+        self.spectral_bridge = None
+        self.spectral_transition = None
+        if spectral_transition_mode == "stochastic_kda":
+            self.spectral_bridge = OrthonormalLatentBridge(
+                latent_dim=latent_dim, spectral_dim=spectral_dim)
+            self.spectral_transition = SpectralStochasticKDA(
+                decay=[self.spectral_decay] * self.spectral_dim)
 
         if use_torch_compile and hasattr(torch, "compile"):
             if self.moe_velocity is not None:
@@ -747,6 +777,7 @@ class BrainMoEPINN(nn.Module):
         control: Optional[torch.Tensor] = None,
         sample_transition: bool = False,
         extra_increment: Optional[torch.Tensor] = None,
+        spectral_basis: Optional[torch.Tensor] = None,
     ) -> Dict[str, Optional[torch.Tensor]]:
         """Advance one latent window with the configured transition law."""
         step_dt = self.latent_step_dt(dt, z)
@@ -768,6 +799,67 @@ class BrainMoEPINN(nn.Module):
         if self.transition_diffusion is None:
             raise RuntimeError("SDE transition head was not initialized")
         factor, diagonal_std = self.transition_diffusion(z, control)
+        if self.spectral_transition_mode == "stochastic_kda":
+            if self.spectral_bridge is None or self.spectral_transition is None:
+                raise RuntimeError("spectral KDA transition was not initialized")
+            work_dtype = (
+                torch.float32
+                if z.dtype in (torch.float16, torch.bfloat16) else z.dtype)
+            with autocast_context(z.device, enabled=False):
+                z_work = z.to(dtype=work_dtype)
+                drift_work = drift.to(dtype=work_dtype)
+                step_dt_work = torch.as_tensor(
+                    step_dt, device=z.device, dtype=work_dtype)
+                base_mean = z_work + step_dt_work * drift_work
+                effective_drift = drift_work
+                if extra_increment is not None:
+                    increment_work = extra_increment.to(dtype=work_dtype)
+                    base_mean = base_mean + increment_work
+                    effective_drift = (
+                        effective_drift + increment_work / step_dt_work)
+
+                basis = (
+                    self.spectral_bridge.orthonormal_basis()
+                    if spectral_basis is None else spectral_basis)
+                basis = basis.to(device=z.device, dtype=work_dtype)
+                spectral_state = self.spectral_bridge.project(z_work, basis)
+                spectral_drift = self.spectral_bridge.project(effective_drift, basis)
+
+                projected_factor = torch.einsum(
+                    "kd,bdr->bkr", basis, factor.to(dtype=work_dtype))
+                projected_diagonal_factor = (
+                    basis.unsqueeze(0)
+                    * diagonal_std.to(dtype=work_dtype).unsqueeze(1))
+                # Keep a PSD factor instead of requiring a strict-PD
+                # Cholesky; projection can be rank-deficient or ill-conditioned.
+                covariance_factor = torch.cat(
+                    (projected_factor, projected_diagonal_factor), dim=2)
+                spectral_result = self.spectral_transition(
+                    spectral_state,
+                    step_dt_work,
+                    drift=spectral_drift,
+                    factor=covariance_factor,
+                    diag_std=torch.zeros_like(spectral_state),
+                    sample=sample_transition,
+                )
+                # Only the bridge receives the KDA correction; the orthogonal
+                # complement remains at the deterministic Euler base mean.
+                base_spectral_mean = self.spectral_bridge.project(base_mean, basis)
+                z_next = base_mean + self.spectral_bridge.lift(
+                    spectral_result["z_next"] - base_spectral_mean, basis)
+                transition_mean = base_mean + self.spectral_bridge.lift(
+                    spectral_result["transition_mean"] - base_spectral_mean, basis)
+                return {
+                    "z_next": z_next.to(dtype=z.dtype),
+                    "transition_mean": transition_mean.to(dtype=z.dtype),
+                    "factor": None,
+                    "diagonal_std": None,
+                    "spectral_state": spectral_result["z_next"],
+                    "spectral_mean": spectral_result["transition_mean"],
+                    "spectral_covariance": spectral_result[
+                        "transition_covariance"],
+                }
+
         z_next = (
             sample_low_rank_transition(
                 transition_mean, factor, diagonal_std, step_dt)
@@ -961,7 +1053,8 @@ class BrainMoEPINN(nn.Module):
         latent, and the raw signal is generated from the evolved latent by
         ``SignalReconstructionHead`` (channel identity + learned temporal
         basis, no current-window tokens). ``sample_transition`` draws
-        state-level Euler--Maruyama increments in ``sde`` mode.
+        transition noise; ``stochastic_kda`` uses one integrated low-dimensional
+        covariance draw rather than applying another ``sqrt(dt)``.
         ``num_samples`` requests independent trajectories from the same
         encoded context; original output keys hold their ensemble means and
         sampled outputs are available under ``*_samples`` keys.
@@ -1055,6 +1148,9 @@ class BrainMoEPINN(nn.Module):
         transition_means = []
         transition_factors = []
         transition_diag_stds = []
+        spectral_transition_means = []
+        spectral_transition_states = []
+        spectral_transition_covariances = []
         emit_sequences = bool(return_sequences or forecast_steps > 1)
         emit_substep_sequences = bool(
             return_sequences or integration_steps > 1)
@@ -1079,6 +1175,9 @@ class BrainMoEPINN(nn.Module):
                 substep_dt, batch_size, num_samples)
             frame_dt = self._repeat_batch_value(
                 frame_dt, batch_size, num_samples)
+        spectral_basis = (
+            self.spectral_bridge.orthonormal_basis()
+            if self.spectral_bridge is not None else None)
         for step_index in range(integration_steps):
             step_out = self._latent_step(
                 z_t, perturbation=trajectory_perturbation,
@@ -1092,12 +1191,21 @@ class BrainMoEPINN(nn.Module):
                 substep_dt,
                 control=step_out["control"],
                 sample_transition=sample_transition,
+                spectral_basis=spectral_basis,
             )
             z_t = advance["z_next"]
             if self.transition_mode == "sde":
                 transition_means.append(advance["transition_mean"])
-                transition_factors.append(advance["factor"])
-                transition_diag_stds.append(advance["diagonal_std"])
+                if self.spectral_transition_mode == "off":
+                    transition_factors.append(advance["factor"])
+                    transition_diag_stds.append(advance["diagonal_std"])
+                else:
+                    spectral_transition_means.append(
+                        advance["spectral_mean"])
+                    spectral_transition_states.append(
+                        advance["spectral_state"])
+                    spectral_transition_covariances.append(
+                        advance["spectral_covariance"])
             control_terms.append(step_out["vb_out"]["control_term"])
             current_window_substeps.append(z_t)
             if emit_substep_sequences:
@@ -1131,13 +1239,21 @@ class BrainMoEPINN(nn.Module):
         if self.transition_mode == "sde":
             result["transition_mean_sequence"] = torch.stack(
                 transition_means, dim=1)
-            result["transition_factor_sequence"] = torch.stack(
-                transition_factors, dim=1)
-            result["transition_diag_std_sequence"] = torch.stack(
-                transition_diag_stds, dim=1)
             result["transition_mean"] = transition_means[-1]
-            result["transition_factor"] = transition_factors[-1]
-            result["transition_diag_std"] = transition_diag_stds[-1]
+            if self.spectral_transition_mode == "off":
+                result["transition_factor_sequence"] = torch.stack(
+                    transition_factors, dim=1)
+                result["transition_diag_std_sequence"] = torch.stack(
+                    transition_diag_stds, dim=1)
+                result["transition_factor"] = transition_factors[-1]
+                result["transition_diag_std"] = transition_diag_stds[-1]
+            else:
+                result["spectral_transition_mean_sequence"] = torch.stack(
+                    spectral_transition_means, dim=1)
+                result["spectral_transition_state_sequence"] = torch.stack(
+                    spectral_transition_states, dim=1)
+                result["spectral_transition_covariance_sequence"] = (
+                    torch.stack(spectral_transition_covariances, dim=1))
         if len(delta_z_seq) > 1:
             result["delta_z_sequence"] = torch.stack(delta_z_seq, dim=1)
         if emit_sequences:
@@ -1813,6 +1929,9 @@ class BrainMoEPINNConfig:
         max_context_length: int = 1024,
         context_expansion_steps: int = 10000,
         transition_mode: str = "ode",
+        spectral_transition_mode: str = "off",
+        spectral_dim: int = 14,
+        spectral_decay: float = 0.7,
         diffusion_rank: Optional[int] = None,
         diffusion_floor: float = 1e-4,
         diffusion_scale: float = 1e-2,
@@ -1827,6 +1946,9 @@ class BrainMoEPINNConfig:
         self.noise_mode = noise_mode
         self.scale_anchor = scale_anchor
         self.transition_mode = transition_mode
+        self.spectral_transition_mode = spectral_transition_mode
+        self.spectral_dim = int(spectral_dim)
+        self.spectral_decay = float(spectral_decay)
         self.diffusion_rank = (
             None if diffusion_rank is None else int(diffusion_rank))
         self.diffusion_floor = float(diffusion_floor)
@@ -1881,6 +2003,10 @@ class BrainMoEPINNConfig:
             noise_mode=getattr(features, "noise_mode", "off"),
             scale_anchor=getattr(features, "scale_anchor", "off"),
             transition_mode=getattr(features, "transition_mode", "ode"),
+            spectral_transition_mode=getattr(
+                features, "spectral_transition_mode", "off"),
+            spectral_dim=getattr(features, "spectral_dim", 14),
+            spectral_decay=getattr(features, "spectral_decay", 0.7),
             diffusion_rank=getattr(features, "diffusion_rank", None),
             diffusion_floor=getattr(features, "diffusion_floor", 1e-4),
             diffusion_scale=getattr(features, "diffusion_scale", 1e-2),
@@ -1931,6 +2057,9 @@ class BrainMoEPINNConfig:
             noise_mode=self.noise_mode,
             scale_anchor=self.scale_anchor,
             transition_mode=self.transition_mode,
+            spectral_transition_mode=self.spectral_transition_mode,
+            spectral_dim=self.spectral_dim,
+            spectral_decay=self.spectral_decay,
             diffusion_rank=self.diffusion_rank,
             diffusion_floor=self.diffusion_floor,
             diffusion_scale=self.diffusion_scale,
