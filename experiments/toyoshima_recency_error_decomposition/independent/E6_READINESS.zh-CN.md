@@ -1,0 +1,15 @@
+# E6 readiness inventory — bounded local scope
+
+## Scope and result
+
+This note records the parent’s bounded repository inventory, with targeted local checks of the cited timing/schema and configuration files. Within the reviewed `repo_root` scope—existing E5/design/gain/control-ID experiment roots, Python ingest/loaders, older audit/model tools, preprocessing readers, and `configs/data`—no new E6 experiment directory or E6-registered record manifest was surfaced. This is a bounded search result, **not** a claim of global absence. The `data/` Python area contains ingest/loader code, not new record files; `tools/` contains older audit/model tooling and no acquisition controller surfaced; `preprocessing/io/` contains NWB/fMRI/EEG readers.
+
+The local `data/stimulus.py` `SampleTiming` schema stores per-sample aggregate timing fields (`fps`, first stimulus frame, switch-period frames, cycle count, total duration). Its XLSX/CSV reader parses that stimulation-timing table; it does not establish synchronized per-command-event and per-image timestamp logs required for E6. `configs/data/c_elegans_salt.json` points to an external `data_ladder` salt dataset and labels calcium as signal/stimulus as control; the unified Toyoshima configuration points to an external unified root and selects legacy `toyoshima_salt` onset-view rows. These configurations are not evidence of new causal E6 measurements. External roots and raw datasets were not inspected.
+
+The two older `tools/audit_e1_*` decomposition/contract scripts are not substitutes: one decomposes E1 forecast targets into observed/future pieces with a signed cross-term; the other specifies older current/history training alignment and forecast horizons. Neither is the same-target late calibration-age MSE mean/centered-error decomposition. Do not import them, refit from them, or reuse their bootstrap/model outputs; only general signed-accounting/contract discipline is relevant.
+
+## Readiness decision
+
+The frozen E6 protocol remains `FUTURE_DESIGN_NOT_COLLECTION_READY`: animal N is null and `collection_ready` is false. It lists unresolved prerequisites: a representative same-assay causal-pipeline pilot, defensible precision/minimum-effect and N, validated synchronized timing/QC/preprocessing, parallel-group feasibility, and applicable oversight. This inventory does not assert that external human/animal approval is absent; the protocol itself makes no collection-approval claim. No old periodic/simulated Y, legacy row-clock outcome, or same-cohort E5 result can substitute for new causal Y, synchronized command-event/image timestamps, independent source/held-out animals, or novel variable-dwell timing.
+
+**Conclusion:** current in-scope evidence supports design-only status, not E6 collection readiness, execution, registered/blinded data, or a new biological replicate. Reassess only when the missing evidence is supplied within an authorized scope.
