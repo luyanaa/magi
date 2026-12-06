@@ -443,3 +443,61 @@ class HierarchicalMultiAnimalTwin:
             "lambda_indices": lam_idx,
             "epistemic_ens_indices": ens_idx,
         }
+
+    @staticmethod
+    def prefix_prior_weights(lambda_grid: Sequence[float], n_fit_steps: int) -> np.ndarray:
+        """Empirical-Bayes prefix-length prior favoring stronger shrinkage on tiny fit prefixes."""
+        nf = max(float(n_fit_steps), 1.0)
+        strength = 0.40 * (20.0 / max(nf, 5.0))
+        scores = np.empty(len(lambda_grid), dtype=np.float64)
+        for i, lam in enumerate(lambda_grid):
+            lp = float(lam)
+            local_ratio = 0.0 if not np.isfinite(lp) else nf / (nf + max(lp, 1.0))
+            scores[i] = -strength * local_ratio
+        scores -= float(np.max(scores))
+        w = np.exp(scores)
+        return w / float(np.sum(w))
+
+    def calibrate_lambda_posterior_on_cal(
+        self,
+        y_std_fc: np.ndarray,
+        x_fc: np.ndarray,
+        s_fc: np.ndarray,
+        o_fc: np.ndarray,
+        fit_end: int,
+        cal_end: int,
+        log_lik_temp: float = 2.5,
+        prior_lambda_weights: Optional[Sequence[float]] = None,
+    ) -> Tuple[np.ndarray, dict[str, Any]]:
+        """Causally assimilate blocks strictly inside [fit_end, cal_end) to infer p(lambda | D_cal)."""
+        fe = int(fit_end)
+        ce = int(cal_end)
+        u_start = max(fe - 1, self.H)
+        y_arr = np.asarray(y_std_fc[:ce], dtype=np.float64)
+        x_arr = np.asarray(x_fc[:ce], dtype=np.float64)
+        s_arr = np.asarray(s_fc[:ce], dtype=np.float64)
+        o_arr = np.asarray(o_fc[:ce], dtype=np.float64)
+
+        hb = self.initial_belief_at(
+            u_start,
+            y_arr[: u_start + 1],
+            x_arr[: u_start + 1],
+            s_arr[: u_start + 1],
+            o_arr[: u_start + 1],
+            prior_lambda_weights=prior_lambda_weights,
+        )
+        pos = u_start + 1
+        while pos + self.H <= ce:
+            hb, _ = self.assimilate_block(hb, y_obs_block=y_arr[pos : pos + self.H], log_lik_temp=log_lik_temp)
+            pos += self.H
+
+        return hb.lambda_weights.copy(), {
+            "n_cal_blocks": int(hb.n_assimilated_blocks),
+            "prior_mass_25": hb.prior_mass(25.0),
+            "expected_log_lambda": float(
+                np.sum([
+                    float(wk) * np.log1p(min(float(lm), 500.0) if np.isfinite(lm) else 500.0)
+                    for wk, lm in zip(hb.lambda_weights, self.lambda_grid)
+                ])
+            ),
+        }

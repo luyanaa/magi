@@ -53,6 +53,7 @@ from .hierarchical_twin import (
     HierarchicalMultiAnimalTwin,
     PopulationPriorBundle,
 )
+from .population_covariance import PopulationCovariancePrior, block_diag_orth
 from .state import ObservationDistribution, RealizationState, woodbury_gaussian_log_prob
 from .stochastic_baselines import (
     DynamicFactorModelBaseline,
@@ -158,4 +159,6 @@ __all__ = [
     "PopulationPriorBundle",
     "HierarchicalBeliefState",
     "HierarchicalMultiAnimalTwin",
+    "PopulationCovariancePrior",
+    "block_diag_orth",
 ]
