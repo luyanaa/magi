@@ -6,10 +6,20 @@ from dataclasses import dataclass
 from typing import Any, Mapping, Optional, Sequence, Tuple
 import numpy as np
 
+from .autonomous_realization import StochasticSlowFastMacro
 from .belief_state import BeliefState, MAGIDDigitalTwin, _sym_psd
 from .chart import CausalPCAChart
 from .integrated_magi_d import IntegratedMAGIDGenerator, IntegratedState
-from .multi_animal import MultiAnimalChartAtlas, SharedMacroDynamicsPrior
+from .multi_animal import MultiAnimalChartAtlas, SharedMacroDynamicsPrior, _var2_normal_equations
+from .population_covariance import CHI2_9_90, PopulationCovariancePrior, _sym_spd
+from .support_selector import (
+    DynamicsGateDecision,
+    FastStability,
+    compute_support_diagnostics,
+    decide_dynamics_gate,
+    guard_fast_var2,
+    ridge_var2_dof,
+)
 
 
 def _encode_lam(lam: float) -> float | str:
@@ -18,6 +28,100 @@ def _encode_lam(lam: float) -> float | str:
 
 def _decode_lam(val: float | str) -> float:
     return float("inf") if isinstance(val, str) and val.lower() == "inf" else float(val)
+
+
+def guard_integrated_fast_macro(
+    generator: IntegratedMAGIDGenerator,
+) -> tuple[IntegratedMAGIDGenerator, FastStability]:
+    """Damp only the feedback on the physical fast subspace s=x-o."""
+    macro: StochasticSlowFastMacro = generator.macro
+    a1_raw, a2_raw, _ = macro.raw_params_
+    a1_fast, a2_fast, _ = macro.fast_params_
+    a = float(macro.alpha_blend_)
+    guard = guard_fast_var2(
+        (1.0 - a) * a1_raw + a * a1_fast,
+        (1.0 - a) * a2_raw + a * a2_fast,
+    )
+    if not guard.accepted or guard.damping == 1.0:
+        return generator, guard
+
+    # Copy only what changes. Keep intercepts, slow anchors and innovations.
+    guarded = copy.copy(generator)
+    guarded.macro = copy.copy(macro)
+    g = guard.damping
+    for key in ("raw_params_", "fast_params_"):
+        a1, a2, b = getattr(macro, key)
+        setattr(guarded.macro, key, (g * a1, (g * g) * a2, b))
+    return guarded, guard
+
+
+@dataclass(frozen=True)
+class W46CovarianceDecision:
+    """An output covariance/interval policy, not a change to state dynamics."""
+
+    reason: str
+    n_cal: int
+    gamma: float
+    scale: float
+    q90: float
+    cal_nll_gain: float | None
+    population_native: np.ndarray | None = None
+
+    def transform(self, local_covs: np.ndarray) -> np.ndarray:
+        if self.population_native is None:
+            return self.scale * local_covs
+        return self.scale * ((1.0 - self.gamma) * local_covs + self.gamma * self.population_native)
+
+
+def fit_w46_covariance_gate(
+    errors_cal: np.ndarray,
+    covs_cal: np.ndarray,
+    *,
+    population: PopulationCovariancePrior | None,
+    rotation: np.ndarray,
+    n_fit_steps: int,
+) -> W46CovarianceDecision:
+    """Use residuals around the selected mean, including a persistence mean.
+
+    Compatibility is improvement over the same scalar-calibrated local model.
+    This empirical calibration reuses dependent origins; no coverage theorem is implied.
+    """
+    n = len(errors_cal)
+    if n < 2 or not (np.isfinite(errors_cal).all() and np.isfinite(covs_cal).all()):
+        return W46CovarianceDecision("low_or_invalid_cal_support", n, 0.0, 1.0, CHI2_9_90, None)
+    calibrator = population if population is not None else PopulationCovariancePrior()
+    cov_local = np.stack([_sym_spd(c, min_eig=calibrator.min_eig) for c in covs_cal])
+    scale = calibrator.causal_scale_from_cal(errors_cal, cov_local)
+    covariance = cov_local * scale
+    gamma, gain, native = 0.0, None, None
+    reason = "no_population_support"
+
+    if population is not None and population.n_animals_ >= 2 and population.n_origins_total_ >= 2:
+        proposed_gamma = population.default_gamma(n_fit_steps)
+        proposed_native = population.transport_covariance(rotation)
+        shrunk = (1.0 - proposed_gamma) * cov_local + proposed_gamma * proposed_native
+        proposed_scale = population.causal_scale_from_cal(errors_cal, shrunk)
+        proposed = shrunk * proposed_scale
+        score = population.score_9d_predictions
+        gain = score(errors_cal, covariance, CHI2_9_90)["nll_9d"] - score(
+            errors_cal, proposed, CHI2_9_90
+        )["nll_9d"]
+        reason = "population_incompatible"
+        if np.isfinite(gain) and gain > 0.0:
+            scale, gamma, native = proposed_scale, proposed_gamma, proposed_native
+            covariance, reason = proposed, "population_compatible"
+
+    # Same local quantile/shrinkage convention as D9.2.
+    whitened = np.linalg.solve(np.linalg.cholesky(covariance), errors_cal[..., None])[..., 0]
+    d2 = np.sum(whitened ** 2, axis=1)
+    level = min(1.0, float(np.ceil((n + 1) * (1.0 - calibrator.target_alpha))) / n)
+    q90 = float(np.clip(
+        (n * np.quantile(d2, level) + 4.0 * CHI2_9_90) / (n + 4.0),
+        0.8 * CHI2_9_90, 60.0,
+    ))
+    if native is not None:
+        q90 = population.hierarchical_conformal_threshold(q90, n, gamma=gamma)
+    return W46CovarianceDecision(reason, n, gamma, scale, q90, gain, native)
 
 
 def _slice_integrated_state(st: IntegratedState, idx: np.ndarray) -> IntegratedState:
@@ -198,6 +302,48 @@ class HierarchicalMultiAnimalTwin:
             g_k.macro_cov_scale_ = 1.0
             self.member_gens.append(g_k)
             self.member_twins.append(MAGIDDigitalTwin(g_k))
+
+    def with_fast_stability_guard(self) -> tuple["HierarchicalMultiAnimalTwin", tuple[FastStability, ...]]:
+        """Build a guarded view without mutating the frozen D9.1 candidate."""
+        guarded = copy.copy(self)
+        guarded.member_gens = []
+        guarded.member_twins = []
+        reports = []
+        for gen, twin in zip(self.member_gens, self.member_twins):
+            safe_gen, report = guard_integrated_fast_macro(gen)
+            guarded.member_gens.append(safe_gen)
+            guarded.member_twins.append(twin if safe_gen is gen else MAGIDDigitalTwin(safe_gen))
+            reports.append(report)
+        return guarded, tuple(reports)
+
+    def decide_w46_dynamics(
+        self,
+        x_fit: np.ndarray,
+        s_fit: np.ndarray,
+        lambda_weights: np.ndarray,
+        stability: Sequence[FastStability],
+        *,
+        n_cal: int,
+        cal_mse: float,
+        persist_cal_mse: float,
+    ) -> DynamicsGateDecision:
+        """Evaluate actual local flexibility, not an unregularized 21-df proxy."""
+        n_eff = compute_support_diagnostics(x_fit, len(x_fit), len(x_fit), self.H)["n_eff"]
+        gram_x, _, _ = _var2_normal_equations(x_fit, self.H)
+        gram_s, _, _ = _var2_normal_equations(s_fit, self.H)
+        a = float(self.population_prior.dynamics_prior.alpha_blend_)
+        d_eff = sum(
+            float(w) * (
+                (1.0 - a) * ridge_var2_dof(gram_x, self.d, lam)
+                + a * ridge_var2_dof(gram_s, self.d, lam)
+            )
+            for w, lam in zip(lambda_weights, self.lambda_grid) if w > 0.0
+        )
+        return decide_dynamics_gate(
+            n_eff=n_eff, d_eff=d_eff, n_cal=n_cal,
+            stable=all(s.accepted for w, s in zip(lambda_weights, stability) if w > 0.0),
+            cal_mse=cal_mse, persist_cal_mse=persist_cal_mse,
+        )
 
     def initial_belief_at(
         self,
