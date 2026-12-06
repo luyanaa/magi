@@ -1,0 +1,103 @@
+{
+  "schema": "magi_d.a_plus_synthetic.v1",
+  "nonnormal": {
+    "radius_before": 0.8,
+    "gain_before": 144.81735715624453,
+    "radius_after": 0.054975581388800036,
+    "gain_after": 3.5793798433465476,
+    "damping": 0.06871947673600004,
+    "accepted": true
+  },
+  "near_unit": {
+    "radius_before": 0.999,
+    "gain_before": 1.4135066324570253,
+    "radius_after": 0.985,
+    "gain_after": 1.4036470354045565,
+    "damping": 0.985985985985986,
+    "accepted": true
+  },
+  "stable": {
+    "radius_before": 0.6,
+    "gain_before": 1.16619037896906,
+    "radius_after": 0.6,
+    "gain_after": 1.16619037896906,
+    "damping": 1.0,
+    "accepted": true
+  },
+  "impulse_amplitude_raw_guarded": [
+    102.40081919672325,
+    3.436413613307217
+  ],
+  "slow_unit_root_max_abs_diff": 0.0,
+  "slow_unit_root_path": [
+    0.4002138081752243,
+    0.40042761635044855,
+    0.3658287533578189,
+    0.33122989036518924,
+    0.28542563258578846,
+    0.23962137480638765,
+    0.2458635942011378,
+    0.2521058135958879,
+    0.2026525720301441,
+    0.15319933046440032,
+    0.12111527153341492,
+    0.08903121260242951,
+    0.12157445814725873,
+    0.15411770369208797,
+    0.12612241837361482,
+    0.09812713305514166,
+    0.008741003041044873,
+    -0.08064512697305191,
+    -0.16197737265096662,
+    -0.24330961832888137,
+    -0.24894484492709493,
+    -0.2545800715253085,
+    -0.1869401255120527,
+    -0.11930017949879693
+  ],
+  "gates": {
+    "spectral_only_misses_nonnormal_transient": true,
+    "guarded_gain_and_radius_bounded": true,
+    "near_unit_damped": true,
+    "admissible_fast_is_identity": true,
+    "legal_slow_random_walk_unchanged": true
+  },
+  "lock": {
+    "schema": "magi_d.a_plus_source_lock.v1",
+    "scope": "synthetic",
+    "seed": 20261207,
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "files": {
+      "decoder/__init__.py": "4c5631f60ec172a8e9a569952b56f6e001bdc42d317e966079ceaac0b550040a",
+      "decoder/assimilation.py": "cf90a9f4955029d50c5519bf7009b08cfe7b5950eab3148acc67471aca7c91ea",
+      "decoder/autonomous_realization.py": "54896e6056c74442cd450296bf0a8b60ec71af1dd2daa9e50b76a13a16fa8dd2",
+      "decoder/bayesian_distillation.py": "8147188aa687760c9075898ffe2e6f425740d63cd4fc314631e8bf48f2ecf176",
+      "decoder/belief_state.py": "952e9582a12ab180d56946cc5284b3c421326ecc53636372cfeeb55055649c1d",
+      "decoder/c22_event_calibration.py": "981bb38d5fac1490e344ab8bf53616636128003eab0124477c6c19ccf24fec69",
+      "decoder/chart.py": "f716ceb87d213bc8320b3db3c814f17b43566a78f4829c1474c8457b4ac24017",
+      "decoder/colored_residual.py": "be874aceef8c077e4bf03a6e1b61579bb1d51f772ba59b1d1d20c360d164ba77",
+      "decoder/counterfactual_twin.py": "19af152e82083bb9e85dd9a6aba195f9e9d55cd956fdb7e83c7ed6ef2ec08083",
+      "decoder/d2_decoders.py": "0a1ff27155380882ca610db7bc08e235617d41cfcce0dab515f2a99676054b05",
+      "decoder/dynamical_decoder.py": "1d7ddc4f0a01191dc468f0882f2877299d95594c7b5f72b9da54e9e2dd6c4d06",
+      "decoder/filter_consistency.py": "fad0f19954344720b8bcce8d58695aad5567861eac9cb72bae739865fb47d7ad",
+      "decoder/functional_graph.py": "409470c12f4914b0844753178c1996592b9015b59dc3edf53397358306ed1a3e",
+      "decoder/hierarchical_twin.py": "248b40248c91afeed01c52b170c119e09a4c5d236cb10612ec061daaa30ece8e",
+      "decoder/integrated_magi_d.py": "6260a7473db32f3ad89de5d0b45bbf75f4995f40615d4a9db7c9128d602ea9de",
+      "decoder/macro_dynamics.py": "977862c10b316f723ec8d67d3af3a3ce1f231d1e56130aff875ad892fa0d224c",
+      "decoder/multi_animal.py": "65756c856277a2254b38ebe501db477f12a52e05c5774e432edab5d6e7ebfedc",
+      "decoder/orthogonal_anchor.py": "0a122a7e3bc756d0c1eb83a00f2468173c0dc93992289d00443a7bb75438539b",
+      "decoder/population_covariance.py": "1934cdb401f51b7ea347f8c64f6e3fae3c738cd5a92f36f17d86e55babd62093",
+      "decoder/state.py": "4bc1392e8cacb6a02adfafe76c2d7d48f03638afd38f44c13857cca19111cdf7",
+      "decoder/stochastic_baselines.py": "330d8f1c7ed339e1c3799fabbeb3b795f9b7b821e625df24513af71da82ff2dd",
+      "decoder/support_selector.py": "2b7dc59d8a7eeba8f86dcadc560bba76905f78892fe18b6f09778870e9e5fcb0",
+      "decoder/twin_diagnostics.py": "a140b23e60c91884bea2c4afe09b4f87a18d63bda701eb31d8995f26d478fea6",
+      "decoder/uncertainty_calibration.py": "2a90186e4870c09d4e9f2fbf19fdfbdc532aa761639fd5fc59476665e521d22a",
+      "experiments/decoder_realization_round/a1_dual_gate.py": "f4a7afcd1c890c314eeb36b2109f25eef5e855d64c73442bf207af7cd0f3bd2e",
+      "experiments/decoder_realization_round/run_magi_v1_a_plus.py": "32b8254a6f6c5996c05d3176aad334667310b9d9371b0c8220559b041c939553"
+    },
+    "lock_sha256": "896ad95e0823869077a4ebad156e4db78ef53600b566b5ee5fa330c773b37eb7"
+  },
+  "elapsed_s": 1.394104333827272
+}
