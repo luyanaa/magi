@@ -814,3 +814,196 @@ def epistemic_dynamical_observation_anova(y_nested: np.ndarray) -> Dict[str, flo
         "total_mc_var": total_mc_var,
         "anova_residual_abs": float(abs(total_mc_var - (epistemic_var + dynamical_var))),
     }
+
+
+class LowRankDynamicalResidual:
+    """Spatially coupled, channel-heteroscedastic AR(1) dynamical noise model (D4.1).
+
+    Replaces isotropic global scalar AR(1) residuals by fitting per-channel lag-1
+    autoregression plus rank-r spatial innovation factor + diagonal innovation std.
+    """
+
+    def __init__(self, rank: int = 16, max_phi: float = 0.98):
+        self.rank = int(rank)
+        self.max_phi = float(max_phi)
+        self.C_: int = 0
+        self.phi_ch_: Optional[np.ndarray] = None    # (C,)
+        self.diag_std_: Optional[np.ndarray] = None  # (C,)
+        self.B_lr_: Optional[np.ndarray] = None      # (C, r_eff)
+        self.dyn_scale_: float = 1.0
+
+    def fit(self, dyn_res: np.ndarray) -> "LowRankDynamicalResidual":
+        """Fit strictly on training dynamical residuals ``y_stoch - y_det`` of shape (..., T, C)."""
+        arr = np.asarray(dyn_res, dtype=np.float64)
+        if arr.ndim < 3:
+            raise ValueError(f"Expected >=3D array (..., T, C), got {arr.shape}")
+        T, C = arr.shape[-2], arr.shape[-1]
+        self.C_ = int(C)
+        flat = arr.reshape(-1, T, C)
+        x0 = flat[:, :-1, :]
+        x1 = flat[:, 1:, :]
+        num = np.sum(x0 * x1, axis=(0, 1))
+        den = np.sum(x0 * x0, axis=(0, 1)) + 1e-10
+        phi = np.clip(num / den, 0.0, self.max_phi)
+        self.phi_ch_ = phi
+
+        innov = (x1 - phi[None, None, :] * x0).reshape(-1, C)  # (N_s, C)
+        N_s = max(innov.shape[0] - 1, 1)
+        inn_c = innov - np.mean(innov, axis=0, keepdims=True)
+        cov_diag = np.var(inn_c, axis=0)
+
+        r_eff = min(self.rank, C - 1 if C > 1 else 0, inn_c.shape[0])
+        if r_eff > 0:
+            _, svals, vt = np.linalg.svd(inn_c, full_matrices=False)
+            evals = (svals * svals) / float(N_s)
+            floor = float(np.median(evals[r_eff:])) if evals.size > r_eff else 0.0
+            lr_evals = np.maximum(evals[:r_eff] - floor, 0.0)
+            B_lr = vt[:r_eff].T * np.sqrt(lr_evals)[None, :]  # (C, r_eff)
+            lr_diag = np.sum(B_lr * B_lr, axis=1)
+            # Ensure per-channel low-rank variance never exceeds marginal empirical variance.
+            shrink = np.where(lr_diag > cov_diag, np.sqrt(np.maximum(cov_diag, 0.0) / np.maximum(lr_diag, 1e-12)), 1.0)
+            B_lr = B_lr * shrink[:, None]
+            d_var = np.maximum(cov_diag - np.sum(B_lr * B_lr, axis=1), 1e-12)
+            self.B_lr_ = B_lr
+            self.diag_std_ = np.sqrt(d_var)
+        else:
+            self.B_lr_ = np.zeros((C, 0), dtype=np.float64)
+            self.diag_std_ = np.sqrt(np.maximum(cov_diag, 1e-12))
+
+        # Calibrate global scale so stationary AR(1) variance matches empirical training residual variance
+        # even when slow non-stationary modes hit max_phi clipping.
+        stat_var_ch = (self.diag_std_ ** 2 + np.sum(self.B_lr_ ** 2, axis=1)) / np.maximum(1.0 - phi ** 2, 1e-4)
+        emp_var_ch = np.var(flat, axis=(0, 1))
+        self.dyn_scale_ = float(np.clip(np.sqrt(float(np.mean(emp_var_ch)) / max(float(np.mean(stat_var_ch)), 1e-12)), 0.5, 5.0))
+        return self
+
+    def sample(
+        self,
+        M: int,
+        K: int,
+        T: int,
+        rng: Optional[np.random.Generator] = None,
+        burn_in: int = 80,
+    ) -> np.ndarray:
+        """Generate (M, K, T, C) trajectory residuals with matched AR(1) & spatial structure."""
+        assert self.phi_ch_ is not None and self.diag_std_ is not None and self.B_lr_ is not None
+        if rng is None:
+            rng = np.random.default_rng(0)
+        C = self.C_
+        r = self.B_lr_.shape[1]
+        phi = self.phi_ch_[None, None, :]
+        d_std = self.diag_std_[None, None, :] * float(self.dyn_scale_)
+        B_sc = self.B_lr_ * float(self.dyn_scale_)
+        cur = np.zeros((M, K, C), dtype=np.float64)
+        for _ in range(int(burn_in)):
+            inn = rng.standard_normal((M, K, C)) * d_std
+            if r > 0:
+                inn = inn + np.einsum("mkr,cr->mkc", rng.standard_normal((M, K, r)), B_sc)
+            cur = phi * cur + inn
+
+        out = np.empty((M, K, T, C), dtype=np.float64)
+        out[:, :, 0, :] = cur
+        for t in range(1, int(T)):
+            inn = rng.standard_normal((M, K, C)) * d_std
+            if r > 0:
+                inn = inn + np.einsum("mkr,cr->mkc", rng.standard_normal((M, K, r)), B_sc)
+            cur = phi * cur + inn
+            out[:, :, t, :] = cur
+        return out
+
+
+class FunctionalVarianceCalibrator:
+    """Functional-only epistemic spread & off-1-hop residual calibrator (D4.1).
+
+    Operates strictly on teacher stimulus-response calcium trajectories without ever
+    inspecting microscopic SVI weights. Scales 1-hop epistemic spread via ``c_epi_``
+    and restores off-1-hop (multi-hop / extrasynaptic) epistemic uncertainty as a
+    trajectory-frozen low-rank pattern driven strictly by causal stimulus envelope.
+    """
+
+    def __init__(self, tau_env_s: float = 2.0, c_bounds: Tuple[float, float] = (0.5, 4.0)):
+        self.tau_env_s = float(tau_env_s)
+        self.c_bounds = (float(c_bounds[0]), float(c_bounds[1]))
+        self.c_epi_: float = 1.0
+        self.off_member_patterns_: Optional[np.ndarray] = None  # (M_ref, C)
+
+    def _causal_stim_envelope(self, stim_seq: np.ndarray, dt: float) -> np.ndarray:
+        """Strictly causal stimulus drive envelope (T,) normalized by amplitude scale."""
+        u_abs = np.sum(np.abs(np.asarray(stim_seq, dtype=np.float64)), axis=1)
+        decay = float(np.exp(-float(dt) / max(self.tau_env_s, 1e-6)))
+        env = np.empty_like(u_abs)
+        if u_abs.size == 0:
+            return env
+        env[0] = (1.0 - decay) * u_abs[0]
+        for t in range(1, u_abs.size):
+            env[t] = decay * env[t - 1] + (1.0 - decay) * u_abs[t]
+        return env
+
+    def fit(
+        self,
+        pred_student_train: np.ndarray,  # (M_s, T, C)
+        dy_teacher_train: np.ndarray,    # (M_t, T, C)
+        stim_train: np.ndarray,          # (T, C)
+        active_1hop_mask: np.ndarray,    # (T, C) bool
+        dt: float = 0.5,
+        direct_mask: Optional[np.ndarray] = None,
+    ) -> "FunctionalVarianceCalibrator":
+        ps = np.asarray(pred_student_train, dtype=np.float64)
+        yt = np.asarray(dy_teacher_train, dtype=np.float64)
+        m1 = np.asarray(active_1hop_mask, dtype=bool)
+        if np.any(m1):
+            v_stu = float(np.mean(np.var(ps, axis=0)[m1]))
+            v_tea = float(np.mean(np.var(yt, axis=0)[m1]))
+            self.c_epi_ = float(
+                np.clip(np.sqrt(max(v_tea, 0.0) / max(v_stu, 1e-12)), self.c_bounds[0], self.c_bounds[1])
+            )
+        else:
+            self.c_epi_ = 1.0
+
+        # Estimate off-1-hop trajectory-frozen spatial epistemic patterns per unit envelope
+        env = self._causal_stim_envelope(stim_train, dt=dt)
+        valid_t = env > np.maximum(0.15 * float(np.max(env)), 1e-6)
+        C = yt.shape[2]
+        M_t = yt.shape[0]
+        if np.any(valid_t):
+            # Anomaly around teacher mean, zeroed on direct & active_1hop entries at each t
+            dev = yt - np.mean(yt, axis=0, keepdims=True)  # (M_t, T, C)
+            suppress = m1.copy()
+            if direct_mask is not None:
+                suppress = suppress | np.asarray(direct_mask, dtype=bool)
+            dev = np.where(suppress[None, :, :], 0.0, dev)
+            # Average normalized signed anomaly over evoked frames -> trajectory-frozen (M_t, C)
+            w_env = env[valid_t]
+            raw_pat = np.sum(dev[:, valid_t, :], axis=1) / max(float(np.sum(w_env)), 1e-6)  # (M_t, C)
+            # Calibrate overall variance magnitude to match mean evoked off-1-hop epistemic var across valid_t
+            target_off_var = float(np.mean(np.var(dev[:, valid_t, :], axis=0)))
+            env_mean_sq = float(np.mean(w_env ** 2))
+            cur_off_var = float(np.mean(np.var(raw_pat, axis=0))) * env_mean_sq
+            scale = float(np.sqrt(max(target_off_var, 0.0) / max(cur_off_var, 1e-12))) if cur_off_var > 1e-12 else 0.0
+            self.off_member_patterns_ = raw_pat * scale
+        else:
+            self.off_member_patterns_ = np.zeros((M_t, C), dtype=np.float64)
+        return self
+
+    def apply_ensemble(
+        self,
+        pred_student_ens: np.ndarray,  # (M, T, C)
+        stim_seq: np.ndarray,          # (T, C)
+        dt: float = 0.5,
+        direct_and_1hop_mask: Optional[np.ndarray] = None,  # (T, C) bool where 1-hop handles uncertainty
+    ) -> np.ndarray:
+        """Apply calibrated epistemic inflation + trajectory-frozen off-1-hop residual."""
+        ps = np.asarray(pred_student_ens, dtype=np.float64)
+        M, T, C = ps.shape
+        mu = np.mean(ps, axis=0, keepdims=True)
+        out = mu + float(self.c_epi_) * (ps - mu)
+        if self.off_member_patterns_ is not None and T > 0:
+            env = self._causal_stim_envelope(stim_seq, dt=dt)  # (T,)
+            M_ref = self.off_member_patterns_.shape[0]
+            pat = self.off_member_patterns_[np.arange(M) % M_ref]  # (M, C)
+            delta_off = env[None, :, None] * pat[:, None, :]
+            if direct_and_1hop_mask is not None:
+                delta_off = np.where(np.asarray(direct_and_1hop_mask, dtype=bool)[None, :, :], 0.0, delta_off)
+            out = out + delta_off
+        return out
+

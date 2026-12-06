@@ -10,6 +10,8 @@ from .bayesian_distillation import (
     BayesianFunctionalGraphDecoder,
     CrossProtocolCouplingAdapter,
     DistilledFunctionalEnsemble,
+    FunctionalVarianceCalibrator,
+    LowRankDynamicalResidual,
     RecordingDistilledPrior,
     distill_member_from_impulse_responses,
     epistemic_dynamical_observation_anova,
@@ -35,9 +37,16 @@ from .functional_graph import (
     load_anatomical_connectome,
     map_recording_connectome,
 )
+from .integrated_magi_d import IntegratedMAGIDGenerator, IntegratedState
 from .macro_dynamics import EquivariantTargetOptoKernel, SlowFastLinearMacro
 from .orthogonal_anchor import CausalOrthogonalAnchor, orthogonal_residual_std
 from .state import ObservationDistribution, RealizationState, woodbury_gaussian_log_prob
+from .stochastic_baselines import (
+    DynamicFactorModelBaseline,
+    StochasticPCAVAR2Baseline,
+    StochasticPersistenceBaseline,
+    evaluate_path_calibration,
+)
 
 __all__ = [
     "RealizationState",
@@ -74,10 +83,18 @@ __all__ = [
     "RecordingDistilledPrior",
     "BayesianFunctionalGraphDecoder",
     "CrossProtocolCouplingAdapter",
+    "LowRankDynamicalResidual",
+    "FunctionalVarianceCalibrator",
     "distill_member_from_impulse_responses",
     "map_recording_distilled_prior",
     "estimate_positive_self_scale",
     "epistemic_dynamical_observation_anova",
+    "StochasticPersistenceBaseline",
+    "StochasticPCAVAR2Baseline",
+    "DynamicFactorModelBaseline",
+    "evaluate_path_calibration",
+    "IntegratedState",
+    "IntegratedMAGIDGenerator",
     "EventHeteroscedasticScale",
     "latest_matured_q",
     "rank_auc",

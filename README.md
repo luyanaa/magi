@@ -21,6 +21,8 @@
 | **Phase II（`D3`）** | 功能图算子解码器：直接靶核 + 解剖约束有向/共享传播核；合成 1-hop MSE `-31.0%`，`RawRandi_top26` `24/26` 提升 | **已完成（7/8 门禁）；`D3-A/C1(sim)/B(real)`** | [D3_DESIGN](experiments/decoder_realization_round/D3_DESIGN.zh-CN.md) / [D3_RESULTS](experiments/decoder_realization_round/D3_RESULTS.zh-CN.md) |
 | **Phase II（`D4`）** | 贝叶斯功能蒸馏：$M=8$ 轨迹冻结集成（**26.69x** 加速）；零样本 1-hop 胜全部负对照，真实 `RawRandi_top26` `80.8%` 胜平，跨协议零负迁移 | **已完成（10/12 门禁）；`D4-B/R3/X2` 选定** | [D4_DESIGN](experiments/decoder_realization_round/D4_DESIGN.zh-CN.md) / [D4_RESULTS](experiments/decoder_realization_round/D4_RESULTS.zh-CN.md) |
 | **Phase II（`D5`）** | 零观测 `Simulate` 自主随机慢快生成元 + 自适应 `o⊥` 慢锚；合成 60s/180s 全通过，41/41 自由运行稳定无塌缩 | **已完成（17/21 门禁）；`D5-B` 选定** | [D5_DESIGN](experiments/decoder_realization_round/D5_DESIGN.zh-CN.md) / [D5_RESULTS](experiments/decoder_realization_round/D5_RESULTS.zh-CN.md) |
+| **Phase II（Batch 1）** | Consolidation 巩固轮 `D5.1/D5.2/D4.1/D4.2`：强随机基线与路径校准、`20.9×` 蒸馏方差恢复（`0.78×–1.57×`）与同底座 `SVI` 消融 | **已完成（`v2` 起点对齐刷新）** | [CONSOLIDATION_BATCH1_RESULTS](experiments/decoder_realization_round/CONSOLIDATION_BATCH1_RESULTS.zh-CN.md) |
+| **Phase II（Batch 2）** | `D5.3` 六方程统一生成器 `IntegratedMAGIDGenerator`：自发/诱发双模态兼容、正交方差无漏算与 `26/26` 脉冲 180s 稳定性 | **已完成（`8/10` 门禁）** | [CONSOLIDATION_BATCH2_D5_3_RESULTS](experiments/decoder_realization_round/CONSOLIDATION_BATCH2_D5_3_RESULTS.zh-CN.md) |
 | **Phase II（Batch 3）** | `D5.4`：三折 × 三种子的独立复现；`D6-pre`：完整状态条件下的历史增量裁决 | `D5.4` 6/8，保留 `D5-B`；`D6-pre` `NO_GO`，终止本轮 D6 | [冻结协议](experiments/decoder_realization_round/CONSOLIDATION_BATCH3_PROTOCOL.zh-CN.md) / [D5.4 结果](experiments/decoder_realization_round/D5_4_RESULTS.zh-CN.md) / [D6-pre 裁决](experiments/decoder_realization_round/D6_PRE_RESULTS.zh-CN.md) |
 
 ---
@@ -40,6 +42,8 @@
 * [`decoder/functional_graph.py`](decoder/functional_graph.py)：`D3` 解剖连接组载入、多跳传播核基与 `FunctionalGraphDecoder`（支持 `Intact / Disjoint / DegreeMatched / DataDriven` 对照）。
 * [`decoder/bayesian_distillation.py`](decoder/bayesian_distillation.py)：`D4` 纯功能蒸馏集成 `DistilledFunctionalEnsemble`、轨迹冻结贝叶斯 MAP 解码器 `BayesianFunctionalGraphDecoder` 与跨协议耦合门控 `CrossProtocolCouplingAdapter`。
 * [`decoder/autonomous_realization.py`](decoder/autonomous_realization.py)：`D5` 零观测 `Simulate` 模式自主慢快随机生成元 `StochasticSlowFastMacro`、自适应慢锚 `AdaptiveOrthogonalAnchor` 与 `AutonomousRealizationGenerator`。
+* [`decoder/stochastic_baselines.py`](decoder/stochastic_baselines.py)：`D5.1/D5.2` 强随机对照组（`StochPersist`、`StochPCAVAR2`、`DynamicFactorModel`）与多步联合路径/变差/9D 马氏校准评估。
+* [`decoder/integrated_magi_d.py`](decoder/integrated_magi_d.py)：`D5.3` 六方程联合自发+诱发统一生成器 `IntegratedMAGIDGenerator`。
 * [`decoder/assimilation.py`](decoder/assimilation.py)：与核心生成步分离的可选因果在线同化层 `CausalAssimilationAdapter`（`PlainEWMA` / `Bias6H` / `OnlineScale` + `C22` 事件风险尺度，自主仿真模式下旁路）。
 * [`experiments/decoder_realization_round/`](experiments/decoder_realization_round/D1_RESULTS.zh-CN.md)：Phase II `D0–D8` 预注册实验卡片与执行脚本。
 
@@ -50,6 +54,12 @@
 ### 1. 运行核心单元测试（`MAGI-D` Decoder + *C. elegans* 管线）
 ```sh
 .venv/bin/python -m pytest -q --import-mode=importlib \
+  tests/test_batch3_data_contract.py \
+  tests/test_batch3_history.py \
+  tests/test_consolidation_batch3.py \
+  tests/test_d5_path_scoring.py \
+  tests/test_consolidation_batch1.py \
+  tests/test_consolidation_batch2_d5_3.py \
   tests/test_magi_d_decoder.py \
   tests/test_magi_d_d2.py \
   tests/test_magi_d_d3.py \

@@ -171,6 +171,8 @@ flowchart TD
 | **`D3`** | Functional Graph Decoder | 引入有向功能图算子 $K_{ij}(\tau; c)$ 与共享结构基，配对 `intact / disjoint / degree-matched / data-driven` 对照（[`D3_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D3_RESULTS.zh-CN.md)） | **已完成（7/8 门禁）；`D3-A/C1(sim)/B(real)` 选定** |
 | **`D4`** | Bayesian Functional Distillation | 纯功能输入–输出蒸馏 $M=8$ 轨迹冻结集成（26.69x 加速）；必设 $\lambda_{\text{SVI}}=0$ 与同/跨协议隔离（[`D4_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D4_RESULTS.zh-CN.md)） | **已完成（10/12 门禁）；`D4-B / D4-R3 / D4-X2` 选定** |
 | **`D5`** | Autonomous Slow-Fast Realization | 零观测 `Simulate` 模式随机宏观生成元 + 桥接子步 + 自适应 $\phi_\perp$ 慢锚（[`D5_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/D5_RESULTS.zh-CN.md)） | **已完成（17/21 门禁）；`D5-B` 选定** |
+| **`Batch 1`** | `D5.1 / D5.2 / D4.1 / D4.2` | 强随机基线与路径校准、蒸馏方差恢复至 `0.78×–1.57×` 与同 `SharedGraph` 底座 `SVI` 消融（[`CONSOLIDATION_BATCH1_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/CONSOLIDATION_BATCH1_RESULTS.zh-CN.md)） | **已完成（`v2` 起点对齐刷新）** |
+| **`D5.3`** | Integrated MAGI-D | 六方程自发+诱发统一生成器 `IntegratedMAGIDGenerator` 兼容性、方差预算隔离与 `26/26` 脉冲 180s 稳定性（[`CONSOLIDATION_BATCH2_D5_3_RESULTS.zh-CN.md`](../experiments/decoder_realization_round/CONSOLIDATION_BATCH2_D5_3_RESULTS.zh-CN.md)） | **已完成（`8/10` 门禁）** |
 | **`D5.4`** | Independent Replication | 开发／外部三折三种子，按来源与真实长跑支持报告；外部 ES 非劣，Venkat 方差与紧凑轨联合覆盖未达标（[结果](../experiments/decoder_realization_round/D5_4_RESULTS.zh-CN.md)） | **已完成（6/8）；保留 `D5-B` 默认** |
 | **`D6-pre`** | Full-state History Admission | 完整状态条件下，外部 `W_46` 与有真值的 180s 自由运行必须同时取得跨记录正增益（[裁决](../experiments/decoder_realization_round/D6_PRE_RESULTS.zh-CN.md)） | **已完成：`NO_GO`** |
 | **`D6`** | Optional Latent Memory & Causal KDA | 不进入 `h_t` / `kda_mem` 隐状态记忆开发 | **本轮终止** |
