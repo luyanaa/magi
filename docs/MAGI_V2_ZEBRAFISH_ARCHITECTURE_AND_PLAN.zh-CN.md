@@ -299,6 +299,33 @@ OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
   --output "$ROUND/z1_ou_scheduled_dropout_results.json"
 ```
 
+### Z1 独立鱼和实测掉帧：入库门
+
+冻结原比较：每鱼只用其校准段重训直接 OU 和 128 路 ACK Riccati 排程，保留 256 路固定随机及同样的隐藏探针口径；不迁移 ZAPBench 的列号。时间按采集时钟统一：预热 `14.6256 s`、初始空窗 `43.8768 s`、快恢起点限制 `4.5705 s`、总恢复 `18.2820 s`；需在看结果前写明如何把不同采样时钟映射到这些物理时间边界。非劣效门与独立鱼为统计单元的规则不变，`taxis` 发布荧光继续封存。
+
+1. **独立荧光**：正式复验要求可区分的鱼与连续采集段、可追溯的 ROI/列序、真实体积时轴和预处理来源，以及至少 `4,096 + 512` 个同步且非重复的 ROI。较低维数据只能做入库或模型接口预演；不能混合不同鱼或顺序扫的脑区凑预算。
+2. **实测可用性**：逐个预定体积记录槽号或硬件计数、预期时点、实际接收时点或失败状态；能将这些状态与 ROI 列和同一时钟对齐。仅有 `rate`、软件重建等间隔时轴、摄像触发边沿、无标签时间缺口或刺激间歇，都不能单独证明掉帧；相机触发和接收分别核验。
+3. **评分真值**：原定墙钟恢复端点要求丢失时点也有隐藏荧光真值及无损参照。可用同次采集的独立完整参考流，或在完整独立鱼记录上回放冻结的真实接收日志（报告为「实测日程离线回放」，不等同实机）。若丢帧令真值也缺失，只报告覆盖率或共同可评分时点的另定义端点，不插补真值、不把后者用于原非劣效门。
+
+#### Palieri（Zenodo `10.5281/zenodo.10281421`）双鱼入库审计
+
+本轮仅完成时钟与数组盘点，未重训 OU、未做策略评分，`taxis` 继续封存。按字节数与 CRC32 从 `Data.zip`（`34,216,616,279` B，CC BY 4.0）校验入库首批两条独立长试鱼（8 成员全数通过 `--audit-only`；Stytra PyTables 日志使用 HDF5 `blosc` 过滤器 `32001`，需先导入 `hdf5plugin`）：`5112020_f0_ok`（`fish_id=201105_f2`，`session_id=184742`，`18:49–19:52`）与 `5112020_f1_ok`（`fish_id=201105_f3`，`session_id=195205`，`20:10–21:13`），均 `8 dpf` `Huc:H2B-GCaMP6s`、协议时长 `3,780.0 s`，标称 `z_scan_hz=2.0`、`n_planes=27`（`n_skip_start=3`、`n_skip_end=0`）。
+
+| 入库门 | 判定 | 实测证据摘要 |
+| --- | --- | --- |
+| 1. 独立荧光 | **PASS**（需过滤全零行并核验 ROI 几何） | 独立个体与不重叠采集窗；`traces` 形状为 `(21268, 7560)` / `(17812, 7560)` `float32`，非有限值 `0`，原始／基线计数荧光尺度（中位数 `244.41` / `262.25`，范围 `0–2474.11` / `0–2106.00`），含全零／常数行 `2,030` / `1,380` 行，哈希去重非常数有效 ROI 达 `17,209` / `15,053`（均 `≥ 4,608`）；`rois` 为 `DEEPDISH_IO_VERSION=12` pickle v4 字节流（`957,331` / `801,785` B），出于安全审计未反序列化。 |
+| 2. 实测可用性 | **FAIL** | 无逐体积槽位号、硬件体积计数、预期与实际接收时点或掉帧标志；`7,560 / 2.0 Hz = 3,780.0 s` 仅对应标称等间隔网格，`piezo_log.trigger`（24 项）仅为 `PREVIEW` 快照；`behavior.hdf5`（`1,518,088` / `1,517,667` 行，`dt_median ≈ 2.01 ms`）与 `stimulus.hdf5`（`85,368` / `89,207` 行）为 Stytra 尾追踪与温控日志（`195205_metadata.json` 误将 `stimulus_log` 写为 `184742_stimulus_log.hdf5`，实际两份 HDF5 互不相同）。 |
+| 3. 评分真值 | **PARTIAL**（仅支持独立鱼离线回放） | 两条均为无缺帧的完整 `7,560` 步真值记录，可在独立鱼校准段重训后回放冻结掉帧日程（报告为「离线回放」），不支持实机掉帧宣称；当前 `N_fish = 2` 仅为先导规模。 |
+
+拟锁定 `2.0 Hz`（$\Delta t = 0.50\text{ s}$）物理时间映射候选（正式跑分前需与纯因果荧光标准化及全零/跨平面 ROI 清洗规则一并冻结）：预热 `14.6256 s`（`29.2512` 帧 → `29`/`30`）、初始空窗 `43.8768 s`（`87.7536` 帧 → `87`/`88`）、快恢起点限制 `4.5705 s`（`9.1410` 帧 → `9`/`10`）、总恢复 `18.2820 s`（`36.5640` 帧 → `36`/`37`）。复现入库与校验（`PALIERI="$HOME/Library/Caches/magi-zebrafish-crossfish/palieri-10281421"`）：
+
+```bash
+UV_NO_PROGRESS=1 uv run --no-project --python 3.12 --with hdf5plugin --with h5py --with fsspec --with aiohttp \
+  python experiments/zebrafish_v2_round/z1_palieri_intake.py --out "$PALIERI"
+UV_NO_PROGRESS=1 uv run --offline --no-project --python 3.12 --with hdf5plugin --with h5py --with fsspec --with aiohttp \
+  python experiments/zebrafish_v2_round/z1_palieri_intake.py --out "$PALIERI" --audit-only
+```
+
 ---
 
 ## 5. 第二期方法深化补充：`D8.7b`、`D8.8b` 与 `S0–S6` 单动物尺度标度
