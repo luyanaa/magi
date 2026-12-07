@@ -1,14 +1,14 @@
 """MAGI v2 (D8.7b): Weighted Riccati Trace & Cost-Aware Sensor Selection.
 
-Implements finite-horizon posterior covariance and steady-state discrete
-algebraic Riccati (DARE) sensor selection objectives:
-    S* = argmin_{|S| <= k} tr(W P(S)) + lambda * Cost(S)
+For task design use ``select_task_riccati_greedy``: evaluate weighted filtered
+covariance along a fixed, possibly intermittent, timeline. The original
+terminal-score and DARE selector is retained for the D8.7b pilot.
 
 Key features:
   * ``finite_horizon_posterior_cov``: Information-form Kalman covariance recursion
-    guaranteed finite and monotone even on unit-root slow modes (rho >= 1).
+    on finite horizons, including unit-root slow modes (not monotone in time).
   * ``steady_state_riccati_cov``: Information-form DARE with explicit convergence
-    detection on near-unit-root modes and safe finite-horizon fallback.
+    detection on slow modes and finite-horizon fallback in the pilot selector.
   * ``select_channels_riccati_greedy``: Vectorized Sherman-Morrison marginal trace
     scoring scaling cleanly to C = 71,721 whole-brain zebrafish neurons in O(C m^2).
 """
@@ -138,7 +138,7 @@ def select_channels_riccati_greedy(
     refresh_every: int = 1,
     steady_max_iter: int = 80,
 ) -> tuple[np.ndarray, dict[str, Any]]:
-    """Select <= k channels minimizing tr(W P(S)) + lam_cost * sum_{i in S} Cost(i).
+    """D8.7b pilot: greedy single-update gains with periodic Riccati refreshes.
 
     Parameters
     ----------
@@ -249,3 +249,87 @@ def select_channels_riccati_greedy(
         "total_cost": float(np.sum(costs[mask])),
         "elapsed_s": float(time.perf_counter() - t0),
     }
+
+
+def select_task_riccati_greedy(
+    F: np.ndarray,
+    Q: np.ndarray,
+    H: np.ndarray,
+    r_diag: np.ndarray,
+    budget: int,
+    *,
+    step_weights: np.ndarray,
+    P0: np.ndarray,
+    W: np.ndarray | None = None,
+    available: np.ndarray | None = None,
+    cost: np.ndarray | None = None,
+    lam: float = 0.0,
+) -> tuple[np.ndarray, dict[str, float]]:
+    """Greedily minimize sum_t w[t] tr(W P[t|t]) + lam * cost(S).
+
+    Each marginal gain uses the entire task's covariance recursion from the
+    same positive-definite P0, not a one-step rank-one surrogate. F and Q may
+    vary per step; available[t, i] describes the observation schedule known
+    at design time. Q is PSD and R = diag(r_diag) is strictly positive. Only
+    latent-sized matrices are inverted. This is a small/medium candidate-set
+    reference, not an exact combinatorial optimum or the 71k screening path.
+    """
+    H = np.asarray(H, dtype=np.float64)
+    C, d = H.shape
+    weights = np.asarray(step_weights, dtype=np.float64)
+    if weights.ndim != 1 or not np.all(np.isfinite(weights) & (weights >= 0)) or not np.any(weights > 0):
+        raise ValueError("step_weights must be a nonempty, nonnegative timeline with positive mass")
+    r = np.asarray(r_diag, dtype=np.float64)
+    if r.shape != (C,) or not np.all(np.isfinite(r) & (r > 0)):
+        raise ValueError("one finite positive noise variance per channel is required")
+    if not 0 <= budget <= C:
+        raise ValueError("budget must be between zero and the number of channels")
+    costs = np.ones(C) if cost is None else np.asarray(cost, dtype=np.float64)
+    if costs.shape != (C,) or not np.all(np.isfinite(costs) & (costs >= 0)) or not np.isfinite(lam) or lam < 0:
+        raise ValueError("cost and lam must be finite and nonnegative")
+    T = weights.size
+    Fs = np.broadcast_to(np.asarray(F, dtype=np.float64), (T, d, d))
+    Qs = np.broadcast_to(np.asarray(Q, dtype=np.float64), (T, d, d))
+    timeline = np.ones((T, C), dtype=bool) if available is None else np.asarray(available, dtype=bool)
+    if timeline.shape != (T, C):
+        raise ValueError("available must have shape (steps, channels)")
+    identity = np.eye(d)
+    W = identity if W is None else np.asarray(W, dtype=np.float64)
+    initial = np.asarray(P0, dtype=np.float64)
+    if initial.shape != (d, d) or W.shape != (d, d):
+        raise ValueError("P0 and W must be state-sized square matrices")
+    whitened = H / np.sqrt(r[:, None])
+    info = np.zeros((T, d, d))
+
+    def risk(row: np.ndarray | None = None, seen: np.ndarray | None = None) -> float:
+        P = initial
+        total = 0.0
+        for t in range(T):
+            P = Fs[t] @ P @ Fs[t].T + Qs[t]
+            # The positive-definite prior is factored, not inverted.
+            L = np.linalg.cholesky(0.5 * (P + P.T))
+            J = identity + L.T @ info[t] @ L
+            if seen is not None and seen[t]:
+                a = L.T @ row
+                J += np.outer(a, a)
+            P = L @ np.linalg.solve(J, L.T)
+            total += weights[t] * np.sum(W * P)
+        return float(total)
+
+    selected = np.zeros(C, dtype=bool)
+    current = risk()
+    for _ in range(budget):
+        best, best_gain, best_risk = -1, 0.0, current
+        for i in np.flatnonzero(~selected):
+            candidate = risk(whitened[i], timeline[:, i])
+            gain = current - candidate - lam * costs[i]
+            if gain > best_gain:
+                best, best_gain, best_risk = i, gain, candidate
+        if best < 0:
+            break
+        selected[best] = True
+        info[timeline[:, best]] += np.outer(whitened[best], whitened[best])
+        current = best_risk
+    total_cost = float(costs[selected].sum())
+    return selected, {"task_risk": current, "total_cost": total_cost,
+                      "objective": current + lam * total_cost}

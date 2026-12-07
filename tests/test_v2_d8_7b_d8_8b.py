@@ -6,6 +6,7 @@ import numpy as np
 from decoder.riccati_sensor_selection import (
     finite_horizon_posterior_cov,
     select_channels_riccati_greedy,
+    select_task_riccati_greedy,
     steady_state_riccati_cov,
 )
 
@@ -74,3 +75,35 @@ def test_cost_penalty_and_high_dim_scaling() -> None:
     assert int(np.sum(mask_cost)) >= 1
     assert diag_cost["total_cost"] < diag_zero["total_cost"]
     assert diag_zero["elapsed_s"] < 1.0
+
+
+def test_task_schedule_optimizes_the_requested_time_and_allows_empty_subset() -> None:
+    F = np.stack([np.eye(2), np.diag([0.2, 1.0])])
+    Q = np.broadcast_to(np.eye(2) * 0.1, F.shape)
+    H = np.eye(2)
+    P0 = np.eye(2)
+    r = np.array([0.2, 0.2])
+    available = np.eye(2, dtype=bool)
+
+    def oracle(sensor: int, weights: np.ndarray) -> float:
+        P = P0
+        score = 0.0
+        for t in range(2):
+            P = F[t] @ P @ F[t].T + Q[t]
+            h = H[sensor:sensor + 1] if available[t, sensor] else H[:0]
+            ph = P @ h.T
+            P = P - ph @ np.linalg.solve(h @ ph + np.eye(h.shape[0]) * r[sensor], ph.T)
+            score += weights[t] * np.trace(P)
+        return score
+
+    for sensor in range(2):
+        weights = np.eye(2)[sensor]
+        mask, score = select_task_riccati_greedy(
+            F, Q, H, r, 1, step_weights=weights, P0=P0, available=available,
+        )
+        np.testing.assert_array_equal(mask, available[sensor])
+        np.testing.assert_allclose(score["task_risk"], oracle(sensor, weights))
+    mask, _ = select_task_riccati_greedy(
+        F, Q, H, r, 2, step_weights=np.ones(2), P0=P0, available=available, lam=10.0,
+    )
+    assert not mask.any()

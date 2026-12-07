@@ -309,7 +309,7 @@ def _donor_slow_bridge(
 
 
 def _param_dispersion(param_vecs: Sequence[np.ndarray]) -> float:
-    """Mean Euclidean std across donor parameter vectors (measures cross-donor consistency)."""
+    """Historical within-parameterization RMS of the donor-wise coordinate SDs."""
     if len(param_vecs) < 2:
         return 0.0
     mat = np.stack([np.asarray(v, dtype=np.float64).ravel() for v in param_vecs], axis=0)
@@ -615,6 +615,8 @@ class PhysicalClockMacroPrior(SharedMacroDynamicsPrior):
         M_f, bf_m, Q_f_m = van_loan_discretize(F_f, S_f, dt_t, c=c_f)
 
         def _to_var2(M_mat: np.ndarray, b_vec: np.ndarray, Q_mat: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+            # Historical worm interface. In D2 the finite-difference velocity
+            # substitution is not a stochastic marginalization.
             if not order2:
                 return M_mat.copy(), np.zeros((d, d), dtype=np.float64), b_vec.copy(), Q_mat.copy()
             M11, M12 = M_mat[:d, :d], M_mat[:d, d:]
@@ -695,6 +697,7 @@ class PhysicalClockMacroPrior(SharedMacroDynamicsPrior):
             M_f, bf_m, Q_f_m = van_loan_discretize(cp["F_fast"], cp["Sigma_fast"], dt_new, c=cp["c_fast"])
 
             def _to_v2(M_mat: np.ndarray, b_vec: np.ndarray, Q_mat: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+                # Same legacy approximation used when fitting the pilot.
                 if not order2:
                     return M_mat.copy(), np.zeros((d, d), dtype=np.float64), b_vec.copy(), Q_mat.copy()
                 M11, M12 = M_mat[:d, :d], M_mat[:d, d:]

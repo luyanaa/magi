@@ -1,12 +1,12 @@
-"""D8.8b: 5-Stage Feedback Identifiability Upper-Bound Ladder (H/on Controlled World).
+"""D8.8b: Feedback identifiability stress test in a controlled H/on world.
 
-Systematically separates WHY stimulus->macro-state feedback in D8.8 under-recovered
-magnitude by evaluating strictly nested information levels (C23 HOLD maintained):
-  Stage 1: Oracle Latent Feedback (true x_stim, true a_macro, no calcium lag, no PCA loss)
-  Stage 2: Oracle Observation Inversion (exact deconvolved calcium + CausalPCA3 + H/on)
-  Stage 3: SNR & Stimulus-Support Phase Map (eps_x_std x n_fit_pulses grid)
-  Stage 4: Scalar (g*I) vs Rank-1 vs Full (d x d) B_macro comparison with Null specificity
-  Stage 5: Real intervention (C23 HOLD; awaiting shutter-clocked + sham-controlled data)
+Oracle inputs benchmark this estimator, not an information-theoretic bound.
+  Stage 1: True latent state and true drive (latent target)
+  Stage 2: Known calcium kernel, evoked drive and loadings (latent target)
+  Stage 3: Process-noise and stimulus-support grid
+  Stage 4: Scalar vs rank-1 vs full feedback with a null world
+  Stage 5: Real intervention remains C23 HOLD
+The historical raw-calcium arm scores a different target in fluorescence PCA.
 """
 from __future__ import annotations
 

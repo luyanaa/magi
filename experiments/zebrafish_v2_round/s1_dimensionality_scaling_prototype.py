@@ -1,11 +1,7 @@
-"""S0-S6 Single-Animal Zebrafish Dimensionality Scaling Protocol (d_predict / d_generate / d_intervene).
+"""Historical S1 synthetic dimension scan; see z1_dimension_scan for real traces.
 
-Supports both:
-  * Real ingested ZAPBench data (`--root ../data_ladder/zebrafish_zapbench`)
-  * Modular synthetic ZAPBench prototype (`--synthetic-zapbench`, C=512 multi-region neurons, dt=0.914s)
-
-Tests the core MAGI v2 scaling hypothesis without importing C. elegans parameters:
-    d_predict(N, H, eps) != d_generate(N, H, eps) != d_intervene(N, H, eps)
+The synthetic threshold outputs are exploratory and do not establish three
+separated dimensions. They are retained for reproducing the original pilot.
 """
 from __future__ import annotations
 
@@ -230,12 +226,9 @@ def evaluate_dimensionality_scaling(data: dict[str, Any], seed: int = 20261207) 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=None, help="Optional ingested ZAPBench data_ladder root")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUT_PATH)
     args = parser.parse_args()
 
-    if args.root is not None:
-        raise NotImplementedError("Pass live ZAPBench loader hook once ../data_ladder/zebrafish_zapbench is ingested.")
     data = _simulate_modular_zapbench()
     res = evaluate_dimensionality_scaling(data)
     args.output.write_text(json.dumps(res, indent=2), encoding="utf-8")
