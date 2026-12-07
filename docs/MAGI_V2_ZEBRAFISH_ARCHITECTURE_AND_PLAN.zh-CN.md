@@ -418,6 +418,27 @@ ZAPBench 发布桶 `volumes/20240930/`（只读列表核实）仅含已归一化
 - **解饱和与采样频率 vs 空间密度分离**：在对齐 ZAPBench 速率 `140 ch/s` 的 `X-B (2Hz, 70ch)` 上，固定随机暴跌至 `0.8%`（`raw`）/ `16.0%`（`ewma`），固定 Riccati 降至 `62.5%` / `90.6%` 且不再等同于 `140ch` 随机（`98.0%` / `99.2%`）；**唯独预排程 Riccati 保持 `100%` 且将 $J_{\mathrm{sync}}$ 压至 `0.0618` / `0.0389`（优于轮换随机 `0.1026` / `0.0788` 与 `2k` 随机 `0.1173` / `0.0830`）**。同速率 `140 ch/s` 下，**`X-C_140`（1 Hz 同时看 140 路，$J_{\mathrm{sync}}=0.0258$）明显优于 `X-B`（2 Hz 看 70 路，$J_{\mathrm{sync}}=0.0618$）**，说明单帧独立通道覆盖比在少数受相关噪声限制的通道上加倍重采更有效。
 - **掉帧压力下的动态–固定权衡**：2 秒未知掉帧压力下，轮换随机虽然名义上 100% 达标但抗丢帧极其脆弱（快恢崩至 `34.5%–68.6%`、$J_{\mathrm{sync}}$ 激增）；在 `1.0 Hz`（`X-C`）`ACK` 游标略优于原预排程并降切换率，但在多数区间**固定 Riccati 反而在未知突发性掉帧下保持最高快恢率（如 `X-A` `97.3%`、`X-C_140` `90.8%`）与最低 $J_{\mathrm{sync}}$（`0.1546` / `0.1500`）**，印证了直接把同步收缩算子 $M_T$ 与不确定容错纳入第 3 批目标函数研究的必要性。
 
+### Z2：双鱼无标签群体不变量先导互迁与 Zenodo 盲池盘点（开发先导，非盲确认）
+
+- **盲池盘点（仅 HTTP 中央目录只读扫描，未下载任何未触碰个体数据；`taxis` 继续封存）**：[z2_palieri_cohort_inventory.py](../experiments/zebrafish_v2_round/z2_palieri_cohort_inventory.py) 对 Zenodo `Data.zip`（`34,216,616,279` B，`942` 个条目）扫描确认：`Data/Imaging/lightsheet/` 共含 **`8`** 条完整配对荧光轨迹的长／短试鱼（零残缺）：除已用于 `Z1-P / Z1-P2 / Z1-X` 开发的 `long_trials` 前两条（`5112020_f0_ok`, `5112020_f1_ok`）外，尚余 **`6`** 条完全未触碰的完整独立鱼保留作盲确认池（合计 `5,092,551,476` B ≈ `5.09 GB` traces），包含同协议 `long_trials` **`1`** 条（`6112020_f2_ok`，`675.5 MB`）以及 `short_trials` **`5`** 条（`fish_0..fish_4`，各自完整配对 `salt/traces.h5`、`temperature/traces.h5`、`standard_coords_and_rel_index.h5` 与行为/刺激日志）。本轮双鱼互迁（`Fish_0 -> Fish_1`、`Fish_1 -> Fish_0`）**严格仅作开发先导，不作盲确认宣称**。
+- **四项锁定无标签不变量实验（并行覆盖 `raw_slow_drift` 与 `causal_ewma`）**：
+  1. **物理时间衰变谱对比与少样本收缩迁移**：比较双鱼全 `Train`（`1,890 s`）的排序 OU 时间常数谱 $\tau_{(1)}\ge\dots\ge\tau_{(64)}$；并在目标鱼仅给定前 `300 s`（`600` 帧）少样本校准前缀时，按排序位次对其模态对数衰变率执行朝向供体全 `Train` 谱的收缩 $\hat a_k = \exp\big((1-\gamma)\ln a^{\mathrm{tgt}}_k + \gamma \ln a^{\mathrm{donor}}_k\big)$（$\gamma=0.5$，仅更新直接 OU 衰变与平稳方差一致的 $Q_k = P_{0,k}(1-\hat\rho_k^2)$，不改目标自身基底 $V$ 与噪声 $r$），随后冻结选道在目标 `Eval`（`5040:7560`）的 `X-B (2Hz, 70ch)` 协议上比较局部少样本 OU、完整训练 OU 与供体收缩 OU 的 `early_rmse` 及连续同步损失 $J_{\mathrm{sync}}$。
+  2. **归一化过程噪声结构**：跨鱼比较总体 $\operatorname{tr}(Q)/\operatorname{tr}(P_0)$、排序后各阶模态创新比 $q_k/p_{0,k}$（分位数与 L1 距）以及单细胞观测噪声均值／中位数。
+  3. **多时域持久残差协方差（`D7.4e` 斑马鱼双向迁移）**：取 `Train` 主潜子空间前 `d = 8` 维，固定零额外拟合的持续点预测 $\hat z_{t+h}=z_t$，在物理步长 `H = (5, 10, 15) s`（`offsets = (10, 20, 30)` 帧 @ `2.0 Hz`，步幅 `10` 帧，`N = 24D`）构造多时域残差；目标仅用少样本前缀 `fit = 0:600`（`300 s`）与目标内 `cal = 600:1200`（`300 s`）作尺度与 90% 标定，`test` 固定为 `Eval = 5040:7560`（`1,260 s`）。严格对比 `local`、`population_isotropic`、时间 Kronecker `population_temporal`（$K\otimes I_8$）与指数核拟合 `population_spectral`（$\tau=(2.5, 10.0, 30.0)\text{ s}$、`nnls`、固定混合权重 $\gamma=0.5$），主报 `24D NLL (nats)`、`coverage90`、`log_radius_per_dim`，并检验三种群体不变量对任意供体空间正交旋转 $Q\in O(8)$ 的旋转误差 `< 1e-12`。
+  4. **空窗后同步收缩律比较**：在非饱和 `X-B (2Hz, 70ch)`（`44 s` 最长空窗）下比较双鱼 `fixed_riccati` 与 `scheduled_riccati` 的归一化同步曲线 $\tilde D_{\mathrm{sync}}(t) = D_{\mathrm{sync}}(t)/D_{\mathrm{sync}}(0)$、前 `5 s` 等效指数收缩率 $\lambda_{\mathrm{sync}}$ 及曲线间相关性。
+
+#### Z2 实测结果（双鱼先导互迁与 Zenodo 盲池盘点）
+
+脚本：[z2_palieri_cohort_inventory.py](../experiments/zebrafish_v2_round/z2_palieri_cohort_inventory.py) · [z2_zebrafish_invariants_pilot.py](../experiments/zebrafish_v2_round/z2_zebrafish_invariants_pilot.py) · 单元测试：[test_v2_z2_invariants.py](../tests/test_v2_z2_invariants.py)（连同 `Z1-P/P2/X/D8.7b/D8.8b/B0` 共 `20 passed`）· 本地产物 [z2_palieri_cohort_inventory.json](../experiments/zebrafish_v2_round/z2_palieri_cohort_inventory.json) 与 [z2_zebrafish_invariants_results.json](../experiments/zebrafish_v2_round/z2_zebrafish_invariants_results.json)（耗时 `18.07 s`；`taxis` 继续封存）。
+
+| 无标签不变量检验 | `raw_slow_drift` 实测结果 | `causal_ewma` 实测结果 | 方法学解读 |
+| --- | --- | --- | --- |
+| **1. 排序时间常数谱 $\tau_{(k)}$** | $\ln\tau$ 相关 **`0.9760`**，中位 $|\Delta\ln\tau|=0.2310$ | $\ln\tau$ 相关 **`0.9701`**，中位 $|\Delta\ln\tau|=0.3466$ | 物理时间下的相对衰减谱形跨鱼高度保守 |
+| **2. 归一化过程噪声结构** | 排序 $q_k/p_{0,k}$ 相关 **`0.9754`**（平均 $L_1=0.0197$）；总 $\operatorname{tr}Q/\operatorname{tr}P_0$: `f0=0.0383` vs `f1=0.0196` | 排序 $q_k/p_{0,k}$ 相关 **`0.9737`**（平均 $L_1=0.0190$）；总 $\operatorname{tr}Q/\operatorname{tr}P_0$: `f0=0.0512` vs `f1=0.0317` | 模态谱形高度一致，但总创新能级和观测噪声（`r_med`: `0.146` vs `0.098` `raw`）个体差约 `2×` |
+| **3. 少样本 `300 s` `X-B` 收缩迁移** | 少样本局部 `(2.147, J=0.109)` → 供体收缩 `(2.248, J=0.338)`；全长 `(0.716, J=0.174)` / 预排程 `(0.643, J=0.053)` | 少样本局部 `(1.329, J=0.045)` → 供体收缩 `(1.355, J=0.127)`；全长 `(0.625, J=0.111)` / 预排程 `(0.569, J=0.039)` | **负面证据**：`300 s` 仅跨约 1.6 个斜坡阶跃导致非平稳外推；不重校准噪声比地硬缩 $a_k$ 与 $Q_k$ 反而放大 $J_{\mathrm{sync}}$ |
+| **4. `D7.4e` `24D` 多时域协方差（双向均值）** | `Local 79.89` / `Iso 83.95` / `Temporal 80.85` / `Spectral 80.92`（`f0→f1` Temporal **`70.68`** 优于 Local `72.58`，`f1→f0` Local 更优 `87.20` vs `91.02`；`O(8)` 旋转误差 `≤ 7.11e-14`） | `Local 82.57` / `Iso 86.19` / `Temporal 83.07` / `Spectral 83.15`（`f0→f1` Temporal **`72.59`** 优于 Local `75.46`，`f1→f0` Local 更优 `89.67` vs `93.56`；`O(8)` 旋转误差 `≤ 5.68e-14`） | **`Temporal/Spectral` 在四个迁移方向均以 `~3.0–3.2 nats` 稳定优于各向同性**，且严格旋转不变；但仅单供体在不对齐噪声能级时会出现不对称方向失效 |
+| **5. `X-B` 空窗后同步收缩曲线 $\tilde D_{\mathrm{sync}}(t)$** | 预排程曲线相关 **`0.9949`**（`MAE=0.0152`）；固定 `0.9966`；$\lambda_{\mathrm{sync}}$ `0.189/0.238 → 0.484/0.542 s⁻¹` | 预排程曲线相关 **`0.9992`**（`MAE=0.0038`）；固定 `0.9889`；$\lambda_{\mathrm{sync}}$ `0.169/0.250 → 0.505/0.518 s⁻¹` | **最强跨动物动力学不变量**：物理时间归一化同步收缩律在双鱼间几乎重合，预排程将初始收缩速率翻倍以上 |
+
 ---
 
 ## 5. 第二期方法深化补充：`D8.7b`、`D8.8b` 与 `S0–S6` 单动物尺度标度
