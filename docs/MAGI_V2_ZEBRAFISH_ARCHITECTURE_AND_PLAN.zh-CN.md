@@ -66,6 +66,10 @@
 - **维数判定**：在相同观测坐标上取 $d^\ast_{\mathrm{task}}=\min\{d:\mathcal R_{\rm val}(d)\le\mathcal R_{\rm ref}+\varepsilon\}$，其中参考为预定维数扫描内最小验证风险，$\varepsilon=0.03\mathcal R_{\rm ref}$。生成同时约束边缘幅值、空间协方差、时间协方差和路径能量分数；任一不达标则不报维数。视觉协变量不作为识别干预维数的替代。
 - **Z1.4/5 放行口径**：核/无核使用相同细胞、起始信息、训练时钟、遮挡与观测噪声标定，验证集拟合核，不用测试反演调参。仅比较持有的荧光预测、被隐藏荧光重构、NIS 和恢复时间。区域几何/标签需独立验证；单次人工遮挡不证明真实成像掉帧的鲁棒性。
 
+本轮真实 Z1.4–5 在看分数前锁定：固定既有子集 `C=4,096` 与此前选定的 `d=64`，三臂共享训练标准化、PCA 载荷及对角残差噪声。对照直接 OU、同增广维度的直接双极点模型，以及保留 $[z,c]$ 的连续时间共享核；核只在 `0.5/1/2/4/8 s` 上由开发验证段的 `5/15/30` 帧开环 MSE 选择。时间常数不作独立生理辨识。
+
+每个切分独立取不重叠的 `16` 帧预热、`12` 帧遮挡、`20` 帧恢复窗口。按官方 soma 坐标的一条固定空间轴中位数划两个半区；与各半区同数量的分散遮挡、整帧丢失及不额外遮挡配对。同一批 `1/8` 探针在整个验证/开发测试中不参与同化。恢复定义为探针后验预测离同模型无额外遮挡对照的 RMS 连续 3 帧不超过 `0.10` 个训练 SD；未达到记为右删失，不把删失当作已恢复。
+
 入库协议 SHA-256：`1dfb065d3ec61ce18b6fe41141b1cf3cc5794b57b25a4761f84ebeac01168fb0`。训练/验证/开发测试共 `5052/717/1437` 帧。读取者复验每个条件数据摘要，拒绝同目录混入额外的 `taxis` 文件。原始数据不入 Git；许可证为 CC BY 4.0。[^zap-data]
 
 ### Z1.1–2：真实单鱼开发结果
@@ -92,13 +96,53 @@ uv run --no-project --python 3.11 --with numpy==2.4.6 --with numcodecs==0.16.5 \
   --output "$ROUND/z1_dimension_scan_results.json"
 ```
 
-### Z1.3–5：合成工程门，真实鱼效果未测
+### Z1.3–5：合成工程门
 
 [`z1_block_filter_audit.py`](../experiments/zebrafish_v2_round/z1_block_filter_audit.py) 在 `C=294`、混合步长、间歇观测、区域遮挡和全空窗中，对比独立稠密 Joseph 参考。预测/后验均值、协方差和相对 NIS 的最大差 `9.15e−14`，隐藏观测置为 `NaN` 不改变结果；空窗只传播先验。
 
 `71,721` 通道的合成单步用 `48 = 8` 全局位置 `+ 8` 区域位置 `+ 16` 速度 `+ 16` 共享钙状态（无锚）。分块更新 `4.7 ms`，位置载荷 `8.75 MiB`，最大单块观测矩阵 `0.375 MiB`，整个审计进程峰值 RSS `112.6 MiB`，都不是全脑真实录制的端到端内存。没有构造 $C\times C$ 稠密矩阵。
 
-在生成时已知钙核的合成世界，核/无核的步前荧光 RMSE 为 `0.1332 / 0.1422`。全空窗的隐藏荧光 RMSE 为 `0.1916 / 0.1863`，并非所有阶段都改善。真实鱼的核标定、解剖遮挡和恢复仍须单独验证。
+在生成时已知钙核的合成世界，核/无核的步前荧光 RMSE 为 `0.1332 / 0.1422`。全空窗的隐藏荧光 RMSE 为 `0.1916 / 0.1863`，并非所有阶段都改善；这些是合成对照。
+
+### Z1.4–5：真实开发荧光与人工遮挡
+
+[`z1_calcium_occlusion.py`](../experiments/zebrafish_v2_round/z1_calcium_occlusion.py) 按官方 `label=f+1` 将冻结 trace 列 `f` 与 `centroid_x` 一一连接。分割表无脑区图谱标签，因此测的是两个**空间半区**，不是解剖脑区。半区只规定观测掩码，不引入私有动力学状态。[^zap-soma]
+
+直接 OU 使用 64 状态；直接双极点与显式核均用 128 状态。后两臂在极点和稳态幅度相同时可由 $v=(z-c)/\tau$ 从 $[z,c]$ 变为 $[c,v]$，产生同一荧光过程。因此同维数对照检验的是**跨模态共享一个极点**的约束，不是对真实光学时间常数的识别。测量矩阵按掩码做白化 QR：只传递有状态信息的分量，计算 NIS 时加回正交残差能量，归一化仍用真实观测数。
+
+实跑：12 个验证窗、26 个开发测试窗，8 个条件等权。`centroid_x=1001.621` 分出两半，各 2,048 个细胞、256 个固定评分探针。探针可参与训练载荷估计，但不参与验证或开发测试的任何滤波更新。常态观测 3,584 个细胞；半区遮挡及其匹配分散遮挡均只剩 1,792；整帧空窗无观测。`taxis [3078,3735)` 未读取。协议 SHA-256 `6c59db12d9b88fc4599d983ce4e3c42f01effad92097af0f3537b585bbad40a3`。
+
+| 模型 | 开环 RMSE · 4.57 s | · 13.71 s | · 27.42 s |
+| --- | ---: | ---: | ---: |
+| 直接 OU | 0.7396 | 0.8756 | 0.9554 |
+| 直接双极点 | 0.7736 | 0.8855 | 0.9633 |
+| 显式钙核 | 0.7488 | 0.8769 | 0.9562 |
+
+验证仅在显式核候选中选出网格下界 `0.5 s`（小于一帧），不将其当成测得的 GCaMP 衰减。显式核改善了同维双极点的开环误差，但未超过更简单的直接 OU。
+
+| 模型 | 无额外遮挡后验 RMSE | 同数分散遮挡 | 连续半区遮挡 | 整帧空窗 |
+| --- | ---: | ---: | ---: | ---: |
+| 直接 OU | 0.6027 | 0.6094 | 0.7058 | 0.7765 |
+| 直接双极点 | 0.6034 | 0.6105 | 0.7059 | 0.7994 |
+| 显式钙核 | 0.6039 | 0.6111 | 0.7062 | 0.7838 |
+
+误差单位为训练 SD；表中后验指标只评估始终未同化的探针。遮挡长 12 帧（约 `10.97 s`）。三臂均在全部 8 个条件上出现半区遮挡劣于固定分散遮挡；该差距不能用观测数量解释。
+
+恢复到同模型无额外遮挡对照：半区和分散遮挡在各臂的 `52/52` 半区–窗口对上都从首个恢复观测帧达到持续三帧标准；整帧空窗也均在窗口内达标，只有显式核有 `2/52` 对晚一帧。这个指标在恢复 3,584 路观测时近乎饱和，且不代表先验已恢复：OU 的首个恢复帧**更新前** RMSE 从无额外遮挡的 `0.719` 升至半区遮挡后的 `0.807`。恢复期每观测通道 NIS 约 `1.42–1.45`，不视为协方差已校准。
+
+数值门：80 路真实观测上的白化 QR 与稠密 Joseph 参考最大均值/协方差差为 `3.11e−14 / 3.41e−13`，相对 NIS 误差 `1.86e−15`，隐藏值置 `NaN` 无影响。快极点用解析平稳协方差的 $Q=P_\infty-A P_\infty A^\top$ 离散化，避免逆流块的病态抵消；检验了连续 Lyapunov 平衡和同极点的两种状态形式。
+
+**裁决**：本单鱼设置保留直接 OU；不以当前恢复数据晋升显式核。下一轮在开发集固定更稀的恢复观测预算、多个空窗长度与真实图谱遮挡，区分观测恢复后的即时校正与开环动力学恢复。不同半区–窗口对不是独立动物，不据此作跨鱼推断。[本地结果 JSON](../experiments/zebrafish_v2_round/z1_calcium_occlusion_results.json)
+
+复用 §4 的 `Z1_ROOT` 与 `ROUND`：
+
+```bash
+SOMA="$HOME/Library/Caches/magi-zapbench/segmentation-20240930.json"
+curl -fL 'https://storage.googleapis.com/zapbench-release/volumes/20240930/segmentation/dataframe.json?generation=1729245762687735' -o "$SOMA"
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  .venv/bin/python "$ROUND/z1_calcium_occlusion.py" --root "$Z1_ROOT" \
+  --segmentation "$SOMA" --output "$ROUND/z1_calcium_occlusion_results.json"
+```
 
 ---
 
@@ -134,3 +178,4 @@ uv run --no-project --python 3.11 --with numpy==2.4.6 --with numcodecs==0.16.5 \
 [^zap-split]: 上游 [条件常量](https://github.com/google-research/zapbench/blob/7347b3b21a3f332e281b774c945f1505dd966abf/zapbench/constants.py) 与 [切分实现](https://github.com/google-research/zapbench/blob/7347b3b21a3f332e281b774c945f1505dd966abf/zapbench/data_utils.py)。
 [^zap-processing]: 上游 [配准与 $\Delta F/F$ 处理配置](https://github.com/google-research/zapbench/blob/7347b3b21a3f332e281b774c945f1505dd966abf/processing/alignment_and_normalization.gin)。
 [^zap-ttl]: 上游 [刺激特征、条件索引与 TTL 笔记本](https://github.com/google-research/zapbench/blob/7347b3b21a3f332e281b774c945f1505dd966abf/processing/stimuli.ipynb)。
+[^zap-soma]: ZAPBench [官方分割表](https://storage.googleapis.com/zapbench-release/volumes/20240930/segmentation/dataframe.json?generation=1729245762687735)；上游 [分割表排序和 trace 索引约定](https://github.com/google-research/zapbench/blob/7347b3b21a3f332e281b774c945f1505dd966abf/zapbench/data_utils.py#L104-L118)。
