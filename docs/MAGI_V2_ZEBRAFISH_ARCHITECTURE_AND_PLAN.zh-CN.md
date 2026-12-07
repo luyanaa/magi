@@ -425,6 +425,10 @@ ZAPBench 发布桶 `volumes/20240930/`（只读列表核实）仅含已归一化
 - **验收口径**：[原始 ROI 扰动测试](../tests/test_v2_z1_p3_mask_causality.py)覆盖黑窗、未选通道及已发未交付、随后再见；检查交付值、命令和后验均值／协方差不变，并用已交付值扰动做阳性对照。Raw 使用固定尺度；EWMA 缺测期间保持基线，不把重新见到的值回填到空窗。两分支滤波输入可不同，不能直接沿用共享输入的 Z1-S 协方差分解。
 - **范围**：不反调排程或重写 Blind-6，不跨入原始成像或实机因果性；`salt`、`taxis` 继续封存。
 
+### Z1-S-Theory：同步误差分解及排序反例
+
+[定理与反例](MAGI_V2_Z1_S_THEORY.zh-CN.md)区分逐路径恒等式、匹配模型下的嵌套协方差分解与实测逐步注入。等预算解析例表明绝对估计、初始误差收缩、总同步误差可各自偏好不同通道；名义累计同步最优的排程在单帧丢失压力下也可发生排序反转。Z1-P3 的分支归一化差异单列，不改冻结策略或 Blind-6 裁决。
+
 ### Z2：双鱼无标签群体不变量先导互迁与 Zenodo 盲池盘点（开发先导，非盲确认）
 
 - **盲池盘点（仅 HTTP 中央目录只读扫描，未下载任何未触碰个体数据；`taxis` 继续封存）**：[z2_palieri_cohort_inventory.py](../experiments/zebrafish_v2_round/z2_palieri_cohort_inventory.py) 对 Zenodo `Data.zip`（`34,216,616,279` B，`942` 个条目）扫描确认：`Data/Imaging/lightsheet/` 共含 **`8`** 条完整配对荧光轨迹的长／短试鱼（零残缺）：除已用于 `Z1-P / Z1-P2 / Z1-X` 开发的 `long_trials` 前两条（`5112020_f0_ok`, `5112020_f1_ok`）外，尚余 **`6`** 条完全未触碰的完整独立鱼保留作盲确认池（合计 `5,092,551,476` B ≈ `5.09 GB` traces），包含同协议 `long_trials` **`1`** 条（`6112020_f2_ok`，`675.5 MB`）以及 `short_trials` **`5`** 条（`fish_0..fish_4`，各自完整配对 `salt/traces.h5`、`temperature/traces.h5`、`standard_coords_and_rel_index.h5` 与行为/刺激日志）。本轮双鱼互迁（`Fish_0 -> Fish_1`、`Fish_1 -> Fish_0`）**严格仅作开发先导，不作盲确认宣称**。

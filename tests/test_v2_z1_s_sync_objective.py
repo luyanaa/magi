@@ -109,3 +109,53 @@ def test_operator_non_gamability_and_pareto_switch_penalty() -> None:
     sw_free = sum(sos._switched(opt_free[t - 1], opt_free[t]) for t in range(1, 6))
     sw_pen = sum(sos._switched(opt_pen[t - 1], opt_pen[t]) for t in range(1, 6))
     assert sw_pen <= sw_free
+
+
+def test_estimation_contraction_and_total_sync_can_select_different_channels() -> None:
+    decay = np.ones(3)
+    Q = np.zeros((3, 3))
+    white = W = np.eye(3)
+    P_gap = np.diag([5 / 4, 3, 4])
+    P_ref = np.diag([1 / 4, 9 / 4, 15 / 4])
+    keys = ("J_est", "J_sync_op", "J_gain", "J_sync_exact")
+    rows = []
+    for j in range(len(white)):
+        res = sos.rollout_filter_operators(
+            decay, Q, white, W, P_gap, P_ref, np.array([[j]]), verify_identities=True,
+        )
+        rows.append([res[key] for key in keys])
+
+    np.testing.assert_allclose(rows, [
+        [68 / 9, 97 / 81, 64 / 405, 61 / 45],
+        [6, 83 / 64, 9 / 832, 17 / 13],
+        [101 / 20, 44 / 25, 1 / 1900, 669 / 380],
+    ], atol=1e-12, rtol=1e-12)
+
+
+def test_nominal_sync_ranking_can_reverse_under_single_frame_drop() -> None:
+    loading = np.array([[2.0], [1.0]])
+    # Symmetric cubature has exactly mean zero and covariance I: state, initial
+    # reference noise, then one noise per recovery frame and candidate channel.
+    unit = np.eye(6)
+    samples = np.sqrt(6) * np.concatenate((unit, -unit))
+    state = np.sqrt(2) * samples[:, 0]
+    ref_initial = 0.5 * (state + np.sqrt(2) * samples[:, 1])
+    init_means = np.stack((np.zeros_like(state), ref_initial))[:, :, None]
+    init_covs = np.array([[[2.0]], [[1.0]]])
+    obs = state[:, None, None] * loading.T + samples[:, 2:].reshape(-1, 2, 2)
+    profiles = (None, np.array([False, True]), np.array([True, False]))
+    losses = []
+    for plan in (np.array([[0], [1]]), np.array([[1], [0]])):
+        row = []
+        for arrivals in profiles:
+            res = sos.decompose_empirical_sync_step(
+                np.ones(1), np.zeros((1, 1)), loading, np.ones(2), obs,
+                init_means, init_covs, plan, np.ones((1, 1)), arrivals=arrivals,
+            )
+            row.append(res["empirical_d_sync_sq"].sum())
+        losses.append(row)
+
+    np.testing.assert_allclose(losses, [
+        [37 / 990, 23 / 10, 7 / 90],
+        [2 / 11, 14 / 9, 2 / 3],
+    ], atol=1e-12, rtol=1e-12)
