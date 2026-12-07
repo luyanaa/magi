@@ -1,0 +1,241 @@
+{
+  "schema": "magi_v2.z3_blind6_freeze.v1",
+  "archived_at_utc": "2026-12-07T12:24:00+00:00",
+  "source_branch": "exp/magi-v2-sync-objective",
+  "source_revision": "937c4138b74dc4e1117bf112e49f3707a0a3022e",
+  "master_baseline_revision": "70d4626db0c67116084e654e9ed183d46addd741",
+  "scope": "Original single-cohort Palieri temperature replay; immutable historical evidence, not a Z1-P3 run.",
+  "decision_boundary": {
+    "archived_gate_results": "4/7 (H4a, H4b, H4c, H5). H5 tests time-prefix invariance only.",
+    "ewma": "The original EWMA used complete ROI histories before masking; this is an offline comparator, not receiver availability causality.",
+    "holdout_use": "Never retune on Blind-6. A corrected replay must use a separate output and checkpoint namespace and cannot count as new confirmation.",
+    "untouched_holdouts": [
+      "Palieri short_trials salt",
+      "ZAPBench taxis"
+    ]
+  },
+  "preregistration": {
+    "path": "docs/MAGI_V2_Z3_BLIND6_PREREGISTRATION.zh-CN.md",
+    "timing": "Reported as pre-run; first versioned together with results report. Independent pre-run timestamp not verified."
+  },
+  "frozen_parameters": {
+    "joint_alpha": 0.5,
+    "pareto_switch_weight": 0.05,
+    "seeds": {
+      "base": 20261400,
+      "random_seeds": [
+        20261500,
+        20261501,
+        20261502,
+        20261503,
+        20261504,
+        20261505,
+        20261506,
+        20261507
+      ]
+    }
+  },
+  "files": {
+    "z3_blind6_confirmation_results.json": {
+      "bytes": 866091,
+      "sha256": "f365a054fa7364d8381ba4f74049b3ea9dc99866b27e9e9489c5fbe602018be1",
+      "original_path": "experiments/zebrafish_v2_round/z3_blind6_confirmation_results.json"
+    }
+  },
+  "sources_at_revision": {
+    "docs/MAGI_V2_Z3_BLIND6_PREREGISTRATION.zh-CN.md": {
+      "bytes": 7893,
+      "sha256": "7c2005fb8fe8b9efae3a2346ea0befba66a047f672a7ad399aae7354da495118"
+    },
+    "docs/MAGI_V2_Z3_BLIND6_CONFIRMATION_REPORT.zh-CN.md": {
+      "bytes": 17705,
+      "sha256": "84be46f2c088c69a2a490bd01dfedd85a4049e8a5f55e7929a8ab4aff5988e0c"
+    },
+    "docs/MAGI_V2_Z1_S_SYNC_OBJECTIVE_STUDY.zh-CN.md": {
+      "bytes": 10843,
+      "sha256": "812026ac3c8a20b26c4ed868e83382ad1df02e2196623d9f3d82035fb06bb6b9"
+    },
+    "decoder/sync_operator_selection.py": {
+      "bytes": 18470,
+      "sha256": "c092428f8bb4227aed143bd8f3294c682322e7d0d2fc03d75cfab61979e57abc"
+    },
+    "decoder/zebrafish_observation_filter.py": {
+      "bytes": 3462,
+      "sha256": "33e03b9054ce6bf8284db0c09647cbee09f28f097bd74eb798ecda74952724f5"
+    },
+    "tests/test_v2_z3_blind6_protocol.py": {
+      "bytes": 2455,
+      "sha256": "c13fcd5ae5c2bb66e9803641a457533262610eec61c121a46cfad914ac52f625"
+    },
+    "tests/test_v2_z1_s_sync_objective.py": {
+      "bytes": 5667,
+      "sha256": "9c016d539a845ffd5fc1e574b25e1b69cb3d818b2acf87c4958bc6a46aeb5765"
+    },
+    "experiments/zebrafish_v2_round/z3_blind6_confirmation.py": {
+      "bytes": 44236,
+      "sha256": "4c7d7bc313aa9c5e301b4f2b21d0933ec15df96ea7ac8b56428c419bb56ca237"
+    },
+    "experiments/zebrafish_v2_round/z3_blind6_intake.py": {
+      "bytes": 38698,
+      "sha256": "591ad69f97643c6742ff1a6f7b6ff46a840f8fdf0a35d9511c496b5e0c0027c7"
+    },
+    "experiments/zebrafish_v2_round/z1_p_preprocessing_causality.py": {
+      "bytes": 30890,
+      "sha256": "760c012b2947e9f2eaa8c7e064d82ad23d01c240b4f993693ba77925e10d5c1f"
+    },
+    "experiments/zebrafish_v2_round/z1_p2_ablation_and_info_spectrum.py": {
+      "bytes": 21587,
+      "sha256": "99d8bef58eec3de03574eccc5bec8c390fbe4e3b2616bf94b728c693153892f5"
+    },
+    "experiments/zebrafish_v2_round/z1_x_budget_and_sync.py": {
+      "bytes": 22864,
+      "sha256": "63ea5509663c5b8a197e8903f95ed722b621b4f1afb772a868cb496dc7acdc85"
+    },
+    "experiments/zebrafish_v2_round/z1_recovery_schedule.py": {
+      "bytes": 5063,
+      "sha256": "20eadb16f35ec91ccb7234c29b7b07007b40383991cbe236d05c4f7ea44346f3"
+    }
+  },
+  "input_intake": {
+    "doi": "10.5281/zenodo.10281421",
+    "fingerprint": {
+      "bytes": 35320,
+      "sha256": "6c4dcff4396a9b270dad2efb03ec66ac3336239e627c0b9949e8ef9583ef1320"
+    },
+    "timestamp_utc": "2026-12-07T11:25:29.087643+00:00",
+    "fish": {
+      "6112020_f2_ok": {
+        "fish_id": "2",
+        "acquisition_date": "2020-11-06",
+        "session_id": "143245",
+        "trial_type": "long_trials",
+        "modality": "temperature",
+        "dataset": "/traces",
+        "orientation": "roi_by_time",
+        "trace_fingerprint_recorded_at_intake": {
+          "bytes": 675532320,
+          "crc32": 459182451,
+          "sha256": "5c6c5778f213b1407b3275aaf041855a7b1856898a6e27966d3b70425f7c5379"
+        },
+        "checkpoint_fingerprint": {
+          "bytes": 86710,
+          "sha256": "ff745fccaf21464ee8c0c7840b931f934362277726e00f90e8e644a21967cbd0"
+        },
+        "eval_windows": 16
+      },
+      "short_fish_0": {
+        "fish_id": "210504_f0",
+        "acquisition_date": "2021-05-04",
+        "session_id": "120455",
+        "trial_type": "short_trials",
+        "modality": "temperature",
+        "dataset": "/traces",
+        "orientation": "roi_by_time",
+        "trace_fingerprint_recorded_at_intake": {
+          "bytes": 423054351,
+          "crc32": 2435282633,
+          "sha256": "5c0a1e0d0c80397e64d4e6cc5a683e57ba3d0601a7c0c73a0726fb5c9015f5ba"
+        },
+        "checkpoint_fingerprint": {
+          "bytes": 86641,
+          "sha256": "fe9659868d9a6452ea7f8024d6336d79790367d35648f4015b6610b66c439f5c"
+        },
+        "eval_windows": 10
+      },
+      "short_fish_1": {
+        "fish_id": "1",
+        "acquisition_date": "2021-05-04",
+        "session_id": "173259",
+        "trial_type": "short_trials",
+        "modality": "temperature",
+        "dataset": "/traces",
+        "orientation": "roi_by_time",
+        "trace_fingerprint_recorded_at_intake": {
+          "bytes": 455331889,
+          "crc32": 344589112,
+          "sha256": "154db09b4107c0f71b11bba8034a321cee93c391d989ec73daf5e77f36e42a5c"
+        },
+        "checkpoint_fingerprint": {
+          "bytes": 86703,
+          "sha256": "297e945d1b6d5aadab0f108cef4a961feaca7d1a2ee452861cacc6a5c3c160cb"
+        },
+        "eval_windows": 10
+      },
+      "short_fish_2": {
+        "fish_id": "210514_f0",
+        "acquisition_date": "2021-05-14",
+        "session_id": "175131",
+        "trial_type": "short_trials",
+        "modality": "temperature",
+        "dataset": "/traces",
+        "orientation": "roi_by_time",
+        "trace_fingerprint_recorded_at_intake": {
+          "bytes": 375555731,
+          "crc32": 1330274875,
+          "sha256": "64688b37109a27c41f86b56747b79a6ca70afe746a0c39254620662704cf189f"
+        },
+        "checkpoint_fingerprint": {
+          "bytes": 86729,
+          "sha256": "e4890b789ccf115ab166775d7c3899a2caa2b08e97245c16577fba34d47db6f1"
+        },
+        "eval_windows": 10
+      },
+      "short_fish_3": {
+        "fish_id": "1",
+        "acquisition_date": "2021-05-14",
+        "session_id": "184351",
+        "trial_type": "short_trials",
+        "modality": "temperature",
+        "dataset": "/traces",
+        "orientation": "roi_by_time",
+        "trace_fingerprint_recorded_at_intake": {
+          "bytes": 564678734,
+          "crc32": 1324978460,
+          "sha256": "62e0c6c76bd056223b17ed32e78d19849721225116cc7dffbd65f96d00d9eb85"
+        },
+        "checkpoint_fingerprint": {
+          "bytes": 86518,
+          "sha256": "66be3f94d66d9514dd69fe9e5cb623c7486c50d2895801d713c9c8e4900bf7b4"
+        },
+        "eval_windows": 10
+      },
+      "short_fish_4": {
+        "fish_id": "210608_f0",
+        "acquisition_date": "2021-06-08",
+        "session_id": "151212",
+        "trial_type": "short_trials",
+        "modality": "temperature",
+        "dataset": "/traces",
+        "orientation": "roi_by_time",
+        "trace_fingerprint_recorded_at_intake": {
+          "bytes": 401877547,
+          "crc32": 2055107652,
+          "sha256": "2280d061ad5688769d34acc97d29b4d152d3fd00940ea80d90463be9e9ec7437"
+        },
+        "checkpoint_fingerprint": {
+          "bytes": 86667,
+          "sha256": "c38a4c2c4970b36692b670fb2880555c7d5471f83ab7e639783527bec1f69fd8"
+        },
+        "eval_windows": 10
+      }
+    },
+    "verification_scope": "Recorded trace fingerprints copied from intake; no HDF5 re-read. Six local checkpoint JSON objects exactly match embedded result rows."
+  },
+  "run_metadata": {
+    "n_fish": 6,
+    "n_nonoverlapping_eval_windows": 66,
+    "elapsed_s_in_result": 634.82,
+    "unit_tests_as_reported": "28 passed in 1.23s",
+    "original_run_environment": "Not captured by the source result JSON.",
+    "freeze_environment_only": {
+      "python": "3.11.17",
+      "packages": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "h5py": null,
+        "hdf5plugin": null,
+        "pytest": "9.1.1"
+      }
+    }
+  }
+}
