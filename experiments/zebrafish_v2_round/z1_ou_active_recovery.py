@@ -76,20 +76,31 @@ def _plans(design: schedule.RecoveryDesign, priors: np.ndarray, masks: dict) -> 
             "shared_mean_riccati": common([shared_mean]), "shared_risk_cost_riccati": common([shared_robust])}
 
 
-def _walk(design, decay, loading, inverse_noise, observations, state, plan):
-    """Run before-observation mask decisions; if paired, the second state reuses the first mask."""
+def _walk(design, decay, loading, inverse_noise, observations, state, plan, *, arrivals=None, advance_on_ack=False):
+    """Choose a mask before delivery; the second state is the full-delivery counterfactual."""
     mean, P = state
     path = np.empty((*mean.shape[:-1], FRAMES, len(decay)))
-    used = np.empty((FRAMES, BUDGET), dtype=int) if plan is None else plan
+    budget = BUDGET if plan is None else plan.shape[1]
+    used = np.empty((FRAMES, budget), dtype=int) if plan is None or advance_on_ack else plan
+    cursor = 0
     for t in range(FRAMES):
         if plan is None:
-            used[t] = design.greedy(P[0], BUDGET)
+            used[t] = design.greedy(P[0], budget)
+        elif advance_on_ack:
+            used[t] = plan[cursor]
         cells = used[t]
+        arrived = arrivals is None or bool(arrivals[t])
+        cursor += arrived
         H = loading[cells]
-        P = design.update(P, design.information(cells))
+        if not arrived:
+            missed = design.scale * P[0] + design.noise
+        updated = slice(None) if arrived else slice(1, 2)
+        P = design.update(P[updated], design.information(cells))
         K = P @ (H.T * inverse_noise[cells])
         mean = mean * decay
-        mean = mean + ((observations[:, t, cells] - mean @ H.T) @ K.swapaxes(-1, -2))
+        mean[updated] += (observations[:, t, cells] - mean[updated] @ H.T) @ K.swapaxes(-1, -2)
+        if not arrived:
+            P = np.concatenate((missed[None], P))
         path[..., t, :] = mean
     return path, P, used
 
