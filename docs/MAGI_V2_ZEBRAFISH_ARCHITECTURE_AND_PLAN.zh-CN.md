@@ -326,6 +326,41 @@ UV_NO_PROGRESS=1 uv run --offline --no-project --python 3.12 --with hdf5plugin -
   python experiments/zebrafish_v2_round/z1_palieri_intake.py --out "$PALIERI" --audit-only
 ```
 
+### Z1-P：预处理因果审计协议（先锁后跑，`taxis` 保持封存）
+
+ZAPBench 发布桶 `volumes/20240930/`（只读列表核实）仅含已归一化 `traces/`、`df_over_f/`、`aligned/`、`segmentation/` 与原始 3D 体积 `raw/`（`[2048, 1328, 72, 7879]` `uint16`，块 `[512, 512, 1, 1]`），不存在单独的未归一化提取 trace 数组。本地双鱼 Palieri `traces.h5` 保存 Suite2p 原始／基线计数荧光，因此首先在本地两只真实独立鱼上运行完整的五臂因果审计（同时明确区分“ROI 时间基线因果 $\mathcal F_t^{\mathrm{raw\text{-}ROI}}$”与“原始 3D 帧在线配准／分割因果”；Suite2p 空间分割仍来自整段录像）。`taxis` 继续封存不读。
+
+- **切分与样本筛选（锁定先验规则）**：两鱼均为 3 段 `1,260 s`（`2,520` 帧，`dt=0.50 s`）温控重复；固定按时间顺序切分 `Train=0:3780`（`1,890 s`）、`Val=3780:5040`（`630 s`）、`Eval=5040:7560`（`1,260 s`，第 3 重复）。**仅用 `Train`（`0:3780`）过滤非有限值、常数（`std <= 1e-6`）及精确重复行**，再按固定种子 `20261290 + fish_idx` 抽 `4,096` 个设计通道（`3,584` 候选 + `512` 任务探针）及互不重叠的 `512` 个未参与建模或选道的独立探针。五臂共用同一批 ROI、切分与 `16` 个互不重叠 `Eval` 恢复窗。
+- **锁定 `2.0 Hz` 物理时间边界（保守上取整）**：`WARM=30`（`15.0 s` ≥ `14.6256 s`）、`GAPS=(6, 11, 22, 44, 88)`（`3.0–44.0 s`，最大 `44.0 s` ≥ `43.8768 s`）、`EARLY=10`（`5.0 s` ≥ `4.5705 s`）、`RESTORE=37`（`18.5 s` ≥ `18.2820 s`）、`WINDOW=155`；快恢判定要求相对**同掩码无空窗参照**误差 `RMS ≤ 0.10` 训练 SD 且连续 **`RECOVERY_STREAK = 5` 帧**（首末跨度 `2.0 s` ≥ `1.8282 s`）、起点在首 `10` 帧内。预测维数扫描用物理匹配步长 `HORIZON_FRAMES=(9, 27, 55)`（`4.5, 13.5, 27.5 s`）、`RANKS=(3, 8, 16, 24, 32, 64)`、`RISK_TOL=0.03`；直接 OU 自协方差拟合滞后取 `MOMENT_LAGS_2HZ=(0, 1, 2, 4, 6, 10, 15, 22, 36)`（`0–18 s`）。
+- **五个预处理实验臂**（基线分母均设下限 `eps=1e-3`；进入潜在图表前统一用 `Train` 均值／标准差标准化）：
+  1. `published_centered`：非因果居中 8% 分位数基线 $\Delta F/F$（半宽 `R=731` 帧 ≈ `365.5 s`；每 `8` 帧节点线性插值）；对照 ZAPBench 官方预处理模式。
+  2. `train_fixed`：仅用 `Train`（`0:3780`）固定 8% 分位数基线计算 $\Delta F/F$ + 标准 `64` 维直接 OU（`DECAY_GRID_S <= 64 s`）。
+  3. `causal_quantile`：严格历史滚动 8% 分位数基线 $\Delta F/F$（回看窗 `W=731` 帧，每 `8` 帧节点计算并严格后向保持 `knot <= t`）。
+  4. `causal_ewma`：严格因果指数平滑基线 $\Delta F/F$（`tau_base=180.0 s`，`b_0=F_0`，$\alpha=1-\exp(-\Delta t/\tau_{\mathrm{base}})$）。
+  5. `raw_slow_drift`：不做 $\Delta F/F$ 去基线，直接在 `Train` 标准化原始荧光上从 `180 s` 因果 EWMA 趋势提取 `r_s=4` 个慢漂移正交模态，并与正交补空间上 `60` 个动态 PCA 模态拼成 `64` 维正交基；前 `4` 模用扩展网格（最高 `1,024 s`）拟合慢衰变，后 `60` 模用标准 `<= 64 s` 网格拟合。
+- **对比审计端点**：未来帧扰动因果泄漏检测（`cut+1:` 注入 `+1e5` 检验 `cut` 之前最大变化与最早泄漏帧）、OU 时间常数谱、$d_{\mathrm{predict}}^\ast$、过程／平稳协方差 $(\operatorname{tr} Q,\operatorname{tr} P_0,\operatorname{tr} Q/\operatorname{tr} P_0)$、五臂 128 路 Riccati 通道集合 Jaccard 重合度、将 `published_centered` 选出的 128 路跨臂迁移到各因果臂的误差变化，以及独立探针上的黑窗恢复对比（Fixed Random 128/256、Fixed Riccati 128、Scheduled Riccati 128）。
+
+#### Z1-P 实测结果（Palieri 双鱼，`taxis` 继续封存）
+
+脚本：[z1_p_preprocessing_causality.py](../experiments/zebrafish_v2_round/z1_p_preprocessing_causality.py) · 单元测试：[test_v2_z1_p_causality.py](../tests/test_v2_z1_p_causality.py)（含 `D8.7b/D8.8b` 与 `B0` 共 `12 passed`）· [本地结果 JSON](../experiments/zebrafish_v2_round/z1_p_preprocessing_causality_results.json)（总耗时 `285.56 s`；两条鱼仅凭 `Train` 分别保留 `19,238` / `16,432` 条有效非重复 ROI，各自在 `Eval` 构建 `16` 个不重叠窗）。
+
+- **因果泄漏检验（`cut = 4500`，向未来帧 `4501:` 注入 `+1e5`）**：`published_centered` 向前回漏 **`732` 帧**（最早泄漏帧 `3,769`，跨入 `Train=0:3780` 边界；最大前向变化 `0.0895` / `0.0918`），而 `train_fixed`、`causal_quantile`、`causal_ewma`、`raw_slow_drift` 在 `cut` 之前的最大变化均为精确 **`0.0`**（`0` 帧泄漏）。
+- **结构、时间尺度谱与选道重合（下表为双鱼汇总；`RMSE` 为各臂各自训练 SD 尺度上的未见过独立探针表现）**：
+
+| 预处理实验臂 | 严格因果 | OU $\tau_{\max}$ 均值 (s) | $d_{\mathrm{predict}}^\ast$ (`f0/f1`) | $\operatorname{tr}Q/\operatorname{tr}P_0$ 均值 | 与居中臂 Riccati Jaccard 均值 | 128 随机首 10 帧 RMSE / 88 空窗快恢 | 128 固定 Riccati / 跨臂迁移 RMSE | 128 预排程 Riccati 首 10 / 37 帧 RMSE | 256 随机首 10 帧 RMSE |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | --- | --- |
+| `published_centered` | 否 | 64.0 | 8 / 16 | 0.0374 | 1.0000 | 0.6780 / 89.06% | 0.6314 / — | 0.6209 / 0.6219 | 0.6258 |
+| `train_fixed` | 是 | 64.0 | 8 / 24 | 0.0302 | 0.3802 | 0.6898 / 93.36% | 0.6390 / 0.6415 | 0.6212 / 0.6198 | 0.6372 |
+| `causal_quantile` | 是 | 64.0 | 8 / 24 | 0.0377 | 0.3371 | 0.6577 / 91.80% | 0.6197 / 0.6211 | 0.6088 / 0.6056 | 0.6105 |
+| `causal_ewma` | 是 | 64.0 | 8 / 24 | 0.0414 | 0.3845 | 0.6042 / 98.05% | 0.5702 / 0.5699 | 0.5598 / 0.5573 | 0.5657 |
+| `raw_slow_drift` | 是 | 514.3 | 8 / 24 | 0.0290 | 0.3728 | 0.6932 / 90.63% | 0.6383 / 0.6500 | 0.6274 / 0.6300 | 0.6366 |
+
+- **四条核心实证发现**：
+  1. **居中归一化确实改变慢动力学与预测有效维数**：`published_centered` 将 `f1` 的预测维数压低为 `16`，而四个因果／原始臂一致选出 `24`；在允许扩展慢网格的 `raw_slow_drift` 中，两鱼分别恢复出 `90.5 / 215.3 / 304.4 s`（`f0`）与 `128.0 / 215.3 / 724.1 s`（`f1`）真实慢漂移模态（其余四臂在 `<= 64 s` 网格上限饱和），并将 `f1` 矩拟合 RMSE 从居中臂 `8.24` 降至 `2.24`、平均创新占比 $\operatorname{tr}Q/\operatorname{tr}P_0$ 降至 `0.0290`。
+  2. **超过 60% 的 Riccati 选道通道随基线口径变化**：`published_centered` 与四个因果臂的 128 路 Jaccard 重合度仅 `0.320–0.414`（双鱼均值 `0.337–0.384`）。跨臂硬迁居中臂选出的 128 路在 `raw_slow_drift` 上损失最明显（`0.6500` vs `0.6383`；全 37 帧 `0.6571` vs `0.6411`）。
+  3. **跨策略相对排序在严格因果条件下完全稳健**：在五条实验臂的两只独立鱼上，固定与预排程 128 路 Riccati 均达到 `16/16`（`100%`）最长空窗快恢，而 128 路固定随机在 88 帧空窗均存在失败（`89.06%–98.05%`）；且预排程 128 路在全部五臂一致优于固定 Riccati 与 256 路固定随机的首 10 帧 RMSE。
+  4. **关于 `causal_ewma` 数值最低的解释约束**：不同预处理改变了各臂标准化目标本身的能量与噪声比（`causal_ewma` 高通跟踪慢变基线使 `eval_pred_mse` 降至 `0.4449`，但也推高 `Q/P0` 至 `0.0414` 与观察残差），**不能直接按跨臂绝对标准化 RMSE 大小评判预处理优劣**。后续 `Z1-X`（Palieri 冻结规则跨动物复验）建议主推因果自适应基线 **`causal_ewma`** 与无偏漂移基准 **`raw_slow_drift`** 双臂并行，并保留真实 `2 Hz` 物理边界；`taxis` 继续保持封存。
+
 ---
 
 ## 5. 第二期方法深化补充：`D8.7b`、`D8.8b` 与 `S0–S6` 单动物尺度标度
