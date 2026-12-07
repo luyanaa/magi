@@ -2,6 +2,7 @@
   "schema": "magi_hg.pg2.protocol.v1",
   "scope": "Palieri two-fish development-only generation pilot. No Blind-6, salt, taxis, new datasets, schedule refits, future covariates, PG1 retuning, or hardware/intervention claims.",
   "inherited_source_revision": "8a0ece2b2d7122111e99edc9bfdad2ecb4142aef",
+  "pre_score_amendment": "Initial lock 0e43e8e5a8c38b448ad71ee69f2dd33fda7b2132; a synthetic equivalence test found ambiguous wording about lag-covariance aggregation. Use the legacy lag-by-probe RMSE, not a covariance averaged across probes before computing error. Fixed independently before accessing either development trace for PG2. No other design or threshold changes.",
   "input_lock": {
     "protocol_path": "results/magi_hg/pg1_v1_protocol.json",
     "protocol_sha256": "19b43436e8b9cc398e498d2b0a12975addd7ea1c866ddf97b66f75001a6590ce",
@@ -42,7 +43,7 @@
     "diagnostic_tail_fit_sd": 5.0,
     "epsilon_variance": 1e-12,
     "limits": {"amplitude": 0.15, "spatial_cov": 0.10, "temporal_cov": 0.10},
-    "rule": "Use Z1.1-2 per-window definitions for RMS-amplitude, spatial covariance, lag covariance and unbiased dimension-normalized path energy score; map its lags approximately into nominal physical time here. Center each sequence across time for covariance, match only the first fixed probes for spatial covariance, and average lag covariance over all probes. Report per-channel centered ACF RMSE and total-variation error of unit-mass, non-DC Hann periodogram on the first fixed probes, plus tail rate. Equal-weight windows within fish, never count windows as independent animals. Thresholds are engineering guardrails transported to this different dataset, horizon discretization and ensemble size, not a re-score of Z1.1-2."
+    "rule": "Use Z1.1-2 per-window definitions for RMS-amplitude, spatial covariance, lag covariance and unbiased dimension-normalized path energy score; map its lags approximately into nominal physical time here. Center each sequence across time for covariance and match only the first fixed probes for spatial covariance. Retain one covariance per lag and probe, then take the RMSE over the lag-by-probe errors, without a pre-average across probes. Report per-channel centered ACF RMSE and total-variation error of unit-mass, non-DC Hann periodogram on the first fixed probes, plus tail rate. Equal-weight windows within fish, never count windows as independent animals. Thresholds are engineering guardrails transported to this different dataset, horizon discretization and ensemble size, not a re-score of Z1.1-2."
   },
   "acceptance": {
     "numeric_tolerance": 1e-9,
