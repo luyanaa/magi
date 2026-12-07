@@ -1,0 +1,55 @@
+{
+  "schema": "magi_hg.pg2.protocol.v1",
+  "scope": "Palieri two-fish development-only generation pilot. No Blind-6, salt, taxis, new datasets, schedule refits, future covariates, PG1 retuning, or hardware/intervention claims.",
+  "inherited_source_revision": "8a0ece2b2d7122111e99edc9bfdad2ecb4142aef",
+  "input_lock": {
+    "protocol_path": "results/magi_hg/pg1_v1_protocol.json",
+    "protocol_sha256": "19b43436e8b9cc398e498d2b0a12975addd7ea1c866ddf97b66f75001a6590ce",
+    "loader_path": "experiments/zebrafish_v2_round/pg1_structured_ou.py",
+    "loader_sha256": "615cfd97af0b436869e97da62f702c957e89f0fdf8cd99c4e316a7a309cc189d",
+    "reuse": "Same two pinned trace assets, raw ROI panels, nominal clock, fit and evaluation splits as PG1. The middle split is not scored or used for fitting; its observed context may warm the causal anchor before an origin. Probe fit traces only train each arm's emitter and diagonal noise."
+  },
+  "design": {
+    "arms": ["diagonal_ou", "slow_fast", "slow_fast_white", "slow_fast_colored"],
+    "primary_total_slots": 64,
+    "sensitivity_total_slots": [32],
+    "slow_rank": 4,
+    "anchor_tau_s": 180.0,
+    "residual_rank_by_total": {"32": 8, "64": 16},
+    "scale_floor": 1e-6,
+    "residual_cov_ridge": 1e-6,
+    "residual_var_ridge": 0.0001,
+    "residual_contraction_cap": 0.98,
+    "probe_variance_floor": 0.0001,
+    "chart_rule": "Reuse the inherited Z1-P raw_slow_drift chart and its training seed at maximum rank; nest leading columns. In the three slow-fast arms replace only the first four raw projected scores with their causal EWMA states. In white/colored arms reserve the final residual_rank columns as factors orthogonal to the first total-residual_rank context columns; use their raw projections. Orthogonality is in context ROI space, not assumed in probe space.",
+    "macro_rule": "Center and standardize fit-state features. Fit independent scalar exact-discrete OU poles by one-step least squares with PG1 damping bounds. Standardized stationary variances are one and innovation variances are 1-rho^2. This uses the same mean dynamics family as PG1, with PG2 stationary-variance calibration.",
+    "residual_rule": "Center and whiten fit residual factors with the fit covariance plus residual_cov_ridge I. Fit a ridge VAR(1) in the resulting coordinates, radially clamp its spectral norm to residual_contraction_cap, and set Q=I-F F^T. White uses F=0 and Q=I. White and colored share all fitted features, emitter, probe noise and stationary covariance, including identical initial factor values at a conditional origin. Diagonal probe noise is fitted once from the final emitter's training residual, not from a second residual stack. There are total_slots stochastic coordinates in each arm; white residual slots have no temporal memory."
+  },
+  "rollout": {
+    "draws": 16,
+    "seed": 20261620,
+    "seed_rule": "Pass fit-independent SeedSequence([seed, fish index, total slots, regime flag, origin frame or zero]) to default_rng; use the same standard-normal streams across arms at matched slots and regimes.",
+    "conditional_frames": 55,
+    "conditional_origins_per_fish": 16,
+    "conditional_rule": "Form the non-overlapping stride-55 PG1-style evaluation origin grid, then take evenly spaced inclusive indices by integer floor on the grid. At an origin estimate all available states using only context ROI history through that frame, then generate all subsequent frames without reading context, probes, commands, or inputs. Score the 55 future frames, not the origin.",
+    "stationary_frames": 360,
+    "stationary_rule": "Generate one 16-draw 180 s ensemble per fish, budget and arm from fit-only unit Gaussian stationary states, independent of all evaluation observations. Score that ensemble against each complete nonoverlapping 360-frame evaluation block; this is a distribution and stability diagnostic, not a forecast or a set of independent ensembles."
+  },
+  "scoring": {
+    "lags_frames": [2, 9, 18],
+    "spatial_probe_prefix": 16,
+    "psd_probe_prefix": 16,
+    "diagnostic_tail_fit_sd": 5.0,
+    "epsilon_variance": 1e-12,
+    "limits": {"amplitude": 0.15, "spatial_cov": 0.10, "temporal_cov": 0.10},
+    "rule": "Use Z1.1-2 per-window definitions for RMS-amplitude, spatial covariance, lag covariance and unbiased dimension-normalized path energy score; map its lags approximately into nominal physical time here. Center each sequence across time for covariance, match only the first fixed probes for spatial covariance, and average lag covariance over all probes. Report per-channel centered ACF RMSE and total-variation error of unit-mass, non-DC Hann periodogram on the first fixed probes, plus tail rate. Equal-weight windows within fish, never count windows as independent animals. Thresholds are engineering guardrails transported to this different dataset, horizon discretization and ensemble size, not a re-score of Z1.1-2."
+  },
+  "acceptance": {
+    "numeric_tolerance": 1e-9,
+    "min_conditional_energy_gain_fraction": 0.01,
+    "min_color_temporal_gain_fraction": 0.01,
+    "max_color_energy_increase_fraction": 0.01,
+    "rule": "At 64 slots both fish must pass stable/orthogonal/stationary-covariance numerical checks, all three conditional absolute limits, and at least 1% lower conditional path energy against matched diagonal OU. For slow_fast_colored also require that path-energy gain against its matched white arm. Report the white arm as a mechanism control, not a candidate. Separately call a development-only coloring signal if G3 lowers conditional temporal covariance error by at least 1% against matched white on both fish, with conditional energy no more than 1% worse and both numerically valid. The 32-slot sensitivity and stationary regime do not change the promotion decision. Report any unachieved absolute gate as not reached on tested budgets, not as a lower bound on needed latent dimension."
+  },
+  "output": "results/magi_hg/pg2_v1_results.json"
+}
