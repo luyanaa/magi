@@ -66,6 +66,29 @@ def test_ap_clock_uses_piecewise_map_and_rejects_out_of_span_or_offset():
     assert not m0_ibl._bpod_alignment(src_times*1.003+10,intervals,cfg)['bpod_pass']
 
 
+def test_nullable_released_trials_drop_missing_events_not_the_session(tmp_path):
+    pa = pytest.importorskip("pyarrow")
+    pq = pytest.importorskip("pyarrow.parquet")
+    starts = np.arange(100.) * 4.
+    stimulus = (starts + 1.).tolist()
+    stimulus[7] = None
+    file = tmp_path / "trials.pqt"
+    pq.write_table(pa.table({
+        "intervals_0": starts, "intervals_1": starts + 3.5, "stimOn_times": stimulus,
+        "feedback_times": starts + 3., "choice": np.ones_like(starts),
+    }), file, row_group_size=25)
+    t = np.arange(-0.5, 400, 0.5)
+    position = t.copy()
+    position[t == 1.] = 10000
+    edges, delta, events = m0_ibl._window_inputs(
+        np.array([-1., 401.]), np.array([[-2., -2.], [401., 401.]]),
+        t, position, m0_ibl._read_trials(file), m0_ibl.load_protocol(),
+    )
+    assert (edges[0], edges[-1]) == (0., 300.)
+    assert len(events) == 74 and all(event["start_s"] != starts[7] for event in events)
+    assert delta[0] == 1.
+
+
 def test_counts_bin_boundaries_and_fit_only_unit_selection():
     u = [src.Unit(k,k,k,315,str(k),60e-6) for k in (0,1)]
     p = {"baseline":{"fit_bins": 2,"bin_s":1.},"sampling":{"min_fit_spikes_per_unit":2}}

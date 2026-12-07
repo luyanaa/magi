@@ -190,6 +190,14 @@ def _score(rates: np.ndarray, cfg: dict) -> dict:
             "origin_count": len(starts), "rmse_hz_by_region": forecasts}
 
 
+def _read_trials(path: Path) -> dict[str, np.ndarray]:
+    import pyarrow.parquet as pq
+
+    table = pq.read_table(path, columns=TRIAL_COLS)
+    # Missing released events remain NaN and are filtered by the clock/window audit.
+    return {key: table[key].to_numpy() for key in TRIAL_COLS}
+
+
 def _run_session(client: ibl.PublicSources, objects: dict, units: dict, tier: int, protocol: dict) -> dict:
     import pyarrow.parquet as pq
 
@@ -204,8 +212,7 @@ def _run_session(client: ibl.PublicSources, objects: dict, units: dict, tier: in
     fs = _sample_rate(client.asset(objects["ap_meta"]).read_text(encoding="utf-8"))
     knots = arr("sync")
     clock = _ap_alignment(t, samples, fs, knots, protocol["clock_gate"])
-    trial = pq.read_table(client.asset(objects["trial"]), columns=TRIAL_COLS)
-    trials = {key: trial[key].combine_chunks().to_numpy() for key in TRIAL_COLS}
+    trials = _read_trials(client.asset(objects["trial"]))
     clock.update(_bpod_alignment(trials["intervals_0"], arr("bpod"), protocol["clock_gate"]))
     if not clock["ap_pass"] or not clock["bpod_pass"]:
         return {"pass": False, "stage": "clock", "issue": "Published clock consistency gate failed", "clock": clock}
