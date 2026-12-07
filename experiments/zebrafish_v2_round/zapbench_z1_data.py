@@ -138,7 +138,7 @@ def _read_release_metadata() -> tuple[dict, dict, list[str]]:
 
 def _tiles(rows: list[dict], ids: np.ndarray, out: dict[int, np.ndarray]) -> list[tuple]:
     jobs = []
-    destinations = [(j, np.flatnonzero(ids // TILE == j)) for j in TILE_INDICES]
+    destinations = [(j, np.flatnonzero(ids // TILE == j)) for j in np.unique(ids // TILE)]
     for row in rows:
         start, stop = row["train"][0], row["dev_test"][1]
         for i in range(start // TILE, (stop - 1) // TILE + 1):

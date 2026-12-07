@@ -218,6 +218,55 @@ OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
 - **动态对照（每帧 128 路）**：固定随机、同种子不重复轮换随机（首帧相同）、固定 Riccati、按已结束空窗时长预排程的多步 Riccati、根据到当前为止的掩码更新 $P$ 的在线单步贪心。预排程用原固定掩码和各空窗的在线单步掩码作候选，以在线序列初始化，从末帧往前逐时替换，精确重算同一 20 帧目标（首 5 帧和后 15 帧各权重 0.5）。同一在线规则需与不读荧光的离线复演一致；不同启发式之间的分数差不是在线看到荧光数值的优势。
 - **风险与成本试验**：另排两条与空窗时长无关的共享序列，从固定 Riccati 初始化，用同一候选菜单与算法比较平均模型风险和 $0.5\,\operatorname{mean}_g \mathcal R_g+0.5\,\max_g\mathcal R_g+0.005\,\operatorname{SwitchRate}$。切换率是相邻恢复帧新换入通道数除以 `128 × 19`；各策略读出次数一致，系数不代表实机成本。并列模型平均/最差风险、最长空窗的实际恢复失败及尾部实测误差；不能以模型迹替代真实失败风险。
 
+#### 固定布局结果：平均误差与恢复风险不是同一道门
+
+8 条件／14 窗全部沿用。表内为「点估计／单侧 $U_{95}$」，上界来自条件 × 随机布局交叉重抽；只用于开发诊断。正值表示 128 路固定 Riccati 相对 256 路固定随机更差。
+
+| 半预算端点 | 原任务探针 | 额外隐藏探针 | 独立验证门 |
+| --- | ---: | ---: | ---: |
+| 首 5 帧相对 RMSE | −0.49% / +0.14% | +0.13% / +1.11% | ≤ +3% |
+| 20 帧相对 RMSE | +0.006% / +0.90% | +0.79% / +2.08% | ≤ +3% |
+| 48 帧空窗成功率损失 | 4.17 / 12.50 个百分点 | 27.08 / 50.00 个百分点 | ≤ 5 个百分点 |
+| 48 帧空窗绝对失败率 | 4.17% / 12.50% | 27.08% / 50.00% | ≤ 10% |
+| 48 帧空窗首 5 帧相对 P90 | −2.50% / +2.42% | −1.37% / +2.33% | ≤ +5% |
+
+- 新探针首 5 帧的相对 RMSE 双侧 95% 开发区间为 `[-0.87%, +1.31%]`；只重抽条件的单侧上界 `+1.01%`，只重抽布局为 `+0.42%`。八种 256 路布局的点估计范围 `−0.53%…+1.05%`，按条件分别计算为 `−1.31%…+2.21%`。五档空窗的 20 帧上界依次为 `1.84% / 1.95% / 2.06% / 2.24% / 2.31%`。
+- 48 帧空窗时，128 路固定 Riccati 在原探针 `13/14` 个窗快速恢复，在新探针降至 `10/14`；256 路固定随机两组均为 `112/112`（14 窗 × 8 布局；不把 112 当独立样本）。新探针的平均 RMSE 门和尾误差门数值低于容差，但两道恢复门失败。**不发布固定布局半预算非劣效结论。**
+- 同预算对比，新探针首 5 帧 RMSE 为 Riccati `0.7968`、固定随机 `0.8187`、噪声加权载荷 `0.8302`。因此一般化收益在这批额外细胞上仍可见，但并不保持原目标上的 128 vs 256 优势，更不等于全脑或跨鱼验证。
+
+#### 动态恢复结果：先比较排程，而非宣称闭环优势
+
+| 策略（128 路/帧） | 新探针首 5 帧 RMSE | 新探针 20 帧 RMSE | 48 帧空窗快速恢复 | 相邻帧切换率 |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed Random | 0.8187 | 0.8538 | 3/112 | 0% |
+| Rotating Random | 0.7960 | 0.8088 | 112/112 | 100% |
+| Fixed Riccati | 0.7968 | 0.8244 | 10/14 | 0% |
+| Scheduled Riccati | 0.7908 | 0.8148 | 14/14 | 37.8% |
+| Online Riccati（仅协方差） | 0.7906 | 0.8122 | 14/14 | 40.5% |
+| 共享排程（只优化均值） | 0.7894 | 0.8121 | 13/14 | 35.1% |
+| 共享排程（均值、最差与切换成本） | 0.7968 | 0.8244 | 10/14 | 0% |
+
+- 轮换随机 20 帧共覆盖 `2,560` 路，20 帧实测误差最低，但每帧全换。Scheduled Riccati 只覆盖平均 `283.2` 路，最长空窗也恢复 `14/14`。这是较低切换率下的开发候选，不是统计等效或硬件成本结果。
+- 预排程的模型平均／最差空窗风险 `0.03050 / 0.03189` 低于在线单步贪心的 `0.03061 / 0.03194`，实测 20 帧 RMSE 排序却相反。固定 $F,Q,R$ 下，$P_t$ 只依赖时钟和已使用掩码：用同一在线规则离线复演，五档的掩码、协方差和预测逐元素相同；主动改变实际观测值会改变均值，但不改变选道。不能把不同启发式的差异解释为在线读取荧光的优势；要测此优势须引入实际新增的信息，例如未知掉帧或经校验的创新自适应。
+- 共享均值排程把最差模型风险从 `0.03237` 降至 `0.03203`；在预定均值–最差权重与切换惩罚下，有限菜单的一次反向扫描保留原固定掩码，最长空窗实测恢复未改善。该结果不是全局最优证明，也没有达到机会约束的独立证据。
+
+**预处理审计**：官方配置用居中半径 `400` 帧、8% 分位基线（内点含约 `365.6 s` 的未来样本）。仅按该窗口索引审计，`2,601/5,052` 个训练帧的候选原始支持可跨至同条件开发测试段；`603` 个训练帧、`20` 个用于评分的恢复时点的候选支持可触及原始 `taxis` 范围。这是时间窗口几何重叠，不是测得泄漏量。探针缓存严格请求 176 个开发字节范围，未直接请求或读取 `taxis` 的荧光行。**继续封存发布 trace；现有 $\Delta F/F$ 只支持给定发布预处理后的离线因果信息集，不支持原始成像级时序隔离。** 实时放行需另跑仅看过去的原始帧预处理，并审计配准和切分支持。[^zap-processing]
+
+数值核验：17 个原布局的配对事件统计与归档最大 MSE 差 `5.55e−16`，恢复起点逐项一致；单帧贪心通过 12 候选的精确对照，所有掩码均排除两套探针。布局 SHA-256 `49280f41392be5349f0d1a4d5ef4d761fbd64c6090412141523f93fe10de7e6b`。[结果 JSON（本地）](../experiments/zebrafish_v2_round/z1_ou_active_recovery_results.json) 含完整逐空窗区间、事件分数及掩码序列。
+
+复用 `Z1_ROOT`、`SOMA`、`ROUND` 及上轮布局 JSON：
+
+```bash
+PROBES="$HOME/Library/Caches/magi-zapbench/z1-20240930-independent-probes.npz"
+# 仅在初次入库时运行；已存在的缓存不覆盖。
+.venv/bin/python "$ROUND/z1_audit_probe_panel.py" --out "$PROBES"
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  .venv/bin/python "$ROUND/z1_ou_active_recovery.py" --root "$Z1_ROOT" \
+  --segmentation "$SOMA" --probe-cache "$PROBES" \
+  --frozen "$ROUND/z1_ou_sensor_selection_results.json" \
+  --output "$ROUND/z1_ou_active_recovery_results.json"
+```
+
 ---
 
 ## 5. 第二期方法深化补充：`D8.7b`、`D8.8b` 与 `S0–S6` 单动物尺度标度
@@ -250,6 +299,6 @@ OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
 
 [^zap-data]: ZAPBench 20240930 [数据发布与 CC BY 4.0](https://zapbench-release.storage.googleapis.com/volumes/README.html)；[原始数组时轴元数据](https://storage.googleapis.com/zapbench-release/volumes/20240930/raw/zarr.json)。
 [^zap-split]: 上游 [条件常量](https://github.com/google-research/zapbench/blob/7347b3b21a3f332e281b774c945f1505dd966abf/zapbench/constants.py) 与 [切分实现](https://github.com/google-research/zapbench/blob/7347b3b21a3f332e281b774c945f1505dd966abf/zapbench/data_utils.py)。
-[^zap-processing]: 上游 [配准与 $\Delta F/F$ 处理配置](https://github.com/google-research/zapbench/blob/7347b3b21a3f332e281b774c945f1505dd966abf/processing/alignment_and_normalization.gin)。
+[^zap-processing]: 上游 [配准与 $\Delta F/F$ 处理配置](https://github.com/google-research/zapbench/blob/7347b3b21a3f332e281b774c945f1505dd966abf/processing/alignment_and_normalization.gin)；Google Connectomics [居中分位窗口实现](https://github.com/google-research/connectomics/blob/0ae0aa447ca852e3b2a128de83aba0db5160410b/connectomics/pipeline/beam/compute_percentiles.py#L24-L44)。
 [^zap-ttl]: 上游 [刺激特征、条件索引与 TTL 笔记本](https://github.com/google-research/zapbench/blob/7347b3b21a3f332e281b774c945f1505dd966abf/processing/stimuli.ipynb)。
 [^zap-soma]: ZAPBench [官方分割表](https://storage.googleapis.com/zapbench-release/volumes/20240930/segmentation/dataframe.json?generation=1729245762687735)；上游 [分割表排序和 trace 索引约定](https://github.com/google-research/zapbench/blob/7347b3b21a3f332e281b774c945f1505dd966abf/zapbench/data_utils.py#L104-L118)。
