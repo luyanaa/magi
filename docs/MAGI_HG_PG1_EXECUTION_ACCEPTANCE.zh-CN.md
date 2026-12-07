@@ -29,12 +29,13 @@ _双鱼开发试验。协议和本页的验收判据先于跑分独立封存。_
 
 依次运行定向单测、一次锁定的真实开发试验。单测覆盖受控耦合／振荡转移、离散协方差、预测信息集、ROI／时间边界和逐鱼合取门；直接记录数值失败，不按测试结果换阈值。结果只写新 PG1 名字空间，已存在的主结果拒绝重写。
 
+单测使用项目 `.venv`（共享 pytest bootstrap 需要既有 PyTorch）；评分使用独立 HDF5 环境。这是执行环境更正，不改变协议或验收项。
+
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
-uv run --offline --no-project --python 3.12.16 \
-  --with numpy==2.4.6 --with scipy==1.17.1 --with h5py==3.16.0 \
-  --with hdf5plugin==7.1.0 --with pytest==9.1.1 \
-  python -m pytest -q --import-mode=importlib tests/test_magi_hg_pg1.py
+.venv/bin/python -m pytest -q --import-mode=importlib \
+  tests/test_magi_hg_pg1.py \
+  tests/test_v2_b0_continuous_time.py::test_van_loan_semigroup_and_quadrature
 uv run --offline --no-project --python 3.12.16 \
   --with numpy==2.4.6 --with scipy==1.17.1 --with h5py==3.16.0 \
   --with hdf5plugin==7.1.0 \
