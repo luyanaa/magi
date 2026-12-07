@@ -112,9 +112,9 @@ def _masks(x: np.ndarray) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray],
 
 def _projection(V: np.ndarray, r: np.ndarray, mask: np.ndarray) -> Projection:
     cells = np.flatnonzero(mask)
+    if not len(cells):
+        raise ValueError("An empty mask is propagation only; no projection is needed")
     inv_sd = 1 / np.sqrt(r[cells])
-    if len(cells) < V.shape[1]:
-        raise ValueError("Observation block too small for the locked modal chart")
     U, B = np.linalg.qr(inv_sd[:, None] * V[cells], mode="reduced")
     return Projection(cells, inv_sd, U, B)
 

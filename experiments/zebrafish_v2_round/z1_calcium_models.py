@@ -99,15 +99,25 @@ def _discrete(name: str, a: np.ndarray, b: np.ndarray | None, amplitude: np.ndar
                  [(1 / rates).tolist() for rates in (a, b) if rates is not None], error)
 
 
+def _fit_ou(moments: np.ndarray, t: np.ndarray, rate: np.ndarray, dt_s: float) -> Model:
+    a, _, amp, err = _fit_grid(moments, t, rate, None)
+    return _discrete("direct_ou", a, None, amp, dt_s, None, err)
+
+
+def fit_direct_ou(z_train: list[np.ndarray], projected_r: np.ndarray, dt_s: float) -> Model:
+    """Fit only the direct OU arm, with the Z1.4 training rule unchanged."""
+    return _fit_ou(_moments(z_train, projected_r), dt_s * np.asarray(MOMENT_LAGS), 1 / DECAY_GRID_S, dt_s)
+
+
 def fit_models(z_train: list[np.ndarray], projected_r: np.ndarray, dt_s: float) -> list[Model]:
     """All candidates fit the same within-condition train autocovariances."""
     moments = _moments(z_train, projected_r)
     t = dt_s * np.asarray(MOMENT_LAGS)
     rate = 1 / DECAY_GRID_S
     i, j = np.triu_indices(len(rate))
-    candidates = [("direct_ou", rate, None, None), ("direct_two_pole", rate[i], rate[j], None)]
+    candidates = [("direct_two_pole", rate[i], rate[j], None)]
     candidates += [("explicit_calcium", rate, np.full_like(rate, 1 / tau), tau) for tau in TAU_GRID_S]
-    models = []
+    models = [_fit_ou(moments, t, rate, dt_s)]
     for name, a, b, tau in candidates:
         a_fit, b_fit, amp, err = _fit_grid(moments, t, a, b)
         models.append(_discrete(name, a_fit, b_fit, amp, dt_s, tau, err))
