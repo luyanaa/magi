@@ -138,8 +138,16 @@ def _causal_quantile_baseline(raw: np.ndarray, lookback: int, stride: int, q: fl
     return out
 
 
+def _ewma_weight(dt_s: float, tau_s: float) -> float:
+    return 1.0 - float(np.exp(-dt_s / tau_s))
+
+
+def _relative_fluorescence(raw: np.ndarray, baseline: np.ndarray) -> np.ndarray:
+    return (raw - baseline) / np.maximum(np.abs(baseline), BASELINE_FLOOR)
+
+
 def _causal_ewma_baseline(arr: np.ndarray, dt_s: float, tau_s: float) -> np.ndarray:
-    alpha = 1.0 - float(np.exp(-dt_s / tau_s))
+    alpha = _ewma_weight(dt_s, tau_s)
     one_minus = 1.0 - alpha
     out = np.empty_like(arr, dtype=np.float64)
     state = arr[0].astype(np.float64, copy=True)
@@ -151,7 +159,7 @@ def _causal_ewma_baseline(arr: np.ndarray, dt_s: float, tau_s: float) -> np.ndar
 
 
 def preprocess_arm(raw_txc: np.ndarray, arm: str, train_end: int, dt_s: float = DT_S) -> np.ndarray:
-    """Apply the selected baseline/normalization arm without mutating raw_txc."""
+    """Transform dense ROI histories for calibration or offline comparison, without mutating input."""
     if arm not in ARMS:
         raise ValueError(f"Unknown Z1-P arm: {arm}")
     raw = np.asarray(raw_txc, dtype=np.float64)
@@ -168,8 +176,7 @@ def preprocess_arm(raw_txc: np.ndarray, arm: str, train_end: int, dt_s: float = 
         base = _causal_ewma_baseline(raw, dt_s, EWMA_TAU_S)
     else:
         raise AssertionError(arm)
-    denom = np.maximum(np.abs(base), BASELINE_FLOOR)
-    return (raw - base) / denom
+    return _relative_fluorescence(raw, base)
 
 
 def verify_causality(raw_subset: np.ndarray, train_end: int, cut: int, dt_s: float = DT_S) -> dict:

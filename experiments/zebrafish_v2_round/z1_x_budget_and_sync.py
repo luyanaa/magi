@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable
 from dataclasses import dataclass
 from itertools import combinations
 import json
@@ -87,12 +88,27 @@ def build_arrivals(restore_frames: int, burst_len: int, slots: tuple[int, ...]) 
     return arrived
 
 
+@dataclass(frozen=True)
+class PairedRecoveryInputs:
+    """Independent readers of (frame, commanded channels), each returning (windows, channels)."""
+
+    receiver: Callable[[int, np.ndarray], np.ndarray]
+    reference: Callable[[int, np.ndarray], np.ndarray]
+
+
 def walk_with_arrivals(design: z1p.RecoveryDesign, decay: np.ndarray, loading: np.ndarray,
-                       inv_noise: np.ndarray, obs_window: np.ndarray,
+                       inv_noise: np.ndarray, obs_window: np.ndarray | PairedRecoveryInputs,
                        init_means: np.ndarray, init_covs: np.ndarray,
                        plan: np.ndarray, *, arrivals: np.ndarray | None = None,
-                       advance_on_ack: bool = False) -> tuple[np.ndarray, np.ndarray, float]:
-    """Run paired (gap, no_gap) filter rollout under delivery arrivals; dropped frames never read obs_window."""
+                       advance_on_ack: bool = False,
+                       record_actual: Callable[[int, np.ndarray | None, np.ndarray], None] | None = None,
+                       ) -> tuple[np.ndarray, np.ndarray, float]:
+    """Issue commands before delivery; only the reference reads a missed packet.
+
+    A dense standardized array is the historical shared-input path. Paired readers
+    can maintain independent preprocessing state. The recorder gets the received
+    packet (or None on a miss) and the receiver's posterior covariance.
+    """
     restore, budget = plan.shape
     n_events, d = init_means.shape[1], len(decay)
     mean = init_means.copy()  # (2, n_events, d)
@@ -100,17 +116,25 @@ def walk_with_arrivals(design: z1p.RecoveryDesign, decay: np.ndarray, loading: n
     path = np.empty((2, n_events, restore, d), dtype=np.float64)
     used = np.empty((restore, budget), dtype=int)
     cursor = 0
+    paired = isinstance(obs_window, PairedRecoveryInputs)
     for t in range(restore):
         cells = plan[cursor] if advance_on_ack else plan[t]
         used[t] = cells
         arrived = True if arrivals is None else bool(arrivals[t])
         H = loading[cells]
+        delivered = None
         if arrived:
             cursor += 1
             P = design.update(P, design.information(cells))
             K = P @ (H.T * inv_noise[cells])  # (2, d, c)
             mean = mean * decay
-            innov = obs_window[:, t, cells][None, :, :] - (mean @ H.T)
+            if paired:
+                delivered = obs_window.receiver(t, cells)
+                obs = np.stack((delivered, obs_window.reference(t, cells)))
+            else:
+                delivered = obs_window[:, t, cells]
+                obs = delivered[None, :, :]
+            innov = obs - (mean @ H.T)
             mean = mean + np.einsum("gdc,gnc->gnd", K, innov)
         else:
             P_missed = design.scale * P[0] + design.noise
@@ -118,10 +142,13 @@ def walk_with_arrivals(design: z1p.RecoveryDesign, decay: np.ndarray, loading: n
             K_ref = P_ref[0] @ (H.T * inv_noise[cells])
             mean[0] = mean[0] * decay
             mean[1] = mean[1] * decay
-            innov_ref = obs_window[:, t, cells] - (mean[1] @ H.T)
+            obs_ref = obs_window.reference(t, cells) if paired else obs_window[:, t, cells]
+            innov_ref = obs_ref - (mean[1] @ H.T)
             mean[1] = mean[1] + innov_ref @ K_ref.T
             P = np.stack((P_missed, P_ref[0]))
         path[:, :, t, :] = mean
+        if record_actual is not None:
+            record_actual(t, delivered, P[0])
     swaps = sum(switched(used[t - 1], used[t]) for t in range(1, restore))
     switch_rate = swaps / float(budget * max(1, restore - 1))
     return path, used, switch_rate
