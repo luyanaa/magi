@@ -117,7 +117,7 @@ def _run_volume(reader, source, target, protocol, template, row):
                               nifti._affine(image), clock["tr_s"], template, spec)
 
 
-def execute(protocol):
+def execute(protocol, *, reader=None, checkpoint_dir=None):
     original = pinned_json(protocol["parents"]["protocol"])
     previous = pinned_json(protocol["parents"]["result"])
     pair = protocol["pair"]
@@ -126,7 +126,8 @@ def execute(protocol):
           and all(t["path"] == p["bids_file"] == r["bids_file"] for t, p, r in zip(pair, original["nomination"]["pairs"], previous["runs"], strict=True)),
           "Raw experiment does not match the frozen two-run public nomination")
     source = original["sources"]["raw"]
-    reader = Reader(protocol["transport"])
+    if reader is None:
+        reader = Reader(protocol["transport"])
     day = lookup_days(reader, source, pair, protocol["chronology"]["fallback"])
     print(f'[H0 raw] public chronology: {"verified" if day["decision"]["pass"] else "not verified"}, selected pair unchanged', flush=True)
     template_info, rows = {}, []
@@ -146,6 +147,9 @@ def execute(protocol):
                 row["issue"] = prior._report_error(exc)
             rows.append(row)
             summary = row.get("raw_replay", {})
+            if checkpoint_dir is not None:
+                with (checkpoint_dir / f'{target["session"]}.json').open("x", encoding="utf-8") as checkpoint:
+                    json.dump(row, checkpoint, indent=2, allow_nan=False)
             print(f'[H0 raw] {target["session"]}: native={summary.get("native_prefix_pass")}; atlas={summary.get("atlas_prefix_pass")}', flush=True)
     code = {}
     for path in (Path(__file__), Path(operator.__file__), Path(prior.__file__), Path(nifti.__file__)):
