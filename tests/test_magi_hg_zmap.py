@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
-from scipy.sparse import csc_matrix
+from scipy.sparse import csc_matrix, save_npz
 
 from experiments.zebrafish_v2_round import zmap
 from experiments.zebrafish_v2_round import zmap_alignment as zmap_model
@@ -35,6 +35,16 @@ def test_sparse_registration_matches_authors_dense_axis_operations_and_reflectio
     np.testing.assert_array_equal(zmap_data.reflect_x(mirror, grid[0]), cells)
     assert not np.array_equal(dense(mirror), native)
     np.testing.assert_array_equal(zmap_data.atlas_membership(sparse, mirror, grid), dense(mirror))
+
+
+def test_atlas_accepts_nonzero_encoded_masks_and_ignores_explicit_zeros(tmp_path) -> None:
+    grid = (4, 3, 2)
+    matrix = csc_matrix((np.array([161,0,255],dtype=np.uint8),([0,5,3],[0,0,1])),shape=(24,2))
+    path = tmp_path / "mask.npz"
+    save_npz(path,matrix)
+    sparse = zmap_data.load_atlas_mask(path,grid,2)
+    query = np.array([[0,2,1],[1,1,1],[3,2,1]])
+    np.testing.assert_array_equal(zmap_data.atlas_membership(sparse,query,grid),[[True,False],[False,False],[False,True]])
 
 
 def test_clock_does_not_use_future_samples_or_pad_after_last() -> None:

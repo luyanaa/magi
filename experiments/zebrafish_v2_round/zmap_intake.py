@@ -31,6 +31,15 @@ def atlas_membership(sparse, xyz: np.ndarray, grid: tuple[int, int, int]) -> np.
     return sparse[rows, :].toarray() != 0
 
 
+def load_atlas_mask(path: Path, grid: tuple[int,int,int], regions: int):
+    mask = load_npz(path).tocsc()
+    # The published masks encode membership with nonzero intensities, not necessarily 1.
+    mask.eliminate_zeros()
+    if mask.shape!=(int(np.prod(grid)),regions) or np.any(np.diff(mask.indptr)==0):
+        raise ValueError("Unexpected pinned mapZebrain atlas structure")
+    return mask
+
+
 def _rostrocaudal_y(mask, grid: tuple[int, int, int]) -> np.ndarray:
     nx, ny, _ = grid
     return np.array([ny-1-(mask.indices[lo:hi]//nx % ny).mean()
@@ -165,10 +174,9 @@ def ingest(cache: Path, protocol: dict) -> tuple[dict[str,Regional],dict,dict]:
     names = files["Atlas/names.txt"].read_text(encoding="utf-8").splitlines()
     acronyms = files["Atlas/acronyms.txt"].read_text(encoding="utf-8").splitlines()
     grid = tuple(protocol["geometry"]["xyz_grid"])
-    mask = load_npz(files["Atlas/regions.npz"]).tocsc()
-    if (len(names)!=70 or len(set(acronyms))!=70 or mask.shape!=(int(np.prod(grid)),70)
-            or not np.all(mask.data==1) or np.any(np.diff(mask.indptr)==0)):
-        raise ValueError("Unexpected pinned mapZebrain atlas structure")
+    if len(names)!=70 or len(acronyms)!=70 or len(set(acronyms))!=70:
+        raise ValueError("Unexpected pinned mapZebrain atlas labels")
+    mask = load_atlas_mask(files["Atlas/regions.npz"],grid,len(names))
     y = _rostrocaudal_y(mask,grid)
     measurements = {}
     roster = []
