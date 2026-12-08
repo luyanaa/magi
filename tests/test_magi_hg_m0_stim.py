@@ -21,7 +21,7 @@ class Reply(io.BytesIO):
         return self.fields.get(key,default)
 
 
-@pytest.mark.parametrize("problem",[None,"whole","wrong_etag","wrong_span","short"])
+@pytest.mark.parametrize("problem",[None,"disconnect","whole","wrong_etag","wrong_span","short"])
 def test_range_reads_fail_closed_and_reuse_verified_bytes(monkeypatch,problem) -> None:
     body = b"0123456789ABCDEFGH"
     requests = []
@@ -34,6 +34,8 @@ def test_range_reads_fail_closed_and_reuse_verified_bytes(monkeypatch,problem) -
             self.bounds = tuple(map(int,headers["Range"].removeprefix("bytes=").split("-")))
             requests.append(self.bounds)
         def getresponse(self):
+            if problem=="disconnect" and len(requests)==1:
+                raise nwb.http.client.RemoteDisconnected("stale keep-alive")
             s,t = self.bounds
             f = {"ETag":'"other"' if problem=="wrong_etag" else '"abc-1"',
                  "Content-Range":f"bytes {s}-{t if problem!='wrong_span' else t-1}/{len(body)}",
@@ -44,10 +46,10 @@ def test_range_reads_fail_closed_and_reuse_verified_bytes(monkeypatch,problem) -
 
     monkeypatch.setattr(nwb.http.client,"HTTPSConnection",Connection)
     source = {"url":"https://dandiarchive.s3.amazonaws.com/blobs/test","size_bytes":len(body),
-              "dandi_etag":"abc-1","transport":{"timeout_s":1,"block_bytes":6,"max_bytes":12,"max_requests":2}}
+              "dandi_etag":"abc-1","transport":{"timeout_s":1,"block_bytes":6,"max_bytes":12,"max_requests":2+(problem=="disconnect")}}
     with nwb.RangeNWB(source) as f:
         f.seek(4)
-        if problem:
+        if problem not in (None,"disconnect"):
             with pytest.raises(OSError,match="pinned byte range|Truncated"):
                 f.read(6)
             assert not f.ledger
@@ -55,12 +57,13 @@ def test_range_reads_fail_closed_and_reuse_verified_bytes(monkeypatch,problem) -
             assert f.read(6)==body[4:10]
             f.seek(5)
             assert f.read(4)==body[5:9]
-            assert requests==[(0,5),(6,11)] and f.bytes_received==12
+            expected = ([(0,5)] if problem=="disconnect" else [])+[(0,5),(6,11)]
+            assert requests==expected and f.request_count==len(expected) and f.bytes_received==12
             assert [x["sha256"] for x in f.ledger]==[sha256(body[:6]).hexdigest(),sha256(body[6:12]).hexdigest()]
             f.seek(12)
             with pytest.raises(OSError,match="ceiling"):
                 f.read(1)
-            assert len(requests)==2
+            assert requests==expected
 
 
 def test_pseudo_center_must_avoid_any_stimulus_even_when_not_in_scored_class() -> None:

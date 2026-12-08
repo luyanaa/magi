@@ -20,7 +20,7 @@ class RangeNWB(io.RawIOBase):
         self.path, self.size, self.etag = u.path, source["size_bytes"], f'"{source["dandi_etag"]}"'
         self.policy = source["transport"]
         self.connection = http.client.HTTPSConnection(u.netloc,timeout=self.policy["timeout_s"])
-        self.pos, self.bytes_received = 0, 0
+        self.pos, self.bytes_received, self.request_count = 0, 0, 0
         self.cache: dict[int,bytes] = {}
         self.ledger: list[dict] = []
 
@@ -45,11 +45,25 @@ class RangeNWB(io.RawIOBase):
             return self.cache[a]
         b = min(a+self.policy["block_bytes"],self.size)
         n = b-a
-        if len(self.ledger)>=self.policy["max_requests"] or self.bytes_received+n>self.policy["max_bytes"]:
-            raise OSError("Locked NWB projection byte or request ceiling reached")
+        if self.bytes_received+n>self.policy["max_bytes"]:
+            raise OSError("Locked NWB projection byte ceiling reached")
         span = f"bytes={a}-{b-1}"
-        self.connection.request("GET",self.path,headers={"Range":span,"If-Match":self.etag,"Accept-Encoding":"identity"})
-        with self.connection.getresponse() as r:
+        r = None
+        for attempt in range(2):
+            if self.request_count>=self.policy["max_requests"]:
+                raise OSError("Locked NWB projection request ceiling reached")
+            self.request_count += 1
+            try:
+                self.connection.request("GET",self.path,headers={"Range":span,"If-Match":self.etag,"Accept-Encoding":"identity"})
+                r = self.connection.getresponse()
+            except http.client.RemoteDisconnected:
+                # S3 closed a reused socket before giving response headers. No body was read.
+                self.connection.close()
+                if attempt:
+                    raise
+            else:
+                break
+        with r:
             if (r.status!=206 or r.getheader("ETag")!=self.etag
                     or r.getheader("Content-Range")!=f"bytes {a}-{b-1}/{self.size}"
                     or r.getheader("Content-Length")!=str(n) or r.getheader("Content-Encoding","identity")!="identity"):

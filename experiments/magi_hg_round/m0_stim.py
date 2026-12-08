@@ -42,10 +42,11 @@ def extract_fragment(cache: Path, protocol: dict) -> Path:
     dest = cache / protocol["local_excerpt"]
     _require_new(dest)
     with m0_stim_nwb.RangeNWB(protocol["source"]) as remote:
-        with h5py.File(remote,"r") as nw:
+        with h5py.File(remote,"r",rdcc_nbytes=16*1024**2) as nw:
             pre,post,centers,audit = m0_stim_nwb.extract(nw,protocol)
             nwb_version = str(nw.attrs["nwb_version"])
         audit["transport"] = {"etag":remote.etag,"bytes":remote.bytes_received,"requests":len(remote.ledger),
+                              "http_requests_including_disconnects":remote.request_count,
                               "range_ledger":remote.ledger,"full_file_downloaded":False}
     audit.update({"asset_id":protocol["source"]["asset_id"],"protocol_sha256":PROTOCOL_SHA256,
                   "nwb_version":nwb_version,"extractor_sha256":_code_hashes(),
