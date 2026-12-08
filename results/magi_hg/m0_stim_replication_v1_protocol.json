@@ -1,0 +1,51 @@
+{
+  "schema": "magi_hg.m0_stim.replication.protocol.v1",
+  "purpose": "Replicate the locked M0-Stim fixed-dose assay on one different mouse and recording from the same release, with independent within-session fitting. MOs is the primary replication readout because it passed the pilot; report EEG and VAL separately under the same gates. This is not zero-shot parameter transfer or cross-lab validation.",
+  "pilot": {
+    "protocol": "results/magi_hg/m0_stim_v1_protocol.json",
+    "protocol_commit": "04f68a060c17d331315c1cf88094adc19568d7cd",
+    "protocol_sha256": "5b6676f1a3f97eb37bbfda400a10294cdb5a1c74d6407fef033dcf89121e4c14",
+    "result_commit": "f316cd71de2a6b8266762d17e9402c43d0f619dd",
+    "result_sha256": "135052babb5cc16d3d9ad779308df5dbf0b8e96f27fcf82984267257992f508c",
+    "assay_code_sha256": {
+      "experiments/magi_hg_round/m0_stim.py": "94a7f43d0de59e9ecee02f6d6b83b2be55b65cc84537c6c224e5e5e468ce50cb",
+      "experiments/magi_hg_round/m0_stim_nwb.py": "5971725749ee484713fb35d8267a81dabc371d6c7aa969350c8f7aa12fa2972b"
+    },
+    "excluded_subject": "sub-551399",
+    "excluded_asset": "942c7978-09e1-41f6-a2eb-00f0a70ddfde"
+  },
+  "release": {
+    "dandiset": "000458",
+    "version": "0.230317.0039",
+    "doi": "10.48324/dandi.000458/0.230317.0039",
+    "license": "CC BY 4.0",
+    "inventory_url": "https://api.dandiarchive.org/api/dandisets/000458/versions/0.230317.0039/assets/?page_size=50",
+    "inventory_count": 24,
+    "inventory_sha256": "5647d02fc75dabdc2c92dbafd9a66779f93d38fbb48a3d25f4c43a967cada135",
+    "prior_schema_exclusions_no_units": [
+      "6ab37be4-adfe-4bea-a031-eb1a2b0782a8", "ec27a42e-098f-418e-b5e6-1424d5bbdb90",
+      "d77558e6-1b16-49c2-9f61-885d63701331", "73689194-02e4-40c5-9936-5c6ed7cfb99d",
+      "f00ff515-1833-4f4f-bd9e-9c7dbf353397", "7b2e1a9c-0900-4f5d-9be7-a2dcb2ca5cb3"
+    ]
+  },
+  "enrollment": {
+    "target_sessions": 1,
+    "order": ["size ascending", "path ascending", "asset_id ascending"],
+    "rule": "Use the first eligible single NWB in the fixed release inventory, after excluding the pilot animal/asset and the six EEG-only assets already documented by pilot schema preflight. Keep a complete sequence of dispositions through the first eligible asset; do not inspect later assets. If none is eligible, close without a score. A transport or unclassifiable metadata failure blocks enrollment at that asset rather than skipping it.",
+    "allowed_reads_before_asset_lock": "Release metadata, HDF5 dataset shapes/types/attributes, trial identifiers and released onset/stop/condition/validity, NWB reference time, EEG electrode map and release validity, EEG/probe timestamp endpoints, Units region and release QC metadata, ragged index metadata. Do not decode voltages, sorted-spike times, raw LFP/AP waveforms, or behavior covariates, including outcomes in fitting windows. No outcome-based choice or later replacement.",
+    "requirements": "Same logical fields and NWB clock/measurement semantics as pilot, two released probe clock series, and recording support over the entire fixed excerpt; per-asset schema shapes and probe series labels may differ. Apply the pilot event guard, first-48 rule, 600 s span, EEG minimum 8 valid channels, and at least 12 release-QC units of each exact region MOs and VAL. Use up to 16 units per region, same seed and selection rule. Numerical clock checks inside windows and rail checks are engineering gates after enrollment, never reasons to replace the asset.",
+    "per_nwb_transport": {"block_bytes": 1048576, "max_bytes": 25165824, "max_requests": 24, "timeout_s": 16},
+    "pin": "Commit chosen subject/session, release asset metadata and its ETag/whole-hash pin, schema, trial IDs and metadata witness as a separate immutable enrollment artifact before reading responses. Extraction and scoring require its exact SHA-256. The pilot projection ceiling (192 MiB, 96 requests) is unchanged after lock."
+  },
+  "analysis": {
+    "inherit_exact": ["selection", "clock_gate", "analysis", "acceptance"],
+    "split": "First 28 fit, next 4 embargo, last 16 test on the newly enrolled session; keep all accepted windows; paired +1 s pseudocenters and original baselines, bins, artifact guard, arms, thresholds and ensemble score. No model adjustment based on outcomes.",
+    "decision": "A MOs replication pass requires engineering success and the original per-readout rule: at least 2% true held-out MSE reduction versus each of persistence, training constant and shifted FIR, with at most 2% improvement from applying the true FIR to held-out pseudo-centers versus pseudo persistence. Apply the same rule to EEG and VAL as secondary readouts. Report engineering blocks separately from scoring failures. No pooling of animals/trials/bins or inferential p-value for the two sessions."
+  },
+  "isolation": "Do not read, modify, or rerun Blind-6 or the pilot raw data/excerpt. Do not modify the pilot protocol, its original runner, report or results. Offline archive data only; no live stimulation, hardware or causal feedback claim.",
+  "artifacts": {
+    "enrollment": "results/magi_hg/m0_stim_replication_v1_enrollment.json",
+    "results": "results/magi_hg/m0_stim_replication_v1_results.json",
+    "excerpt": "m0-stim-replication-v1.npz"
+  }
+}
