@@ -1,6 +1,8 @@
 """Independent coordinate and rotation oracles for the locked Z-map study."""
 from __future__ import annotations
 
+from hashlib import md5
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -105,3 +107,30 @@ def test_refuses_to_overwrite_immutable_score_without_opening_cache(tmp_path, mo
     with pytest.raises(FileExistsError):
         zmap.execute(tmp_path / "does_not_exist", {"output": "sealed.json"})
     assert out.read_text() == "prior evidence"
+
+
+def test_resumed_fetch_appends_only_matching_ranges(tmp_path, monkeypatch) -> None:
+    target = tmp_path / "data.hdf5"
+    partial = target.with_suffix(".hdf5.partial")
+    payload = b"trusted public test bytes"
+    partial.write_bytes(payload[:5])
+    calls = []
+
+    def transport(args, **_):
+        span = args[args.index("--range")+1]
+        a,b = map(int,span.split("-"))
+        calls.append((a,b))
+        path = Path(args[args.index("--output")+1])
+        if len(calls)==1:
+            path.write_bytes(b"!"*(b-a+1))
+            return SimpleNamespace(returncode=0,stdout=f"206\nbytes {a+1}-{b+1}/{len(payload)}\n")
+        path.write_bytes(payload[a:b+1])
+        return SimpleNamespace(returncode=0,stdout=f"206\nbytes {span}/{len(payload)}\n")
+
+    monkeypatch.setattr(zmap,"RANGE_BYTES",8)
+    monkeypatch.setattr(zmap.subprocess,"run",transport)
+    monkeypatch.setattr(zmap.time,"sleep",lambda _:None)
+    zmap._fetch_one(tmp_path,"https://example.test/{id}?format=original",
+                    [target.name,3,len(payload),md5(payload).hexdigest()])
+    assert target.read_bytes()==payload and not partial.exists()
+    assert calls[:3]==[(5,12),(5,12),(13,20)]

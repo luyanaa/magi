@@ -11,12 +11,14 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
 PROTOCOL = ROOT / "results/magi_hg/zmap_v1_protocol.json"
 PROTOCOL_SHA256 = "89715fed52d7c427163319f96a346728d9fb35514155c71147645997ad6963b6"
 PROTOCOL_COMMIT = "06ddb8b9b5efff16c77a96e8af2380ebddbd0344"
+RANGE_BYTES = 96 * 1024**2
 
 
 def read_protocol() -> dict:
@@ -34,26 +36,34 @@ def _fetch_one(cache: Path, endpoint: str, item: list) -> int:
     if dest.resolve() != cache / relative or dest.is_symlink() or part.is_symlink():
         raise ValueError(f"Input path must not redirect: {relative}")
     if not dest.exists():
-        for attempt in range(2):
-            have = part.stat().st_size if part.exists() else 0
-            if have > size:
-                raise ValueError(f"Oversize partial file: {relative}")
-            if have == size:
-                break
-            args = ["curl", "-fsSL", "--proto", "=https", "--proto-redir", "=https",
-                    "--connect-timeout", "12", "--max-time", "500", "--max-filesize", str(size),
-                    "--output", str(part)]
-            if have:
-                args += ["--continue-at", "-"]
-            # Force a fresh time-limited storage redirect; never log its signed URL.
-            url = endpoint.format(id=asset_id) + f"&request={time.time_ns()}"
-            status = subprocess.run([*args, url], stdout=subprocess.DEVNULL,
-                                    stderr=subprocess.DEVNULL, check=False).returncode
-            if status == 0:
-                break
-            if attempt:
-                raise OSError(f"Public Borealis transfer failed for {relative} (curl exit {status})")
-            time.sleep(1)
+        have = part.stat().st_size if part.exists() else 0
+        if have > size:
+            raise ValueError(f"Oversize partial file: {relative}")
+        while have < size:
+            stop = min(have + RANGE_BYTES, size)
+            span = f"{have}-{stop-1}"
+            expected = f"206\nbytes {span}/{size}"
+            with tempfile.NamedTemporaryFile(dir=dest.parent) as chunk:
+                for attempt in range(3):
+                    # Refresh the short-lived public redirect; never print its signed storage URL.
+                    url = endpoint.format(id=asset_id) + f"&request={time.time_ns()}"
+                    cmd = ["curl", "-fsSL", "--proto", "=https", "--proto-redir", "=https",
+                           "--connect-timeout", "12", "--max-time", "165", "--range", span,
+                           "--max-filesize", str(stop-have), "--output", chunk.name,
+                           "--write-out", "%{http_code}\n%header{content-range}\n", url]
+                    response = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                              text=True, check=False)
+                    header = response.stdout.strip()
+                    full_object = have==0 and stop==size and header=="200"
+                    if (not response.returncode and (header==expected or full_object)
+                            and Path(chunk.name).stat().st_size==stop-have):
+                        break
+                    if attempt==2:
+                        raise OSError(f"Public Borealis range {span} failed for {relative} (curl {response.returncode})")
+                    time.sleep(1)
+                with part.open("ab") as stream:
+                    shutil.copyfileobj(chunk,stream,length=8*1024**2)
+            have = stop
     picked = dest if dest.exists() else part
     if picked.stat().st_size != size:
         raise ValueError(f"Byte length does not match Borealis v1.1: {relative}")
