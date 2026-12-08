@@ -1,0 +1,31 @@
+{
+  "schema": "magi_hg.m2_ibl.loao.protocol.v2",
+  "scope": "Temporal repeat of the same three-animal IBL LOAO comparison. No new animals, tuning, replacement, revision of v1, generalization across animals/labs, or access to Blind-6. Condition claims on task/clock-supported periods.",
+  "inherited": {
+    "protocol": {"path": "results/magi_hg/m2_ibl_loao_v1_protocol.json", "sha256": "db0a04e435b22eaa9530e3ff9a739049f298efb14c8bf48c2ea1a3fd39bf31ed"},
+    "runner": {"path": "experiments/magi_hg_round/m2_ibl_loao.py", "sha256": "018a67b54b2b78ec4d992684f11b294a6d62956fda2a99b1b5951f8f12a04342"},
+    "archive": {"path": "results/magi_hg/m2_ibl_loao_v1_results.json", "sha256": "fec6bb029b68a64efde1a44858a52dd3600852484583437808bc20c34c35cadf", "commit": "d0c466c703e6e0913aa69c0736b2cef3adc746a0"}
+  },
+  "enrollment": {
+    "targets_in_order": ["ZFM-01936", "DY_010", "CSH_ZAD_019"],
+    "excluded_through_session_s": {"ZFM-01936": 2020, "DY_010": 1990, "CSH_ZAD_019": 2743},
+    "min_gap_after_v1_s": 60,
+    "candidate_step_s": 30,
+    "max_candidates_per_target": 60,
+    "phase_s": 180,
+    "minimum_complete_trials_per_phase": 20,
+    "rule": "No pooling or replacement. Use the exact accepted v1 session, insertion, region order and fit-only fixed 20+20 unit panel. Exclude all v1 attempted time (including the unscored CSH evaluation), all earlier recorded comparisons, and a further 60 s. Starting at each excluded endpoint +60, in increasing 30 s steps through index 59, select the first adjacent 180 s calibration + 180 s evaluation pair that passes both phases' fixed behavior/clock support and fits the pinned footer and byte ceiling. Count only complete valid trials with the inherited event-order/finite rule. Admission uses only the pinned task/Bpod/wheel/AP-sync sidecars and sorted Parquet metadata. AP anchors must cover both phases; event-level 2,048 AP checks are deferred until after the split lock. No spike rows, neural summaries, model scores, per-unit rates or features used for selection. If any animal has no qualifying pair, preserve the screen and do not open any new spike payload. After the exact split is frozen no second candidate, alternate mouse, shorter window, threshold change, or selective analysis."
+  },
+  "transport": {
+    "screen_remote_max_http_gets": 3,
+    "screen_remote_max_bytes": 65536,
+    "max_local_projected_column_bytes_per_target": 67108864,
+    "run_remote_max_http_gets": 18,
+    "run_remote_max_bytes": 50331648,
+    "run_remote_max_sorted_bytes": 33554432,
+    "rule": "Screen: existing sidecars via SHA-256 locked offline cache; local exact Parquet magic/trailer/footer bytes only; CSH public S3 header/trailer/footer only with inherited identity and footer digest. Freeze the first passing windows, both per-window row-group lists, sorted bytes, sidecar evidence, and all attempted candidates. Run: require the exact split SHA-256 as a separate input; only admitted frozen windows, local projected times/samples/clusters and CSH S3 conditional 206 Range with the same caps as v1. Recheck transport, panel, Bpod, wheel/task, and per-window 2,048 AP points. No whole remote sorting file, raw AP/LFP, behavioral predictors or new revisions."
+  },
+  "analysis": "Reuse the immutable v1 implementation, source archive and model parameters (not v1 scores). Local M1 diagonal-A/full-Q fit uses only the same original 180 s per animal. In each outer fold only the other two original fit segments can inform the mean/innovation-correlation prior. 25% borrowing and +/-1 SD mean cap, target Q diagonal retained, 60 s causal mean for every arm. Separate prefix-only mean/covariance gates and v1 joint guard. Paired 1/5/15/30 s evaluation; v1 thresholds and decision unchanged, including >=2/3 wins and no adverse fold with all three completed. One outcome per mouse. Run incomplete may retain eligible folds as diagnostics, not as a replacement primary test.",
+  "split_output": "results/magi_hg/m2_ibl_loao_v2_split.json",
+  "result_output": "results/magi_hg/m2_ibl_loao_v2_results.json"
+}
