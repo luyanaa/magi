@@ -1,0 +1,48 @@
+{
+  "schema": "magi_hg.m1_ibl.protocol.v1",
+  "scope": "A single same-probe mouse session, binned regional-rate prediction and free generation. This is a development baseline on a previously reported M0 time block, not a new blind evaluation, a neuronal/latent hierarchy, a causal coupling claim, or a population transfer test. No observations from Blind-6, other mice, behavior, stimulation, or hardware.",
+  "data": {
+    "path": "results/magi_hg/m0_ibl_range_v1_results.json",
+    "sha256": "9689dee94112e71d7147727ac32f89c6589285dcd827c8dd14f5b965c2f1cc8a",
+    "source_commit": "c7356cc11b07e67c28b5e3d204b13677046eacba",
+    "subject": "CSH_ZAD_019",
+    "eid": "5adab0b7-dfd0-467d-b09d-43cb7ca5d59c",
+    "pid": "b4131145-9675-4433-88e1-9ae016c701dd",
+    "probe": "probe00",
+    "region_order": ["Isocortex", "TH"],
+    "units_per_region": 20,
+    "bin_s": 1.0,
+    "session_window_s": [43, 343],
+    "fit": [0, 180],
+    "embargo": [180, 240],
+    "evaluation": [240, 300],
+    "rule": "Use the frozen M0 rates in Hz per unit and its existing panel, ordering, bin edges and passed clocks. Do not replay raw files, redefine panels or select windows. No stage uses embargo values. Fit uses only the fit bins, with population center/scale. The M0 time-forward scores were already public in the repository; no M1 outcomes were read prior to locking."
+  },
+  "model": {
+    "gaussian_arms": ["iid_full", "diag_ar1_diag_q", "diag_ar1_full_q", "shared_contrast_full_q", "ridge_var1_full_q"],
+    "point_only_arm": "persistence",
+    "transition_norm_cap": 0.995,
+    "ridge_per_fit_pair": 0.05,
+    "q_jitter": 0.000001,
+    "rule": "In fit-only z-score coordinates use z_next = A z + eps with zero Gaussian innovation mean. iid_full uses A=0 and full Q. Both diagonal arms share the nonnegative clipped per-region least-squares poles (the M0 rule); switch off-diagonal Q on/off without changing A or Q's diagonal. shared_contrast_full_q fits two clipped poles in fixed orthonormal (common, difference) coordinates (1,1)/sqrt(2), (1,-1)/sqrt(2), then rotates back. This is a shared-mode reference, not identified global and private latent states. ridge_var1_full_q fits all four A elements with ridge 0.05 added to the predictor second moment averaged over adjacent fit pairs, then radially caps the 2-norm at 0.995 if needed. Each Q is the residual second moment per adjacent fit pair plus jitter times I; diagonalize only for diag_ar1_diag_q. No selection or refit on the embargo or evaluation."
+  },
+  "forecast": {
+    "primary_leads_bins": [1, 5],
+    "secondary_leads_bins": [15, 30],
+    "rule": "In each lead group, take all common evaluation origins, excluding any origin whose maximum lead would reach the exclusive evaluation endpoint. Initialize only from the current completed neural bin. No real observations after the origin enter the forecast; use A^h and the exact cumulative Gaussian innovation covariance. Persistence predicts the origin value and is point only. Both coordinates and all arms use identical origin/target pairs. Report per-region RMSE (Hz per unit), joint Gaussian NLL (nats per target bin in the matched physical units) and marginal 90% central-interval coverage. Keep the 55 short and 30 long origins as separate sets; overlapping origins are not independent samples."
+  },
+  "generation": {
+    "seed": 202612081,
+    "draws": 512,
+    "path_bins": 60,
+    "acf_lags_bins": [1, 5, 10],
+    "psd_low_cutoff_hz": 0.1,
+    "envelope_quantiles": [0.05, 0.5, 0.95],
+    "rule": "For each Gaussian arm simulate independent 60 s paths from the fit-only stationary Gaussian obtained by the discrete Lyapunov equation, with standard-normal PCG64 streams shared across arms. Each path starts with its own stationary draw then evolves without any observed state, task or feedback. No clipping, including negative generated rates. Compare to the untouched 60 s observed block using per-window mean and population covariance, zero-lag regional correlation, lag 1/5/10 ACF (sum of centered lag products divided by the full centered energy), and low-band fraction of the one-sided non-DC periodogram (rectangular, Nyquist un-doubled). Report empirical simulation quantiles, not data confidence intervals. Also report normalized path energy score in fit z-scores: mean observed-to-simulated Frobenius distance minus half mean paired simulated-to-simulated distance (first 256 versus last 256), divided by sqrt(120). Report sampled negative-rate fraction separately. Do not apply PG2 zebrafish thresholds."
+  },
+  "acceptance": {
+    "numeric_abs_tol": 1e-10,
+    "rule": "Engineering acceptance only: match the frozen source identity, shape and panel, preserve the M0 1 s/5 s fit-mean, persistence and diagonal AR RMSE within tolerance, preserve exact matched origins, stationary covariance residual and contraction cap, and obtain finite scoring outputs. Independent scoped tests must check causality at held-out boundaries, the matched A/diagonal Q control, and no observation in stationary generation. No model promotion, inferential p-values, pooled-origin inference or replacement mouse. Archive per-arm outcomes even when a more complex baseline is worse."
+  },
+  "output": "results/magi_hg/m1_ibl_v1_results.json"
+}
