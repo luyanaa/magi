@@ -1,0 +1,65 @@
+{
+  "schema": "magi_hg.m2_ibl.loao.protocol.v3",
+  "scope": "A new-animal repeat in the same IBL BWM release, not a lab-held-out, intervention, or deployment study. No old IBL animal or Blind-6 as an input to fitting or scoring; previous archives are provenance and exclusions only.",
+  "sources": {
+    "m0": {"path": "results/magi_hg/m0_ibl_v1_results.json", "sha256": "9a93bf3707520876a0853386c97c28775224799823bae529459e9f31ed233e82"},
+    "m0_range": {"path": "results/magi_hg/m0_ibl_range_v1_results.json", "sha256": "9689dee94112e71d7147727ac32f89c6589285dcd827c8dd14f5b965c2f1cc8a"},
+    "m2_v2_split": {"path": "results/magi_hg/m2_ibl_loao_v2_split.json", "sha256": "0f5822585f27f9f9b10bece427d0ceaae5c745eaa0df78dfbb79bb52f7b0342c"},
+    "scoring_policy": {"path": "results/magi_hg/m2_ibl_loao_v1_protocol.json", "sha256": "db0a04e435b22eaa9530e3ff9a739049f298efb14c8bf48c2ea1a3fd39bf31ed"},
+    "model_policy": {"path": "results/magi_hg/m1_ibl_v1_protocol.json", "sha256": "f20f44c26d5bcb110df7b341afd11ccb441dbe92ebe8a4db6311ad22ff403d73"},
+    "code_sha256": {
+      "experiments/magi_hg_round/m0_ibl.py": "0c4239a60a9b8ebdd1ffddb667b0fc5b2020b70db32ed2fff998e88ce4c041e0",
+      "experiments/magi_hg_round/m0_ibl_sources.py": "6de1b0c8cb84d474ccaf39883be5c4d3a33231b345926fcd51a1a917a857be9b",
+      "experiments/magi_hg_round/m0_ibl_ranges.py": "6387dc6607b1b426df874df7127e909d855fcf954be59dbdcf0607815d7a17a9",
+      "experiments/magi_hg_round/m1_ibl_temporal.py": "13e8dcf9f6b04fec50767600724ab625a8122aa53a02ae847758b12ea8c40525",
+      "experiments/magi_hg_round/m1_ibl_regional_baseline.py": "59645421059170a4e8db73efc254f66f5ab588f77d9bc281ccbab4a13b462fb1",
+      "experiments/magi_hg_round/m1_ibl_mean_calibration.py": "ba35f1490976aa516412bc869674fcda3c175d22a2fb5e76a26d9e4b42b8e4e2",
+      "experiments/magi_hg_round/m2_ibl_loao.py": "018a67b54b2b78ec4d992684f11b294a6d62956fda2a99b1b5951f8f12a04342",
+      "experiments/magi_hg_round/m2_ibl_loao_v2.py": "2092ce5f5467662713123a4f762f0f0811fe51f26023dd7a470492cddd5f574d"
+    }
+  },
+  "enrollment": {
+    "registry_distinct_mouse_rank_limit": 36,
+    "excluded_previous_subjects": ["CSH_ZAD_019", "DY_010", "ZFM-01936"],
+    "required_targets": 3,
+    "phase_s": 180,
+    "fit_gap_s": 60,
+    "grid_step_s": 30,
+    "max_start_positions": 60,
+    "min_complete_trials_per_phase": 20,
+    "regions": ["Isocortex", "TH"],
+    "units_per_region": 20,
+    "good_label_min": 1.0,
+    "ap_amplitude_rms_proxy_min": 3.0,
+    "fit_min_spikes_per_unit": 10,
+    "rule": "Offline frozen-release metadata only defines the first 12 unused mice in descending minimum same-insertion gross region count (inherit M0's deterministic tie order). Exclude every subject previously sent to event intake and all earlier M2 subjects; no preexisting neural traces used. Inspect the fixed candidates in listed order and stop at three screening-qualified mice. Use pinned ALF revisions, published QC and complete AP amplitude/RMS proxy, and verify aggregate UUID/channel/rawInd/CCF against the insertion for the eligible panel. For each candidate scan integer session times s=0,30,...,1770 in ascending order, first eligible triple only: fit [s,s+180), calibration [s+240,s+420), evaluation [s+420,s+600). Unused 60 s gap after fit; calibration and evaluation adjacent. All three phases need >=20 valid complete trials, wheel, Bpod, AP anchors, and bounded sorted footer support. No fresh spike rows or firing statistics in stage-one screening. The frozen split identifies the exact triple, identities, eligible unit order, sidecar digests and byte projection. Fewer than three admissions stops before every spike read. After split, verify 2,048 AP event samples per phase and derive the first 20 cluster IDs per region with >=10 spikes using only the fit interval and increasing cluster ID. No fallback or replacement when a post-lock unit, event or model gate fails."
+  },
+  "candidates_in_order": [
+    {"rank": 1, "subject": "ZFM-01935", "lab": "mainenlab", "probe_name": "probe00", "eid": "1a507308-c63a-4e02-8f32-3239a07dc578", "pid": "7be00744-2e27-4062-8f56-3969e24e9990"},
+    {"rank": 2, "subject": "UCLA006", "lab": "churchlandlab_ucla", "probe_name": "probe00", "eid": "19e66dc9-bf9f-430b-9d6a-acfa85de6fb7", "pid": "f967a527-257f-404a-871d-b91575dca3b4"},
+    {"rank": 3, "subject": "MFD_09", "lab": "churchlandlab_ucla", "probe_name": "probe00", "eid": "ebce500b-c530-47de-8cb1-963c552703ea", "pid": "8c732bf2-639d-496c-bf82-464bc9c2d54b"},
+    {"rank": 5, "subject": "ZM_2240", "lab": "mainenlab", "probe_name": "probe00", "eid": "510b1a50-825d-44ce-86f6-9678f5396e02", "pid": "38124fca-a0ac-4b58-8e8b-84a2357850e6"},
+    {"rank": 6, "subject": "ZFM-02373", "lab": "mainenlab", "probe_name": "probe01", "eid": "0802ced5-33a3-405e-8336-b65ebc5cb07c", "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682"},
+    {"rank": 7, "subject": "UCLA034", "lab": "churchlandlab_ucla", "probe_name": "probe00", "eid": "3537d970-f515-4786-853f-23de525e110f", "pid": "501ab543-9d02-4085-956d-22b9b3eeb543"},
+    {"rank": 9, "subject": "ZM_2241", "lab": "mainenlab", "probe_name": "probe00", "eid": "ee40aece-cffd-4edb-a4b6-155f158c666a", "pid": "f03b61b4-6b13-479d-940f-d1608eb275cc"},
+    {"rank": 10, "subject": "CSH_ZAD_029", "lab": "zadorlab", "probe_name": "probe00", "eid": "c7bd79c9-c47e-4ea5-aea3-74dda991b48e", "pid": "79f44ba1-c931-4346-82eb-f628a9374045"},
+    {"rank": 11, "subject": "CSHL052", "lab": "churchlandlab", "probe_name": "probe00", "eid": "3663d82b-f197-4e8b-b299-7b803a155b84", "pid": "b46e219c-6a87-4a93-9924-1070841381e9"},
+    {"rank": 13, "subject": "KS094", "lab": "cortexlab", "probe_name": "probe01", "eid": "3f859b5c-e73a-4044-b49e-34bb81e96715", "pid": "6b6af675-e1ef-43a6-b408-95cfc71fe2cc"},
+    {"rank": 14, "subject": "KS023", "lab": "cortexlab", "probe_name": "probe01", "eid": "aad23144-0e52-4eac-80c5-c4ee2decb198", "pid": "b749446c-18e3-4987-820a-50649ab0f826"},
+    {"rank": 15, "subject": "CSHL058", "lab": "churchlandlab", "probe_name": "probe00", "eid": "f312aaec-3b6f-44b3-86b4-3a0c119c0438", "pid": "eeb27b45-5b85-4e5c-b6ff-f639ca5687de"}
+  ],
+  "transport": {
+    "screen_max_http_gets": 64,
+    "screen_max_total_bytes": 201326592,
+    "run_max_http_gets": 36,
+    "run_max_total_bytes": 150994944,
+    "max_sort_logical_object_bytes": 536870912,
+    "max_footer_bytes": 65536,
+    "max_projected_bytes_per_target": 50331648,
+    "max_projected_row_groups_per_target": 3,
+    "rule": "Isolated new cache for public v3 assets; the registry files must be reused from the old pinned cache offline. Screen using pinned release listing/QC/behavior/clock files and conditional 206 header/trailer/footer only for sorting objects. Freeze object key/size/ETag and footer SHA-256 and exact times/samples/clusters projection (no whole sorting file or raw AP/LFP). Later require the committed split digest, checked cached sidecars and original exact ranges. Max 100 IBL GET across both stages and 48 MiB sorted per target. No automatic full-object or alternate release fallback."
+  },
+  "analysis": "Reuse the v1 scoring code, gates and model definitions, not v1 animal data or scores. Three new-animal LOAO folds, equal weight to other two animals' original v3 fit-only summaries per fold. No donor calibration or evaluation. Every arm shares the local target A, fit scale, innovation variance diagonal and 60 s causal mean, and uses only the v1 25% mean and/or innovation-correlation borrowing. Independent 1/30 s target-prefix gates, same v1 joint guard and frozen choice; score identical 1/5/15/30 s origins within evaluation. No changes to weights, thresholds, panel, targets, or analytical arms after seeing results. Require all 3 engineering passes, >=2 actual target wins (30 s delta NLL >=0.05 and 1 s loss <=0.02) and no target >0.02 nats worse at 1 or 30 s. Treat window/lag dependence and overlapping donor pools descriptively; no p-values, equivalence, cross-lab holdout or promotion. Freeze partial intake without claiming performance if any prespecified gate prevents cohort scoring.",
+  "split_output": "results/magi_hg/m2_ibl_loao_v3_split.json",
+  "results_output": "results/magi_hg/m2_ibl_loao_v3_results.json"
+}
