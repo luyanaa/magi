@@ -1,0 +1,472 @@
+{
+  "schema": "magi_hg.h0_hcptrt.feasibility.results.v1",
+  "protocol": {
+    "path": "results/magi_hg/h0_hcptrt_feasibility_v1_protocol.json",
+    "sha256": "e716293ffc42b6c30d47a88b27fef31e22b1a66e8b47f5148a969c7d18f50b8e",
+    "commit": "b2d6ade9ca5d99c034ddf8ee9013d5ab96806c6c"
+  },
+  "created_at_utc": "2026-12-08T13:51:40.540809+00:00",
+  "subject": "sub-01",
+  "task": "motor",
+  "versions": {
+    "nibabel": "5.4.2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "code_sha256": {
+    "experiments/magi_hg_round/h0_hcptrt_feasibility.py": "cc7db155b919d022780b2f1460c2cc24158b23e116f443266e2b62f72cfe2eb3",
+    "experiments/magi_hg_round/h0_hcptrt_projection.py": "0ec3e2f76cdb6c1fa9ae59b1abda6c48b44e4596ce692cf50dfcc2346c625a3e"
+  },
+  "shared": {
+    "task_sidecar": {
+      "RepetitionTime": 1.49,
+      "TaskName": "motor fMRI task paradigm"
+    },
+    "derivative_generated_by": [
+      {
+        "Name": "fMRIPrep",
+        "Version": "20.2.5"
+      }
+    ],
+    "static_atlas": {
+      "space": "MNI152NLin2009cAsym",
+      "shape": [
+        97,
+        115,
+        97
+      ],
+      "labels": 100,
+      "minimum_voxels": 400,
+      "synthetic_probe": {
+        "withheld_probe_frame": 1,
+        "frames_probed": 32,
+        "tests": [
+          {
+            "cut_frames_half_open": 4,
+            "same_finite_mask": true,
+            "finite_parcel_values_in_prefix": 300,
+            "max_absolute_difference": 0.0,
+            "pass": true
+          },
+          {
+            "cut_frames_half_open": 16,
+            "same_finite_mask": true,
+            "finite_parcel_values_in_prefix": 1500,
+            "max_absolute_difference": 0.0,
+            "pass": true
+          }
+        ],
+        "pass": true
+      }
+    }
+  },
+  "runs": [
+    {
+      "session": "ses-001",
+      "bids_file": "sub-01/ses-001/func/sub-01_ses-001_task-motor_run-01_bold.nii.gz",
+      "derivative_file": "sub-01/ses-001/func/sub-01_ses-001_task-motor_run-1_space-MNI152NLin2009cAsym_desc-preproc_bold.nii.gz",
+      "exact_acquisition_row": true,
+      "raw_sidecar": {
+        "RepetitionTime": 1.49,
+        "TaskName": "motor",
+        "PhaseEncodingDirection": "j"
+      },
+      "derivative_sidecar": {
+        "RepetitionTime": 1.49,
+        "TaskName": "motor",
+        "SkullStripped": false
+      },
+      "native_header": {
+        "shape": [
+          104,
+          104,
+          60,
+          144
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 1.4900000095367432,
+        "frames": 144,
+        "frame_coverage_s": 214.56000137329102,
+        "first_to_last_s": 213.07000136375427,
+        "source_verification": "range_and_header_only_no_full_digest"
+      },
+      "derivative_header": {
+        "shape": [
+          97,
+          115,
+          97,
+          144
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 1.4900000095367432,
+        "frames": 144,
+        "frame_coverage_s": 214.56000137329102,
+        "first_to_last_s": 213.07000136375427,
+        "source_verification": "whole_annex_object_digest_verified"
+      },
+      "offline_projection": {
+        "parcels": 100,
+        "min_voxels_per_parcel": 400,
+        "max_voxels_per_parcel": 3404,
+        "voxel_sizes_mm": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "usable_frames": 144,
+        "longest_contiguous_usable_frames": 144,
+        "longest_contiguous_usable_s": 214.56000137329102,
+        "duration_pass": true,
+        "adapter_prefix": {
+          "withheld_probe_frame": 1,
+          "frames_probed": 32,
+          "tests": [
+            {
+              "cut_frames_half_open": 4,
+              "same_finite_mask": true,
+              "finite_parcel_values_in_prefix": 300,
+              "max_absolute_difference": 0.0,
+              "pass": true
+            },
+            {
+              "cut_frames_half_open": 16,
+              "same_finite_mask": true,
+              "finite_parcel_values_in_prefix": 1500,
+              "max_absolute_difference": 0.0,
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      }
+    },
+    {
+      "session": "ses-002",
+      "bids_file": "sub-01/ses-002/func/sub-01_ses-002_task-motor_run-01_bold.nii.gz",
+      "derivative_file": "sub-01/ses-002/func/sub-01_ses-002_task-motor_run-1_space-MNI152NLin2009cAsym_desc-preproc_bold.nii.gz",
+      "exact_acquisition_row": false,
+      "issues": {
+        "acquisition": {
+          "type": "HttpMiss",
+          "detail": "Public endpoint HTTP 404"
+        }
+      },
+      "raw_sidecar": {
+        "RepetitionTime": 1.49,
+        "TaskName": "motor",
+        "PhaseEncodingDirection": "j"
+      },
+      "derivative_sidecar": {
+        "RepetitionTime": 1.49,
+        "TaskName": "motor",
+        "SkullStripped": false
+      },
+      "native_header": {
+        "shape": [
+          104,
+          104,
+          60,
+          144
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 1.4900000095367432,
+        "frames": 144,
+        "frame_coverage_s": 214.56000137329102,
+        "first_to_last_s": 213.07000136375427,
+        "source_verification": "range_and_header_only_no_full_digest"
+      },
+      "derivative_header": {
+        "shape": [
+          97,
+          115,
+          97,
+          144
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 1.4900000095367432,
+        "frames": 144,
+        "frame_coverage_s": 214.56000137329102,
+        "first_to_last_s": 213.07000136375427,
+        "source_verification": "whole_annex_object_digest_verified"
+      },
+      "offline_projection": {
+        "parcels": 100,
+        "min_voxels_per_parcel": 400,
+        "max_voxels_per_parcel": 3404,
+        "voxel_sizes_mm": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "usable_frames": 144,
+        "longest_contiguous_usable_frames": 144,
+        "longest_contiguous_usable_s": 214.56000137329102,
+        "duration_pass": true,
+        "adapter_prefix": {
+          "withheld_probe_frame": 1,
+          "frames_probed": 32,
+          "tests": [
+            {
+              "cut_frames_half_open": 4,
+              "same_finite_mask": true,
+              "finite_parcel_values_in_prefix": 300,
+              "max_absolute_difference": 0.0,
+              "pass": true
+            },
+            {
+              "cut_frames_half_open": 16,
+              "same_finite_mask": true,
+              "finite_parcel_values_in_prefix": 1500,
+              "max_absolute_difference": 0.0,
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      }
+    }
+  ],
+  "chronology": {
+    "pass": false,
+    "reason": "missing_exact_run_time_or_dictionary"
+  },
+  "clock_contract": {
+    "pass": true,
+    "issues": [],
+    "release_time_spacing_only": true
+  },
+  "gates": {
+    "chronology_pass": false,
+    "matching_clocks_pass": true,
+    "real_pair_geometry_pass": true,
+    "real_pair_duration_pass": true,
+    "downstream_prefix_pass": true,
+    "offline_cross_day_feasible": false,
+    "strict_raw_to_parcels_ready": false,
+    "forecast_scoring_run": false,
+    "strict_blocker": "No raw-prefix replay of motion/reference, registration, masks or timing, and no observed live release clock; a downstream derivative cannot certify those."
+  },
+  "transport": {
+    "limits": {
+      "max_gets": 52,
+      "max_total_bytes": 1073741824,
+      "max_metadata_bytes": 524288,
+      "max_derivative_gzip_bytes": 536870912,
+      "max_raw_header_range_bytes": 65536,
+      "max_uncompressed_run_bytes": 2147483648,
+      "max_frame_voxels": 2000000,
+      "max_frames": 1600,
+      "socket_timeout_s": 20,
+      "rule": "Anonymous fixed HTTPS endpoints only. Bind Git files to pinned revisions (check nominated derivative symlink blob IDs) and annex payloads to declared key size and digest. Use the published httpalso object route, not a relative link outside its root, bucket listing, whole-project cloning, or authentication. Try at most the declared annex layout and one documented compatibility layout when exact object HTTP 404 occurs. Native BOLD is header-only up to the byte cap using exact bounded ranges and no whole-file fallback. Download at most the nominated two fMRIPrep BOLD files for the separate offline geometry diagnostic. Never report range-only native headers as full source validation."
+    },
+    "declared_preflight": {
+      "gets": 4,
+      "pointer_bytes": 760,
+      "head_attempts": 5,
+      "bold_bytes": 0
+    },
+    "cumulative_gets": 31,
+    "cumulative_bytes": 752488104,
+    "requests": [
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/task-motor_bold.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 142,
+        "sha256": "2e27d2c87f15f8b3d2bf1fb0d3481796642fa50a5253119a6d1402df710fba3a"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt.fmriprep/563524479924e740e0abb78bddb674e5e56d66ed/dataset_description.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 590,
+        "sha256": "eb0e028427236d5bbedb2d989fccc5e76eb73e5245a48aa73820f7309325464d"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/templateflow/tpl-MNI152NLin2009cAsym/c8b011287c385f4d1dbb20869e30359957045746/tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-100Parcels7Networks_dseg.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 130,
+        "sha256": "431c661a1be48067e9f125649f1d1045b8ce4f0d5c47243e08d5424054582814"
+      },
+      {
+        "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-100Parcels7Networks_dseg.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 77904,
+        "sha256": "7221cee56943599833dc2b98aac56626584e9c0067f28c768b46f7b7ff7408ac",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/sub-01_ses-001_scans.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 339,
+        "sha256": "afc586aaa81b0eca3127cb560c0227cff74adab09ee39404724912d294724c73"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/sub-01_ses-001_scans.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 198,
+        "sha256": "6dddf9c07c1da79454be2fbeebd5bf84d20dbadf4a3b1419d0b995fa8d940d9d"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/378/d47/SHA256E-s4627--41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d.tsv/SHA256E-s4627--41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 4627,
+        "sha256": "41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/func/sub-01_ses-001_task-motor_run-01_bold.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 17929,
+        "sha256": "a34da0f3a167fea698e9b44d0699262fe6a97407d4c759fe7135be64c5c1f372"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt.fmriprep/563524479924e740e0abb78bddb674e5e56d66ed/sub-01/ses-001/func/sub-01_ses-001_task-motor_run-1_space-MNI152NLin2009cAsym_desc-preproc_bold.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 113,
+        "sha256": "e77031d4f8880a816ec8add6900aa42b0e07586429be0f05a0e49dcaae3c47dc"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/func/sub-01_ses-001_task-motor_run-01_bold.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 217,
+        "sha256": "0f2d46bc52a18dc55e0ee74b1332dfa5dada74a4f3d196137e7392dd8445b645"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/3f6/1ab/SHA256E-s154978982--648d19618c8c91bef31a621af44ae94305667ad38e1e2a6d3352c81b1d07a47b.nii.gz/SHA256E-s154978982--648d19618c8c91bef31a621af44ae94305667ad38e1e2a6d3352c81b1d07a47b.nii.gz",
+        "mode": "header_range",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/4F/zQ/SHA256E-s154978982--648d19618c8c91bef31a621af44ae94305667ad38e1e2a6d3352c81b1d07a47b.nii.gz/SHA256E-s154978982--648d19618c8c91bef31a621af44ae94305667ad38e1e2a6d3352c81b1d07a47b.nii.gz",
+        "mode": "header_range",
+        "status": 206,
+        "received_bytes": 65536,
+        "sha256": "d84fb244b7d00c0ab0914503520b4d94b0bee723cb3f93388978a34186fece15",
+        "content_range": "bytes 0-65535/154978982"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt.fmriprep/563524479924e740e0abb78bddb674e5e56d66ed/sub-01/ses-001/func/sub-01_ses-001_task-motor_run-1_space-MNI152NLin2009cAsym_desc-preproc_bold.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 147,
+        "sha256": "dba422140ef68b14b1c7b537bf0777802acaca2639dcdb84ad2ed9271d6b09b1"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/167/b1afc-ab5f-473b-932b-7e7a28c37dc3/annex/objects/d41/e2c/MD5E-s375860897--72384ad2823ac972e843694cae5c8eb9.nii.gz/MD5E-s375860897--72384ad2823ac972e843694cae5c8eb9.nii.gz",
+        "mode": "whole_object",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/167/b1afc-ab5f-473b-932b-7e7a28c37dc3/annex/objects/Vf/q1/MD5E-s375860897--72384ad2823ac972e843694cae5c8eb9.nii.gz/MD5E-s375860897--72384ad2823ac972e843694cae5c8eb9.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 375860897,
+        "sha256": "6ae72fff5f6ed31f0a10dc689832b6d9306061aac1ed0a0d5c096182bc954a75",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-002/sub-01_ses-002_scans.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 339,
+        "sha256": "afc586aaa81b0eca3127cb560c0227cff74adab09ee39404724912d294724c73"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-002/sub-01_ses-002_scans.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 198,
+        "sha256": "a2547914f1d824638c7cf52b045a4c9462b4ab91a47030bd8ff44b04e5569fc5"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/f3b/825/SHA256E-s9204--b4e3ae11bd4364b31dfc0e9ee489e210522197d3969d980d0f8683890a4654d2.tsv/SHA256E-s9204--b4e3ae11bd4364b31dfc0e9ee489e210522197d3969d980d0f8683890a4654d2.tsv",
+        "mode": "whole_object",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/3p/9V/SHA256E-s9204--b4e3ae11bd4364b31dfc0e9ee489e210522197d3969d980d0f8683890a4654d2.tsv/SHA256E-s9204--b4e3ae11bd4364b31dfc0e9ee489e210522197d3969d980d0f8683890a4654d2.tsv",
+        "mode": "whole_object",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-002/func/sub-01_ses-002_task-motor_run-01_bold.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 17948,
+        "sha256": "64442cdb432579c23916babca1afff3e7dc3f8381d18d7fc5f2525d9be6ddc14"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt.fmriprep/563524479924e740e0abb78bddb674e5e56d66ed/sub-01/ses-002/func/sub-01_ses-002_task-motor_run-1_space-MNI152NLin2009cAsym_desc-preproc_bold.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 113,
+        "sha256": "f564ae74ed2b248d1231de9e86b79032320fbec52433d8b8bd6fa666445a7748"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-002/func/sub-01_ses-002_task-motor_run-01_bold.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 217,
+        "sha256": "8a4b23884612c732d98c9e67f42406d3b9fff188b85900f20b109eaf4f881726"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/6e1/5ad/SHA256E-s155436071--2ae746ba8620fc3edac130f7fa76dc383172ff03aa80941fbe68f9771a5cad62.nii.gz/SHA256E-s155436071--2ae746ba8620fc3edac130f7fa76dc383172ff03aa80941fbe68f9771a5cad62.nii.gz",
+        "mode": "header_range",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/Zk/qw/SHA256E-s155436071--2ae746ba8620fc3edac130f7fa76dc383172ff03aa80941fbe68f9771a5cad62.nii.gz/SHA256E-s155436071--2ae746ba8620fc3edac130f7fa76dc383172ff03aa80941fbe68f9771a5cad62.nii.gz",
+        "mode": "header_range",
+        "status": 206,
+        "received_bytes": 65536,
+        "sha256": "bbb235cbc54b32629c21d776f6aec3804104322dbcafb7ca5d4849ad7f5c5d3d",
+        "content_range": "bytes 0-65535/155436071"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt.fmriprep/563524479924e740e0abb78bddb674e5e56d66ed/sub-01/ses-002/func/sub-01_ses-002_task-motor_run-1_space-MNI152NLin2009cAsym_desc-preproc_bold.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 147,
+        "sha256": "db01fad5aee16847a56259546ba289b9ed444609a0a7e83b8013e29d1235718a"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/167/b1afc-ab5f-473b-932b-7e7a28c37dc3/annex/objects/bd8/201/MD5E-s376374077--905af3ace64580522a2d704c17ea6fc7.nii.gz/MD5E-s376374077--905af3ace64580522a2d704c17ea6fc7.nii.gz",
+        "mode": "whole_object",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/167/b1afc-ab5f-473b-932b-7e7a28c37dc3/annex/objects/zG/0X/MD5E-s376374077--905af3ace64580522a2d704c17ea6fc7.nii.gz/MD5E-s376374077--905af3ace64580522a2d704c17ea6fc7.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 376374077,
+        "sha256": "997f791c8eb8f8298aaaf0db9bbc73c51e4214f5409f2a48e9b4378e9a8b7fa9",
+        "object_digest_verified": true
+      }
+    ]
+  }
+}
