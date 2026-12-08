@@ -1,0 +1,13 @@
+{
+  "schema": "magi_hg.h0_hcptrt.admission_evidence.supplement.protocol.v1",
+  "parent_protocol": {"path": "results/magi_hg/h0_hcptrt_admission_evidence_v1_protocol.json", "sha256": "2ae722a26aa0f5347e10b721405a393985b3e38a841501c459bc727be403d92b", "commit": "2273604a5bb9ba64b4a58f2b4ef98d7b91385cbf"},
+  "parent_result": {"path": "results/magi_hg/h0_hcptrt_admission_evidence_v1_results.json", "sha256": "9acafcfc5afa09328a718fa9320e9056c17f5c575bbb30b5269b28b90dab99b1"},
+  "unchanged_evaluator": {"path": "experiments/magi_hg_round/h0_hcptrt_admission_evidence.py", "sha256": "1ed24ee3bf8e0e9070e17545f319be71aec5218235b7b464f4fbac977c35fe4f", "commit": "143fbc47086cab08382a1af250dcf76c75c23c5a"},
+  "reason": "Primary scope discovered 17 paired ses-002 EPI sidecars but capped JSON reads at 12 and opened none from that session. This separate supplemental audit reads all 17, not a chosen subset. Scientific thresholds, same pair, link and scan order criteria, primary result, and all no-forecast gates are unchanged.",
+  "fmap_catalog": {"session": "ses-002", "path": "sub-01/ses-002/fmap", "git_tree": "c3711922aa4987a17d9b4a83cfd1742277a37458", "expected_paired_sidecars": 17},
+  "bold_sidecars_sha256_in_pair_order": ["a34da0f3a167fea698e9b44d0699262fe6a97407d4c759fe7135be64c5c1f372", "64442cdb432579c23916babca1afff3e7dc3f8381d18d7fc5f2525d9be6ddc14"],
+  "time_field_diagnostic": "On the same two BOLD JSON sidecars, report only format classes or field presence: whether AcquisitionTime is time of day, AcquisitionDate or AcquisitionDateTime exists, and whether a complete ISO datetime exists. Do not report values, reconstruct a date from filename, guess a de-identification shift, or call an acquisition time a receiver clock. This diagnostic does not revisit the accepted chronology sources or read events, log, or physiological records.",
+  "limits": {"max_gets": 28, "max_total_bytes": 1048576, "max_metadata_bytes": 65536, "socket_timeout_s": 12, "catalog_max_gets": 5, "catalog_max_total_bytes": 2097152, "max_voxel_bytes": 0},
+  "isolation": "Use only listed anonymous, public git/CONP metadata for the nominated pair. Preserve original runs, artifacts and thresholds. No images, receiver log capture, forecast scoring, file access or reruns for Blind-6, dates or anatomy/neuronal trajectories archived.",
+  "artifact": "results/magi_hg/h0_hcptrt_admission_evidence_v1_supplement_results.json"
+}
