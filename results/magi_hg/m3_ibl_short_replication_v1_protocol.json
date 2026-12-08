@@ -1,0 +1,77 @@
+{
+  "schema": "magi_hg.m3_ibl.short_replication.protocol.v1",
+  "scope": "Independent-animal repeat of the secondary short-time contrast in the same IBL Brain-Wide Map release. No new laboratory or external-cohort claim; no online release-clock, cross-animal fit, behavioral predictor, generation, H0 or Blind-6 access, or changes to existing artifacts or strategies.",
+  "sources": {
+    "base": {"path": "results/magi_hg/m0_ibl_v1_protocol.json", "sha256": "afbe22e4e8534c23ec0eac3f863922a53a55eaeff02d4bc48ea843658a685a82"},
+    "development_protocol": {"path": "results/magi_hg/m3_ibl_abc_v2_protocol.json", "sha256": "21024c3ebf34aeadf0e143ebfe028e2e6cf797c65c3431e40b53942e343eedad", "commit": "1654ba01eab8de24b228fbffff165b477d596977"},
+    "same_release_public_registry": "https://registry.opendata.aws/ibl-brain-wide-map/",
+    "aggregate_cluster_sha256": "b4e50f8ba09e29e67aa8e5196cb430a99d61ff3a38fe2159f54725f888d7c418",
+    "exposure_ledgers": [
+      {"path": "results/magi_hg/m0_ibl_v1_results.json", "sha256": "9a93bf3707520876a0853386c97c28775224799823bae529459e9f31ed233e82", "identity_list": "sessions"},
+      {"path": "results/magi_hg/m0_ibl_range_v1_results.json", "sha256": "9689dee94112e71d7147727ac32f89c6589285dcd827c8dd14f5b965c2f1cc8a", "identity_object": "session"},
+      {"path": "results/magi_hg/m1_ibl_temporal_v1_results.json", "sha256": "7bd9ef1388697490698527f90a5cd8d800b4e81a48644253adaeca17277c0dc7", "identity_object": "identity"},
+      {"path": "results/magi_hg/m1_ibl_mean_calibration_v1_results.json", "sha256": "aff0e3efd3d62498ac55986181d5a6a5160ef32b1ede17c74fddf704db7c1ec1", "identity_object": "identity"},
+      {"path": "results/magi_hg/m1_ibl_mean_replication_v1_results.json", "sha256": "e323679f8e39fb00de6a71997ad94009cc0e2cb8b3d86360c9527a83f8a1cbcc", "identity_list": "animals"},
+      {"path": "results/magi_hg/m2_ibl_loao_v1_results.json", "sha256": "fec6bb029b68a64efde1a44858a52dd3600852484583437808bc20c34c35cadf", "identity_list": "folds"},
+      {"path": "results/magi_hg/m2_ibl_loao_v2_split.json", "sha256": "0f5822585f27f9f9b10bece427d0ceaae5c745eaa0df78dfbb79bb52f7b0342c", "identity_list": "targets"},
+      {"path": "results/magi_hg/m2_ibl_loao_v3_split.json", "sha256": "e1baccdfa5fb1179d316401c8aaacf66fc893b5c9d96bbab690475e15c826863", "identity_list": "screened"},
+      {"path": "results/magi_hg/m2_ibl_loao_v3_results.json", "sha256": "01b4d9bcdfc2eb3c62f43c1659e75ec883f28a1d8585eb6647aa22d53a5098e8", "identity_list": "folds"},
+      {"path": "results/magi_hg/m3_ibl_abc_v2_results.json", "sha256": "71fe0baca8751c8fbfea54d26accf5ba75fe5948131feb0fe7eb281e6c3c5005", "identity_list": "animals"}
+    ],
+    "code_sha256": {
+      "experiments/magi_hg_round/launch_contract.py": "5fb6c26d9eb41dbbb6668452336f5d3a944fcecb37a41d97ae75faa533b81243",
+      "experiments/magi_hg_round/m0_ibl.py": "0c4239a60a9b8ebdd1ffddb667b0fc5b2020b70db32ed2fff998e88ce4c041e0",
+      "experiments/magi_hg_round/m0_ibl_sources.py": "6de1b0c8cb84d474ccaf39883be5c4d3a33231b345926fcd51a1a917a857be9b",
+      "experiments/magi_hg_round/m0_ibl_ranges.py": "6387dc6607b1b426df874df7127e909d855fcf954be59dbdcf0607815d7a17a9",
+      "experiments/magi_hg_round/m1_ibl_temporal.py": "13e8dcf9f6b04fec50767600724ab625a8122aa53a02ae847758b12ea8c40525",
+      "experiments/magi_hg_round/m2_ibl_loao_v2.py": "2092ce5f5467662713123a4f762f0f0811fe51f26023dd7a470492cddd5f574d",
+      "experiments/magi_hg_round/m2_ibl_v3_screen.py": "ce256adebf41db5ef92db2f991ef66bc0ea844925313889bab90af980e40cc18",
+      "experiments/magi_hg_round/m2_ibl_v3_replay.py": "980d77fb2011bcce85d80ed8921d23fc36bbbedbe4401d0a53d8ba86207becab",
+      "experiments/magi_hg_round/m3_ibl_launch.py": "4926a055723ecdaeed0b6a6e74f835357fbace9fedf631326181606350258c77",
+      "experiments/magi_hg_round/m3_ibl_abc_neural.py": "735f0d6db0b93c941f80b661605c95b1721c9b0b5a2c80bf4124947fedbd3870"
+    }
+  },
+  "enrollment": {
+    "registry_distinct_mouse_rank_limit": 139, "expected_gross_unused_mice": 30,
+    "excluded_previous_subjects": ["CSH_ZAD_019", "DY_010", "MFD_09", "UCLA006", "ZFM-01935", "ZFM-01936"],
+    "required_targets": 6, "phase_s": 180, "fit_gap_s": 60, "grid_step_s": 30, "max_start_positions": 60,
+    "min_complete_trials_per_phase": 20, "regions": ["Isocortex","TH"], "units_per_region": 20,
+    "good_label_min": 1.0, "ap_amplitude_rms_proxy_min": 3.0, "fit_min_spikes_per_unit": 10,
+    "rule": "Offline reuse of exact release registry, aggregate unit anatomy and quality metadata only. Rebuild M0 tie/rank order before filtering; exclude whole subjects recorded in any prior signal access, fitting or scoring ledger. Metadata-only exposure to the published registry or an unattempted old nomination is not signal exposure. Freeze exactly the first 12 unused mice with gross >=20 good units in each of the two parents on a single insertion. In order, screen only these and only until the first six are eligible; no later mouse or alternative insertion. Inspect only known immutable source paths, AP/RMS and identity sidecars, AP/Bpod/wheel/task time coverage and Parquet metadata. First admissible 3-phase split on the fixed 0..1770 s grid, fit [s,s+180), unused [s+180,s+240), calibration [s+240,s+420), evaluation [s+420,s+600). Freeze qualification lists, windows, source ETag, footer SHA-256 and metadata receipts, and selected column spans before opening any spike value. If fewer than six qualify or any earlier row has an unresolved transport error, only sealed eligible rows may be described; the cohort cannot pass. At signal time select first ascending eligible labels with >=10 training spikes, no calibration/evaluation involvement, no replacement if a mouse later fails."
+  },
+  "candidates_in_order": [
+    {"rank":5,"subject":"ZM_2240","lab":"mainenlab","probe_name":"probe00","eid":"510b1a50-825d-44ce-86f6-9678f5396e02","pid":"38124fca-a0ac-4b58-8e8b-84a2357850e6","gross_units":[58,117]},
+    {"rank":6,"subject":"ZFM-02373","lab":"mainenlab","probe_name":"probe01","eid":"0802ced5-33a3-405e-8336-b65ebc5cb07c","pid":"3eb6e6e0-8a57-49d6-b7c9-f39d5834e682","gross_units":[57,192]},
+    {"rank":7,"subject":"UCLA034","lab":"churchlandlab_ucla","probe_name":"probe00","eid":"3537d970-f515-4786-853f-23de525e110f","pid":"501ab543-9d02-4085-956d-22b9b3eeb543","gross_units":[52,131]},
+    {"rank":9,"subject":"ZM_2241","lab":"mainenlab","probe_name":"probe00","eid":"ee40aece-cffd-4edb-a4b6-155f158c666a","pid":"f03b61b4-6b13-479d-940f-d1608eb275cc","gross_units":[44,135]},
+    {"rank":10,"subject":"CSH_ZAD_029","lab":"zadorlab","probe_name":"probe00","eid":"c7bd79c9-c47e-4ea5-aea3-74dda991b48e","pid":"79f44ba1-c931-4346-82eb-f628a9374045","gross_units":[44,61]},
+    {"rank":11,"subject":"CSHL052","lab":"churchlandlab","probe_name":"probe00","eid":"3663d82b-f197-4e8b-b299-7b803a155b84","pid":"b46e219c-6a87-4a93-9924-1070841381e9","gross_units":[43,44]},
+    {"rank":13,"subject":"KS094","lab":"cortexlab","probe_name":"probe01","eid":"3f859b5c-e73a-4044-b49e-34bb81e96715","pid":"6b6af675-e1ef-43a6-b408-95cfc71fe2cc","gross_units":[40,99]},
+    {"rank":14,"subject":"KS023","lab":"cortexlab","probe_name":"probe01","eid":"aad23144-0e52-4eac-80c5-c4ee2decb198","pid":"b749446c-18e3-4987-820a-50649ab0f826","gross_units":[38,39]},
+    {"rank":15,"subject":"CSHL058","lab":"churchlandlab","probe_name":"probe00","eid":"f312aaec-3b6f-44b3-86b4-3a0c119c0438","pid":"eeb27b45-5b85-4e5c-b6ff-f639ca5687de","gross_units":[37,96]},
+    {"rank":16,"subject":"DY_020","lab":"danlab","probe_name":"probe00","eid":"4a45c8ba-db6f-4f11-9403-56e06a33dfa4","pid":"63517fd4-ece1-49eb-9259-371dc30b1dd6","gross_units":[35,150]},
+    {"rank":17,"subject":"MFD_07","lab":"churchlandlab_ucla","probe_name":"probe00","eid":"15b69921-d471-4ded-8814-2adad954bcd8","pid":"7a620688-66cb-44d3-b79b-ccac1c8ba23e","gross_units":[33,69]},
+    {"rank":18,"subject":"UCLA037","lab":"churchlandlab_ucla","probe_name":"probe01","eid":"2bdf206a-820f-402f-920a-9e86cd5388a4","pid":"afe87fbb-3a17-461f-b333-e22903f1d70d","gross_units":[32,133]}
+  ],
+  "transport": {
+    "screen_max_http_gets": 192, "screen_max_total_bytes": 201326592,
+    "run_max_http_gets": 96, "run_max_total_bytes": 301989888, "socket_timeout_s": 25,
+    "max_sort_logical_object_bytes": 536870912, "max_footer_bytes": 65536,
+    "max_projected_bytes_per_target": 50331648, "max_projected_row_groups_per_target": 3,
+    "one_open_retry": true,
+    "rule": "Public official bucket only; new private cache, no writes to existing caches. Registry zero GET. Screen allows only the three sorting metadata ranges (magic/trailer/footer); use no event values. After committed split, only exact frozen version-bounded byte ranges of times/samples/clusters and three rechecked Parquet metadata sections. No whole sorting downloads or AP/LFP. At most one retry of the same request on transient failures before a response; no body/decode/digest/release fallback. Record previously unknown payload digests, not as historical receipts. Do not archive raw spike or behavior arrays."
+  },
+  "assay": {
+    "bins_ms": [1000,250], "horizons_ms": [500,5000], "primary_ms": 500, "safety_ms": 5000,
+    "mean_half_life_s": 60, "rho_max_at_1s": 0.995, "ridge_relative": 0.01,
+    "fit_origins_s_inclusive": [1,150], "evaluation_origins_s_inclusive": [0,150], "prefix_cuts_s": [60,120],
+    "rule": "Exactly M3-v2 C0 d2: common past trailing second, common 1 s AR and EWMA, fit-only regional standardized direct residual heads with common fit intercept; the 250 ms arm additionally observes the three Helmert contrasts of four native counts in the last completed second. No SVD, behavioral inputs, dimension or model reselection. Replay common 1 s counts independently and enforce exact per-unit conservation. Fit origins 1..150 and evaluation 0..150 as in M3 v2 despite narrower horizon list. Forecast rate at 0.5 s on same [t,t+0.5) count target for both models; at 5 s rate on [t+4,t+5). Same origins, physical units and both regions equally weighted. Independently truncate actual event suffix at evaluation +60/+120, refit nothing and verify forecast prefix through the exact cut and positive delivered event perturbations. No future within forecasts."
+  },
+  "decision": {
+    "required_wins": 5, "min_equal_mouse_relative_gain": 0.02,
+    "max_equal_mouse_relative_guard_loss": 0.03, "max_single_mouse_relative_guard_loss": 0.10,
+    "rule": "Primary short-repeat support only with six independent-of-v2 scored mice, stable enrollment and all engineering gates, at least 5 strict improvements, and >=2% equal-mouse mean relative MSE gain. Report an exact one-sided sign p (nonzero mouse pairs only) as context, not a gate, as well as absolute paired MSE, relative effects and per-mouse range. Technical 5 s guard passes only if mean worsening <=3% and no mouse worsens >10%; not statistical non-inferiority. A short success never replaces the 1 s baseline outside the registered horizon. Zero baseline MSE cannot support a relative decision. No rematching, threshold adjustments or reuse of prior outcomes for model fitting."
+  },
+  "runtime": {"python": "3.12.16", "numpy":"2.4.6", "pyarrow":"26.0.1", "blas_threads":1},
+  "artifacts": {"split":"results/magi_hg/m3_ibl_short_replication_v1_split.json", "result":"results/magi_hg/m3_ibl_short_replication_v1_results.json", "report":"docs/MAGI_HG_M3_IBL_SHORT_REPLICATION.zh-CN.md"}
+}
