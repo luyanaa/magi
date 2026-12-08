@@ -1,0 +1,48 @@
+{
+  "schema": "magi_hg.h0_hcptrt.admission_evidence.protocol.v1",
+  "intent": "Evidence availability audit, not model validation: keep the exact previous sub-01 task-motor run-01 pair. New evidence lanes: historical CONP publication of run dates; public same-person anatomy and distortion input provenance; receiver-side clock provenance.",
+  "parents": {
+    "nomination": {"path": "results/magi_hg/h0_hcptrt_feasibility_v1_protocol.json", "sha256": "e716293ffc42b6c30d47a88b27fef31e22b1a66e8b47f5148a969c7d18f50b8e"},
+    "raw_protocol": {"path": "results/magi_hg/h0_hcptrt_raw_prefix_v1_protocol.json", "sha256": "1d7e7f0237c099af5510b62502c5d9b4c1904c8846dccc8840bce88d372a4429", "commit": "49aaccd644fff1a03119b34073d0ae0169007b07"},
+    "raw_result": {"path": "results/magi_hg/h0_hcptrt_raw_prefix_v1_results.json", "sha256": "857f31a4b3139b7fb61614ed430c729be620258985a010510aaf591dc3e60f12", "commit": "37bdcdaed117402786c0f974f21584888e3bb94b"}
+  },
+  "public_sources": {
+    "cneuromod_release": {"tag": "2026.12", "repo": "courtois-neuromod/cneuromod.all", "revision": "c7836cd0340c47967351fa32c26bffe2b26cef02"},
+    "CONP_catalog": "conpdatasets/cneuromod",
+    "historic_chronology": [
+      {"tag": "2022", "catalog_revision": "09627ffdeaeffc86dbc0447fecbea73d1807c69f", "revision": "9fefca3b8e958bb04518fc7dccbcebe7ed1cbbc4"},
+      {"tag": "2020", "catalog_revision": "39b26cabd49f8d81c3c4f5b0c47591b278616d04", "revision": "4576c6f9eca35353f52b884e87daab6d7d3be42e"}
+    ],
+    "same_subject_anatomy": {
+      "repo": "courtois-neuromod/anat",
+      "revision": "98c1122f30bdcbc90f236eb92583f42a18281fd8",
+      "annex_revision": "d319c131e399488548df4e11664736916ec2c679",
+      "httpalso": "https://sftp.conp.ca/users/cneuromod/ria-conp/b37/6774c-889d-11ea-b60e-3ea8d101da1a/annex/objects/",
+      "candidates": [
+        {"path": "sub-01/ses-001/anat/sub-01_ses-001_T1w.nii.gz", "git_blob": "f1dcc0d19c7775fc22660266c48b7ea63be3fe7c"},
+        {"path": "sub-01/ses-002/anat/sub-01_ses-002_T1w.nii.gz", "git_blob": "677c5a9b46ae95928e9ddb73ef6e978e90b69688"}
+      ],
+      "derivative_repo": "courtois-neuromod/anat.smriprep",
+      "derivative_revision": "e64619e2839d6ad5babb58ce029c22aa86f14c5e"
+    },
+    "documentation": {
+      "distribution": "https://portal.conp.ca/dataset?id=projects/cneuromod",
+      "public_access": "https://docs.cneuromod.ca/contents/access.html",
+      "labels": "https://docs.cneuromod.ca/contents/bids.html",
+      "anatomy": "https://docs.cneuromod.ca/datasets/anat.html",
+      "derivative_inputs": "https://docs.cneuromod.ca/contents/smriprep.html",
+      "acquisition_trigger_and_scanner": "https://docs.cneuromod.ca/contents/mri.html",
+      "motor_protocol": "https://docs.cneuromod.ca/datasets/hcptrt.html"
+    }
+  },
+  "decision_rules": {
+    "chronology": "Do not re-download the old exact failed URLs. Cross-check the current official catalog's hcptrt gitlink against the parent. In each historical tagged release, match BOTH original BOLD object byte sizes and SHA-256 annex identities before opening either timestamp row; report nonmatching objects separately. Require exactly one full ISO acquisition row for each exact relative BOLD filename, documented acq_time, consistent timezone semantics, both from one release, and later session on a strictly later released calendar day. Same-day/order contrary, ambiguous, mixed axes or incomplete rows do not pass; complete contradictory axes hold. Reuse a parent check by same exact annex object and HTTP path only. Record no absolute acquisition time, date, or offset. A future official exact-run attestation can establish signed interval/order without real dates, but this audit has no attestation to score.",
+    "anatomy": "Inspect only the two unqualified, defaced brain T1w pointer candidates in the reference dataset, without anatomy voxels. Obtain whether each exact T1w acquisition row exists and whether the documented date-axis contract is cross-dataset and establishes eligibility. Matching subject/session labels, T1w availability in a repository, older publication, and an offline sMRIPrep average of the first two anatomical sessions do not prove pre-origin availability. For a shared structural anchor, require a documented common axis, proven acquisition before both BOLD runs, input lineage limited to eligible scans and the complete defaced anatomy plus fitted transform available to the predictor before first use. Data not proving these facts remain unadmitted.",
+    "distortion": "Work only from same-session EPI fieldmap catalogs and their JSON sidecars. Keep exact IntendedFor or matching B0FieldIdentifier/B0FieldSource links and phase/readout validity separate from earlier scan start, completed acquisition, delivery, and applied geometric validation. No filename-based association. No images are read or correction run.",
+    "clock": "Read exact BOLD sidecars and scoped BIDS catalogs to distinguish nominal TR, slice timing, possible VolumeTiming and scanner triggers from complete-volume receiver arrival. The latter requires an official verified mapping from raw frame index to receiver-side monotonic time with completeness, actual missing/late status and a mapped acquisition/receiver timebase. No lab logs, events, physiology values, inferred receive times, download times, or file mtimes. Nothing counts as a measured clock merely because acquisition time or task synchronization is documented. A later trace must be bound to each exact raw object before use.",
+    "promotion": "Carry forward the explicit offline native and unchanged Schaefer-100 outcomes, never lower the 100-parcel/10-voxel gates. Source discovery and dates cannot alone validate geometry or authorize predictions. Do not score a model, fit HRF or attempt retrospective duration-based promotion, change upstream H0 results, or alter the received-prefix experiment. A future geometric audit must keep the inherited masking/replay controls, validate anatomical registration, and avoid later calibration input. Blind-6 is untouched: no read, checksum, edit, or rerun."
+  },
+  "limits": {"max_gets": 60, "max_total_bytes": 2097152, "max_metadata_bytes": 65536, "socket_timeout_s": 12, "catalog_max_gets": 16, "catalog_max_decoded_bytes_per_get": 524288, "catalog_max_total_bytes": 8388608, "max_fieldmap_json_per_session": 12, "max_voxel_bytes": 0},
+  "scope": "Direct anonymous official HTTPS only. No credentials, undocumented endpoints, listing annex payloads, participant reidentification, contacting data custodians, reading other participants or opening unapproved scan/event/physiology objects. Only nominated BOLD and T1w Git pointer text, metadata and official catalog paths. No archives of scan table or sidecar bodies, true or shifted calendar dates, dates of birth, voxel data, timings of individual task events, or transforms. Redacted counts, states, release/hash and fetch receipts only.",
+  "artifacts": {"result": "results/magi_hg/h0_hcptrt_admission_evidence_v1_results.json", "report": "docs/MAGI_HG_H0_ADMISSION_EVIDENCE.zh-CN.md"}
+}
