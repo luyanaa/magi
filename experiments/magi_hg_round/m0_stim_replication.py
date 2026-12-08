@@ -20,6 +20,9 @@ ROOT = assay.ROOT
 PROTOCOL = ROOT / "results/magi_hg/m0_stim_replication_v1_protocol.json"
 PROTOCOL_SHA256 = "bfa54a01f6a18b94e00c97bf4f3ba6b3e8871f629a931e2c11ccd1a83b5c128a"
 PROTOCOL_COMMIT = "fb37491498aef577fa80db0a3d7bd76068d3ba25"
+AMENDMENT = ROOT / "results/magi_hg/m0_stim_replication_v2_protocol.json"
+AMENDMENT_SHA256 = "b8d86a288edfc44c3ded27c28d1c6681615b290dcd27e5c4d443a63e22e4a43f"
+AMENDMENT_COMMIT = "542ea9fcb26c4fb52cbdc78599fc6fee37ca5a4b"
 NWB_PATH = re.compile(r"(sub-[0-9]+)/\1_ses-([0-9]+)_behavior\+ecephys\.nwb")
 
 
@@ -34,13 +37,25 @@ def checked_json(path: Path, digest: str) -> dict:
     return json.loads(raw)
 
 
-def load_protocol() -> tuple[dict, dict]:
+def load_protocol(clock_compatible: bool = False) -> tuple[dict, dict]:
     protocol = checked_json(PROTOCOL, PROTOCOL_SHA256)
     pilot = protocol["pilot"]
     base = checked_json(ROOT / pilot["protocol"], pilot["protocol_sha256"])
     for path, expected in pilot["assay_code_sha256"].items():
         if sha256((ROOT / path).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Frozen assay source changed: {path}")
+    protocol["pin"] = {"protocol_commit": PROTOCOL_COMMIT, "protocol_sha256": PROTOCOL_SHA256}
+    if clock_compatible:
+        amendment = checked_json(AMENDMENT, AMENDMENT_SHA256)
+        audit = amendment["exact_two_probe_audit"]
+        original = checked_json(ROOT / audit["path"], audit["sha256"])
+        protocol["carried_dispositions"] = {
+            x["asset_id"]: x for x in original["dispositions"]
+            if not re.fullmatch(r"expected two released probe clocks, found ([3-9]|[1-9][0-9]+)", x.get("reason", ""))
+        }
+        protocol["enrollment"]["min_probe_clocks"] = amendment["clock_compatibility"]["min_released_probe_clocks"]
+        protocol["artifacts"] = amendment["artifacts"]
+        protocol["pin"] = {"protocol_commit": AMENDMENT_COMMIT, "protocol_sha256": AMENDMENT_SHA256}
     return protocol, base
 
 
@@ -96,14 +111,19 @@ def asset_source(candidate: dict, base: dict) -> dict:
             "metadata_url": "https://api.dandiarchive.org" + path, "metadata_sha256": sha256(raw).hexdigest()}
 
 
-def metadata_witness(h, base: dict) -> tuple[dict, dict]:
+def metadata_witness(h, base: dict, min_probe_clocks: int | None = None) -> tuple[dict, dict]:
     """Inspect only decoded metadata; never index EEG/data or Units/spike_times."""
     c, s = base["schema_contract"].copy(), base["selection"]
     eg, el, u, t = (c[k] for k in ("eeg", "electrodes", "units", "trials"))
-    a = lambda path: nwb._array(h, path)
+    def a(path):
+        return nwb._array(h, path)
+
     probes = sorted("/acquisition/" + k for k in h["/acquisition"] if k.startswith("LFPprobe"))
-    if len(probes) != len(c["probe_clock_series"]):
-        raise Ineligible(f"expected two released probe clocks, found {len(probes)}")
+    if min_probe_clocks is None:
+        if len(probes) != len(c["probe_clock_series"]):
+            raise Ineligible(f"expected two released probe clocks, found {len(probes)}")
+    elif len(probes) < min_probe_clocks:
+        raise Ineligible(f"fewer than {min_probe_clocks} released probe clocks")
     c.update(trial_rows=a(f"{t}/id").size, eeg_shape=list(a(f"{eg}/data").shape),
              electrode_rows=a(f"{el}/id").size, unit_rows=a(f"{u}/id").size,
              flat_spike_times=a(f"{u}/spike_times").size, probe_clock_series=probes)
@@ -170,14 +190,14 @@ def transport(online: nwb.RangeNWB, *, ledger: bool = False) -> dict:
     return out
 
 
-def metadata_screen(source: dict, base: dict, policy: dict) -> dict:
+def metadata_screen(source: dict, base: dict, policy: dict, min_probe_clocks: int | None) -> dict:
     import h5py
 
     with nwb.RangeNWB({**source, "transport": policy}) as online:
         with h5py.File(online, "r") as h:
             try:
-                schema, witness = metadata_witness(h, base)
-            except (Ineligible, KeyError, ValueError) as exc:
+                schema, witness = metadata_witness(h, base, min_probe_clocks)
+            except (KeyError, ValueError) as exc:
                 return {"status": "ineligible", "reason": str(exc), "transport": transport(online)}
         return {"status": "eligible", "schema_contract": schema, "metadata": witness, "transport": transport(online)}
 
@@ -193,19 +213,23 @@ def enroll(inventory_path: Path, protocol: dict, base: dict) -> None:
     dest = ROOT / protocol["artifacts"]["enrollment"]
     assay._require_new(dest)
     skipped = set(release["prior_schema_exclusions_no_units"])
+    carried = protocol.get("carried_dispositions", {})
     dispositions = []
     chosen = None
     status = "no_eligible_session"
     for c in candidates:
         asset_id = c["asset_id"]
-        if c["subject"] == pilot["excluded_subject"] or asset_id == pilot["excluded_asset"]:
+        if asset_id in carried:
+            note = {**carried[asset_id], "from_exact_two_probe_audit": True}
+        elif c["subject"] == pilot["excluded_subject"] or asset_id == pilot["excluded_asset"]:
             note = {"status": "excluded_pilot_animal"}
         elif asset_id in skipped:
             note = {"status": "excluded_previous_schema_no_units"}
         else:
             try:
                 src = asset_source(c, base)
-                note = metadata_screen(src, base, protocol["enrollment"]["per_nwb_transport"])
+                policy = protocol["enrollment"]
+                note = metadata_screen(src, base, policy["per_nwb_transport"], policy.get("min_probe_clocks"))
             except (OSError, ValueError, KeyError, http.client.HTTPException) as exc:
                 dispositions.append({**c, "status": "blocked", "reason": str(exc)})
                 status = "blocked_enrollment"
@@ -218,7 +242,7 @@ def enroll(inventory_path: Path, protocol: dict, base: dict) -> None:
         if chosen is not None:
             break
     write_json(dest, {"schema": "magi_hg.m0_stim.replication.enrollment.v1", "status": status,
-                      "protocol_commit": PROTOCOL_COMMIT, "protocol_sha256": PROTOCOL_SHA256,
+                      **protocol["pin"],
                       "inventory_sha256": release["inventory_sha256"], "created_utc": datetime.now(timezone.utc).isoformat(),
                       "inventory": candidates, "dispositions": dispositions, "candidate": chosen})
     print("[M0-Stim replication enrollment]", status, [(x["rank"], x["status"], x.get("reason")) for x in dispositions], flush=True)
@@ -236,10 +260,11 @@ def run(stage: str, cache: Path, protocol: dict, base: dict, enrollment_sha: str
     dest = ROOT / protocol["artifacts"]["results"]
     assay._require_new(dest)
     lock = checked_json(ROOT / protocol["artifacts"]["enrollment"], enrollment_sha)
-    if lock["protocol_sha256"] != PROTOCOL_SHA256 or lock["inventory_sha256"] != protocol["release"]["inventory_sha256"]:
+    if (any(lock[k] != v for k, v in protocol["pin"].items())
+            or lock["inventory_sha256"] != protocol["release"]["inventory_sha256"]):
         raise ValueError("Enrollment does not match the pre-screen protocol")
-    header = {"schema": "magi_hg.m0_stim.replication.results.v1", "protocol_commit": PROTOCOL_COMMIT,
-              "protocol_sha256": PROTOCOL_SHA256, "enrollment_commit": enrollment_commit, "enrollment_sha256": enrollment_sha,
+    header = {"schema": "magi_hg.m0_stim.replication.results.v1", **protocol["pin"],
+              "enrollment_commit": enrollment_commit, "enrollment_sha256": enrollment_sha,
               "assay_code_sha256": protocol["pilot"]["assay_code_sha256"], "pilot": protocol["pilot"]["result_commit"],
               "replication_code_sha256": sha256(Path(__file__).read_bytes()).hexdigest()}
     if lock["status"] != "locked_candidate":
@@ -302,6 +327,7 @@ def run(stage: str, cache: Path, protocol: dict, base: dict, enrollment_sha: str
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--clock-compatible", action="store_true", help="Apply the separately frozen v2 clock-only amendment")
     phases = parser.add_subparsers(dest="stage", required=True)
     phases.add_parser("enroll").add_argument("--inventory", type=Path, required=True)
     for name in ("extract", "score"):
@@ -310,7 +336,7 @@ def main() -> None:
         p.add_argument("--enrollment-sha256", required=True)
         p.add_argument("--enrollment-commit", required=True)
     args = parser.parse_args()
-    protocol, base = load_protocol()
+    protocol, base = load_protocol(args.clock_compatible)
     if args.stage == "enroll":
         enroll(args.inventory, protocol, base)
     elif not run(args.stage, args.cache.resolve(), protocol, base, args.enrollment_sha256, args.enrollment_commit):

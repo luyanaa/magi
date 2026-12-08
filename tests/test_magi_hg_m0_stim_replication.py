@@ -56,7 +56,8 @@ def test_stops_at_first_eligible_different_mouse_or_unknown_earlier_asset(tmp_pa
     assert lock["dispositions"][0]["status"] == "excluded_pilot_animal"
 
 
-def test_metadata_witness_does_not_index_response_or_behavior_values(tmp_path, monkeypatch) -> None:
+@pytest.mark.parametrize(("probe_count", "third_covers"), [(2, True), (3, True), (3, False)])
+def test_metadata_witness_does_not_index_outcomes_and_checks_all_clocks(tmp_path, monkeypatch, probe_count, third_covers) -> None:
     h5py = pytest.importorskip("h5py")
     _, base = rep.load_protocol()
     s, c = base["selection"], base["schema_contract"]
@@ -85,9 +86,10 @@ def test_metadata_witness_does_not_index_response_or_behavior_values(tmp_path, m
         u = h.create_group(c["units"])
         u["id"], u["spike_times_index"], u["spike_times"] = [8, 1], [1, 2], [2.02, 2.03]
         u["presence_ratio"], u["amplitude_cutoff"], u["isi_violations"], u["location"] = [.99, .99], [.02, .05], [.01, .03], ["MOs", "VAL"]
-        for name in ("LFPprobeX", "LFPprobeY"):
+        names = ("LFPprobeX", "LFPprobeY", "LFPprobeZ")[:probe_count]
+        for name in names:
             q = h.create_group("/acquisition/" + name)
-            q["timestamps"] = [0., 12.]
+            q["timestamps"] = [0., 9.0 if name == "LFPprobeZ" and not third_covers else 12.]
             q["timestamps"].attrs["unit"] = "seconds"
     read = h5py.Dataset.__getitem__
 
@@ -98,10 +100,30 @@ def test_metadata_witness_does_not_index_response_or_behavior_values(tmp_path, m
 
     monkeypatch.setattr(h5py.Dataset, "__getitem__", guarded)
     with h5py.File(path, "r") as h:
-        schema, witness = rep.metadata_witness(h, base)
+        if probe_count == 3:
+            with pytest.raises(rep.Ineligible, match="expected two released probe clocks, found 3"):
+                rep.metadata_witness(h, base)
+        if not third_covers:
+            with pytest.raises(ValueError, match="does not cover the locked assay in /acquisition/LFPprobeZ"):
+                rep.metadata_witness(h, base, min_probe_clocks=2)
+            return
+        schema, witness = rep.metadata_witness(h, base, min_probe_clocks=2 if probe_count == 3 else None)
     assert witness["trials"]["selected_trial_ids"] == [2, 7, 9]
     assert witness["units"]["VAL"]["unit_ids"] == [1]
-    assert schema["probe_clock_series"] == ["/acquisition/LFPprobeX", "/acquisition/LFPprobeY"]
+    assert schema["probe_clock_series"] == ["/acquisition/" + name for name in names]
+    assert set(witness["probe_clock_support"]) == set(schema["probe_clock_series"])
+
+
+def test_clock_amendment_carries_other_exclusions_without_changing_assay() -> None:
+    strict, pilot = rep.load_protocol()
+    amended, again = rep.load_protocol(clock_compatible=True)
+    assert again == pilot
+    assert amended["release"] == strict["release"]
+    assert amended["analysis"] == strict["analysis"]
+    assert amended["enrollment"]["min_probe_clocks"] == 2
+    assert len(amended["carried_dispositions"]) == 11
+    assert all("expected two released probe clocks" not in d.get("reason", "")
+               for d in amended["carried_dispositions"].values())
 
 
 def test_score_rejects_changed_enrollment_before_opening_an_excerpt(tmp_path, monkeypatch) -> None:
