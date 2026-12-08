@@ -1,0 +1,57 @@
+{
+  "schema": "magi_hg.m3_ibl.causal_context.protocol.v1",
+  "scope": "Six animals disjoint from the earlier M3-v2 behavior analysis and already scored for C0 in the short repeat. No new animal search; outcomes for the behavior models on these mice have not been evaluated in this project. Published-clock offline predictive comparison only, not a causal effect of behavior, new laboratory replication, online acquisition, generation or transfer. Blind-6 and H0 are out of scope and stay untouched.",
+  "sources": {
+    "short_protocol": {"path": "results/magi_hg/m3_ibl_short_replication_v1_protocol.json", "sha256": "2a4595a9853b891746a3ba087b032c3a15e6f63c5bd64469266b0f1e220f10a6", "commit": "050b506253b0a8dc57e6bf0d71a5e80d4d361347"},
+    "short_split": {"path": "results/magi_hg/m3_ibl_short_replication_v1_split.json", "sha256": "0a1c7749da2dc8e58d711176b42d890b01352469f4f40fbcdd37da05ecab885f", "commit": "cd386163c41029188fde215ba8c266e8b33880cf"},
+    "short_result": {"path": "results/magi_hg/m3_ibl_short_replication_v1_results.json", "sha256": "1a3cc57601e8a9cab0c9696979ea250e38282fcbea2e8327d35b81d28e4b0595", "commit": "8edee8f65fc2088e5883c6c4d2c09a866c054b70"},
+    "development_protocol": {"path": "results/magi_hg/m3_ibl_abc_v2_protocol.json", "sha256": "21024c3ebf34aeadf0e143ebfe028e2e6cf797c65c3431e40b53942e343eedad", "commit": "1654ba01eab8de24b228fbffff165b477d596977"},
+    "base": {"path": "results/magi_hg/m0_ibl_v1_protocol.json", "sha256": "afbe22e4e8534c23ec0eac3f863922a53a55eaeff02d4bc48ea843658a685a82"},
+    "code_sha256": {
+      "experiments/magi_hg_round/launch_contract.py": "5fb6c26d9eb41dbbb6668452336f5d3a944fcecb37a41d97ae75faa533b81243",
+      "experiments/magi_hg_round/m0_ibl.py": "0c4239a60a9b8ebdd1ffddb667b0fc5b2020b70db32ed2fff998e88ce4c041e0",
+      "experiments/magi_hg_round/m0_ibl_ranges.py": "6387dc6607b1b426df874df7127e909d855fcf954be59dbdcf0607815d7a17a9",
+      "experiments/magi_hg_round/m0_ibl_sources.py": "6de1b0c8cb84d474ccaf39883be5c4d3a33231b345926fcd51a1a917a857be9b",
+      "experiments/magi_hg_round/m1_ibl_temporal.py": "13e8dcf9f6b04fec50767600724ab625a8122aa53a02ae847758b12ea8c40525",
+      "experiments/magi_hg_round/m2_ibl_v3_replay.py": "980d77fb2011bcce85d80ed8921d23fc36bbbedbe4401d0a53d8ba86207becab",
+      "experiments/magi_hg_round/m3_ibl_abc_context.py": "91cca13632343026b4c2525d154967d1c5c8ec9494d8ecc227fe0323d6eee253",
+      "experiments/magi_hg_round/m3_ibl_abc_neural.py": "735f0d6db0b93c941f80b661605c95b1721c9b0b5a2c80bf4124947fedbd3870",
+      "experiments/magi_hg_round/m3_ibl_launch.py": "4926a055723ecdaeed0b6a6e74f835357fbace9fedf631326181606350258c77",
+      "experiments/magi_hg_round/m3_ibl_launch_intake.py": "5161b0a0bb4fe59ecdf7f8bd65477116f2a81fbbf77189ed2291a6462b192869",
+      "experiments/magi_hg_round/m3_ibl_short_assay.py": "b5b0630837ca990d22434eb062e0da2550f83d860f7f0c7e6981616152c0c9fb",
+      "experiments/magi_hg_round/m3_ibl_short_replication.py": "f4eb309e051426c18985983e1361357093d611e922893a16620fe707d65ff0d7"
+    }
+  },
+  "cohort_order": ["ZM_2240", "ZFM-02373", "UCLA034", "ZM_2241", "CSH_ZAD_029", "KS094"],
+  "information": {
+    "split": "Exactly the archived session, insertion and Isocortex/TH 20+20 panel, earliest fit/calibration/evaluation windows and existing 60 s embargo. Calibration may warm the neural EWMA and supply past context, never fit parameters. No replacement after any failure; partial cohorts are descriptive only.",
+    "fit_origins_s_inclusive": [1,150], "evaluation_origins_s_inclusive": [0,150],
+    "wheel": "From published samples in [t-1 s,t), signed difference of first and last and its absolute value. Fewer than two samples gives zero in the predictor, flagged separately for diagnostics; not evidence of immobility. No interpolation, smoothing, wheel-move labels or future wheel values.",
+    "task": "For each of independently timestamped trial start, stimulus onset and feedback time, clip latest strictly-past recency to 180 s. No pending last event uses a cap of 180 s; a start or stimulus is usable without completing its trial. No outcome value, choice, contrast or labels from future events. Clip raw streams to the fit interval for the fit rows, and to the adjacent calibration+evaluation interval for evaluation. In particular, no event carries from before fit or over the embargo into calibration. Timestamp exactly at t is not available for either modality. Published event time is a stand-in for delivery time, not evidence of an online ingest clock.",
+    "prefix_cuts_s": [60,120], "strata_min_origins": 10, "net_wheel_threshold_rad": 0.02
+  },
+  "assay": {
+    "dimensions": 2, "mean_half_life_s": 60, "rho_max_at_1s": 0.995, "ridge_relative": 0.01,
+    "endpoints": [
+      {"name": "short_diagnostic", "horizon_ms": 500, "neural_bin_ms": 250, "target_offsets_ms_half_open": [0,500]},
+      {"name": "engineering_guard", "horizon_ms": 5000, "neural_bin_ms": 1000, "target_offsets_ms_half_open": [4000,5000]},
+      {"name": "behavior_primary", "horizon_ms": 30000, "neural_bin_ms": 1000, "target_offsets_ms_half_open": [29000,30000]}
+    ],
+    "arms": ["C0", "C1", "C2", "behavior_only", "C2_time_shift", "C2_within_phase_wheel"],
+    "rule": "Match physical target, neural history, dimension, panel, origins and fit backbone within each horizon. C0 is the fixed local_causal mean and AR with fit-only intercept and the previous within-last-second 250 ms contrasts only for 0.5 s. C1 adds wheel; C2 adds the three task recencies jointly. Both add fit-standardized ridge corrections to frozen C0 residuals, no new intercept. Behavior-only uses the full five-feature fit with a target-mean intercept and no neural input. Entire fit behavior design is rolled +37 rows for the time placebo; only the two wheel columns are rolled +1 inside each latest-arrived-event stratum with at least four fit rows for the phase-matched placebo. In both, evaluation input is the unchanged causal stream. No C3/C4, refit on holdout, feature/horizon choice, parameter changes or reranking. Separately report score and coverage by last task event and by net wheel displacement (small, >=0.02 rad, or fewer than two samples); subgroups with fewer than 10 origins are unscored descriptives. A positive result shows usable predictive information, not the effect of changing a behavior."
+  },
+  "decision": {
+    "primary_horizon_ms": 30000, "required_pairwise_wins": 5, "min_equal_mouse_relative_gain": 0.02,
+    "required_controls": ["behavior_only", "C2_time_shift"], "max_mean_guard_loss": 0.03, "max_single_mouse_guard_loss": 0.10,
+    "short_c0_parity_atol_hz2": 1e-10,
+    "rule": "The 30 s C2 vs C0 primary reuses the M3-v2 support rule: all six engineering-pass mice, >=5 strict wins, >=2% equal-mouse mean relative MSE gain, and strictly smaller equal-mouse absolute MSE than both registered controls. Separately report C1 and the phase-matched placebo; neither may replace the primary after scoring. 0.5 s is a prespecified secondary contrast only and uses the same numerical criteria for a descriptive flag, never to rescue the 30 s result. 5 s guard for C2 vs C0 is descriptive engineering safety: mean relative worsening <=3% and worst mouse <=10%, not statistical non-inferiority. Score mice equally; within each mouse score both regions equally over all origins. No decision when a premise fails or the relative denominator is zero. Report exact one-sided sign p with ties excluded as descriptive, not an upgrade threshold. Never change the existing status: 250 ms stays a short-only candidate; 1 s/C0 stays default at 5–30 s. No automatic promotion of any behavior arm."
+  },
+  "transport": {
+    "cache_dir_name": "ibl-m3-short-replication-v1", "max_gets": 72, "max_open_retries_per_mouse": 4, "max_bytes": 113434412,
+    "socket_timeout_s": 25,
+    "rule": "Reuse the exact 42 archived public S3 byte ranges with matching version ETag and SHA-256 before reading any event values, and 36 digest-pinned sidecars read-only from the previous cache. No listings, new recordings, full object downloads, sidecar GETs, digest fallback, or cache writes. Same range may retry once only on original transient pre-body connection errors, within per-mouse and global caps. Temporary sparse spools only; publish no raw arrays."
+  },
+  "engineering": "Recheck AP/Bpod, first sealed ranges and fixed unit panel. Independently conserve 250 ms to 1 s spike counts and reproduce all archived 0.5 s and 5 s C0 MSEs on both bins, within absolute tolerance. Rebuild raw feature and forecast prefixes with fixed fits after independently truncating neural, wheel and event suffixes at +60/+120 s, cutting exactly at the origin; require exact feature and forecast equality through both cuts, even for behavior-only and placebos. Require positive controls on actually delivered input (spikes and earlier wheel/event changes must be detected in features); a zero fitted context weight is not a causality failure. Test complete/incomplete trials, embargo perturbation, exact origin and target edges, zero wheel coverage, lost rows, and pre-parser rejection of mismatched byte digests on fixtures; audit gates and paired arithmetic from the real archive independently.",
+  "runtime": {"python":"3.12.16", "numpy":"2.4.6", "pyarrow":"26.0.1", "blas_threads":1},
+  "artifacts": {"result":"results/magi_hg/m3_ibl_causal_context_v1_results.json", "report":"docs/MAGI_HG_M3_IBL_CAUSAL_CONTEXT.zh-CN.md"}
+}
