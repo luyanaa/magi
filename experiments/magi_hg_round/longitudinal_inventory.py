@@ -8,6 +8,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 from urllib.parse import parse_qs, urlencode, urlsplit
+import zlib
 
 from .launch_contract import ROOT, load_protocol, write_artifact
 
@@ -21,31 +22,47 @@ class Catalog:
     def __init__(self, limits: dict):
         self.limits = limits
         self.ledger: list[dict] = []
-        self.bytes = 0
+        self.bytes = self.wire_bytes = self.charged_bytes = self.requests = 0
 
     def get(self, host: str, endpoint: str):
         if host not in (GITHUB, DANDI) or not endpoint.startswith("/") or endpoint.startswith("//"):
             raise ValueError("Not a locked public metadata endpoint")
-        if len(self.ledger) >= self.limits["max_gets"]:
+        if self.requests >= self.limits["max_gets"]:
             raise ValueError("Metadata request ceiling reached")
-        remaining = min(self.limits["per_http_response_bytes"], self.limits["total_bytes"] - self.bytes)
+        remaining = min(self.limits["per_http_response_bytes"], self.limits["total_bytes"] - self.charged_bytes)
         if remaining <= 0:
             raise ValueError("Metadata byte ceiling reached")
         conn = http.client.HTTPSConnection(host, timeout=self.limits["socket_timeout_s"])
+        self.requests += 1
         try:
-            conn.request("GET", endpoint, headers={"Accept": "application/json", "Accept-Encoding": "identity",
+            conn.request("GET", endpoint, headers={"Accept": "application/json", "Accept-Encoding": "gzip",
                                                    "User-Agent": "magi-hg-public-catalog/1"})
             with conn.getresponse() as response:
                 media = response.getheader("Content-Type", "").split(";", 1)[0]
                 n = response.getheader("Content-Length")
-                if response.status != 200 or not media.endswith("/json") or (n is not None and int(n) > remaining):
+                encoding = response.getheader("Content-Encoding", "identity")
+                if (response.status != 200 or not media.endswith(("/json", "+json"))
+                        or encoding not in ("identity", "gzip") or (n is not None and int(n) > remaining)):
                     raise OSError(f"Public catalog HTTP {response.status} / unexpected metadata response at {host}{endpoint}")
-                raw = response.read(remaining + 1)
-                if not raw or len(raw) > remaining or (n is not None and len(raw) != int(n)):
+                wire = response.read(remaining + 1)
+                if not wire or len(wire) > remaining or (n is not None and len(wire) != int(n)):
                     raise ValueError("Invalid bounded catalog response size")
+                if encoding == "gzip":
+                    inflater = zlib.decompressobj(16 + zlib.MAX_WBITS)
+                    raw = inflater.decompress(wire, remaining + 1)
+                    if len(raw) > remaining or not inflater.eof or inflater.unused_data:
+                        raise ValueError("Gzip catalog exceeds its decoded byte ceiling or is incomplete")
+                else:
+                    raw = wire
                 self.bytes += len(raw)
-                self.ledger.append({"url": f"https://{host}{endpoint}", "bytes": len(raw), "sha256": sha256(raw).hexdigest(),
-                                    "etag": response.getheader("ETag")})
+                self.wire_bytes += len(wire)
+                self.charged_bytes += max(len(wire), len(raw))
+                self.ledger.append({"url": f"https://{host}{endpoint}", "bytes": len(raw), "wire_bytes": len(wire),
+                                    "encoding": encoding, "sha256": sha256(raw).hexdigest(), "etag": response.getheader("ETag")})
+        except (OSError, http.client.HTTPException) as exc:
+            # An interrupted transfer has no reliable observed byte count. Reserve the entire bounded read.
+            self.charged_bytes += remaining
+            raise OSError(f"{host}{endpoint}: {exc}") from exc
         finally:
             conn.close()
         return json.loads(raw)
@@ -216,6 +233,17 @@ def kondo_inventory(assets: list[dict], cfg: dict) -> dict:
                                "No source clock, prefix-safe ROI extraction, or exact support split has been verified"], "sessions": rows}
 
 
+def audit_sources(catalog: Catalog, cfg: dict) -> dict:
+    jobs = {"h0": lambda: get_h0(catalog, cfg), "kondo": lambda: kondo_inventory(get_assets(catalog, cfg["kondo"]), cfg)}
+    result = {}
+    for name, run in jobs.items():
+        try:
+            result[name] = run()
+        except OSError as exc:
+            result[name] = {"status": "metadata_transport_blocked", "reason": str(exc), "strict_scoring_ready": False}
+    return result
+
+
 def main() -> None:
     protocol = load_protocol()
     dest = ROOT / protocol["artifacts"]["metadata"]
@@ -223,13 +251,15 @@ def main() -> None:
         raise FileExistsError(dest.name)
     cfg = protocol["metadata"]
     catalog = Catalog(cfg["ceiling"])
-    h0 = get_h0(catalog, cfg)
-    kondo = kondo_inventory(get_assets(catalog, cfg["kondo"]), cfg)
+    results = audit_sources(catalog, cfg)
     write_artifact(protocol, "metadata", {"schema": "magi_hg.longitudinal_launch.inventory.v1",
                  "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "outcome_values_read": False,
-                 "h0": h0, "kondo": kondo, "metadata_http": catalog.ledger, "metadata_bytes": catalog.bytes})
-    print(f"H0: {len(h0['public_subjects'])} public subjects, {h0['canonical_bold_runs']} runs; "
-          f"Kondo: {kondo['n_mice']} mice, {kondo['n_nwb']} NWBs; no signal read.")
+                 **results, "metadata_http": catalog.ledger, "metadata_bytes": catalog.bytes,
+                 "catalog_wire_bytes": catalog.wire_bytes, "catalog_attempts": catalog.requests,
+                 "metadata_bytes_charged_including_interrupted_reserve": catalog.charged_bytes})
+    print({name: {"status": receipt["status"], "public_runs": receipt.get("canonical_bold_runs"),
+                  "nwb_sessions": receipt.get("n_nwb"), "block": receipt.get("reason")}
+           for name, receipt in results.items()})
 
 
 if __name__ == "__main__":

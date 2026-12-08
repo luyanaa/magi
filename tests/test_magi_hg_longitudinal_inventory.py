@@ -1,6 +1,9 @@
 """Metadata-only guards for the longitudinal launch."""
 from __future__ import annotations
 
+
+import gzip
+from io import BytesIO
 import json
 
 import pytest
@@ -76,3 +79,46 @@ def test_frozen_receipt_is_never_overwritten(tmp_path, monkeypatch) -> None:
     with pytest.raises(FileExistsError):
         lock.write_artifact(p, "metadata", {"signals": True})
     assert json.loads(receipt.read_bytes())["signals"] is False
+
+
+def test_catalog_limits_the_decoded_gzip_payload(monkeypatch) -> None:
+    raw = b'{"tree":[]}'
+
+    class Response(BytesIO):
+        status = 200
+
+        def getheader(self, key, default=None):
+            return {"Content-Type": "application/json", "Content-Encoding": "gzip"}.get(key, default)
+
+    class Connection:
+        def __init__(self, *_args, **_kwargs):
+            pass
+
+        def request(self, method, endpoint, headers):
+            assert method == "GET" and endpoint == "/tree" and headers["Accept-Encoding"] == "gzip"
+
+        def getresponse(self):
+            return Response(gzip.compress(raw))
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(inv.http.client, "HTTPSConnection", Connection)
+    c = inv.Catalog({"socket_timeout_s": 1, "per_http_response_bytes": 100, "total_bytes": 500, "max_gets": 2})
+    assert c.get(inv.GITHUB, "/tree") == {"tree": []}
+    assert c.bytes == 11 and c.wire_bytes == len(gzip.compress(raw))
+    raw = b'{"tree":["' + b"0"*1000 + b'"]}'
+    with pytest.raises(ValueError, match="decoded byte ceiling"):
+        c.get(inv.GITHUB, "/tree")
+
+
+def test_a_metadata_transport_failure_does_not_remove_the_other_source(monkeypatch) -> None:
+    def fail(*_):
+        raise OSError("public metadata endpoint unavailable")
+
+    monkeypatch.setattr(inv, "get_h0", fail)
+    monkeypatch.setattr(inv, "get_assets", lambda *_: ["the pinned inventory"])
+    monkeypatch.setattr(inv, "kondo_inventory", lambda rows, _: {"rows": rows})
+    out = inv.audit_sources(None, {"kondo": {}})
+    assert not out["h0"]["strict_scoring_ready"] and out["h0"]["status"] == "metadata_transport_blocked"
+    assert out["kondo"] == {"rows": ["the pinned inventory"]}
