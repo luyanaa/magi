@@ -5,7 +5,6 @@ import io
 from copy import deepcopy
 from hashlib import sha256
 
-import h5py
 import numpy as np
 import pytest
 
@@ -93,6 +92,7 @@ def test_eeg_means_use_native_half_open_bins_and_ignore_guard_values() -> None:
 
 
 def test_projected_nwb_extracts_trial_ids_volts_and_sorted_population_counts(tmp_path) -> None:
+    h5py = pytest.importorskip("h5py")
     p = deepcopy(assay.load_protocol())
     s,contract = p["selection"],p["schema_contract"]
     s.update(n_pulses=3,n_fit=1,n_embargo=1,n_test=1,eeg_channels=2,min_units_per_region=1,units_per_region=1)
