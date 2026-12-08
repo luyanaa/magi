@@ -1,0 +1,71 @@
+{
+  "schema":"magi_hg.zmap.protocol.v1",
+  "scope":"Légaré Borealis atlas bridge only. No Palieri, ZAPBench, Blind-6, salt/taxis, unreleased raw volumes, repeated-session data or toolbox reruns. No choice of axis, fish, region, thresholds or strategy after scoring.",
+  "source":{
+    "dataset_doi":"10.5683/SP3/IIVGOB", "version":"1.1", "license":"CC BY 4.0", "paper_doi":"10.1126/sciadv.adv7576", "pmcid":"PMC12248300", "reference_code":"pdesrosiers/Legare-zebrafish-brain-networks@1ed17e1a0f32b226c0484243df5aa269fb4477dc",
+    "asset_endpoint":"https://borealisdata.ca/api/access/datafile/{id}?format=original", "asset_columns":["path","dataverse_file_id","bytes","dataverse_md5"],
+    "atlas_assets":[
+      ["Atlas/regions.npz",900350,71079677,"d682db0ea5b63766d14c98ed06d9c06d"],
+      ["Atlas/names.txt",900352,2012,"c9de6dd0e4ec2bae82b3a5d26ea51807"],
+      ["Atlas/acronyms.txt",900355,345,"aa4b46d5683a6bae7fada6b3b8b17fc1"],
+      ["Atlas/README.txt",900356,234,"3aed3ba0e81077b4e9c7954d23a5f58c"],
+      ["README.txt",900369,4777,"3c0a421f8815a78fab319662dd886f32"]
+    ],
+    "subjects":[
+      ["Subjects/fish1/data.hdf5",895290,608605676,"be265e1708f0c87aee3b7c6f5aa2d31c"],
+      ["Subjects/fish2/data.hdf5",895292,584020592,"e5749df43e6ee22f1d0c57764a7e09c4"],
+      ["Subjects/fish3/data.hdf5",895296,537856238,"b73c61aa830b2b5a9d5f06696d4e04e5"],
+      ["Subjects/fish4/data.hdf5",895300,572863418,"444f31a24f1071a21541217835c599b7"],
+      ["Subjects/fish5/data.hdf5",895301,701771354,"4bacd8ee9bc96ee96ef903cafb157ab3"],
+      ["Subjects/fish6/data.hdf5",895304,629879270,"3b1377b1f9a8bd0cc6145f49afb8c551"],
+      ["Subjects/fish7/data.hdf5",895306,532994534,"6e68add04644d7cbbefd86d0e604f32c"],
+      ["Subjects/fish8/data.hdf5",895307,574057010,"31e5955c84caf6d3c021c1e279c17300"],
+      ["Subjects/fish9/data.hdf5",895313,663969422,"051fbe88f66b01804ed2be152b035026"],
+      ["Subjects/fish10/data.hdf5",895315,507878156,"33c5dff5f38fd9c836d27242130c9609"],
+      ["Subjects/fish11/data.hdf5",895317,561728078,"4770aee554d136737bfda219dc07cc24"],
+      ["Subjects/fish12/data.hdf5",895321,622441154,"da3212f64724e92ca101a7bfacb57c5c"],
+      ["Subjects/fish13/data.hdf5",895324,529610264,"b25304918900630e3c3c46c52ffb2db6"],
+      ["Subjects/fish14/data.hdf5",895328,657841346,"15f05fc5bceeb26acf66becaf83cc58a"],
+      ["Subjects/fish15/data.hdf5",895331,640636154,"42f650a7641c5ae060a3bbf7ab66d597"],
+      ["Subjects/fish16/data.hdf5",895332,630759908,"6c3de953d06b9eceb5a5bb9a0eb93c34"],
+      ["Subjects/fish17/data.hdf5",895335,661487624,"430657ebbf23883cb716673629f01eb2"],
+      ["Subjects/fish18/data.hdf5",895336,622084532,"68de4a41ee60cb0cf1bec3ecc4ad5d8d"],
+      ["Subjects/fish19/data.hdf5",895341,649427978,"804bd22be0e09c72298c4559f54b4060"],
+      ["Subjects/fish20/data.hdf5",895342,675017426,"c290f371ac28f556f2fcf8cdd9ad93ea"],
+      ["Subjects/fish21/data.hdf5",895343,630301394,"10ee6d6408034aaf33354bd2a5c49079"],
+      ["Subjects/fish22/data.hdf5",895347,589304420,"3f48b146e4cf6bdee38144f9117598fd"]
+    ],
+    "verification":"Match each pinned size and Dataverse MD5; archive local SHA-256 for every input. Decode as data only, no pickle or author code execution. Only pinned files are downloaded."
+  },
+  "geometry":{
+    "atlas_version":"mapZebrain 1.0 masks, authors' release derivative", "xyz_grid":[597,974,359], "lateral_axis":0, "midline_boundary_release":284,
+    "published_bilateral_exclude_zero_based":[10,34,44,49,69], "positive_membership_jaccard_min":0.95, "minimum_finite_in_grid_fraction":0.995, "minimum_assigned_fraction":0.5,
+    "lookup":"Replicate authors' vertical mask operation with sparse Fortran row = x + 597*((973-y)+974*(358-z)), integer truncation, no clipping for scored in-grid points. Measure release N×70 region_labels positive-membership intersection/union and exact assigned-row match. Run the same lookup with canonical x=596-x as a negative/symmetry check. Native lookup is the prelocked parity gate; flipped scores cannot replace it. Correct release horizontal display convention once using canonical x=596-x; verify involution and halfway classification (native x<284, canonical x>=313 on integer voxels) and signed habenular coordinates. This checks reflection algebra and release alignment, not independently verified biological left/right. Functional inputs use published bilateral memberships, unchanged by display reflection."
+  },
+  "panel":{
+    "minimum_exclusive_rois_per_region":25, "maximum_rois_per_region":64, "seed":20261330, "minimum_anchors":16, "minimum_heldout_regions":8,
+    "rule":"Keep all 22 fish. Common regional set intersects >=25 in-grid single-membership ROIs across fish, excluding published sparse or retinal ids. Anatomical support may use target geometry, never target test activity. At most 64 seed-permuted ROI IDs per fish-region (seed, fish number, zero-based atlas region ID); first floor half to context, remainder to disjoint probes. All ratings use raw 16-bit fluorescence. Standardize each ROI separately from the respective training prefix only, floor SD to 1 fluorescence count; then average separately in each role."
+  },
+  "clock":{
+    "units":"released timesteps in seconds", "source_median_dt_s":[0.75,1.25], "max_source_gap_s":2.5, "grid_hz":1, "max_grid_age_s":1.5,
+    "target_fit_s":[0,180], "target_covariance_fit_s":[0,120], "target_covariance_cal_s":[120,180], "donor_fit_s":[0,420], "spontaneous_test_s":[420,600], "dark_flash_test_s":[600,780], "horizons_s":[5,10,15], "origin_stride_s":5,
+    "rule":"Subtract first timestamp. Causal zero-order hold: grid stamp receives latest source sample no later than stamp; no padding past recording and no interpolation from its future. Each origin and all targets must be in same half-open interval. Report origin counts and unavailable intervals; no replacement. Source methods and Figure1/Figure5 notebooks place nominal dark flash after 600 s for 180 s; this is a study period, not per-fish photodiode verification. No stimulus or behavior covariates."
+  },
+  "functional":{
+    "rank_global":8, "rank_private_per_region":1, "holdout_region_remainder_mod_3":2, "shuffles":16, "rostrocaudal_strata":3, "ridge":0.01, "max_transition_radius":0.995, "population_weight":0.25, "numeric_tol":1e-9, "anchor_rank_rtol":1e-6,
+    "arms":["local","aligned_population","identity_population","shuffled_population"],
+    "rule":"Outer leave-one-fish-out, 21 equal donors. All charts are prefix-fit: eight whitened global PCA scores of regional context, deterministic sign by largest loading, and one private local state per region equal to its context minus global projection. Global ridge VAR(1) uses gram/n+0.01I, shrink all A entries if spectral radius exceeds 0.995. Each private AR(1) ridge similarly and clip absolute coefficient to 0.995. Target-only regional probe readout fits intercept + all global states + its private state (no penalty on intercept). No private-state or mean transfer. Holdout anatomy: original region ID modulo 3 equal to 2; all other common regions are anchors. O(8) Procrustes on normalized loading rows in anchors only with rank cutoff. Identity and 16 deterministic wrong matchings (permute by nonzero cyclic shifts within each of three equal-sized rostrocaudal strata of anchor mask-centroids) are matched controls. For row scores z→zA, transport donor A as R^T A R, average equally, mix 0.25 with local A, apply same stability cap. Average shuffle losses, never pick one. Report relative RMS holdout loading disagreement averaged over donors, and equal-weight probe RMSE on disjoint anatomical holdout regions at 5/10/15 s. Shared target origin context then open loop; do not use future samples."
+  },
+  "time_prior":{
+    "arms":["local","population_isotropic","population_temporal"],
+    "target_chart_rule":"Fit a separate target-only chart and its raw ROI standardizers on [0,120); [120,180) changes only covariance scale and q90, not chart, point mean or covariance shape. Donor chart remains on [0,420).",
+    "rule":"Separate covariance-only experiment on the same 3×8 persistence residuals for all arms. Donors use spontaneous fit prefix and no label match or coordinate rotation. Trace spatial blocks to K; normalize by trace(K)/3 before equal-donor mean. Local uncentered second moment regularized by max(1e-8,1e-3×trace/24) I. Transport K tensor I_8 (or identity for isotropic control) at target fit energy trace/24 and blend 0.25 with local. Calibrate covariance on target [120,180) only using mean squared Mahalanobis/24 and empirical q90 index ceil(.9×(n+1)) clipped to n. Score joint NLL per dimension and calibrated coverage on both test periods. Verify invariance of K under independent donor latent rotations."
+  },
+  "acceptance":{
+    "required_geometry_fish":22, "required_functional_fish":22, "alignment_min_median_relative_gain":0.05, "alignment_min_wins":15,
+    "transfer_min_spontaneous_median_rmse_gain_at_15s":0.01, "transfer_min_wins":15, "transfer_dark_max_median_rmse_degradation_at_15s":0.03,
+    "temporal_min_median_nll_gain_nats_per_dim":0.01, "temporal_min_wins":15, "coverage_max_mean_drop_pp":5,
+    "rule":"Separate gates. Geometry: all 22 inputs and native membership/coverage/involution pass. Anchor: median gain >=5% and >=15 strict held-out-loading wins against each of identity and shuffled. Forecast: vs local, spontaneous 15 s median gain >=1% and >=15 wins, dark 15 s median degradation <=3%; also require spontaneous median gain positive against both identity and shuffled to interpret anatomy-specific transport. Temporal: spontaneous paired median NLL gain >=0.01 nat/dimension and >=15 wins vs each of local and isotropic, mean coverage no more than 5 pp below local; report dark separately. If unavailable, report affected fish/interval and do not pass complete-cohort gates. Fish is summary unit, not origins, donor links or shuffle draws. Equal-weight fish summaries, no p-value from overlapping folds."
+  },
+  "output":"results/magi_hg/zmap_v1_results.json"
+}
