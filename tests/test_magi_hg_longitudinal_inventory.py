@@ -1,10 +1,9 @@
 """Metadata-only guards for the longitudinal launch."""
 from __future__ import annotations
 
-
 import gzip
-from io import BytesIO
 import json
+from io import BytesIO
 
 import pytest
 
@@ -38,7 +37,8 @@ def test_hcptrt_public_identity_task_day_and_atlas_scope() -> None:
 def test_kondo_counts_task_and_rest_separately_on_one_shared_day() -> None:
     def asset(day, regime, kind):
         s = f"sub-M#1_ses-2023-01-{day:02d}-{regime}-day{day}_widefield+behavior"
-        return {"path": f"sub-M#1/{s}/{s}.{kind}", "asset_id": f"{day}{regime}{kind}", "size": 420}
+        path = f"sub-M#1/{s}.{kind}" if kind == "nwb" else f"sub-M#1/{s}/{s}.{kind}"
+        return {"path": path, "asset_id": f"{day}{regime}{kind}", "size": 420}
     rows = [asset(1, "task", "nwb"), asset(1, "task", "tiff"), asset(1, "resting-state", "nwb"),
             asset(2, "task", "nwb"), asset(3, "task", "nwb")]
     c = lock.load_protocol()["metadata"]
@@ -46,7 +46,7 @@ def test_kondo_counts_task_and_rest_separately_on_one_shared_day() -> None:
     assert out["n_mice"] == 1 and out["n_nwb"] == 4 and out["distinct_mouse_dates"] == 3
     assert out["nwb_by_regime"] == {"resting-state": 1, "task": 3}
     assert out["history_support_upper_bound"]["task"]["subjects_with_nominal_support"]["1"] == 1
-    assert any(x["date"] == "2023-01-01" and x["same_directory_imaging_assets"] == 1 for x in out["sessions"])
+    assert any(x["date"] == "2023-01-01" and x["same_session_imaging_assets"] == 1 for x in out["sessions"])
     assert not out["strict_scoring_ready"]
 
 
@@ -62,7 +62,7 @@ def test_catalog_exact_pagination_and_rejects_cross_origin() -> None:
                 target = "example.org" if self.bad else host
                 return {"count": 2, "results": [{"path": "first", "asset_id": "first"}],
                         "next": f"https://{target}/api/dandisets/001425/versions/x/assets/?page=2&page_size=1"}
-            return {"count": 2, "results": [{"path": "second", "asset_id": "second"}], "next": None}
+            return {"count": None, "results": [{"path": "second", "asset_id": "second"}], "next": None}
     cfg = {"dandiset": "001425", "release": "x", "page_size": 1, "expected_assets": 2}
     assert [a["path"] for a in inv.get_assets(FakeCatalog(False), cfg)] == ["first", "second"]
     foreign = FakeCatalog(True)

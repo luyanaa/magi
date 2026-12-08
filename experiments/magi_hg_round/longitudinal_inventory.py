@@ -179,7 +179,10 @@ def get_assets(catalog: Catalog, cfg: dict) -> list[dict]:
         query = urlencode({"page": page_no, "page_size": cfg["page_size"]})
         page = catalog.get(DANDI, f"{endpoint}?{query}")
         batch = page["results"]
-        if page["count"] != cfg["expected_assets"] or not 0 < len(batch) <= cfg["page_size"]:
+        # DANDI computes the release total on the first page only.
+        total = page["count"]
+        if ((total is None and page_no == 1) or (total is not None and total != cfg["expected_assets"])
+                or not 0 < len(batch) <= cfg["page_size"]):
             raise ValueError("Kondo release count or page size outside protocol")
         results.extend(batch)
         if page["next"] is None:
@@ -201,7 +204,9 @@ def kondo_inventory(assets: list[dict], cfg: dict) -> dict:
     support = defaultdict(Counter)
     for a in assets:
         p = PurePosixPath(a["path"])
-        support[str(p.parent)][p.suffix.lower()] += 1
+        match = KONDO.match(p.name)
+        if match and p.parts[0] == match["subject"]:
+            support[match.group("subject", "date", "regime", "day")][p.suffix.lower()] += 1
     rows = []
     keys = set()
     for a in sorted(assets, key=lambda x: x["path"]):
@@ -215,11 +220,11 @@ def kondo_inventory(assets: list[dict], cfg: dict) -> dict:
         if key in keys:
             raise ValueError("Ambiguous Kondo NWB session key")
         keys.add(key)
-        companion = support[str(p.parent)]
+        companion = support[key]
         rows.append({"subject": m["subject"], "date": m["date"], "regime": m["regime"], "day": int(m["day"]),
                      "asset_id": a["asset_id"], "path": str(p), "size_bytes": a["size"],
-                     "same_directory_imaging_assets": companion[".tiff"] + companion[".tif"],
-                     "same_directory_video_assets": companion[".mp4"]})
+                     "same_session_imaging_assets": companion[".tiff"] + companion[".tif"],
+                     "same_session_video_assets": companion[".mp4"]})
     if not rows:
         raise ValueError("No Kondo NWBs in the pinned catalog")
     return {"status": "metadata_only", "n_assets": len(assets), "asset_kinds": dict(sorted(counts.items())),
