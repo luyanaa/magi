@@ -1,0 +1,102 @@
+{
+  "schema": "magi_hg.nl0.zebrafish_dev.protocol.v1",
+  "status": "locked_before_empirical_nl0_execution",
+  "question": "Within two previously reused development recordings, does a fixed causal affine context-to-probe forecast leave reproducible evidence of smooth conditional mean, omitted history, conditional residual variance, or persistence after controlling measured context proxies?",
+  "parents": {
+    "pg1_protocol": {"path": "results/magi_hg/pg1_v1_protocol.json", "sha256": "19b43436e8b9cc398e498d2b0a12975addd7ea1c866ddf97b66f75001a6590ce", "commit": "af1f22ba7b1f90b2ee980ff497091db5b19b7d4d"},
+    "pg1_panel_receipt": {"path": "results/magi_hg/pg1_v1_results.json", "sha256": "76c9db8cd5492a279b0c3713b0e6fd41c9e8bc1b47cb4746c26909fb9796483d"},
+    "synthetic_v1_result": {"path": "results/magi_hg/nl0_synthetic_v1_results.json", "sha256": "5edd2d87fd697da0d40ab3a970b602d663868de6a7b801f1c12d9d2b06176e5e", "commit": "7b5d5f47999169970c0cfe3d49a30645ff6730bf"},
+    "synthetic_timing_result": {"path": "results/magi_hg/nl0_quality_timing_v1_results.json", "sha256": "ef125fb9ee01352e4d596456b1e0170a90cf989047b42bbeee81c3c4504c9ac3", "commit": "b07d583e43409b85dc730dff0f7b20f2b46ac18d"}
+  },
+  "data": {
+    "authority": "Palieri release 10.5281/zenodo.10281421, CC BY 4.0; previously admitted Z1-P temperature development traces, exactly the byte identities pinned in PG1. Identity and panel provenance come from the tracked development receipts, not from reading signals for this seal.",
+    "cache_root_relative_to_home": "Library/Caches/magi-zebrafish-crossfish/palieri-10281421",
+    "dataset": "traces",
+    "dtype": "float32",
+    "storage_axes": ["roi", "volume"],
+    "dt_s_nominal": 0.5,
+    "fish": [
+      {"id": "5112020_f0_ok", "acquisition_fish": "201105_f2", "session": "184742", "file": "5112020_f0_ok/traces.h5", "shape": [21268, 7560], "traces_sha256": "7c69efb5058cefc9859ea57f6cd81e75eed974f01f41f4da0f996bd62dc05ba7", "context_panel_sha256": "b34d248cf0119677de83ccc98ca5c29f356f530f365a34f22579a9e2fd06f6ca", "probe_panel_sha256": "6f4b791c788f82d1599a5b20c67dc98b2f410e857bcf6431dae3fd9d27ea662a"},
+      {"id": "5112020_f1_ok", "acquisition_fish": "201105_f3", "session": "195205", "file": "5112020_f1_ok/traces.h5", "shape": [17812, 7560], "traces_sha256": "ebde842adaafd07b218a4dde465ccb8cdd34880a53a3d23d5d9ffbf1f01d6be0", "context_panel_sha256": "006f2a6d2d3e43c7098afcfbbc43607b5a2d001497436727d0b664ccb7a9b3b7", "probe_panel_sha256": "97787da0ce237ddb9f71b8d3fa51e6e4453909ada93530ba31414223f42a4732"}
+    ],
+    "admission": "On a later authorized run, resolve only the two exact relative file names under the declared cache root, with no cache discovery, override, download, sibling access or symlink traversal. Verify file SHA-256 before HDF5 decoding, then validate the in-file hard-linked traces dataset, exact shape and dtype; reject soft/external links, virtual or externally stored datasets. Do not open other datasets, pickles, stimulus/behaviour logs or any other fish. Hashing the allowlisted files is a byte-integrity operation, not observation delivery. Decode only the registered panel/split slices logically; never materialize an embargo slice or use the old PG1 whole-series loader. Any identity mismatch or unavailable input stops execution; no substitution.",
+    "observation_limit": "These are previously extracted Suite2p fluorescence traces; spatial extraction was offline. The files do not establish per-volume reception or missing-frame flags. As-of guarantees start at released trace rows on a nominal 2 Hz replay clock, not at independently verified acquisition, segmentation or hardware delivery. The designated score interval is historically used, not a new or blind holdout."
+  },
+  "panels": {
+    "context_size": 512,
+    "hidden_probe_size": 512,
+    "source": "Use the exact ordered context_roi_indices and probe_roi_indices from parents.pg1_panel_receipt at fish[fish_id]. The original PG1 panel uses only [0,3780): finite, population SD > 1e-6, training exact-duplicate column filter, then PCG64 permutation with seed 20261290 + fish index; sort permutation slices [0,512) and [4096,4608). This NL0 fit interval is unchanged, so reuse those IDs only, not any trained artifact.",
+    "selector_code_sha256": {"experiments/zebrafish_v2_round/pg1_structured_ou.py": "615cfd97af0b436869e97da62f702c957e89f0fdf8cd99c4e316a7a309cc189d", "experiments/zebrafish_v2_round/z1_p_preprocessing_causality.py": "776d4b11d2b68c063b2ff891dc254382945155bc0ecd9205fed4313597ebd6fe"},
+    "validate": "Check per-role digest (SHA-256 of compact ASCII JSON integer list with separators comma and colon), lengths, ascending unique in-range indices and disjointness before access. No reselection/filtering based on calibration or score. Hidden means not delivered to the context predictor; ROIs are not independent biological replicates. Fit probes are allowed only for training response scalers, readout, probe diagnostic heads and residual references."
+  },
+  "information": {
+    "indexing": "Zero-based, half-open raw frame intervals, per fish, no shuffling. Fit completes before calibration or score is released. Calibration is descriptive only: no reranking, fitting, choice of diagnostic, change of gate, or alteration of score access.",
+    "fit_frames": [0, 3780],
+    "embargo_frames": [[3780, 3908], [4912, 5040]],
+    "calibration_frames": [3908, 4912],
+    "score_frames": [5040, 7560],
+    "history_lags_frames": [1, 2, 3],
+    "drift_window_frames_including_current": 120,
+    "primary_horizon_frames": 1,
+    "fit_origins": [119, 3779],
+    "calibration_origins": [4027, 4911],
+    "score_origins": [5159, 7559],
+    "score_origin_halves": [[5159, 6359], [6359, 7559]],
+    "origin_rule": "For phase [lo,hi) forecast at each origin from lo+119 through hi-1 after the same-phase 120-frame trailing context window is full. Score only origins t with target t+1 < hi; the last released origin is forecastable even when its target is not delivered. Do not carry feature history across any phase boundary. Every diagnostic arm uses the same eligible origins. No gap filling, shifting, dropping origins, or adapting to nonfinite traces; fail if a required delivered or target row is invalid.",
+    "as_of": "At t work only from the context panel released through t in the current phase and frozen fit artifacts. Neither hidden probes, future context, q[t+1], a target-time quality class, nor later drift updates enter prediction, covariance assignments, masks or initialization. Freeze causal forecasts before opening calibration/score probes in the separate scoring path. No retrospective target-quality arm in this protocol."
+  },
+  "backbone": {
+    "latent_dimension": 8,
+    "scale_floor": 1e-6,
+    "ridge_relative": 0.001,
+    "pca_resolution_relative": 1e-12,
+    "scaling_and_chart": "Per fish use float64 calculations and population moments. Center and scale each context ROI and hidden probe by its own fit-only mean and max(population SD, scale_floor). On standardized context z use the leading eight orthonormal eigenvectors U of its fit second moment in descending eigenvalue order; fix each sign by making its first largest-absolute loading positive. Scale each projected coordinate x = z @ U by its fit SD with the same floor. A fit projection of rank r requires finite retained eigenvalues, the last retained eigenvalue and each adjacent gap through the next eigenvalue strictly greater than pca_resolution_relative times the leading eigenvalue. Unresolved context projection stops execution; unresolved residual projection marks that diagnostic unsupported. No online recentering, temporal normalization, smoothing, deconvolution, or later data-dependent chart choice.",
+    "fit": "Fit the affine latent transition x[t+1] = A x[t] + b on all adjacent fit contexts and the affine probe readout y[t] = H x[t] + c on same-frame fit data once per fish. Freeze x transform, A, b, H and c across all diagnostic comparisons. All affine and residual-mean fits minimize the sum of squared errors over all outputs divided by the number of fit rows, plus ridge_relative times squared Frobenius norm of slopes after per-feature fit population scaling with the same floor; intercept unpenalized. Adjacent backbone targets never cross fit end. Point forecasts only, no fitted nonlinear or switching dynamics, filter, simulator, closed-loop state update or free generation.",
+    "probe_estimand": "At each matched origin use the frozen readout of A x[t]+b as offset and score its train-only residual heads against standardized hidden y[t+1]. Descriptively repeat the mean-head comparisons on context-proxy innovation x[t+1]-(A x[t]+b) with x[t+1] as a scoring target only, not an input. These latent-chart errors are not true process innovations and never adjudicate the hidden-probe signals."
+  },
+  "diagnostics": {
+    "drift_proxy": "d[t] is the mean standardized context fluorescence across the 512 ROIs and the trailing 120 frames ending at t. It is a slow common-mode proxy, not independently measured drift.",
+    "quality_proxy": "q[t] = log1p(||z[t] - U U^T z[t]||^2 / 512) in column-vector notation. It uses only current context and the frozen fit chart. It is discarded-context energy, not measured noise, motion or a sensor quality label. Either proxy can contain neuronal signal; its absence of gain cannot exclude observation artifacts, including target-only quality.",
+    "mean_heads": {
+      "linear": ["current_latent"], "drift": ["current_latent", "d"], "nuisance": ["current_latent", "d", "q"],
+      "curvature": ["current_latent", "d", "q", "quadratic_current_latent"],
+      "history": ["current_latent", "d", "q", "lagged_latent_1_2_3"],
+      "full": ["current_latent", "d", "q", "quadratic_current_latent", "lagged_latent_1_2_3"]
+    },
+    "mean_scores": "Use the upper triangle of products of current fit-standardized coordinates (including squares) and the three most recent prior latent vectors separately. Fit all heads using the matched fit origins only. MSE is the mean squared error over matched origins and all 512 hidden probes. Fractional gains are 1-MSE_alt/MSE_ref: nuisance vs linear, drift vs linear, nuisance vs drift (quality added), curvature vs nuisance, history vs nuisance. Report full vs history and full vs curvature as descriptive conditional contrasts. Denominators must be finite and strictly positive.",
+    "variance": {
+      "residual_dimension": 8,
+      "shrinkage_to_pooled": 0.08,
+      "eigenvalue_floor": 1e-6,
+      "min_fit_origins_per_bin": 64,
+      "min_scored_origins_per_bin": 32,
+      "min_score_half_origins_per_bin": 16,
+      "rule": "Use full-mean-controlled hidden residuals, centered by their fit mean and projected onto the top eight orthonormal fit residual PCs (same sign convention and resolution rule as the context chart). Hold projection and centering fixed. Fit one pooled second moment and stratified zero-center second moments using binary bins of current x[0], d and q split at their matched fit medians (high is strictly above). Compare pooled, state, drift, quality, drift x quality, and drift x quality x state. Shrink each bin to the one pooled second moment; floor eigenvalues after shrinkage. Gaussian NLL is averaged per projected residual coordinate per origin, not a full 512-probe joint likelihood. Report quality gain after drift (NLL_drift - NLL_drift_x_quality) and state gain after both (NLL_drift_x_quality - NLL_drift_x_quality_x_state), plus all component NLLs and counts. Report unsupported comparisons where either binning misses its floor in the applicable split/half, with no rebinning, dropping rows or borrowing estimates."
+    },
+    "persistence": "Use the leading fit PC of the linear hidden residuals, with fixed sign. Fit a separate median projection cut for linear, nuisance and full residuals. In each split and score half form signs by strictly above cut; compute adjacent same-sign fraction minus p_left*p_right + (1-p_left)*(1-p_right) enclosed as the independence reference. Use only pairs with adjacent origins inside the same reported segment; report occupancy, number of sign changes and run length median and 90th percentile (linear interpolation). No clustering, fitted regime labels or transition probabilities. These are descriptive residual bouts, not evidence of discrete state identity."
+  },
+  "decision": {
+    "unit": "Fish, never ROI, row, half or window. Report both fish individually and the equal-fish descriptive mean; no population significance test or claim of independent validation.",
+    "empirical_score_thresholds": {
+      "nuisance_mse_gain_min": 0.03,
+      "curvature_mse_gain_min": 0.03,
+      "history_mse_gain_min": 0.03,
+      "quality_variance_gain_given_drift_min_nats_per_projected_coordinate_origin": 0.06,
+      "state_variance_gain_given_drift_and_quality_min_nats_per_projected_coordinate_origin": 0.04,
+      "full_residual_repeat_excess_min": 0.05,
+      "nuisance_attenuation": {"raw_repeat_excess_min": 0.05, "abs_nuisance_repeat_excess_max": 0.02, "raw_minus_nuisance_excess_min": 0.03}
+    },
+    "rule": "Mark each predeclared signal separately as supported only if both fish meet its whole-score threshold and the corresponding score is strictly positive in both score halves of each fish. For nuisance attenuation the half requirement applies to raw minus nuisance repeat excess; apply all three thresholds on each fish's whole score. Report calibration and fit descriptively, including disagreements. Missing support is unresolved, not a negative result. If only one fish or half supports a signal, report mixed. If multiple signals pass, report coexistence, not a unique cause or a selection among SLDS, rSLDS and smooth dynamics. These are empirical development flags, not statistical inference, an NL1 gate or replacements for any synthetic thresholds.",
+    "interpretation_limit": "History gain can be projection memory. Curvature can reflect the observation map or omitted state. Conditional second moments may include process, observation, representation or residual mean error. Persistence can reflect smooth memory, drift or switching. Predictability does not establish free-generation adequacy. No null rules out a mechanism outside the tested proxies, rank and time scale. Preserve the original synthetic v1 failure and the distinct timing follow-up adjudication."
+  },
+  "execution_preflight": {
+    "require_before_access": "A separately authorized phase must seal actual runner/tests, dependency versions and output path against this protocol, and pass scoped synthetic tests without empirical file access. Validate pinned parents/panels and preflight trace admission before any empirical fit. No empirical preview to debug, tune or select any registered field.",
+    "prefix_cuts_relative_to_calibration_or_score": [256, 512, 768],
+    "prefix_cut_rule": "Each cut is the exclusive number of released frames counted from the beginning of that phase; compare all computable origins strictly before it.",
+    "poisons": ["NaN", 100000.0],
+    "tests": "Check bitwise identity of all released forecast means and covariance class assignments under phase truncation and poisoning future context and withheld probes, including the last released origin without a target. Check that both embargo slices are inaccessible to the logical reader and cannot affect fit, calibration or score (use sentinel/denial tests and a slice ledger). Check legal trace paths/digests, panel hashes, fit-only scales/readout and bins, exact matched origin support, closure at phase boundaries, and fail-closed behavior for missing rows or files. Abort and retain failure evidence on a causality or provenance violation. Never replace the locus of a failure by opening another cohort.",
+    "archive": "Persist only new synthetic-test execution receipts and real NL0 development diagnostics as permitted by the future execution seal, with protocol/code hashes, source and ROI receipts, slice ledger, per-fish/per-phase/per-half counts and scores, unsupported bins and violations. No raw probe trajectories in the result. Open output exclusively; refuse overwrite, repeats for tuning, excluded fish, or fallback results."
+  },
+  "scope": {"operation": "protocol_seal_only", "real_signal_access_authorized_by_this_seal": false, "blind_6": false, "other_cohorts": false, "nl1_scoring_or_model_fitting": false, "promotion": "none"},
+  "artifacts": {"future_execution_lock": "results/magi_hg/nl0_zebrafish_dev_v1_execution_lock.json", "future_result": "results/magi_hg/nl0_zebrafish_dev_v1_results.json"}
+}
