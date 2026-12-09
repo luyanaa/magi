@@ -14,6 +14,7 @@ import re
 from time import perf_counter
 
 import numpy as np
+from scipy.spatial.distance import cdist, pdist
 
 from . import launch_contract as contract
 from . import nl1_zebrafish_io as traces
@@ -23,7 +24,6 @@ from . import nl3_generation as gen3
 from . import nl3_statespace as n3
 from .nl0_residual_diagnostics import DiagnosticError
 from .nl1_chart import fit_chart
-from .nl1_generation import ensemble, reference_of, score
 from .nl2_statespace import augmented_system, build_m1, kalman_filter
 
 PROTOCOL = {'path': 'results/magi_hg/nl3_zebrafish_generation_v1_protocol.json',
@@ -245,7 +245,14 @@ def replicate_conditional(fit: ana3.ArmFit3, x_score: np.ndarray, proto: dict, f
                                                        filts[arm].filt_cov[origin], models[arm],
                                                        frames, PB_DRAWS, rng)
             truth = x_score[origin + 1: origin + 1 + frames]
-            values.append(float(score(ensemble(paths), truth, reference_of(truth))['path_es']))
+            # Space-agnostic path_es energy score in the 8-dim chart space: the
+            # full PG2 score() computes channel statistics pinned to a 16-channel
+            # probe prefix and cannot ingest latent paths; path_es itself depends
+            # only on the flattened time x channel geometry, so it is evaluated
+            # directly with the identical formula.
+            flat = paths.reshape(len(paths), -1)
+            values.append(float((cdist(flat, truth.reshape(1, -1)).mean()
+                                 - 0.5 * pdist(flat).mean()) / np.sqrt(truth.size)))
         out[arm] = float(np.mean(values))
     return out
 

@@ -106,3 +106,45 @@ def test_runner_has_required_structure(runner):
 def test_sources_cover_nl3_modules(runner):
     for needle in ('nl3_statespace.py', 'nl3_analysis.py', 'nl3_generation.py'):
         assert any(needle in s for s in runner.SOURCES), f'{needle} missing from SOURCES pin list'
+
+
+def test_replicate_conditional_path_es_runs_in_latent_space(runner, proto):
+    """Regression: replicate conditional path_es must ingest 8-dim latent paths.
+
+    The production run died inside nl1_generation.path_statistics because the
+    full PG2 score() requires a 16-channel probe prefix; replicate worlds have
+    no probe truth and path_es is evaluated directly in the chart space.
+    """
+    import experiments.magi_hg_round.nl3_statespace as n3
+    rng = np.random.default_rng(7)
+    d = int(proto['chart']['latent_dimension'])
+    n_fit, n_score = 400, 2600
+    a = 0.7 * np.eye(d)
+    q = 0.1 * np.eye(d)
+    x = np.zeros((n_fit + n_score, d))
+    noise = rng.standard_normal((n_fit + n_score - 1, d))
+    for t in range(n_fit + n_score - 1):
+        x[t + 1] = a @ x[t] + noise[t] @ np.linalg.cholesky(q).T
+    fit = runner.refit_replicate(x[:n_fit], proto,
+                                 {**proto['estimation']['em'], 'max_iterations': 2})
+    out = runner.replicate_conditional(fit, x[n_fit:], proto, 0, 0, 0)
+    assert set(out) == {'m1', 'm2', 'm3'}
+    for value in out.values():
+        assert np.isfinite(value), f'replicate path_es nonfinite: {out}'
+
+
+def test_replicate_path_es_matches_pg2_formula(runner, proto):
+    """The direct latent path_es evaluation must use the exact PG2 formula."""
+    from scipy.spatial.distance import cdist, pdist
+    from experiments.magi_hg_round.nl1_generation import ensemble, reference_of, score
+    rng = np.random.default_rng(3)
+    # synthetic probe-scale paths (512 channels >= the 16-channel prefix) let
+    # the full PG2 score run; both formulas must agree bitwise on path_es.
+    draws, frames, chans = 8, 55, 512
+    paths = np.cumsum(rng.standard_normal((draws, frames, chans)) * 0.05, axis=1)
+    truth = np.cumsum(rng.standard_normal((frames, chans)) * 0.05, axis=0)
+    flat = paths.reshape(len(paths), -1)
+    direct = float((cdist(flat, truth.reshape(1, -1)).mean() - 0.5 * pdist(flat).mean())
+                   / np.sqrt(truth.size))
+    pg2 = score(ensemble(paths), truth, reference_of(truth))['path_es']
+    assert direct == pg2, f'formula mismatch: {direct} vs {pg2}'
