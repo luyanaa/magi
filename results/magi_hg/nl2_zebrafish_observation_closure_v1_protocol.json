@@ -1,0 +1,285 @@
+{
+ "schema": "magi_hg.nl2.zebrafish_observation_closure.protocol.v1",
+ "status": "locked_before_empirical_nl2_execution",
+ "question": "On the two previously reused zebrafish development recordings, is the one-step closure error of the fixed-chart linear latent model dominated by white measurement noise in the chart-observed state, by colored process noise in the dynamics, by generic second-order memory, or by observation-model insufficiency (chart dimension and readout linearity), and is the discrimination statistically supported at the available information budget?",
+ "parents": {
+  "pg1_protocol": {
+   "path": "results/magi_hg/pg1_v1_protocol.json",
+   "sha256": "19b43436e8b9cc398e498d2b0a12975addd7ea1c866ddf97b66f75001a6590ce",
+   "commit": "af1f22ba7b1f90b2ee980ff497091db5b19b7d4d"
+  },
+  "pg1_panel_receipt": {
+   "path": "results/magi_hg/pg1_v1_results.json",
+   "sha256": "76c9db8cd5492a279b0c3713b0e6fd41c9e8bc1b47cb4746c26909fb9796483d"
+  },
+  "nl0_result": {
+   "path": "results/magi_hg/nl0_zebrafish_dev_v1_results.json",
+   "sha256": "2c24a80c4cb608330cbd73a231d7766f99cf7fe37b060e1b71ac6e02aacb3f59",
+   "commit": "2c73019398fe1cb9732bdc5f80eb1c2b64e1b5d3"
+  },
+  "nl1_protocol": {
+   "path": "results/magi_hg/nl1_zebrafish_mechanisms_v1_protocol.json",
+   "sha256": "3bd7126605e2c938c1d5d4424cd82d0be4bbd7f21928ddd970e196a3e2364432",
+   "commit": "ac7998e19ff1e37ba5b6261cd47eec2956762d8f"
+  },
+  "nl1_result": {
+   "path": "results/magi_hg/nl1_zebrafish_mechanisms_v1_results.json",
+   "sha256": "543feb2d94396a650ba4f489cf49cb9484e677ae1e9801a390c70e027a6aa818",
+   "commit": "4782363a9fe734cd70d20e1db63cf5cc00b1aee3"
+  }
+ },
+ "data": {
+  "authority": "Palieri release 10.5281/zenodo.10281421, CC BY 4.0; exactly the same two byte-pinned development trace files admitted in NL0. Identity and panel provenance come from tracked receipts, not from reading signals for this seal.",
+  "cache_root_relative_to_home": "Library/Caches/magi-zebrafish-crossfish/palieri-10281421",
+  "dataset": "traces",
+  "dtype": "float32",
+  "storage_axes": [
+   "roi",
+   "volume"
+  ],
+  "dt_s_nominal": 0.5,
+  "fish": [
+   {
+    "id": "5112020_f0_ok",
+    "acquisition_fish": "201105_f2",
+    "session": "184742",
+    "file": "5112020_f0_ok/traces.h5",
+    "shape": [
+     21268,
+     7560
+    ],
+    "traces_sha256": "7c69efb5058cefc9859ea57f6cd81e75eed974f01f41f4da0f996bd62dc05ba7",
+    "context_panel_sha256": "b34d248cf0119677de83ccc98ca5c29f356f530f365a34f22579a9e2fd06f6ca",
+    "probe_panel_sha256": "6f4b791c788f82d1599a5b20c67dc98b2f410e857bcf6431dae3fd9d27ea662a"
+   },
+   {
+    "id": "5112020_f1_ok",
+    "acquisition_fish": "201105_f3",
+    "session": "195205",
+    "file": "5112020_f1_ok/traces.h5",
+    "shape": [
+     17812,
+     7560
+    ],
+    "traces_sha256": "ebde842adaafd07b218a4dde465ccb8cdd34880a53a3d23d5d9ffbf1f01d6be0",
+    "context_panel_sha256": "006f2a6d2d3e43c7098afcfbbc43607b5a2d001497436727d0b664ccb7a9b3b7",
+    "probe_panel_sha256": "97787da0ce237ddb9f71b8d3fa51e6e4453909ada93530ba31414223f42a4732"
+   }
+  ],
+  "admission": "On a later authorized run, resolve only the two exact relative file names under the declared cache root, with no cache discovery, override, download, sibling access or symlink traversal. Verify file SHA-256 before HDF5 decoding, then validate the in-file hard-linked traces dataset, exact shape and dtype; reject soft/external links, virtual or externally stored datasets. Do not open other datasets, pickles, stimulus/behaviour logs or any other fish. Decode only the registered panel/split slices logically; never materialize an embargo slice. Any identity mismatch or unavailable input stops execution; no substitution.",
+  "observation_limit": "These are previously extracted Suite2p fluorescence traces on a nominal 2 Hz replay clock. The files do not establish per-volume reception or missing-frame flags. The score interval is historically reused development data, not a new blind holdout."
+ },
+ "panels": {
+  "context_size": 512,
+  "hidden_probe_size": 512,
+  "source": "Use the exact ordered context_roi_indices and probe_roi_indices from parents.pg1_panel_receipt at fish[fish_id], unchanged from NL0. Validate per-role digest, lengths, ascending unique in-range indices and disjointness before access. No reselection/filtering based on calibration or score. Fit probes are allowed only for training response scalers, readout and diagonal observation noise. Hidden probes are never model inputs.",
+  "selector_code_sha256": {
+   "experiments/zebrafish_v2_round/pg1_structured_ou.py": "615cfd97af0b436869e97da62f702c957e89f0fdf8cd99c4e316a7a309cc189d",
+   "experiments/zebrafish_v2_round/z1_p_preprocessing_causality.py": "776d4b11d2b68c063b2ff891dc254382945155bc0ecd9205fed4313597ebd6fe"
+  }
+ },
+ "information": {
+  "indexing": "Zero-based, half-open raw frame intervals, per fish, no shuffling. Fit completes before any calibration or score use. Calibration context may be used only for the predeclared regime-count selection; calibration probes remain sealed until all forecasts and generation ensembles are frozen. Score data are never used for fitting, selection, thresholds or diagnosis before freeze.",
+  "fit_frames": [
+   0,
+   3780
+  ],
+  "embargo_frames": [
+   [
+    3780,
+    3908
+   ],
+   [
+    4912,
+    5040
+   ]
+  ],
+  "calibration_frames": [
+   3908,
+   4912
+  ],
+  "score_frames": [
+   5040,
+   7560
+  ],
+  "calibration_prediction_origins": [
+   4027,
+   4911
+  ],
+  "score_prediction_origins": [
+   5159,
+   7559
+  ],
+  "score_origin_halves": [
+   [
+    5159,
+    6359
+   ],
+   [
+    6359,
+    7559
+   ]
+  ],
+  "first_eligible_generation_origin": 5159,
+  "primary_horizon_frames": 1,
+  "descriptive_horizons_frames": [
+   2,
+   4,
+   8,
+   16
+  ],
+  "origin_rule": "No feature or filter history crosses any phase boundary. In each heldout phase, the Kalman filter of every state-space arm starts at the first frame of that phase with the stationary initialization and is filtered forward causally within the phase only. A scored frame t evaluates the one-step predictive distribution of x at t+1 given the causal history through t of the same phase. Every arm in a comparison is scored on the common intersection of frames at which all arms' required histories are available; because only m0h requires one extra lag, the scored frame set in each phase is the half-open origin interval above shifted forward by exactly one frame. Per-frame NLL is a mean over this common set; no arm is ever scored on frames unavailable to another.",
+  "as_of": "At t use only context released through t in the current phase and frozen fit artifacts. Hidden probes, future context and future states never enter filtering, prediction, initialization or bootstrap. All causal predictive values and per-frame scores must be invariant under future context poisoning and prefix truncation as defined in execution_preflight.",
+  "nl2_note": "Phase partition is bitwise identical to NL1. Fit phase fits every parameter of every arm. Calibration phase is reported descriptively only. Score phase is the sole decisive evaluation; score halves are reported descriptively. No arm, hyperparameter or dimension is selected using calibration or score outcomes."
+ },
+ "chart": {
+  "latent_dimension": 8,
+  "scale_floor": 1e-06,
+  "ridge_relative": 0.001,
+  "pca_resolution_relative": 1e-12,
+  "rule": "Per fish use float64 calculations and population moments. Center and scale each context ROI and hidden probe by its own fit-only mean and max(population SD, scale_floor). On standardized context z use the leading eight orthonormal eigenvectors U of its fit second moment in descending eigenvalue order; fix each sign by making its first largest-absolute loading positive. Scale each projected coordinate x=zU by its fit SD with the same floor. This fixed-chart latent coordinate x is treated as the observed continuous state of the chart-space state-space comparison. It is not a posterior over hidden continuous variables outside the chart; that approximation is explicit. Fit the shared affine probe readout y=Hx+c on same-frame fit data using the NL0 ridge rule, freeze it across all arms, and fit diagonal observation noise R from same-frame readout residuals with variance floor 1e-4. All arms share this chart, readout and R exactly.",
+  "nl2_note": "The primary chart is inherited bitwise from NL1 (latent dimension 8). The chart-dimension analysis additionally refits the identical chart rule at latent dimensions 16 and 32 using fit-phase context only; these charts are separate fixed objects, never mixed within a comparison."
+ },
+ "models": {
+  "state_equation": "Let x_t in R^8 be the fixed-chart state inherited from NL1. All noise-structure arms are linear-Gaussian state-space models over x or over a latent state s of the same dimension, fitted by exact maximum likelihood (EM) on the fit phase only. No regime switching and no nonlinear mechanism appears anywhere in NL2: NL1 settled those directions negatively.",
+  "m0_linear": {
+   "equation": "x_{t+1}=A x_t+b+epsilon, epsilon~N(0,Q), x observed exactly.",
+   "fitting": "Bitwise identical to the NL1 linear arm: ridge 0.001 on slopes on all adjacent fit pairs, intercept unpenalized, spectral cap 0.995 applied before residual computation, Q population second moment plus eigenvalue floor 1e-6.",
+   "role": "reference closure arm"
+  },
+  "m0h_ar2": {
+   "equation": "x_{t+1}=A1 x_t+A2 x_{t-1}+b+epsilon, epsilon~N(0,Q), x observed exactly.",
+   "fitting": "Same ridge rule as m0 with the two-lag design matrix; same spectral cap applied to the companion-form spectral norm of the stacked transition; same Q rule.",
+   "role": "generic second-order memory control: if non-Markovianity is present but no noise-structure arm wins, memory rather than noise explains the closure residuals"
+  },
+  "m1_measurement_noise": {
+   "equation": "x_t=s_t+nu_t, nu_t~N(0,R); s_{t+1}=A s_t+b+eta_t, eta_t~N(0,Q). The chart state x is a noisy observation of an exact AR(1) latent dynamical state s.",
+   "fitting": "Exact EM for the linear-Gaussian state-space model on the fit phase. Initialize A,b,Q from the fitted m0 arm; for each fraction f in {0.2,0.5,0.8} initialize R as f times the diagonal of the m0 residual variance Q_m0 and Q as (1-f) times Q_m0, both with eigenvalue floor applied; run all three initializations and keep the highest final fit-phase log-likelihood. EM maximizes the joint likelihood; monotone increase is a synthetic-test requirement. Apply the same 0.995 spectral cap to A after each M-step; eigenvalue floor 1e-6 on Q and R.",
+   "role": "white measurement noise arm: the observation model contaminates the chart state"
+  },
+  "m2_colored_process_noise": {
+   "equation": "x_t=s_t exactly; s_{t+1}=A s_t+b+w_t; w_{t+1}=rho w_t+eta_t, eta_t~N(0,Q), rho a scalar in (-0.995,0.995). The closure residual carries its own AR(1) memory inside the dynamics.",
+   "fitting": "Exact EM on the augmented linear-Gaussian state (s,w) with exact observation of the s block and zero observation noise variance on it, enforced structurally, not by a small-variance approximation. Initialize A,b from m0, Q from m0 residuals, rho=0.5, w initialized at zero. Same spectral cap on A and eigenvalue floors.",
+   "role": "colored process noise arm: closure error memory lives inside the dynamics"
+  },
+  "m3_joint_noise": {
+   "equation": "x_t=s_t+nu_t as in m1 and s_{t+1}=A s_t+b+w_t with w_{t+1}=rho w_t+eta_t as in m2.",
+   "fitting": "Exact EM on the augmented state with white measurement noise. Initialize from the better fitting of the fitted m1 or m2 arm on the fit phase, with the other noise component initialized small but finite (fraction 0.1 of the m0 residual diagonal variance, rho=0.5 if absent). Identifiability of the decomposition is not assumed; the arm is scored by predictive likelihood only and row 7 exists precisely because this decomposition may be unsupported.",
+   "role": "joint noise arm: both contamination channels present"
+  },
+  "identities": "The names m0, m0h, m1, m2, m3 denote exactly the equations above. Every arm is linear-Gaussian; differences are exclusively in where noise and memory enter. No post-hoc arm may be added."
+ },
+ "estimation": {
+  "em": {
+   "max_iterations": 200,
+   "relative_loglik_tolerance": 1e-08,
+   "initial_noise_fractions": [
+    0.2,
+    0.5,
+    0.8
+   ],
+   "initial_rho": 0.5,
+   "spectral_cap": 0.995,
+   "eigenvalue_floor": 1e-06,
+   "boundary_rule": "If a fitted noise covariance reaches the eigenvalue floor or rho reaches a bound, record a boundary flag; boundary fits are valid data, never reverted or hidden."
+  },
+  "evaluation_likelihood": "Every arm is scored by exact causal one-step-ahead predictive log-likelihood. For m0 and m0h the predictor uses only the exact current (and lagged) chart state. For m1, m2 and m3 the predictor is the Kalman one-step predictive distribution given the causal history of the current phase, filtered forward from the phase start, initialized at the stationary mean and stationary covariance of the fitted transition (solving the discrete Lyapunov equation); the extra noise block w of m2 and m3 is initialized at mean zero with its stationary covariance; phases are never chained across boundaries. Parameters are never refit inside calibration or score.",
+  "nll_unit": "Mean negative one-step predictive log-likelihood per frame, summed over the 8 latent dimensions per frame (joint Gaussian), then divided by the latent dimension; units nats per dimension per frame. All margins are differences in this unit; positive margin of X over Y means X has lower NLL."
+ },
+ "analyses": {
+  "a_noise_structure_competition": {
+   "rule": "Fit m0, m0h, m1, m2, m3 on the fit phase. Evaluate causal one-step predictive NLL per frame on every frame of the calibration and score phases whose full required history lies inside the same phase. Report per fish: fit log-likelihoods, EM iterations and convergence, boundary flags, calibration and score NLL per arm, and every pairwise margin among the five arms on score. Score halves descriptive."
+  },
+  "b_closure_residual_signature": {
+   "rule": "Descriptive model checking, never a gate. For score-phase m0 residuals r_t=x_{t+1}-(A x_t+b): per-dimension autocorrelation at lags 1 through 16, count of dimensions with negative lag-1 autocorrelation (white measurement noise inflating the chart state predicts negative lag-1 under a positively autocorrelated truth), lag-0 and lag-1 cross-correlation matrices summarized by their largest absolute off-diagonal entries, per-dimension effective sample size N_eff=n/(1+2*sum of positive contiguous autocorrelations), and the same lag-1 signature implied by the fitted m1, m2, m3 arms for comparison."
+  },
+  "c1_readout_nonlinearity": {
+   "rule": "Using the frozen NL1 chart and fit-phase probes only, fit a quadratic readout head (affine plus upper-triangular products of the 8 latent coordinates, 44 columns) with the same ridge rule as the linear readout, both fit on fit pairs only. Gain is 1-MSE_quad/MSE_linear of probe reconstruction on the score phase. Additionally report on fit-phase linear readout residuals: temporal autocorrelation at lags 1 through 8 per probe channel summarized by the fraction of channels with absolute lag-1 above 0.1, and the eigenspectrum top-share (largest eigenvalue over trace) of their spatial covariance. Memoryless white readout noise implies a flat signature; structure implies readout or chart misspecification."
+  },
+  "c2_chart_dimension": {
+   "dimensions": [
+    8,
+    16,
+    32
+   ],
+   "rule": "Refit the identical chart rule and the m0 linear arm at latent dimensions 16 and 32 using fit-phase context only. Evaluate score-phase one-step probe-decoded MSE per fish on the identical score prediction origins as NL1, decoded through each dimension's own fit readout. Report the MSE ratio curve d16/d8 and d32/d8. A strictly monotone decrease in both fish is evidence the eight-dimensional chart discards dynamically relevant variance; a flat or non-monotone curve is evidence the chart dimension is not the binding constraint."
+  },
+  "d_statistical_support": {
+   "evaluation_noise": "Circular block bootstrap of score-phase per-frame joint predictive log-likelihood sequences per arm: block length 64 frames, 512 resamples, frozen seeds SeedSequence([20261209, fish_index, 100+arm_index]); report the 2.5/50/97.5 percentiles of every decisive pairwise margin.",
+   "estimation_noise": "Parametric bootstrap: for true arm in {m0,m1,m2}, simulate 8 replicate fit-length series (3779 transitions) and score-length series (2520 frames) from the fit-fitted parameters of that true arm with frozen seeds SeedSequence([20261209, fish_index, true_arm_index, replicate]); refit m0, m1, m2 to each replicate under the identical EM spec and recompute the m1-vs-m0 and m2-vs-m0 margins on the replicate score phase. Correctness is defined per world: in an m0-true replicate both margins must be below the decision threshold; in an m1-true replicate the m1-vs-m0 margin must be at least the threshold; in an m2-true replicate the m2-vs-m0 margin must be at least the threshold. Report the correct fraction per (fish, true arm) and the minimum over true arms of the fish-aggregated fraction. Fitted-arm m3 is excluded from the bootstrap for cost; m3 margins are interpreted only through the evaluation-noise bootstrap.",
+   "generation_note": "Replicate simulation uses the fitted transition and noise parameters of the true arm with burn-in 256 frames discarded; state initialization at the stationary mean."
+  }
+ },
+ "decision": {
+  "unit": "Fish. Every gate requires both fish. Missing support is unresolved, never evidence of absence. Positive margin means lower NLL in nats per dimension per frame.",
+  "thresholds": {
+   "min_nll_margin_nats_per_dim": 0.005,
+   "min_readout_nonlinearity_gain": 0.01,
+   "bootstrap_support_fraction": 0.75
+  },
+  "operational_rows": [
+   {
+    "result_zh": "白量测噪声主导闭合误差",
+    "action_zh": "观测模型重设计优先:图表态被量测噪声污染,先去噪/重设计观测链,不谈动力学升级",
+    "operation": "If the m1-over-m0 score margin is at least the threshold in both fish, and the m1 margin exceeds the m2-over-m0 margin by at least the threshold in both fish, record row active."
+   },
+   {
+    "result_zh": "有色过程噪声主导闭合误差",
+    "action_zh": "闭合误差的记忆在过程侧:转向有色噪声/随机动力学闭合,观测模型不是瓶颈",
+    "operation": "Mirror of row 1 with m2 and m1 exchanged."
+   },
+   {
+    "result_zh": "量测与过程噪声并存",
+    "action_zh": "需要联合噪声状态空间模型作为一切后续机制的底座",
+    "operation": "If the m3-over-m0 margin is at least the threshold in both fish and m3 exceeds both m1 and m2 by at least the threshold in both fish, record row active."
+   },
+   {
+    "result_zh": "闭合误差无噪声结构可提取",
+    "action_zh": "报告支持度上限并停止观测态层面的模型升级;残差视为随机自发活动或亚图表闭合",
+    "operation": "If none of m1, m2, m3 beats m0 by at least the threshold in both fish, and m0h does not beat m0 by at least the threshold in both fish, record row active."
+   },
+   {
+    "result_zh": "通用二阶记忆而非噪声结构",
+    "action_zh": "非马尔可夫记忆是闭合误差的主结构;重新审视状态定义而非噪声模型",
+    "operation": "If m0h beats m0 by at least the threshold in both fish, and m0h is not itself beaten by any noise arm by at least the threshold in both fish, record row active."
+   },
+   {
+    "result_zh": "观测模型不充分:读出非线性或图表维度",
+    "action_zh": "观测模型重设计优先于一切动力学与噪声工作",
+    "operation": "If the quadratic readout score gain is at least 0.01 in both fish, or the chart-dimension MSE curve strictly decreases from d8 to d16 to d32 in both fish, record row active. This row is evaluated independently of the noise rows."
+   },
+   {
+    "result_zh": "统计支持不足:判别力不可靠",
+    "action_zh": "报告样本复杂度上限;在当前信息预算内不作机制方向断言",
+    "operation": "If the minimum over the three true-arm worlds of the fish-aggregated bootstrap correct fraction is below 0.75, record row active. This row is evaluated independently and may co-activate with any other row."
+   }
+  ],
+  "synthesis": "Rows are evidence labels, not automatic promotion. The report must list every active row and every co-activation conflict. Development-only; no Blind-6, no cross-cohort, no online or biological promotion claim. The irreducible noise-floor ratio implied by the fitted m1 arm (one-step Kalman predictive variance of x divided by the m0 residual variance, fit phase) must be reported per fish regardless of row outcomes. If no row activates, the report must state which pairwise comparisons were indeterminate."
+ },
+ "execution_preflight": {
+  "require_before_access": "A separately authorized execution lock must pin runner/tests, dependency versions and output path against this protocol, and pass scoped synthetic tests without empirical file access. No empirical preview may debug, tune or select any registered field.",
+  "prefix_cuts_relative_to_calibration_or_score": [
+   256,
+   512,
+   768
+  ],
+  "prefix_cut_rule": "Each cut is the exclusive number of released frames counted from the beginning of that phase; compare all computable per-frame predictive log-likelihoods and per-origin prediction values strictly before it. Values for origins strictly before the cut must be bitwise identical under truncation.",
+  "poisons": [
+   "NaN",
+   100000.0
+  ],
+  "tests": "Before empirical access, pass synthetic tests that: (1) verify exact Kalman filter normalization and predictive decomposition against brute-force Gaussian identities on small fixed systems; (2) verify EM monotone log-likelihood increase per iteration on synthetic data from each of m1, m2, m3 worlds; (3) verify parameter recovery of the noise decomposition in m1 and m2 worlds within frozen tolerances, and that m0-generated data yields noise variance at or near the floor or a boundary flag; (4) verify the m1-versus-m0 and m2-versus-m0 margins have the correct sign in their respective true worlds at the real fit and score lengths; (5) verify deterministic seeds, admission denial, embargo denial, disjoint panels, target-release ordering, and bitwise causality of per-frame predictive values under truncation and future context poisoning.",
+  "archive": "Persist only the synthetic-test receipts and real NL2 comparison artifact permitted by the execution seal, with protocol/code hashes, runtime pins, slice ledger, EM convergence and boundary flags, bootstrap receipts, per-frame/per-origin scores and failure evidence. No raw probe trajectories. Open output exclusively; refuse overwrite, repeats for tuning, excluded fish, or fallback results."
+ },
+ "scope": {
+  "operation": "protocol_seal_only",
+  "real_signal_access_authorized_by_this_seal": false,
+  "blind_6": false,
+  "other_cohorts": false,
+  "promotion": "none"
+ },
+ "artifacts": {
+  "future_execution_lock": "results/magi_hg/nl2_zebrafish_observation_closure_v1_execution_lock.json",
+  "future_result": "results/magi_hg/nl2_zebrafish_observation_closure_v1_results.json"
+ }
+}
