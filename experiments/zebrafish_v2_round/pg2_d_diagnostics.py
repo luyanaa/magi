@@ -202,10 +202,10 @@ def _rng(fish_idx: int, slots: int, regime: int, frame: int) -> np.random.Genera
 def _mean_rollout(model: pg2.Generator, initial: np.ndarray, frames: int) -> np.ndarray:
     A = _full_A(model)
     state = np.asarray(initial, dtype=np.float64).copy()
-    path = np.empty((frames, len(model.readout)))
+    path = np.empty((frames, len(model.probe_sd)))
     for t in range(frames):
         state = A @ state
-        path[t] = model.readout.T @ state
+        path[t] = state @ model.readout
     return path
 
 
@@ -217,7 +217,7 @@ def _innovation_rollout(model: pg2.Generator, initial: np.ndarray, innovations: 
     paths = np.empty((draws, frames, measurement.shape[-1]))
     for t in range(frames):
         state = state @ A.T + innovations[:, t, :]
-        paths[:, t] = state @ model.readout.T + measurement[:, t, :]
+        paths[:, t] = state @ model.readout + measurement[:, t, :]
     return paths
 
 
@@ -234,7 +234,7 @@ def _rollout_reset(model: pg2.Generator, context_internal: np.ndarray, origin: i
         current[:, :m] += noise[:, :m] * np.sqrt(1.0 - model.rho**2)
         if d > m:
             current[:, m:] += noise[:, m:] @ model.residual_chol.T
-        paths[:, t - 1] = current @ model.readout.T
+        paths[:, t - 1] = current @ model.readout
         paths[:, t - 1] += rng.standard_normal((draws, len(model.probe_sd))) * model.probe_sd
     return paths
 
@@ -392,7 +392,7 @@ def _d1_oracle(full: FullFit, model: pg2.Generator, external: np.ndarray, origin
     noiseless = []
     for origin, (truth, reference) in zip(origins, truths, strict=True):
         latent = _transform(full, external[origin + 1:origin + 1 + frames, :len(model.readout)])
-        mean = latent @ model.readout.T
+        mean = latent @ model.readout
         noise = _rng(fish_idx, slots, 100, int(origin)).standard_normal((draws, frames, mean.shape[1]))
         noise *= model.probe_sd
         paths = mean[None, :, :] + noise
@@ -451,7 +451,7 @@ def _d3_prior_reset(full: FullFit, model: pg2.Generator, starts: np.ndarray, ext
         reset.append(pg2._score(pg2._ensemble(paths, stat), truth, reference))
         realized.append(context_internal[origin + 1:origin + 1 + frames] - context_internal[origin:origin + frames] @ A.T)
         open_mean = _mean_rollout(model, starts[index], frames)
-        oracle_mean = context_internal[origin + 1:origin + 1 + frames] @ model.readout.T
+        oracle_mean = context_internal[origin + 1:origin + 1 + frames] @ model.readout
         truth_path = probe_std[origin + 1:origin + 1 + frames]
         propagation = open_mean - oracle_mean
         reconstruction = oracle_mean - truth_path

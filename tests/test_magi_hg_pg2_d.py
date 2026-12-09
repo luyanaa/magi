@@ -16,7 +16,8 @@ STAT = {**pg2._load_protocol()["scoring"], "spatial_probe_prefix": 2, "psd_probe
 def _tiny_model(rho=(0.8, 0.5), readout=None, probe_sd=0.1):
     rho = np.asarray(rho, dtype=float)
     d = len(rho)
-    readout = np.eye(d) if readout is None else np.asarray(readout, dtype=float)
+    readout = (np.arange(d * 5, dtype=float).reshape(d, 5) / 10.0 + 0.2
+               if readout is None else np.asarray(readout, dtype=float))
     return pg2.Generator(rho, np.zeros((0, 0)), np.eye(0), readout, np.full(readout.shape[1], probe_sd))
 
 
@@ -25,8 +26,8 @@ def _tiny_full(model):
     return pg2d.FullFit(model, np.zeros((1, d)), np.zeros((4, d)), np.zeros(d), np.ones(d), None)
 
 
-def _truth_for(external, origin, frames):
-    path = external[origin + 1:origin + 1 + frames] @ np.eye(external.shape[1])
+def _truth_for(external, origin, frames, model):
+    path = external[origin + 1:origin + 1 + frames] @ model.readout
     return pg2d._reference(path, STAT)
 
 
@@ -43,7 +44,7 @@ def test_obs_oracle_ignores_truth_and_future_after_window():
     full = _tiny_full(model)
     external = np.random.default_rng(4).standard_normal((30, 2))
     origins = np.array([5, 12])
-    truths = [_truth_for(external, int(o), 5) for o in origins]
+    truths = [_truth_for(external, int(o), 5, model) for o in origins]
     clean = pg2d._d1_oracle(full, model, external, origins, truths, 0, 2, STAT, 3, 5)
     poisoned = external.copy()
     poisoned[18:] += 1e5
@@ -74,14 +75,15 @@ def test_causal_initial_uses_only_past_and_backcast_uses_only_five_frames():
 
 
 def test_reset_ignores_context_after_its_target_and_is_one_step_in_zero_q_limit():
-    model = pg2.Generator(np.array([1.0]), np.zeros((0, 0)), np.eye(0), np.eye(1), np.zeros(1))
+    readout = np.arange(5, dtype=float).reshape(1, 5) / 10.0 + 0.2
+    model = pg2.Generator(np.array([1.0]), np.zeros((0, 0)), np.eye(0), readout, np.zeros(5))
     context = np.random.default_rng(7).standard_normal((20, 1))
     clean = pg2d._rollout_reset(model, context, 5, 4, 3, np.random.default_rng(8))
     poisoned = context.copy()
     poisoned[9:] += 1e5
     changed = pg2d._rollout_reset(model, poisoned, 5, 4, 3, np.random.default_rng(8))
     np.testing.assert_array_equal(clean, changed)
-    expected = np.stack([context[5 + t - 1] for t in range(1, 5)])
+    expected = np.stack([context[5 + t - 1] @ readout for t in range(1, 5)])
     np.testing.assert_allclose(clean, np.broadcast_to(expected, clean.shape), atol=1e-14)
 
 
@@ -111,13 +113,14 @@ def test_known_ar1_innovation_pool_matches_q_and_zero_perturbation():
         np.testing.assert_array_equal(sample, 0.0)
 
 
-def test_mean_and_reset_rollouts_are_deterministic_when_all_noise_is_zero():
-    model = pg2.Generator(np.array([0.5]), np.zeros((0, 0)), np.eye(0), np.eye(1), np.zeros(1))
-    initial = np.array([2.0])
+def test_mean_and_innovation_rollouts_use_the_same_latent_to_probe_contraction():
+    model = _tiny_model()
+    initial = np.array([2.0, -1.0])
     mean = pg2d._mean_rollout(model, initial, 4)
-    zeros = np.zeros((3, 4, 1))
-    measurement = np.zeros((3, 4, 1))
+    zeros = np.zeros((3, 4, 2))
+    measurement = np.zeros((3, 4, 5))
     rolled = pg2d._innovation_rollout(model, initial, zeros, measurement)
+    assert rolled.shape == (3, 4, 5)
     np.testing.assert_allclose(rolled, np.broadcast_to(mean, rolled.shape), atol=1e-14)
 
 
