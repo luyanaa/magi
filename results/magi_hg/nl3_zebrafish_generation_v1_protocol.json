@@ -263,7 +263,8 @@
    "resamples": 512,
    "block_frames": 64,
    "seed_rule": "default_rng(SeedSequence([20261210, fish_index])) one stream per fish, paired across arms and metrics within each family",
-   "rule": "circular block bootstrap over the scored units of each metric family (frames, origins, windows as appropriate); percentile 2.5/50/97.5 of every decisive margin"
+   "rule": "circular block bootstrap over the scored units of each metric family (frames, origins, windows as appropriate); percentile 2.5/50/97.5 of every decisive margin",
+   "seed_base": 20261210
   }
  },
  "generation_seed_rule": "For every rollout ensemble use default_rng(SeedSequence([20261210, fish_index, arm_index, rollout_kind, origin_or_zero])) with fixed integer arm indices in the declared arm order; rollout_kind 0=conditional, 1=stationary, 2=assimilation-noise, 3=black-window-noise. No stream depends on heldout probes.",
@@ -365,6 +366,11 @@
    "seed determinism: identical seeds reproduce ensembles bitwise",
    "margin sign tests in identifiability-regime worlds for one-step and generation classification",
    "nl2 cross-check reproduction on a synthetic fixture"
+  ],
+  "prefix_cuts_relative_to_score": [
+   256,
+   512,
+   768
   ]
  },
  "scope": "Development-only: exactly the two declared fish. Blind-6 is never opened, never read, never used. No cross-cohort evidence, no online or biological promotion claim.",
@@ -373,5 +379,32 @@
   "future_protocol": "results/magi_hg/nl3_zebrafish_generation_v1_protocol.json",
   "future_execution_lock": "results/magi_hg/nl3_zebrafish_generation_v1_execution_lock.json",
   "future_result": "results/magi_hg/nl3_zebrafish_generation_v1_results.json"
- }
+ },
+ "estimation": {
+  "em": {
+   "max_iterations": 200,
+   "relative_loglik_tolerance": 1e-08,
+   "initial_noise_fractions": [
+    0.2,
+    0.5,
+    0.8
+   ],
+   "initial_rho": 0.5,
+   "spectral_cap": null,
+   "eigenvalue_floor": 1e-06,
+   "boundary_rule": "If a fitted noise covariance reaches the eigenvalue floor or rho reaches a bound, record a boundary flag; boundary fits are valid data, never reverted or hidden.",
+   "m2_initialization": "A,b from m0; Q_s and Q_w each 0.5 times the m0 residual covariance Q_m0; rho=0.5.",
+   "m3_initialization": "A,b,rho,Q_s,Q_w (and R if present) inherited from the better fitting of the fitted m1 or m2 arm on the fit phase; components absent there initialized per the m3 fitting rule.",
+   "spectral_cap_note": "NL2 legacy key nullified in NL3: the operator-norm cap is abolished. EM M-steps apply no transition cap in either protocol as-run; the NL3 radius rescale applies only to the exact-state arms m0/m0h at 0.999 as specified in the arms block."
+  },
+  "evaluation_likelihood": "Every arm is scored by exact causal one-step-ahead predictive log-likelihood. For m0 and m0h the predictor uses only the exact current (and lagged) chart state. For m1, m2 and m3 the predictor is the Kalman one-step predictive distribution given the causal history of the current phase, filtered forward from the phase start, initialized at the stationary mean and stationary covariance of the fitted transition (solving the discrete Lyapunov equation); the extra noise block w of m2 and m3 is initialized at mean zero with its stationary covariance; phases are never chained across boundaries. Parameters are never refit inside calibration or score.",
+  "nll_unit": "Mean negative one-step predictive log-likelihood per frame, summed over the 8 latent dimensions per frame (joint Gaussian), then divided by the latent dimension; units nats per dimension per frame. All margins are differences in this unit; positive margin of X over Y means X has lower NLL."
+ },
+ "base_seed": 20261210,
+ "amendments": [
+  {
+   "commit_intent": "pre-implementation amendment",
+   "content": "Add the estimation block inherited bitwise from NL2 (EM configuration required by the fitting pipeline; the protocol text already mandated bitwise-identical EM, the machine-readable config was missing). Pin prefix audit cuts and the base seed scalar explicitly. No decision, threshold, arm, or evaluation content changed."
+  }
+ ]
 }
