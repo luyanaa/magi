@@ -18,7 +18,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 from http.client import IncompleteRead
-import argparse
+from importlib.metadata import version
 # Warm pyarrow's native runtime at process start, before ANY heap churn.
 # Evidence: in the real run, first-time pyarrow import after the zebrafish
 # phase (~2.4 GB HDF5-plugin/LAPACK churn) segfaulted inside pyarrow/__init__
@@ -846,8 +846,9 @@ def main() -> None:
         "promotion": "none",
     }
     _assert_all_finite(report)
+    encoded = json.dumps(report, indent=2, allow_nan=False) + "\n"
     with out_path.open("x", encoding="utf-8") as fh:
-        fh.write(json.dumps(report, indent=2, allow_nan=False) + "\n")
+        fh.write(encoded)
     print(f"[R1+G3] wrote {out_path} ({report['elapsed_s']}s)", flush=True)
 
 

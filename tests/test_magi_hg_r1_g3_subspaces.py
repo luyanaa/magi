@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -146,6 +148,29 @@ def test_obs_oracle_ignores_probe_eval_and_main_refuses_overwrite(tmp_path: Path
     monkeypatch.setattr(study, "_check_frozen_parents", lambda *_: ({}, {}, {}, {}, {}))
     monkeypatch.setattr(study.contract, "ROOT", Path("/"))
     with pytest.raises(ValueError, match="Refusing overwrite"):
-        import sys
         monkeypatch.setattr(sys, "argv", ["r1_g3_study.py"])
         study.main()
+
+
+@pytest.mark.parametrize("error", [0.75, float("inf")])
+def test_archive_serializes_versions_and_rejects_nonfinite_results(tmp_path, monkeypatch, error):
+    out = tmp_path / "r1_g3_v1_results.json"
+    cfg = {"artifacts": {"result": str(out)}, "zebrafish": {"fish": ["dev"]}}
+    monkeypatch.setattr(sys, "argv", ["r1_g3_study.py"])
+    monkeypatch.setattr(study.contract, "pinned_json", lambda *_: cfg)
+    monkeypatch.setattr(study, "_check_frozen_parents", lambda *_: ({}, {}, {}, {}, {}))
+    monkeypatch.setattr(study, "_load_ibl_dev_cohort", lambda *_: ([], [], {}))
+    monkeypatch.setattr(study, "_run_zebrafish_fish", lambda *_: {"mse": error})
+    monkeypatch.setattr(study, "_summarize_and_gate", lambda *_: {})
+    if not np.isfinite(error):
+        with pytest.raises(ValueError, match=r"Non-finite float at root\.zebrafish\.dev\.mse"):
+            study.main()
+        assert not out.exists()
+        return
+    study.main()
+    record = json.loads(out.read_text(encoding="utf-8"))
+    assert record["runtime"]["numpy"] == np.__version__
+    assert record["zebrafish"]["dev"]["mse"] == error
+    assert set(record["code_sha256"]) == {
+        "decoder/predictive_subspaces.py", "experiments/magi_hg_round/r1_g3_study.py"
+    }
