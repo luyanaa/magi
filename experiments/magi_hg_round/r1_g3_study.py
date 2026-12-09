@@ -319,6 +319,35 @@ def _run_zebrafish_fish(
     }
 
 
+def _runtime_bpod_receipt(spec: dict, materials: dict, offline) -> tuple[dict, dict]:
+    """Recheck a pinned Bpod fit without requiring the archive's BLAS bit pattern."""
+    record = spec["v3_record"]
+    archived = record["bpod"]
+    files = {}
+    for slot in ("trial", "bpod"):
+        pin = record["sidecars"][slot]
+        files[slot] = offline.fetch(pin["url"], pin["bytes"], size=pin["bytes"],
+                                    etag=pin["listed_etag"], sha256=pin["sha256"])
+    base = materials["m0_protocol"]
+    observed = intake.m0._bpod_alignment(
+        intake.m0._read_trials(files["trial"])["intervals_0"],
+        np.load(files["bpod"], allow_pickle=False),
+        base["clock_gate"],
+    )
+    # Centered clock arithmetic spans thousands of seconds. These absolute tolerances
+    # cover floating-point reduction differences only, not a change in admission.
+    tolerances = {"bpod_rate": 1e-14, "bpod_p95_s": 1e-10}
+    _require(observed["bpod_pass"] is archived["bpod_pass"] is True
+             and observed["bpod_rows"] == archived["bpod_rows"]
+             and all(math.isclose(observed[k], archived[k], rel_tol=0.0, abs_tol=tol)
+                     for k, tol in tolerances.items()),
+             f"IBL Bpod receipt differs beyond rounding for {spec['subject']}")
+    witness = {"archived": archived, "observed": observed, "abs_tolerance": tolerances}
+    # Only the two derived scalars can change. Legacy admit still verifies sidecars,
+    # anchor spans, coverage, clocks and archived spike-range receipts itself.
+    return {**spec, "v3_record": {**record, "bpod": observed}}, witness
+
+
 def _load_ibl_dev_cohort(proto: dict, m3_proto: dict, cache_root: Path) -> tuple[list[dict], list[dict], dict]:
     refs, pins = m3abc.frozen_references(m3_proto)
     materials = intake._load_materials(cache_root / "ibl-m0-v1", cache_root / "ibl-m2-loao-v3")
@@ -348,13 +377,18 @@ def _load_ibl_dev_cohort(proto: dict, m3_proto: dict, cache_root: Path) -> tuple
                 materials["m0_protocol"]["sources"]["bucket"],
                 {"max_http_gets": 0, "max_total_bytes": 0, "http_timeout_s": bounds["socket_timeout_s"]},
             )
-            admitted = intake.admit(spec, materials, transport, {spec["cache"]: offline})
+            replay_spec = spec
+            bpod_witness = None
+            if spec["kind"] == "replay_v3":
+                replay_spec, bpod_witness = _runtime_bpod_receipt(spec, materials, offline)
+            admitted = intake.admit(replay_spec, materials, transport, {spec["cache"]: offline})
             _require(admitted["ok"], f"IBL admit failed for {spec['subject']}: {admitted.get('issue')}")
             transport.assert_complete()
             _require(offline.request_count == 0, "Offline cache requested remote GETs")
             return spec["subject"], {
                 "spec": spec,
                 "admitted": admitted,
+                "bpod_witness": bpod_witness,
                 "transport": {"GETs": transport.request_count, "bytes": transport.bytes_received},
             }
 
@@ -367,6 +401,8 @@ def _load_ibl_dev_cohort(proto: dict, m3_proto: dict, cache_root: Path) -> tuple
     totals = {
         "GETs": sum(a["transport"]["GETs"] for a in ordered),
         "bytes": sum(a["transport"]["bytes"] for a in ordered),
+        "bpod_replay": {a["spec"]["subject"]: a["bpod_witness"] for a in ordered
+                        if a["bpod_witness"] is not None},
     }
     return specs, ordered, totals
 
