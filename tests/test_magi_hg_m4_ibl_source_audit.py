@@ -315,3 +315,32 @@ def test_ranks_31_35_reuse_footer_without_extra_gets_and_refuse_overwrite(tmp_pa
     monkeypatch.setattr(sa.contract, "ROOT", Path("/"))
     with pytest.raises(src.IntakeError, match="Refusing to overwrite"):
         sa.main()
+
+
+def test_audit_candidate_derives_prefix_without_date_field(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    prefix = "data/mainenlab/Subjects/ZFM-01576/2020-12-03/001/"
+    probe = "probe00"
+    pqt_key = prefix + f"alf/{probe}/pykilosort/#2024-05-06#/passingSpikes.table.e4ba2e42-24c8-4d85-82f5-eecba025523c.pqt"
+    meta_key = prefix + f"raw_ephys_data/{probe}/_spikeglx_ephysData_g0_t0.imec0.ap.44444444-4444-4444-4444-444444444444.meta"
+    sync_key = prefix + f"raw_ephys_data/{probe}/_spikeglx_ephysData_g0_t0.imec0.sync.66666666-6666-6666-6666-666666666666.npy"
+    meta_b = b"imSampRate=30000\nnSavedChans=385\n"
+    pqt_asset = src.Asset(pqt_key, 100, '"etag31"')
+    xml_bytes = _s3_xml(prefix, [(pqt_key, 100, '"etag31"'), (meta_key, len(meta_b), '"m1"'), (sync_key, 512, '"s1"')])
+    client_cls, _, manifest_url = _mock_client_cls(prefix, {meta_key: (meta_b, '"m1"')}, xml_bytes)
+    monkeypatch.setattr(sa, "SourceAuditClient", client_cls)
+
+    cand = {"rank": 31, "subject": "ZFM-01576", "eid": "e1", "pid": "p1", "lab": "mainenlab", "probe_name": probe}
+    fit_row = {
+        **cand,
+        "sorted_asset": asdict(pqt_asset),
+        "footer": {"sha256": "abc", "upper_bytes": 10, "metadata_bytes": 5},
+        "row_groups": [{"row_group": 0, "page_index_flags": {"times": {"column_index": False, "offset_index": False}}}],
+        "physical_screen": {"isolated_complete_fit_plans": 0},
+        "metadata_transport": {"objects": [{"url": manifest_url, "bytes": len(xml_bytes), "sha256": sha256(xml_bytes).hexdigest(), "key_count": 3}]},
+    }
+    base = {"sources": {"bucket": "https://official.invalid/", "sort_revision": "alf/{probe}/pykilosort/#2024-05-06#"}, "budget": {"max_small_object_bytes": 1048576, "manifest_per_session_key_limit": 500}}
+    limits = {"max_gets_per_mouse": 18, "max_bytes_per_mouse": 1_572_864, "socket_timeout_s": 5}
+    part, ap, trans = sa.audit_candidate(cand, fit_row, base, {}, limits, {"ap_meta_limit_bytes": 65536, "max_meta_candidates_per_mouse": 4}, tmp_path)
+    assert part["snapshot_verification"]["matches_prior_receipt"] is True
+    assert ap["exact_stem_join_corroborated"] is True
+    assert trans["GETs"] == 2

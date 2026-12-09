@@ -518,8 +518,14 @@ def audit_candidate(
     for k in ingress.ID_FIELDS:
         require(fit_row.get(k) == candidate.get(k), f"Candidate identity mismatch for rank {rank} field {k}")
 
-    prefix = m0._prefix(candidate)
     prior_listing = fit_row["metadata_transport"]["objects"][0]
+    prefix_vals = parse_qs(urlsplit(prior_listing["url"]).query).get("prefix", [])
+    require(len(prefix_vals) == 1, f"Missing exact session prefix in prior receipt for rank {rank}")
+    prefix = prefix_vals[0]
+    require(
+        prefix.startswith(f"data/{candidate['lab']}/Subjects/{candidate['subject']}/"),
+        f"Prior listing prefix does not match candidate identity for rank {rank}",
+    )
     client = SourceAuditClient(
         cache_dir,
         base,
