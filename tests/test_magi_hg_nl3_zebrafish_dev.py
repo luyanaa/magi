@@ -32,11 +32,11 @@ def test_protocol_pin_matches_sealed_file(runner, proto):
     assert runner.PROTOCOL['path'] == 'results/magi_hg/nl3_zebrafish_generation_v1_protocol.json'
 
 
-def test_arm_order_and_index(runner):
+
+def test_arm_order_and_index():
     import experiments.magi_hg_round.nl3_analysis as ana3
     assert ana3.ARMS == ('m0', 'm0h', 'm1', 'm2', 'm3', 'sp')
     assert [ana3.ARM_INDEX[a] for a in ana3.ARMS] == list(range(6))
-
 
 def test_seed_determinism_and_separation():
     import experiments.magi_hg_round.nl3_generation as gen3

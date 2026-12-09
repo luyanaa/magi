@@ -191,14 +191,16 @@ def _kalman_update(mu: np.ndarray, P: np.ndarray, Ho: np.ndarray, z: np.ndarray,
 
 def assimilate_window(fit, arm: str, filts: dict, models: dict, latent_score: np.ndarray,
                       probe_std: np.ndarray, M: np.ndarray, beta: np.ndarray, obs_var: np.ndarray,
-                      even: np.ndarray, t: int, W: int, floor: float) -> np.ndarray:
-    """Predictive mean of the full probe vector at frame t+W.
+                      even: np.ndarray, t: int, W: int, floor: float) -> tuple[np.ndarray, float | None]:
+    """Predictive mean of the full probe vector at frame t+W, plus the assimilation NIS.
 
-    All arms consume context frames [t, t+W); state-space arms additionally
-    assimilate the even probe channels at those frames through the frozen
-    readout composition.  Exact-state arms cannot exploit the probe channel
-    (their state is the context projection) and propagate the transition one
-    final step from the last in-window context frame.
+    Returns (prediction, nis_probe): the predictive probe mean and, for
+    state-space arms, the accumulated probe-update NIS over the window
+    (None for exact-state arms).  All arms consume context frames [t, t+W);
+    state-space arms additionally assimilate the even probe channels at those
+    frames through the frozen readout composition.  Exact-state arms cannot
+    exploit the probe channel (their state is the context projection) and
+    propagate the transition one final step from the last in-window context frame.
     """
     Hp = M.T  # (probes, d): y - beta = M^T x + noise, x = H u for state-space arms
     if arm in STATE_SPACE:
@@ -276,6 +278,11 @@ def black_window_state_space(filt, model, latent_score: np.ndarray, t0: int, L: 
         frame = t0 + L + 1 + k
         if frame >= len(latent_score):
             break
+        if k == 0:
+            # the coasted prediction targets t0+L; advance one frame so the
+            # first resumed update at t0+L+1 uses the correct prior
+            mu = F @ mu + c
+            P = _sym(F @ P @ F.T + QQ)
         z = latent_score[frame]
         mu, P = _kalman_update(mu, P, H, z, RR)
         diff = H @ mu - z
