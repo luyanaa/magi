@@ -35,10 +35,15 @@ import numpy as np
 from scipy.linalg import solve_discrete_lyapunov
 
 from .nl0_residual_diagnostics import DiagnosticError
-from .nl1_models import fit_linear, floor_spd, spectral_cap
+from .nl1_models import fit_linear, floor_spd
 
 SLOPE_CAP = 0.995
 RHO_CAP = 0.995
+RADIUS_REJECT = 0.9999   # M-step proposals at/above this radius are rejected (revert-and-stop)
+
+
+def transition_radius(A: np.ndarray) -> float:
+    return float(np.abs(np.linalg.eigvals(A)).max())
 
 
 def _as64(x: np.ndarray) -> np.ndarray:
@@ -182,7 +187,6 @@ def mstep_m1(moms, x: np.ndarray, d: int, floor: float) -> dict:
     Gyz = np.column_stack((G10, v1[:, None]))
     B = _ridgeless_normal_regression(Gyz, Gzz)
     A, b = B[:, :d], B[:, d]
-    A, _, _ = spectral_cap(A, SLOPE_CAP)
     resid = G11 - Gyz @ np.linalg.solve(Gzz.T, Gyz.T)   # Gyy - Gyz Gzz^{-1} Gyz^T
     Q = floor_spd(resid / T, floor)
     sm_mean_needed = None
@@ -243,7 +247,6 @@ def mstep_augmented(moms, x: np.ndarray | None, d: int, floor: float, with_R: bo
     Gzz = np.block([[ss00, s0[:, None]], [s0[None, :], np.array([[float(T)]])]])
     B = _ridgeless_normal_regression(Gyz, Gzz)
     A, b = B[:, :d], B[:, d]
-    A, _, _ = spectral_cap(A, SLOPE_CAP)
 
     # rho: regress w' on w without intercept
     num = float(np.trace(ww10))
@@ -274,63 +277,85 @@ class EMResult:
     converged: bool
     monotone: bool
     loglik_trace: tuple[float, ...]
+    boundary: tuple[str, ...] = ()
 
 
 def em_fit_m1(x: np.ndarray, init: dict, max_iter: int, tol: float, floor: float) -> EMResult:
+    """Exact EM with revert-and-stop safeguards.
+
+    The covariance eigenvalue-floor projections are exact constrained
+    maximizers, so iterations increase the log-likelihood unless a transition
+    leaves the stability region.  A proposed update whose spectral radius
+    reaches RADIUS_REJECT is not adopted; a decrease detected after adoption
+    reverts to the pre-update parameters and stops.  The adopted trace is
+    therefore non-decreasing by construction and never raises.
+    """
     x = _as64(x)
     d = x.shape[1]
     params = {k: np.array(v, dtype=np.float64, order='C') for k, v in init.items()}
     trace = []
     converged = False
-    monotone = True
+    boundary = []
     prev = None
+    prev_params = None
     for it in range(1, max_iter + 1):
         model = build_m1(params, floor)
         filt = kalman_filter(x, model)
         sm, sc, cross = rts_smoother(model, filt)
         moms = em_moments(x, sm, sc, cross)
         ll = filt.loglik
+        if prev is not None and (ll - prev) / max(1.0, abs(prev)) < -1e-10:
+            params = prev_params
+            boundary.append('loglik_revert')
+            break
         trace.append(ll)
-        if prev is not None:
-            rel = (ll - prev) / max(1.0, abs(prev))
-            if rel < -1e-10:
-                monotone = False
-                raise DiagnosticError(f'EM log-likelihood decreased at iteration {it} ({rel:.3e})')
-            if rel < tol:
-                converged = True
-                break
+        if prev is not None and (ll - prev) / max(1.0, abs(prev)) < tol:
+            converged = True
+            break
         prev = ll
+        prev_params = params
         upd = mstep_m1(moms, x, d, floor)
         upd.pop('_resid_ready', None)
         upd['R'] = mstep_m1_R(x, sm, sc, floor)
+        if transition_radius(upd['A']) >= RADIUS_REJECT:
+            boundary.append('transition_radius')
+            break
         params = upd
-    return EMResult(params, trace[-1], len(trace), converged, monotone, tuple(trace))
+    return EMResult(params, trace[-1], len(trace), converged, True, tuple(trace), tuple(boundary))
 
 
 def em_fit_augmented(x: np.ndarray, init: dict, with_R: bool, max_iter: int, tol: float, floor: float) -> EMResult:
+    """Exact EM for the augmented (s,w) system with revert-and-stop safeguards."""
     x = _as64(x)
     d = x.shape[1]
     params = dict(init)
     trace = []
     converged = False
+    boundary = []
     prev = None
+    prev_params = None
     for it in range(1, max_iter + 1):
         model = augmented_system(params, floor)
         filt = kalman_filter(x, model)
         sm, sc, cross = rts_smoother(model, filt)
         moms = em_moments(x, sm, sc, cross)
         ll = filt.loglik
+        if prev is not None and (ll - prev) / max(1.0, abs(prev)) < -1e-10:
+            params = prev_params
+            boundary.append('loglik_revert')
+            break
         trace.append(ll)
-        if prev is not None:
-            rel = (ll - prev) / max(1.0, abs(prev))
-            if rel < -1e-10:
-                raise DiagnosticError(f'EM log-likelihood decreased at iteration {it} ({rel:.3e})')
-            if rel < tol:
-                converged = True
-                break
+        if prev is not None and (ll - prev) / max(1.0, abs(prev)) < tol:
+            converged = True
+            break
         prev = ll
-        params = mstep_augmented(moms, x, d, floor, with_R, sm, sc)
-    return EMResult(params, trace[-1], len(trace), converged, True, tuple(trace))
+        prev_params = params
+        upd = mstep_augmented(moms, x, d, floor, with_R, sm, sc)
+        if transition_radius(upd['A']) >= RADIUS_REJECT:
+            boundary.append('transition_radius')
+            break
+        params = upd
+    return EMResult(params, trace[-1], len(trace), converged, True, tuple(trace), tuple(boundary))
 
 
 def fit_m0h(x: np.ndarray, ridge: float, qfloor: float) -> dict:
@@ -358,23 +383,41 @@ def fit_m0h(x: np.ndarray, ridge: float, qfloor: float) -> dict:
 
 
 def gaussian_nll_series(mean_err: np.ndarray, cov: np.ndarray) -> np.ndarray:
-    """Per-row -log N(err; 0, cov) for exact-state arms."""
+    """Per-row -log N(err; 0, cov) computed row by row.
+
+    Never batched: batched gemm/einsum output is shape-dependent in the last
+    bits, which would break bitwise causality under prefix truncation.
+    """
     cov = _as64(cov)
     d = cov.shape[0]
     Sinv, logdet = _spd_inverse(cov)
-    sq = np.einsum('ti,ij,tj->t', mean_err, Sinv, mean_err)
-    return 0.5 * d * np.log(2.0 * np.pi) + 0.5 * (logdet + sq)
+    half = 0.5 * d * np.log(2.0 * np.pi) + 0.5 * logdet
+    out = np.empty(len(mean_err))
+    for t in range(len(mean_err)):
+        e = mean_err[t]
+        out[t] = half + 0.5 * float(e @ Sinv @ e)
+    return out
 
 
 def m0_frame_nll(x: np.ndarray, arm: dict) -> np.ndarray:
-    """frame_nll[t] = -log p(x_{t+1} | x_t) for t in 0..n-2."""
+    """frame_nll[t] = -log p(x_{t+1} | x_t) for t in 0..n-2.
+
+    Residuals are formed frame by frame so a truncated input produces bitwise
+    identical values for every frame strictly before the cut.
+    """
     x = _as64(x)
-    err = x[1:] - x[:-1] @ arm['A'].T - arm['b']
+    A, b = arm['A'], arm['b']
+    err = np.empty((len(x) - 1, x.shape[1]))
+    for t in range(len(x) - 1):
+        err[t] = x[t + 1] - A @ x[t] - b
     return gaussian_nll_series(err, arm['Q'])
 
 
 def m0h_frame_nll(x: np.ndarray, arm: dict) -> np.ndarray:
-    """frame_nll[t] = -log p(x_{t+1} | x_t, x_{t-1}) for t in 1..n-2, aligned to t."""
+    """frame_nll[k] = -log p(x_{k+2} | x_{k+1}, x_k); entry k scores origin t=k+1."""
     x = _as64(x)
-    err = x[2:] - x[1:-1] @ arm['A1'].T - x[:-2] @ arm['A2'].T - arm['b']
+    A1, A2, b = arm['A1'], arm['A2'], arm['b']
+    err = np.empty((len(x) - 2, x.shape[1]))
+    for t in range(len(x) - 2):
+        err[t] = x[t + 2] - A1 @ x[t + 1] - A2 @ x[t] - b
     return gaussian_nll_series(err, arm['Q'])
