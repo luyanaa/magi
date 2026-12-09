@@ -191,7 +191,7 @@
   "nl3_cap_note": "The stability cap 0.999 is set at the scale of the slowest empirically fitted modes of the NL2 EM arms (radii 0.9986-0.9993): the cap binds only fits that overshoot the empirically supported memory scale, and the sp per-dimension phi clip uses the same 0.999 value for consistency."
  },
  "evaluation": {
-  "freeze_order": "Strict ordering: (1) all arm fits on fit phase; (2) all causal one-step and multi-step score-phase quantities; (3) all conditional generation ensembles; (4) all stationary ensembles; (5) all assimilation and black-window quantities; (6) parametric bootstrap replicates; (7) only then release_heldout_targets and decode score probes. Every quantity in (2)-(6) uses context frames only. Bitwise causality audits at prefix cuts 256/512/768 run inside (2) before any release.",
+  "freeze_order": "Strict ordering: (1) all arm fits on fit phase; (2) all causal one-step and multi-step score-phase quantities and innovation statistics; (3) all conditional generation ensembles; (4) all stationary ensembles; (5) bitwise causality audit; (6) parametric bootstrap replicates; (7) ledger all_causal_scores_and_evaluation_bootstrap_frozen; (8) only then release_heldout_targets and decode score probes; (9) assimilation and black-window evaluations in which probe values enter strictly as causal inputs at frames strictly before each prediction target; (10) probe-dependent scoring and the NL2 cross-check comparison; (11) apply_decision. Every quantity in (2)-(6) uses context frames only. Bitwise causal causality enforced.",
   "one_step": {
    "scored_origins": "NL2 shifted common frame set bitwise: score prediction origins start +1, end unchanged.",
    "metrics": [
@@ -200,7 +200,9 @@
     "NIS per frame per arm: squared Mahalanobis innovation normalized by dimension; mean, coverage of the chi2_8 90% central band, fraction in [2.57, 14.45] equivalents computed exactly",
     "innovation whitening: lag-1 autocorrelation per dimension of the standardized innovation sequence, mean absolute value and per-dimension values",
     "nl2_cross_check: margins among m1/m2/m3 on identical frames must be bitwise equal to the NL2 archive values; any deviation fails the run before release"
-   ]
+   ],
+   "nis_definition": "per-frame squared Mahalanobis innovation norm divided by the chart dimension d = 8; the mean-NIS decision band is [0.8, 1.2] on this normalized scale; the coverage90 band is the normalized central-90% chi2_8 band [0.3415803, 1.9384141]; whitening uses the symmetric inverse square root of the innovation covariance; for exact-state arms the innovation is the one-step residual whitened by the static fitted covariance",
+   "whitening_definition": "per-dimension lag-1 autocorrelation of the whitened innovation series with the nl2 acf estimator; decision statistic is the mean absolute value over dimensions"
   },
   "multi_step": {
    "horizons_frames": [
@@ -209,7 +211,7 @@
     8,
     16
    ],
-   "origins": "common set [5160, 7543] integer origins, phase-relative; identical conditioning set for every horizon",
+   "origins": "inclusive integer origins 5160..7543 absolute (2384 origins)",
    "method": "EXACT predictive distributions, no Monte Carlo: every arm is linear-Gaussian, so the h-step predictive distribution of x given the causal history at each origin is Gaussian with exactly propagated mean and covariance. State-space arms propagate the filter covariance forward without assimilation; exact-state arms propagate the transition covariance recursion. m0h carries both lag states in companion form.",
    "metrics": [
     "h-step predictive NLL in nats per dimension per origin",
@@ -233,7 +235,8 @@
    "initial_rule": "x (exact-state arms) or the latent state (state-space arms) initialized at the stationary mean of the fitted model; burn-in discarded; nonfinite state marks the arm/fish invalid and the failure is retained, never hidden.",
    "truth_blocks": "seven non-overlapping 360-frame blocks of score-phase probe truth exactly covering [5040, 7560)",
    "metrics": "same PG2 lineage metrics as conditional generation, scored per draw against every truth block and averaged; descriptive plus the comparative free_generation row",
-   "interpretation_note": "Measured NL2 EM fits have s-block spectral radii 0.9986-0.9993: the slowest mode decay time (roughly 700-1400 frames, 350-700 s) exceeds the 360-frame window itself. Free-generation metrics are therefore finite-window statistics compared against finite-window truth blocks, never interpretations of the asymptotic stationary distribution. Near-criticality also means open-loop predictive means barely contract during black windows, which is precisely the regime where noise-model calibration differences become visible."
+   "interpretation_note": "Measured NL2 EM fits have s-block spectral radii 0.9986-0.9993: the slowest mode decay time (roughly 700-1400 frames, 350-700 s) exceeds the 360-frame window itself. Free-generation metrics are therefore finite-window statistics compared against finite-window truth blocks, never interpretations of the asymptotic stationary distribution. Near-criticality also means open-loop predictive means barely contract during black windows, which is precisely the regime where noise-model calibration differences become visible.",
+   "initialization_rule": "deterministic start exactly at the fitted stationary mean (no covariance draw), followed by the burn-in, per the protocol text"
   },
   "assimilation": {
    "origins": "64 evenly spaced integer origins in [5160, 7480]",
@@ -244,7 +247,11 @@
     "RMSE of held-out probe prediction versus realized values",
     "assimilation NIS of the partial updates for state-space arms",
     "paired margins per arm pair"
-   ]
+   ],
+   "observation_noise": "diagonal covariance with per-channel variance chart.observation_sd^2 (the frozen NL1 shared observation noise), on the revealed even channels",
+   "composition": "probe observation operator y = beta + x @ M in standardized probe units with M = weight / scale[:, None] and beta = intercept - (center / scale) @ weight composed from the frozen readout affine map; latent measurement matrix M^T H for state-space arms",
+   "timing": "at frame t+W the probe vector is predicted BEFORE observing x_{t+W}: all arms consume context frames [t, t+W) and state-space arms additionally assimilate even probe channels at those frames; the final step propagates the state from t+W-1 to t+W; per-frame update order is context first, probes second, exactly as specified",
+   "origins_rule": "np.linspace(5160, 7480, 64, dtype=int) deduplicated, absolute frames"
   },
   "black_window": {
    "origins": "32 evenly spaced integer origins in [5160, 7350]",
@@ -257,12 +264,14 @@
     "coasting sync loss per length",
     "recovery time per length",
     "post-resume error curves"
-   ]
+   ],
+   "recovery_rule": "recovery time = the first post-resumption frame index (1-based within the recovery window) at which the chart-space posterior-mean RMSE falls at or below 1.5 x baseline_error + 1e-12, where baseline_error is the mean filtering RMSE over the 16 frames preceding the black window (inclusive of the last assimilated frame); if never, the window length. For exact-state arms the post-resume error is exactly zero and recovery is 1 by construction; only the state-space recovery comparison enters decision row 7.",
+   "origins_rule": "np.linspace(5160, 7350, 32, dtype=int) deduplicated, absolute frames"
   },
   "evaluation_bootstrap": {
    "resamples": 512,
    "block_frames": 64,
-   "seed_rule": "default_rng(SeedSequence([20261210, fish_index])) one stream per fish, paired across arms and metrics within each family",
+   "seed_rule": "np.random.SeedSequence([base_seed, fish_index, purpose]) with purpose codes 100 one-step margins, 101 multi-step margins (horizons consumed in order 2,4,8,16 within one stream), 102 conditional generation ratios, 103 stationary generation ratios, 104 assimilation ratios, 105 black-window ratios",
    "rule": "circular block bootstrap over the scored units of each metric family (frames, origins, windows as appropriate); percentile 2.5/50/97.5 of every decisive margin",
    "seed_base": 20261210
   }
@@ -405,6 +414,14 @@
   {
    "commit_intent": "pre-implementation amendment",
    "content": "Add the estimation block inherited bitwise from NL2 (EM configuration required by the fitting pipeline; the protocol text already mandated bitwise-identical EM, the machine-readable config was missing). Pin prefix audit cuts and the base seed scalar explicitly. No decision, threshold, arm, or evaluation content changed."
+  },
+  {
+   "commit_intent": "pre-implementation amendment 2: evaluation semantics pins",
+   "content": "Implementation-semantics pins discovered while writing the frozen-order machinery; no decision row, threshold, arm, or scope changed. (a) Black-window recovery uses a non-strict threshold 1.5x baseline + 1e-12 because the strict reading degenerates for exact-state arms whose baseline and post-resume errors are exactly zero. (b) Assimilation pins: observation noise covariance diag(chart.observation_sd^2) on revealed channels; the probe operator y = beta + x@M composed from the frozen readout; at frame t+W the target is predicted before observing x_{t+W}, all arms consume context [t, t+W) and state-space arms additionally the even probe channels at those frames; per-frame order context then probes. (c) Assimilation and black-window evaluations run post-release because probe values are causal inputs; freeze-order text rewritten accordingly. (d) Origin grids pinned as np.linspace dtype=int deduplicated; multi-step origins inclusive 5160..7543. (e) Evaluation-bootstrap streams purpose-coded 100..105. (f) Free-generation initialization is deterministic at the fitted stationary mean. (g) NIS is normalized per dimension (squared Mahalanobis innovation norm divided by d = 8); the frozen mean band [6.4, 9.6] evaluates on the normalized scale as [0.8, 1.2]; the coverage90 band is the normalized central-90% chi2_8 band [0.3415803, 1.9384141]; whitening uses the symmetric inverse square root; exact-state-arm innovations are one-step residuals whitened by their static fitted covariance. (h) Innovation lag-1 statistic is the mean absolute per-dimension lag-1 acf of the whitened series with the nl2 acf estimator."
+  },
+  {
+   "commit_intent": "pre-implementation amendment 3: decision-row operationalization",
+   "content": "Operational readings of the frozen decision rows; no row, threshold, or synthesis changed. (i) row1 bootstrap support: the 97.5 percent lower confidence bound of each margin (paired circular block bootstrap, block 64, 512 resamples) must exceed zero. (ii) row4: path_es is an energy score where lower is better; the gain over m1 is the relative reduction (mean_path_es_m1 - mean_path_es_m3)/mean_path_es_m1 >= 0.01, bootstrap-confirmed on the paired margin series per window; m3 best among m1/m2/m3 means the lowest mean path_es. (iii) row8: the sp alarm is active when mean_path_es_sp <= 0.99 x mean_path_es_m3 in both fish. (iv) Ratio validity: if any compared arm pair has mean path_es <= 1e-9 in either fish, rows 4 and 8 cannot be evaluated as ratios and the synthesis row for generation is UNRESOLVED (never evidence either way). (v) row3 evaluates only the margins named in the row (m3-over-m1 at h in {4,8,16}, bootstrap-confirmed with the same construction as row1 over paired origins); m3-over-m0 multi-step margins are archived but do not gate. (vi) row6 bootstrap confirmation: the 97.5 percent upper confidence bound of the paired per-origin ratio mean_sqerr_m3/mean_sqerr_m0 must be at most 0.98. (vii) row5 metrics are the PG2 window-mean values keyed psd_tv, acf, spatial_cov in the frozen scoring configuration. (viii) row9 pools correct fractions per world across fish and replicates and takes the minimum over the two worlds."
   }
  ]
 }
