@@ -143,21 +143,22 @@ D4 只从训练前缀的内部拟合状态构造 `e_t = z_{t+1} - A z_t`，保�
 | `5112020_f1_ok` | slow_fast | +0.36% / -0.22% | +0.07% / -28.06% |
 | `5112020_f1_ok` | slow_fast + colored | +0.36% / -0.21% | +0.10% / -27.94% |
 
-预锁的“64 槽两鱼同一臂 ≥1% path_es 改善”信号为**空**。32 槽打散在 slow_fast 有约 1.4–2.5% path_es 改善，但 64 槽不成立，且 temporal_cov 方向不稳，因此只记敏感性，不晋升。180 s 平稳诊断（仅 diagonal/slow_fast，64 槽）也混合：f0 的打散/顺序均变差；f1 的 diagonal 打散/顺序 path_es 略好，slow_fast 打散 path_es 略好但顺序 path_es 变差；两鱼的顺序块 temporal_cov 都大幅变差。没有稳健长期优势。
+在 64 槽，没有任何被测创新采样方案在两鱼同一臂上均达到 1% 的路径能量改善。32 槽打散在 slow_fast 有约 1.4–2.5% path_es 改善，但 64 槽不成立，且 temporal_cov 方向不稳，因此只记敏感性，不晋升。180 s 平稳诊断（仅 diagonal/slow_fast，64 槽）也混合：f0 的打散/顺序均变差；f1 的 diagonal 打散/顺序 path_es 略好，slow_fast 打散 path_es 略好但顺序 path_es 变差；两鱼的顺序块 temporal_cov 都大幅变差。没有稳健长期优势。
 
-**读法：** 在 Q 一二阶矩匹配后，train-only 非 Gaussian/时序 innovation 形状没有在 64 槽两鱼上稳定改善生成误差。它不能解释 PG2 的失败，也不能被写成“Gaussian innovation 正确”。
+**读法：** 在 $Q$ 的一、二阶矩匹配后，本次两种代理创新重采样都未在 64 槽两鱼上稳定改善生成误差。不支持把创新分布形状定为本次失败的主因，也不证明真实系统的创新是高斯的。
 
 ## 归因边界
 
 - D1 的改善小且非因果；它只说明 context/读出地板存在，不能把剩余误差都归给动力学。
 - D2 的因果初态改善很小；回推在 diagonal 上方向不一致，初态不是可分离的唯一原因。
 - D3 的逐帧 reset 有中等收益，但每帧使用未来 context，且 realized innovation 不是 process innovation；不能据此声称 A 失配。
-- D4 没有稳定信号；不能用 innovation 形状解释失败。
+- D4 没有稳定信号；不据此晋升非高斯创新，也不排除其他创新机制。
 - 因此最终结论是**混合证据、无唯一根因**；不强行下“A 错”“H 错”或“初态错”的单因结论。
 
 ## 复现与独立复算
 
 最终结果的 `parity.pass = true`，全部 baseline 逐窗指标和均值与冻结 `pg2_v1_results.json` 的最大绝对差为 **0**。归档测试独立从结果的 per-window 数值重算均值、核对原始 PG2 门禁、检查 D4 Q 匹配和 D3 分解恒等式，并断言无晋升、无新增 slot；最终 **9 passed**。
+集成复核同时运行 `test_magi_hg_pg2_d.py` 和 `test_magi_hg_pg2.py`，共 **16 项通过**。独立逐项比较原账本与新账本的 3,200 个逐窗/均值标量，最大绝对差为 0；另核对两条开发鱼的探针、起点和 MSE 分解。
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
@@ -169,4 +170,4 @@ uv run --offline --no-project --python 3.12.16 \
   --cache "$HOME/Library/Caches/magi-zebrafish-crossfish/palieri-10281421"
 ```
 
-复跑会被 runner 拒绝：`results/magi_hg/pg2_d_v1_results.json` 已由最终锁定运行写入，不能覆盖。Blind-6、`salt`、`taxis`、既有 v2 封存制品和原始 PG2 结果都没有被读取或修改。
+复跑会被 runner 拒绝：`results/magi_hg/pg2_d_v1_results.json` 已由最终锁定运行写入，不能覆盖。原始 PG2 结果只读用于逐窗数值复核，未修改；Blind-6、`salt`、`taxis` 和原 v2 封存制品未读取、重跑或修改。
