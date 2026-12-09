@@ -124,6 +124,23 @@ def test_mean_and_innovation_rollouts_use_the_same_latent_to_probe_contraction()
     np.testing.assert_allclose(rolled, np.broadcast_to(mean, rolled.shape), atol=1e-14)
 
 
+def test_fit_arms_returns_the_internal_fitted_starts():
+    rng = np.random.default_rng(12)
+    T, dmax, probes, origins = 90, 8, 16, 2
+    prepared = {
+        "raw_fit": rng.standard_normal((T, dmax)),
+        "anchored_fit": rng.standard_normal((T, dmax)),
+        "orig_scores": rng.standard_normal((origins, dmax)),
+        "anchored_starts": rng.standard_normal((origins, dmax)),
+        "probe_fit": rng.standard_normal((T, probes)),
+    }
+    design = pg2._load_protocol()["design"]
+    arms = pg2d._fit_arms(prepared, dmax, 2, 0.5, [0.0009765625, 4.0], design)
+    for arm in pg2d.ARMS:
+        full, starts, _ = arms[arm]
+        np.testing.assert_array_equal(starts, full.initials)
+
+
 def test_execution_lock_matches_current_sources():
     lock = json.loads(pg2d.EXECUTION_LOCK.read_text(encoding="utf-8"))
     assert lock["protocol_sha256"] == pg2d.PROTOCOL_SHA256

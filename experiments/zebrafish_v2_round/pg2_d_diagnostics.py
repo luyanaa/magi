@@ -379,8 +379,8 @@ def _fit_arms(prepared: dict, d: int, residual: int, dt: float, damping: list[fl
                 raise ValueError(f"Internal full fit diverged from frozen PG2 fit: {label}/{name}")
     white = pg2._white_control(colored.model)
     return {
-        DIAGONAL: (diagonal, orig_scores[:, :d], pg_diagonal[0]),
-        SLOW_FAST: (slow_fast, anchored_starts[:, :d], pg_slow_fast[0]),
+        DIAGONAL: (diagonal, diagonal.initials, pg_diagonal[0]),
+        SLOW_FAST: (slow_fast, slow_fast.initials, pg_slow_fast[0]),
         COLORED: (colored, colored.initials, pg_colored[0]),
         WHITE: (colored, colored.initials, white),
     }
