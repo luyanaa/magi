@@ -1,0 +1,48 @@
+{
+  "schema": "magi_hg.nl0.quality_timing.protocol.v1",
+  "status": "locked_before_followup_execution",
+  "parents": {
+    "synthetic_protocol": {"path": "results/magi_hg/nl0_synthetic_v1_protocol.json", "sha256": "15af3f2333c8d03906e87dd44ac51ca0b6485437e76f139e45af5a1cb981cf70", "commit": "ea5211daac7270bc27a113f1d227bfb86f235888"},
+    "synthetic_result": {"path": "results/magi_hg/nl0_synthetic_v1_results.json", "sha256": "5edd2d87fd697da0d40ab3a970b602d663868de6a7b801f1c12d9d2b06176e5e", "commit": "7b5d5f47999169970c0cfe3d49a30645ff6730bf"}
+  },
+  "motivation": "In the locked NL0 run, all six quality_noise seeds met the state-given-quality ceiling but none met the quality-gain floor; the median quality gain was 0.03796514109501026 nats per probe per origin. In that world measurement noise was driven by quality at the target, but bins used quality at the origin. This follow-up compares driver timing without rescoring or replacing the original result.",
+  "question": "With exactly the same information at prediction time and the same diagnostic, does moving the measurement-noise driver from delivered origin quality to as-yet-undelivered target quality attenuate measurable quality gain?",
+  "design": {
+    "seeds": [62101, 62102, 62103, 62104, 62105, 62106],
+    "replication_unit": "One paired synthetic trajectory seed. Origins and probe channels within a seed are not independent replications. New seeds are fixed and disjoint from the original six. No pilot, replacement seeds, exclusions or optional stopping.",
+    "pairing": "Reuse the pinned parent generator's affine-null context, quality_noise quality proxy and Gaussian probe shocks, with its exact NumPy PCG64 draw order and burn-in. For each seed, the two worlds share the same realized context x, quality q, noiseless probe mean and standard-normal probe shocks; only the index used for the Gaussian probe-noise scale changes. Simulate continuously across the embargo but do not deliver any embargo frames.",
+    "quality": "q[j] = 0.65 * u[j] + 0.90 * x[j,0], where u is the parent's independent AR(1) with pole 0.985 and stationary variance one. Preserve the parent sign rule: sigma(q) = 0.14 for q <= 0 and 1.15 for q > 0, applied to both independent probe shocks at the target. No change to process dynamics or process noise.",
+    "worlds": {
+      "origin_quality_driver": {"noise_driver_offset_from_target": -1, "at_origin_t": "y[t+1] = x[t+1] @ H_true + sigma(q[t]) * eps[t+1]; q[t] has been delivered."},
+      "target_quality_driver": {"noise_driver_offset_from_target": 0, "at_origin_t": "y[t+1] = x[t+1] @ H_true + sigma(q[t+1]) * eps[t+1]; q[t+1] has not been delivered."}
+    },
+    "boundary": "On the raw simulation clock, define probe outcomes for target frames j >= 1 using q[j + noise_driver_offset_from_target]. Discard the parent burn-in before indexing the split; raw frame 0 is never delivered. The true readout uses the parent's probe_map_rows in row-vector convention. No generator sign, noise scale, latent innovation or true readout enters the fitted diagnostics."
+  },
+  "analysis": {
+    "inherit": "Use the pinned parent's information and diagnostics contracts unchanged for both causal analyses, with its archived generator and diagnostic code digests as implementation references. Fit separately by world on fit frames only, then freeze the affine readout, transition, mean residual heads, median cuts and covariances. Score the same two probes at t+1 on matched origins; no refit on calibration. Do not execute the original runner.",
+    "fit_frames": [0, 3072],
+    "embargo_frames": [3072, 3200],
+    "calibration_frames": [3200, 5248],
+    "fit_origins_half_open": [3, 3071],
+    "calibration_origins_half_open": [3203, 5247],
+    "horizon_frames": 1,
+    "lookback_frames": 3,
+    "causal_information": "At t both worlds admit only the delivered x and q prefix through t. The two quality bins use q[t] and its fit-origin median, never q[t+1] or the DGP's exact scale/sign. Covariance scoring uses the parent's full mean-controlled residuals, shrinkage, support floor and Gaussian NLL per probe per origin. All calibration probes remain scoring targets only.",
+    "retrospective_reference": {
+      "world": "target_quality_driver",
+      "role": "Same world and same origins, not a third simulation arm or a forecast. Run only after causal means, bins and scores are fixed, in a separate scoring path that cannot feed any causal artifact.",
+      "rule": "Keep the target world's full mean-controlled residuals and pooled covariance fixed. For this reference only, form two bins using q[t+1] and the median of q[t+1] over matched fit targets. Fit only this reference's two covariances on the same fit residuals with the parent's shrinkage, eigenvalue and support floors. Score on the same calibration residuals using target quality after release. Report pooled NLL minus the reference NLL under a separate retrospective key; never treat it as a causal gain or promotion score."
+    },
+    "primary_paired_contrast": "Per seed, G_quality(origin_quality_driver, causal) minus G_quality(target_quality_driver, causal). Report all six deltas and their median in nats per probe per origin. Positive means greater gain when the driver is available at the origin.",
+    "secondary_readouts": "Per seed record the original causal covariance scores and gains, fit bin counts, the retrospective target-quality gain and its difference from the target world's causal gain. After scoring, report calibration agreement of the two generator signs q[t] > 0 and q[t+1] > 0 on matched targets as a descriptive timing check, never as a modeling feature."
+  },
+  "decision": {
+    "inherited_quality_reference": {"minimum_seed_passes": 5, "cov_quality_gain": {"at_least": 0.06}, "cov_state_given_quality_gain": {"at_most": 0.02}},
+    "apply": "Report the unchanged joint reference separately for each causal world. A miss in the target world remains a miss. The retrospective reference uses the same 0.06 floor only for interpretation; it does not enter any gate.",
+    "timing_pattern": "Support timing-related attenuation for this diagnostic if, on at least five of the same six pairs, (i) the origin world meets both inherited bounds, (ii) the target causal gain is below 0.06 while its state-given-quality gain is at most 0.02, and (iii) the target retrospective gain is at least 0.06.",
+    "other_outcomes": "If the delivered-driver gain falls short on two or more seeds, the frozen diagnostic did not reach the floor even with the driver delivered. If both causal worlds meet both bounds on at least five same seeds, there is no reproduced timing-induced floor crossing. Any other result, including a specificity or retrospective shortfall, leaves the proposed distinction unresolved. Report all outcomes without changing thresholds or bins. The result cannot establish that q[t+1] is unpredictable from the prefix, or that a more expressive causal variance predictor could not do better.",
+    "engineering": "Require identical x, q, noiseless probe means, standardized probe shocks and matched origin support across each pair. Require the parent's bitwise truncation, future-context/quality and calibration-probe poisoning audits in both causal worlds, plus embargo isolation. Compare all released forecasts including the last origin without a target. Any engineering violation is reported and blocks interpretation; no silent dropping or pooling of unsupported bins."
+  },
+  "scope": {"execution": "Protocol seal only; this step generates no trajectories and fits or scores nothing.", "real_data": false, "blind_6": false, "nl1_scoring": false, "promotion": "none", "rule": "Neither this seal nor a later result authorizes empirical access, reopening NL0 v1, replacing its failed adjudication, or opening NL1. A later synthetic run, if authorized, writes only the new result path and must not overwrite it."},
+  "artifacts": {"future_results": "results/magi_hg/nl0_quality_timing_v1_results.json"}
+}
