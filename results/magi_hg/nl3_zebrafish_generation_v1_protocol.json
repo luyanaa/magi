@@ -1,0 +1,377 @@
+{
+ "schema": "magi_hg.nl3.zebrafish_generation.protocol.v1",
+ "status": "locked_before_empirical_nl3_execution",
+ "question": "On the two zebrafish development recordings, does the NL2-winning joint noise model m3 convert its one-step predictive advantage into genuine digital-twin performance - multi-step prediction, conditional generation, free-generation stability, partial-observation assimilation and black-window recovery - or is it a probabilistic filter whose advantage does not survive generation?",
+ "parents": {
+  "pg1_protocol": {
+   "path": "results/magi_hg/pg1_v1_protocol.json",
+   "sha256": "19b43436e8b9cc398e498d2b0a12975addd7ea1c866ddf97b66f75001a6590ce",
+   "commit": "af1f22ba7b1f90b2ee980ff497091db5b19b7d4d"
+  },
+  "pg1_panel_receipt": {
+   "path": "results/magi_hg/pg1_v1_results.json",
+   "sha256": "76c9db8cd5492a279b0c3713b0e6fd41c9e8bc1b47cb4746c26909fb9796483d",
+   "commit": "8a0ece2b2d7122111e99edc9bfdad2ecb4142aef"
+  },
+  "nl1_protocol": {
+   "path": "results/magi_hg/nl1_zebrafish_mechanisms_v1_protocol.json",
+   "sha256": "3bd7126605e2c938c1d5d4424cd82d0be4bbd7f21928ddd970e196a3e2364432",
+   "commit": "ac7998e19ff1e37ba5b6261cd47eec2956762d8f"
+  },
+  "nl1_result": {
+   "path": "results/magi_hg/nl1_zebrafish_mechanisms_v1_results.json",
+   "sha256": "543feb2d94396a650ba4f489cf49cb9484e677ae1e9801a390c70e027a6aa818",
+   "commit": "4782363a9fe734cd70d20e1db63cf5cc00b1aee3"
+  },
+  "nl2_protocol": {
+   "path": "results/magi_hg/nl2_zebrafish_observation_closure_v1_protocol.json",
+   "sha256": "ac1b890817538d9555d1cb8ec31224bdf4d4a863942289758468384db8b47484",
+   "commit": "ef90965150e8e44700227c1a85cbcd586085fdf2"
+  },
+  "nl2_result": {
+   "path": "results/magi_hg/nl2_zebrafish_observation_closure_v1_results.json",
+   "sha256": "e3acb11e91a014066df9ac356c6eefa4fbb3d12df95baff98bd32b6f19999431",
+   "commit": "529fe079df995e0557dfba6ce925388fd705177c"
+  }
+ },
+ "data": {
+  "authority": "Palieri release 10.5281/zenodo.10281421, CC BY 4.0; exactly the same two byte-pinned development trace files admitted in NL0. Identity and panel provenance come from tracked receipts, not from reading signals for this seal.",
+  "cache_root_relative_to_home": "Library/Caches/magi-zebrafish-crossfish/palieri-10281421",
+  "dataset": "traces",
+  "dtype": "float32",
+  "storage_axes": [
+   "roi",
+   "volume"
+  ],
+  "dt_s_nominal": 0.5,
+  "fish": [
+   {
+    "id": "5112020_f0_ok",
+    "acquisition_fish": "201105_f2",
+    "session": "184742",
+    "file": "5112020_f0_ok/traces.h5",
+    "shape": [
+     21268,
+     7560
+    ],
+    "traces_sha256": "7c69efb5058cefc9859ea57f6cd81e75eed974f01f41f4da0f996bd62dc05ba7",
+    "context_panel_sha256": "b34d248cf0119677de83ccc98ca5c29f356f530f365a34f22579a9e2fd06f6ca",
+    "probe_panel_sha256": "6f4b791c788f82d1599a5b20c67dc98b2f410e857bcf6431dae3fd9d27ea662a"
+   },
+   {
+    "id": "5112020_f1_ok",
+    "acquisition_fish": "201105_f3",
+    "session": "195205",
+    "file": "5112020_f1_ok/traces.h5",
+    "shape": [
+     17812,
+     7560
+    ],
+    "traces_sha256": "ebde842adaafd07b218a4dde465ccb8cdd34880a53a3d23d5d9ffbf1f01d6be0",
+    "context_panel_sha256": "006f2a6d2d3e43c7098afcfbbc43607b5a2d001497436727d0b664ccb7a9b3b7",
+    "probe_panel_sha256": "97787da0ce237ddb9f71b8d3fa51e6e4453909ada93530ba31414223f42a4732"
+   }
+  ],
+  "admission": "On a later authorized run, resolve only the two exact relative file names under the declared cache root, with no cache discovery, override, download, sibling access or symlink traversal. Verify file SHA-256 before HDF5 decoding, then validate the in-file hard-linked traces dataset, exact shape and dtype; reject soft/external links, virtual or externally stored datasets. Do not open other datasets, pickles, stimulus/behaviour logs or any other fish. Decode only the registered panel/split slices logically; never materialize an embargo slice. Any identity mismatch or unavailable input stops execution; no substitution.",
+  "observation_limit": "These are previously extracted Suite2p fluorescence traces on a nominal 2 Hz replay clock. The files do not establish per-volume reception or missing-frame flags. The score interval is historically reused development data, not a new blind holdout."
+ },
+ "panels": {
+  "context_size": 512,
+  "hidden_probe_size": 512,
+  "source": "Use the exact ordered context_roi_indices and probe_roi_indices from parents.pg1_panel_receipt at fish[fish_id], unchanged from NL0. Validate per-role digest, lengths, ascending unique in-range indices and disjointness before access. No reselection/filtering based on calibration or score. Fit probes are allowed only for training response scalers, readout and diagonal observation noise. Hidden probes are never model inputs.",
+  "selector_code_sha256": {
+   "experiments/zebrafish_v2_round/pg1_structured_ou.py": "615cfd97af0b436869e97da62f702c957e89f0fdf8cd99c4e316a7a309cc189d",
+   "experiments/zebrafish_v2_round/z1_p_preprocessing_causality.py": "776d4b11d2b68c063b2ff891dc254382945155bc0ecd9205fed4313597ebd6fe"
+  }
+ },
+ "information": {
+  "indexing": "Zero-based, half-open raw frame intervals, per fish, no shuffling. Fit completes before any calibration or score use. Calibration context may be used only for the predeclared regime-count selection; calibration probes remain sealed until all forecasts and generation ensembles are frozen. Score data are never used for fitting, selection, thresholds or diagnosis before freeze.",
+  "fit_frames": [
+   0,
+   3780
+  ],
+  "embargo_frames": [
+   [
+    3780,
+    3908
+   ],
+   [
+    4912,
+    5040
+   ]
+  ],
+  "calibration_frames": [
+   3908,
+   4912
+  ],
+  "score_frames": [
+   5040,
+   7560
+  ],
+  "calibration_prediction_origins": [
+   4027,
+   4911
+  ],
+  "score_prediction_origins": [
+   5159,
+   7559
+  ],
+  "score_origin_halves": [
+   [
+    5159,
+    6359
+   ],
+   [
+    6359,
+    7559
+   ]
+  ],
+  "first_eligible_generation_origin": 5159,
+  "primary_horizon_frames": 1,
+  "descriptive_horizons_frames": [
+   2,
+   4,
+   8,
+   16
+  ],
+  "origin_rule": "No feature or filter history crosses any phase boundary. In each heldout phase, the Kalman filter of every state-space arm starts at the first frame of that phase with the stationary initialization and is filtered forward causally within the phase only. A scored frame t evaluates the one-step predictive distribution of x at t+1 given the causal history through t of the same phase. Every arm in a comparison is scored on the common intersection of frames at which all arms' required histories are available; because only m0h requires one extra lag, the scored frame set in each phase is the half-open origin interval above shifted forward by exactly one frame. Per-frame NLL is a mean over this common set; no arm is ever scored on frames unavailable to another.",
+  "as_of": "At t use only context released through t in the current phase and frozen fit artifacts. Hidden probes, future context and future states never enter filtering, prediction, initialization or bootstrap. All causal predictive values and per-frame scores must be invariant under future context poisoning and prefix truncation as defined in execution_preflight.",
+  "nl2_note": "Phase partition is bitwise identical to NL1. Fit phase fits every parameter of every arm. Calibration phase is reported descriptively only. Score phase is the sole decisive evaluation; score halves are reported descriptively. No arm, hyperparameter or dimension is selected using calibration or score outcomes.",
+  "nl3_note": "Phase partition, embargo, origin layout and first eligible generation origin are bitwise identical to NL1/NL2. Fit phase fits every parameter of every arm. Calibration is not used in NL3: no selection quantities exist. Score probes remain sealed until every causal score, every generation ensemble, every assimilation and black-window ensemble is frozen. The multi-step common origin set is [5160, 7543] (the +1 shift covers the m0h lag, the tail trim keeps every h<=16 target in-phase); conditional generation origins follow the NL1 stride-55 grid with 16 evenly spaced selections; assimilation uses 64 evenly spaced origins in [5160, 7480]; black-window uses 32 evenly spaced origins in [5160, 7350]."
+ },
+ "chart": {
+  "latent_dimension": 8,
+  "scale_floor": 1e-06,
+  "ridge_relative": 0.001,
+  "pca_resolution_relative": 1e-12,
+  "rule": "Per fish use float64 calculations and population moments. Center and scale each context ROI and hidden probe by its own fit-only mean and max(population SD, scale_floor). On standardized context z use the leading eight orthonormal eigenvectors U of its fit second moment in descending eigenvalue order; fix each sign by making its first largest-absolute loading positive. Scale each projected coordinate x=zU by its fit SD with the same floor. This fixed-chart latent coordinate x is treated as the observed continuous state of the chart-space state-space comparison. It is not a posterior over hidden continuous variables outside the chart; that approximation is explicit. Fit the shared affine probe readout y=Hx+c on same-frame fit data using the NL0 ridge rule, freeze it across all arms, and fit diagonal observation noise R from same-frame readout residuals with variance floor 1e-4. All arms share this chart, readout and R exactly.",
+  "nl2_note": "The primary chart is inherited bitwise from NL1 (latent dimension 8). The chart-dimension analysis additionally refits the identical chart rule at latent dimensions 16 and 32 using fit-phase context only; these charts are separate fixed objects, never mixed within a comparison.",
+  "nl3_note": "The primary chart is inherited bitwise from NL1/NL2 (latent dimension 8, fit-only PCA, frozen shared readout). NL3 does not vary the chart. The observation/dynamics dimension separation (d_observation != d_dynamics) and the learnable structured noise-channel transition F are RESERVED FOR NL4: NL3 fixes the noise channel structure at the NL2 m3 form (scalar-rho AR(1) colored channel) so that generation performance of the NL2 winner is measured before the architecture is changed."
+ },
+ "arms": {
+  "order": [
+   "m0",
+   "m0h",
+   "m1",
+   "m2",
+   "m3",
+   "sp"
+  ],
+  "m0_linear": {
+   "equation": "x_{t+1}=A x_t+b+epsilon, epsilon~N(0,Q), x observed exactly.",
+   "fitting": "Ridge 0.001 on slopes on all adjacent fit pairs, intercept unpenalized. STABILITY RULE CHANGED FROM NL2: the operator-norm cap is abolished everywhere in NL3. If the spectral radius r of the fitted A exceeds 0.999, scale A by exactly 0.999/r (this scales eigenvalues linearly and exactly). Q is the population second moment of the residuals of the FINAL (possibly rescaled) coefficients plus eigenvalue floor 1e-6. This safeguard is deterministic and is not claimed to be the constrained MLE (the spectral-radius constraint set is nonconvex); evaluation always uses the exact predictive likelihood of the final safeguarded model. The radius of the unscaled fit and whether rescaling fired are archived.",
+   "role": "reference closure arm"
+  },
+  "m0h_ar2": {
+   "equation": "x_{t+1}=A1 x_t+A2 x_{t-1}+b+epsilon, epsilon~N(0,Q), x observed exactly.",
+   "fitting": "Same ridge rule as m0 with the two-lag design matrix. STABILITY RULE: if the spectral radius r of the companion matrix exceeds 0.999, scale (A1,A2) to (c A1, c^2 A2) with c=0.999/r exactly; scaling the coefficients this way scales every eigenvalue of the companion form by exactly c (characteristic-polynomial argument). Q rule and archiving as m0. The NL2 companion operator-norm cap is explicitly abolished: it fires for any nonzero A1 because the companion operator norm is bounded below by 1 independent of stability.",
+   "role": "corrected generic second-order memory control; descriptive comparison against noise-structure arms"
+  },
+  "m1_measurement_noise": {
+   "equation": "x_t=s_t+nu_t, nu_t~N(0,R); s_{t+1}=A s_t+b+eta_t, eta_t~N(0,Q). The chart state x is a noisy observation of an exact AR(1) latent dynamical state s.",
+   "fitting": "Exact EM for the linear-Gaussian state-space model on the fit phase. Initialize A,b,Q from the fitted m0 arm; for each fraction f in {0.2,0.5,0.8} initialize R as f times the diagonal of the m0 residual variance Q_m0 and Q as (1-f) times Q_m0, both with eigenvalue floor applied; run all three initializations and keep the highest final fit-phase log-likelihood. EM maximizes the joint likelihood; monotone increase is a synthetic-test requirement. Apply the same 0.995 spectral cap to A after each M-step; eigenvalue floor 1e-6 on Q and R.",
+   "role": "white measurement noise arm: the observation model contaminates the chart state"
+  },
+  "m2_colored_process_noise": {
+   "equation": "x_t=s_t exactly; s_{t+1}=A s_t+b+w_t+eps_t; w_{t+1}=rho w_t+eta_t, eta_t~N(0,Q_w), eps_t~N(0,Q_s) independent white process noise, rho a scalar in (-0.995,0.995). The closure residual carries its own AR(1) memory inside the dynamics on top of white process noise.",
+   "fitting": "Exact EM on the augmented linear-Gaussian state (s,w) with exact observation of the s block and zero observation noise variance on it, enforced structurally, not by a small-variance approximation. Initialize A,b from m0, Q_s and Q_w each as half the m0 residual covariance, rho=0.5. Same spectral cap on A and eigenvalue floors.",
+   "role": "colored process noise arm: closure error memory lives inside the dynamics"
+  },
+  "m3_joint_noise": {
+   "equation": "x_t=s_t+nu_t as in m1 and s_{t+1}=A s_t+b+w_t with w_{t+1}=rho w_t+eta_t as in m2.",
+   "fitting": "Exact EM on the augmented state with white measurement noise. Initialize from the better fitting of the fitted m1 or m2 arm on the fit phase, with the other noise components initialized small but finite (white process noise fraction 0.1 of the m0 residual covariance, measurement noise fraction 0.1 of the m0 residual diagonal variance, rho=0.5 if absent). Identifiability of the decomposition is not assumed; the arm is scored by predictive likelihood only and row 7 exists precisely because this decomposition may be unsupported.",
+   "role": "joint noise arm: both contamination channels present"
+  },
+  "nl3_em_note": "m1/m2/m3 EM fitting is bitwise identical to NL2 as-run: no spectral cap in the M-step (the cap is not the constrained maximizer and breaks monotonicity), eigenvalue-floor covariance projections and scalar rho clipping to +/-0.995 retained as exact constrained maximizers, revert-and-stop safeguards, stationary initial distribution fixed never estimated, three noise-fraction initializations for m1, m3 parented on the better of m1/m2 fit log-likelihood.",
+  "sp_stochastic_persistence": {
+   "equation": "Per chart dimension j independently: x_{t+1,j} = mu_j + phi_j (x_{t,j} - mu_j) + eps, eps ~ N(0, sigma2_j); dimensions independent (diagonal noise covariance).",
+   "fitting": "Per dimension on the fit phase: mu_j = population mean; phi_j = lag-1 autocorrelation (population autocovariance at lag 1 over variance), clipped into [0, 0.999]; sigma2_j = population residual variance of the fitted one-step transition, floored at 1e-6. No calibration-phase tuning of any kind.",
+   "role": "stochastic persistence / damped-persistence baseline: the strongest simple generative baseline. If sp matches or beats m3 on generation, noise-model sophistication is unjustified - this is the sp_dominance alarm row."
+  },
+  "nl3_cap_note": "The stability cap 0.999 is set at the scale of the slowest empirically fitted modes of the NL2 EM arms (radii 0.9986-0.9993): the cap binds only fits that overshoot the empirically supported memory scale, and the sp per-dimension phi clip uses the same 0.999 value for consistency."
+ },
+ "evaluation": {
+  "freeze_order": "Strict ordering: (1) all arm fits on fit phase; (2) all causal one-step and multi-step score-phase quantities; (3) all conditional generation ensembles; (4) all stationary ensembles; (5) all assimilation and black-window quantities; (6) parametric bootstrap replicates; (7) only then release_heldout_targets and decode score probes. Every quantity in (2)-(6) uses context frames only. Bitwise causality audits at prefix cuts 256/512/768 run inside (2) before any release.",
+  "one_step": {
+   "scored_origins": "NL2 shifted common frame set bitwise: score prediction origins start +1, end unchanged.",
+   "metrics": [
+    "per-frame NLL per arm (causal, per-frame loops, never batched)",
+    "all ordered pairwise margins in nats per dimension",
+    "NIS per frame per arm: squared Mahalanobis innovation normalized by dimension; mean, coverage of the chi2_8 90% central band, fraction in [2.57, 14.45] equivalents computed exactly",
+    "innovation whitening: lag-1 autocorrelation per dimension of the standardized innovation sequence, mean absolute value and per-dimension values",
+    "nl2_cross_check: margins among m1/m2/m3 on identical frames must be bitwise equal to the NL2 archive values; any deviation fails the run before release"
+   ]
+  },
+  "multi_step": {
+   "horizons_frames": [
+    2,
+    4,
+    8,
+    16
+   ],
+   "origins": "common set [5160, 7543] integer origins, phase-relative; identical conditioning set for every horizon",
+   "method": "EXACT predictive distributions, no Monte Carlo: every arm is linear-Gaussian, so the h-step predictive distribution of x given the causal history at each origin is Gaussian with exactly propagated mean and covariance. State-space arms propagate the filter covariance forward without assimilation; exact-state arms propagate the transition covariance recursion. m0h carries both lag states in companion form.",
+   "metrics": [
+    "h-step predictive NLL in nats per dimension per origin",
+    "h-step predictive RMSE of the mean versus the realized x",
+    "paired margins of every ordered arm pair per horizon"
+   ]
+  },
+  "conditional_generation": {
+   "frames": 55,
+   "draws": 16,
+   "origins": "NL1 rule bitwise: stride-55 non-overlapping grid from first eligible generation origin 5159 up to 7560-55, then 16 evenly spaced integer-floor selections",
+   "initial_distribution": "m0/sp: rollout starts at the observed x at the origin exactly. m0h: starts at the observed x at the origin and the observed x one frame before. m1/m2/m3: each draw first samples the latent state from the exact causal filter posterior at the origin (s marginal for m1; joint (s,w) augmented state for m2/m3), then simulates the fitted stochastic transition forward.",
+   "decode_rule": "NL1 bitwise: decode every latent rollout frame through the frozen shared readout and add independent Gaussian diagonal observation noise with the shared fit R. Score standardized hidden-probe paths only.",
+   "metric_rule": "NL1/PG2 lineage bitwise: amplitude, spatial_cov, temporal_cov at lags 2/9/18, acf, unbiased dimension-normalized path_es with 16 draws and one truth window, psd_tv, tail_rate, reference_tail_rate, mse, mean_draw_mse; epsilon variance floor 1e-12.",
+   "primary": "mean conditional path_es over the 16 windows per fish"
+  },
+  "free_generation": {
+   "frames": 360,
+   "burnin_frames": 120,
+   "draws": 4,
+   "initial_rule": "x (exact-state arms) or the latent state (state-space arms) initialized at the stationary mean of the fitted model; burn-in discarded; nonfinite state marks the arm/fish invalid and the failure is retained, never hidden.",
+   "truth_blocks": "seven non-overlapping 360-frame blocks of score-phase probe truth exactly covering [5040, 7560)",
+   "metrics": "same PG2 lineage metrics as conditional generation, scored per draw against every truth block and averaged; descriptive plus the comparative free_generation row",
+   "interpretation_note": "Measured NL2 EM fits have s-block spectral radii 0.9986-0.9993: the slowest mode decay time (roughly 700-1400 frames, 350-700 s) exceeds the 360-frame window itself. Free-generation metrics are therefore finite-window statistics compared against finite-window truth blocks, never interpretations of the asymptotic stationary distribution. Near-criticality also means open-loop predictive means barely contract during black windows, which is precisely the regime where noise-model calibration differences become visible."
+  },
+  "assimilation": {
+   "origins": "64 evenly spaced integer origins in [5160, 7480]",
+   "window_frames": 8,
+   "reveal_rule": "At each origin t, freeze-filter forward through the window [t, t+8): at every frame in the window the EVEN-indexed probe channels (positions 0,2,4,... of the ordered probe panel) are revealed as exact noisy observations through the frozen readout with the shared diagonal R; odd-indexed channels stay hidden. State-space arms perform exact linear-Gaussian measurement updates with the partial observation matrix; exact-state arms cannot update (their state is the context projection by construction) and simply roll forward.",
+   "target": "odd-indexed (held-out) probe channels at frame t+8",
+   "metrics": [
+    "RMSE of held-out probe prediction versus realized values",
+    "assimilation NIS of the partial updates for state-space arms",
+    "paired margins per arm pair"
+   ]
+  },
+  "black_window": {
+   "origins": "32 evenly spaced integer origins in [5160, 7350]",
+   "lengths_frames": [
+    8,
+    32
+   ],
+   "rule": "Filter causally until origin t0 (context frames only). For frames (t0, t0+L] suppress ALL observations: every arm coasts on its predictive distribution (state-space arms propagate the filter covariance open-loop; exact-state arms roll the transition mean). Assimilation resumes at t0+L+1. Metrics in chart space against the realized x: coasting sync loss = RMSE of the predictive mean at t0+L; post-resume posterior-mean error for 8 frames; recovery time = first frame after resumption where error falls below 1.5x the mean filtering error over the 16 frames preceding the black window (capped at 8 if never reached).",
+   "metrics": [
+    "coasting sync loss per length",
+    "recovery time per length",
+    "post-resume error curves"
+   ]
+  },
+  "evaluation_bootstrap": {
+   "resamples": 512,
+   "block_frames": 64,
+   "seed_rule": "default_rng(SeedSequence([20261210, fish_index])) one stream per fish, paired across arms and metrics within each family",
+   "rule": "circular block bootstrap over the scored units of each metric family (frames, origins, windows as appropriate); percentile 2.5/50/97.5 of every decisive margin"
+  }
+ },
+ "generation_seed_rule": "For every rollout ensemble use default_rng(SeedSequence([20261210, fish_index, arm_index, rollout_kind, origin_or_zero])) with fixed integer arm indices in the declared arm order; rollout_kind 0=conditional, 1=stationary, 2=assimilation-noise, 3=black-window-noise. No stream depends on heldout probes.",
+ "decision": {
+  "unit": "Fish. Every gate requires both fish unless the row says otherwise. Positive margin means lower loss. Missing support is unresolved, never evidence of absence.",
+  "thresholds": {
+   "min_nll_margin_nats_per_dim": 0.005,
+   "min_generation_gain": 0.01,
+   "min_assimilation_ratio": 0.98,
+   "bootstrap_support_fraction": 0.75,
+   "nis_band": [
+    6.4,
+    9.6
+   ],
+   "nis_coverage90_band": [
+    0.75,
+    0.98
+   ],
+   "innovation_lag1_whiteness": 0.15
+  },
+  "threshold_disclosure": "The calibration bands (NIS mean within 0.8-1.2x dimension, coverage90 within [0.75, 0.98], mean absolute innovation lag-1 autocorrelation at most 0.15) are frozen judgment thresholds, not derived quantities. They are fixed here before any data contact and may not be tuned after the run.",
+  "rows": [
+   {
+    "id": "row1_one_step_reproduction",
+    "result_zh": "m3 一步优势在修正参考臂上复现",
+    "operation": "m3-over-m1 and m3-over-m0 score one-step margins each >= 0.005 nats/dim in both fish, evaluation-bootstrap 97.5% lower bound above zero."
+   },
+   {
+    "id": "row2_calibration",
+    "result_zh": "m3 概率校准与创新白化合格",
+    "operation": "For m3 in both fish: mean NIS within [6.4, 9.6], coverage90 within [0.75, 0.98], mean absolute innovation lag-1 autocorrelation <= 0.15."
+   },
+   {
+    "id": "row3_multistep",
+    "result_zh": "m3 多步精确预测优势随视野保持",
+    "operation": "m3-over-m1 exact multi-step predictive NLL margin >= 0.005 nats/dim at every horizon in {4, 8, 16} in both fish, bootstrap-confirmed."
+   },
+   {
+    "id": "row4_conditional_generation",
+    "result_zh": "m3 条件生成优势",
+    "operation": "m3 mean conditional path_es gain over m1 >= 1% in both fish AND m3 has the best mean conditional path_es among m1/m2/m3 in both fish, bootstrap-confirmed on the margin."
+   },
+   {
+    "id": "row5_free_generation",
+    "result_zh": "m3 自由生成有效且保真",
+    "operation": "m3 stationary rollouts finite in both fish AND m3 <= m1 on at least two of {psd_tv, acf RMSE, spatial_cov RMSE} in both fish."
+   },
+   {
+    "id": "row6_assimilation",
+    "result_zh": "m3 部分观测同化优势",
+    "operation": "m3 held-out probe RMSE after partial assimilation <= 0.98 times the m0 value in both fish, bootstrap-confirmed on the ratio margin."
+   },
+   {
+    "id": "row7_blackwindow",
+    "result_zh": "m3 黑窗滑行与恢复优势",
+    "operation": "At L=32 in both fish: m3 coasting sync loss strictly lowest among all arms, and m3 recovery time <= m1 recovery time."
+   },
+   {
+    "id": "row8_sp_alarm",
+    "result_zh": "随机持续基线支配警报",
+    "operation": "sp mean conditional path_es <= 0.99 times the m3 value in both fish. This is an alarm row: active means noise-model sophistication is unjustified on generation evidence."
+   },
+   {
+    "id": "row9_support",
+    "result_zh": "统计支持不足",
+    "operation": "Minimum over the two true-arm worlds of the fish-pooled parametric-bootstrap correct fraction below 0.75."
+   }
+  ],
+  "synthesis": "Classification of m3, both fish conjunctive: GENERATOR if row3 and row4 active and row8 inactive; FILTER_ONLY if row1 active but row3 or row4 inactive; UNRESOLVED with exact enumeration otherwise. Row2 calibrates interpretation of every likelihood-based row. Row9 overrides to unresolved-support if active. m0h margins are descriptive: they measure whether corrected generic memory rivals noise structure, and feed the NL4 design. If GENERATOR, the NL4 observation/dynamics separation proceeds on the m3 noise base; if FILTER_ONLY, m3 is a probabilistic filtering baseline and generation work must not build on it."
+ },
+ "parametric_bootstrap": {
+  "worlds": [
+   "m1",
+   "m3"
+  ],
+  "replicates_per_world": 6,
+  "seed_rule": "default_rng(SeedSequence([20261210, fish_index, world_index, replicate])) one stream per replicate, worlds indexed in declared order; the replicate latent series is simulated with the m3 simulator for the m3 world (exact joint sampler, implemented for NL3) at the fit-phase length and burn-in of NL2 bitwise",
+  "refit_rule": "refit m0/m0h/sp cheap arms exactly as in the main run; refit m1/m2/m3 by the same EM at reduced max iterations 100 (disclosed reduction, frozen)",
+  "evaluation_rule": "per replicate: one-step margins among m1/m2/m3 on a score-length segment, and conditional path_es with reduced ensemble 8 draws x 4 windows (disclosed reduction, frozen)",
+  "correct_rule": "a replicate is correct if the true-world arm has both the best one-step mean NLL and the best mean conditional path_es among m1/m2/m3"
+ },
+ "execution_preflight": {
+  "synthetic_tests": [
+   "tests/test_magi_hg_nl3_statespace.py",
+   "tests/test_magi_hg_nl3_generation.py",
+   "tests/test_magi_hg_nl3_zebrafish_dev.py"
+  ],
+  "required_coverage": [
+   "conditional posterior-predictive sampler exactness versus brute-force conditioning",
+   "multi-step exact covariance recursion versus Monte Carlo moments at all horizons",
+   "spectral-radius rescale exactness: scaled companion eigenvalues equal c times originals; radius exactly 0.999 after safeguard",
+   "sp fit recovery on synthetic OU worlds",
+   "PG2 generation metric reproduction on canned arrays against reference implementations",
+   "simulate_m3 exactness versus brute-force joint sampling (latent, colored noise, measurement noise)",
+   "partial-assimilation measurement update exactness versus dense joint Gaussian conditioning",
+   "black-window coasting correctness: suppressed frames propagate exact open-loop covariance",
+   "bitwise causality at prefix cuts for every scored quantity",
+   "ledger ordering: freeze before parametric bootstrap before release; embargo untouched",
+   "seed determinism: identical seeds reproduce ensembles bitwise",
+   "margin sign tests in identifiability-regime worlds for one-step and generation classification",
+   "nl2 cross-check reproduction on a synthetic fixture"
+  ]
+ },
+ "scope": "Development-only: exactly the two declared fish. Blind-6 is never opened, never read, never used. No cross-cohort evidence, no online or biological promotion claim.",
+ "blind_6": false,
+ "artifacts": {
+  "future_protocol": "results/magi_hg/nl3_zebrafish_generation_v1_protocol.json",
+  "future_execution_lock": "results/magi_hg/nl3_zebrafish_generation_v1_execution_lock.json",
+  "future_result": "results/magi_hg/nl3_zebrafish_generation_v1_results.json"
+ }
+}
