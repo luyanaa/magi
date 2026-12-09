@@ -317,6 +317,14 @@ def _load_ibl_dev_cohort(proto: dict, m3_proto: dict, cache_root: Path) -> tuple
     bounds = m3_proto["transport"]
 
     animals: dict[str, dict] = {}
+    # Hoist every lazy import used inside intake.admit into the main thread.
+    # Worker threads performing a first-time import can deadlock or crash in the
+    # CPython import machinery while another thread holds the import lock.
+    import pyarrow as _pa  # noqa: F401
+    import pyarrow.parquet as _pq  # noqa: F401
+    from pyarrow import ArrowInvalid as _ArrowInvalid  # noqa: F401
+    from . import m2_ibl_v3_replay as _replay_warm  # noqa: F401
+
     with ThreadPoolExecutor(max_workers=3) as pool:
         def _fetch_one(spec):
             ref = refs[spec["subject"]]
