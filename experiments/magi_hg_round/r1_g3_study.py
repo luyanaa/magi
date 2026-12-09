@@ -16,7 +16,17 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import hashlib
-from importlib.metadata import version
+import argparse
+# Warm pyarrow's native runtime at process start, before ANY heap churn.
+# Evidence: in the real run, first-time pyarrow import after the zebrafish
+# phase (~2.4 GB HDF5-plugin/LAPACK churn) segfaulted inside pyarrow/__init__
+# native initialization; in the first attempt, concurrent cold import inside
+# ThreadPoolExecutor workers crashed in the import machinery. Importing here
+# keeps both hazards impossible and costs nothing at runtime.
+import pyarrow as _pyarrow_warm  # noqa: F401,E402
+import pyarrow.parquet as _pyarrow_parquet_warm  # noqa: F401,E402
+from pyarrow import ArrowInvalid as _ArrowInvalidWarm  # noqa: F401,E402
+
 import json
 import math
 from pathlib import Path
@@ -317,13 +327,12 @@ def _load_ibl_dev_cohort(proto: dict, m3_proto: dict, cache_root: Path) -> tuple
     bounds = m3_proto["transport"]
 
     animals: dict[str, dict] = {}
-    # Hoist every lazy import used inside intake.admit into the main thread.
-    # Worker threads performing a first-time import can deadlock or crash in the
-    # CPython import machinery while another thread holds the import lock.
-    import pyarrow as _pa  # noqa: F401
-    import pyarrow.parquet as _pq  # noqa: F401
-    from pyarrow import ArrowInvalid as _ArrowInvalid  # noqa: F401
+    # All lazy pyarrow/replay imports used inside intake.admit are already warm:
+    # pyarrow modules are imported at module top (process start), and
+    # m2_ibl_v3_replay is warmed below so no worker thread performs a
+    # first-time import while others hold the import lock.
     from . import m2_ibl_v3_replay as _replay_warm  # noqa: F401
+
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         def _fetch_one(spec):
