@@ -349,8 +349,8 @@ def _load_ibl_dev_cohort(proto: dict, m3_proto: dict, cache_root: Path) -> tuple
                 {"max_http_gets": 0, "max_total_bytes": 0, "http_timeout_s": bounds["socket_timeout_s"]},
             )
             admitted = intake.admit(spec, materials, transport, {spec["cache"]: offline})
-            transport.assert_complete()
             _require(admitted["ok"], f"IBL admit failed for {spec['subject']}: {admitted.get('issue')}")
+            transport.assert_complete()
             _require(offline.request_count == 0, "Offline cache requested remote GETs")
             return spec["subject"], {
                 "spec": spec,
@@ -710,11 +710,12 @@ def main() -> None:
     started = datetime.now(timezone.utc).isoformat()
     t0 = time.monotonic()
 
+    _, ibl_loaded, ibl_transport = _load_ibl_dev_cohort(proto, m3_p, args.ibl_cache)
+    print(f"[R1+G3 IBL] admitted {len(ibl_loaded)} frozen panels: {ibl_transport}", flush=True)
     zf_fish = {
         fid: _run_zebrafish_fish(idx, fid, proto, pg1_p, pg2_p, pg2_d)
         for idx, fid in enumerate(proto["zebrafish"]["fish"])
     }
-    specs, ibl_loaded, ibl_transport = _load_ibl_dev_cohort(proto, m3_p, args.ibl_cache)
     ibl_mice = [
         _run_ibl_mouse(idx, item["spec"], item["admitted"], proto)
         for idx, item in enumerate(ibl_loaded)
