@@ -566,7 +566,8 @@ def _parity_report(fish: dict, frozen: dict, tolerance: float) -> dict:
 
 def _family_summary(fish: dict) -> dict:
     def value(fid: str, budget: str, arm: str, group: str, *path) -> float:
-        node = fish[fid]["budgets"][budget][arm]["baseline" if group == "baseline" else group]
+        budget_row = fish[fid]["budgets"][budget]
+        node = budget_row["baseline"][arm] if group == "baseline" else budget_row["diagnostics"][group][arm]
         for key in path:
             node = node[key]
         return float(node)
@@ -600,7 +601,7 @@ def _family_summary(fish: dict) -> dict:
                     "reset_fraction_improvement": _fraction_change(reset, baseline),
                     "reset_status": "non-causal reference; not promoted"}
                 if arm in D4_ARMS:
-                    d4 = fish[fid]["budgets"][budget]["d4_innovation_shape"][arm]["regimes"]
+                    d4 = fish[fid]["budgets"][budget]["diagnostics"]["d4_innovation_shape"][arm]["regimes"]
                     gaussian = float(d4["gaussian"]["mean"]["path_es"])
                     summary["d4_innovation_shape"][fid][budget][arm] = {
                         name: {"path_es_fraction_improvement_vs_gaussian": _fraction_change(float(d4[name]["mean"]["path_es"]), gaussian),
@@ -617,7 +618,8 @@ def _acceptance(fish: dict, frozen: dict, parity: dict, proto: dict) -> dict:
     for arm in D4_ARMS:
         per_fish = []
         for fid in fish:
-            row = fish[fid]["budgets"][primary]["d4_innovation_shape"][arm]["regimes"]
+            budget_row = fish[fid]["budgets"][primary]
+            row = budget_row["diagnostics"]["d4_innovation_shape"][arm]["regimes"]
             gaussian = float(row["gaussian"]["mean"]["path_es"])
             gains = [_fraction_change(float(row[name]["mean"]["path_es"]), gaussian)
                      for name in ("joint_row_shuffled", "joint_row_sequential")]
