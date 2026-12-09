@@ -1,0 +1,2583 @@
+{
+  "schema": "magi_hg.m4_ibl.multiscale.result.v1",
+  "protocol": {
+    "path": "results/magi_hg/m4_ibl_multiscale_v1_protocol.json",
+    "sha256": "9d6e3d952d317650876135d4ad680d0b2ee231afefde883037bf006d8040e122",
+    "commit": "52386419255f12f77f93e4e18bc6f48d2124bfb2"
+  },
+  "split": {
+    "path": "results/magi_hg/m4_ibl_multiscale_v1_split.json",
+    "sha256": "0bafa016cda1612feffee922bda00563aba977deccfe7a9ec7dc49e985b6946a",
+    "commit": "2b593dfffa2f62a085c61978820d9b950b274ce6"
+  },
+  "runner_sha256": {
+    "experiments/magi_hg_round/m4_ibl_multiscale.py": "57288f01e23f04af75cc58a6c94aedcd1c7940552a0eef1825da753e08f9d084",
+    "experiments/magi_hg_round/m4_ibl_multiscale_assay.py": "7ec2e2619ece38b0b76c3b097745c0d1f89da7fb6fad911e1fb4262df3697ff5",
+    "experiments/magi_hg_round/m3_ibl_short_replication.py": "f4eb309e051426c18985983e1361357093d611e922893a16620fe707d65ff0d7"
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "pyarrow": "26.0.1"
+  },
+  "exposures": {
+    "subject": [
+      "CSHL052",
+      "CSHL058",
+      "CSH_ZAD_019",
+      "CSH_ZAD_029",
+      "DY_010",
+      "DY_020",
+      "KS023",
+      "KS094",
+      "MFD_07",
+      "MFD_09",
+      "UCLA006",
+      "UCLA034",
+      "UCLA037",
+      "ZFM-01935",
+      "ZFM-01936",
+      "ZFM-02373",
+      "ZM_2240",
+      "ZM_2241"
+    ],
+    "eid": [
+      "0802ced5-33a3-405e-8336-b65ebc5cb07c",
+      "15b69921-d471-4ded-8814-2adad954bcd8",
+      "19e66dc9-bf9f-430b-9d6a-acfa85de6fb7",
+      "1a507308-c63a-4e02-8f32-3239a07dc578",
+      "2bdf206a-820f-402f-920a-9e86cd5388a4",
+      "2c44a360-5a56-4971-8009-f469fb59de98",
+      "3537d970-f515-4786-853f-23de525e110f",
+      "3663d82b-f197-4e8b-b299-7b803a155b84",
+      "3f859b5c-e73a-4044-b49e-34bb81e96715",
+      "4a45c8ba-db6f-4f11-9403-56e06a33dfa4",
+      "510b1a50-825d-44ce-86f6-9678f5396e02",
+      "5adab0b7-dfd0-467d-b09d-43cb7ca5d59c",
+      "931a70ae-90ee-448e-bedb-9d41f3eda647",
+      "aad23144-0e52-4eac-80c5-c4ee2decb198",
+      "c7bd79c9-c47e-4ea5-aea3-74dda991b48e",
+      "ebce500b-c530-47de-8cb1-963c552703ea",
+      "ee40aece-cffd-4edb-a4b6-155f158c666a",
+      "f312aaec-3b6f-44b3-86b4-3a0c119c0438"
+    ],
+    "pid": [
+      "38124fca-a0ac-4b58-8e8b-84a2357850e6",
+      "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+      "501ab543-9d02-4085-956d-22b9b3eeb543",
+      "63517fd4-ece1-49eb-9259-371dc30b1dd6",
+      "6b6af675-e1ef-43a6-b408-95cfc71fe2cc",
+      "79f44ba1-c931-4346-82eb-f628a9374045",
+      "7a620688-66cb-44d3-b79b-ccac1c8ba23e",
+      "7be00744-2e27-4062-8f56-3969e24e9990",
+      "8c732bf2-639d-496c-bf82-464bc9c2d54b",
+      "afe87fbb-3a17-461f-b333-e22903f1d70d",
+      "b4131145-9675-4433-88e1-9ae016c701dd",
+      "b46e219c-6a87-4a93-9924-1070841381e9",
+      "b749446c-18e3-4987-820a-50649ab0f826",
+      "eab03c6e-bf98-48d2-8a0c-1887f34dd554",
+      "eb99c2c8-e614-4240-931b-169bed23e9f5",
+      "eeb27b45-5b85-4e5c-b6ff-f639ca5687de",
+      "f03b61b4-6b13-479d-940f-d1608eb275cc",
+      "f967a527-257f-404a-871d-b91575dca3b4"
+    ]
+  },
+  "status": "unscored_primary",
+  "scored": false,
+  "signal_scored": true,
+  "primary_scored": false,
+  "unscored_reason": "Two of the six sealed animals failed the frozen 20-unit fit-support gate after signal access; the protocol forbids replacement, so the six-animal primary endpoint is not evaluable. Four per-animal descriptive assays are retained; they are not an independent replication claim.",
+  "engineering_summary": {
+    "pass": 4,
+    "fail": 2,
+    "failed": [
+      {
+        "subject": "SWC_054",
+        "issue": "Isocortex has 19 fit-supported units, under the frozen tier"
+      },
+      {
+        "subject": "NYU-48",
+        "issue": "Isocortex has 16 fit-supported units, under the frozen tier"
+      }
+    ]
+  },
+  "reporting_note": "Post-run reporting correction only: status, scored, signal_scored, primary_scored, unscored_reason and engineering_summary were set from the frozen engineering gate and assay verdict; all per-animal numeric fields are verbatim runner output. The cohort-level 5 s identity flag is false because two animals stopped before assay, not because the w=0 identity failed on any scored animal.",
+  "descriptive_partial_cohort": {
+    "subjects": [
+      "KS096",
+      "UCLA036",
+      "DY_014",
+      "KS051"
+    ],
+    "n_scored": 4,
+    "primary_0_5s_equal_mouse_mean_relative_gain": 0.16279341108659334,
+    "primary_0_5s_wins": 4,
+    "descriptive_one_sided_sign_p": 0.0625,
+    "guard_identity_exact_on_scored_subjects": true,
+    "claim": "descriptive only; the frozen six-animal primary is not evaluable"
+  },
+  "admission_complete": true,
+  "animals": [
+    {
+      "subject": "KS096",
+      "eid": "8928f98a-b411-497e-aa4b-aa752434686d",
+      "pid": "ad714133-1e03-4d3a-8427-33fc483daf1a",
+      "lab": "cortexlab",
+      "windows_s_half_open": [
+        [
+          120,
+          300
+        ],
+        [
+          360,
+          540
+        ],
+        [
+          540,
+          720
+        ]
+      ],
+      "engineering_pass": true,
+      "panel": [
+        [
+          618,
+          619,
+          634,
+          640,
+          642,
+          643,
+          649,
+          654,
+          655,
+          656,
+          660,
+          661,
+          662,
+          665,
+          669,
+          673,
+          677,
+          683,
+          853,
+          854
+        ],
+        [
+          10,
+          14,
+          16,
+          25,
+          30,
+          35,
+          36,
+          41,
+          42,
+          44,
+          45,
+          48,
+          51,
+          52,
+          54,
+          59,
+          62,
+          64,
+          69,
+          72
+        ]
+      ],
+      "fit_support": {
+        "Isocortex": {
+          "qualified_units": 32,
+          "supported_units": 23,
+          "selected_cluster_ids": [
+            618,
+            619,
+            634,
+            640,
+            642,
+            643,
+            649,
+            654,
+            655,
+            656,
+            660,
+            661,
+            662,
+            665,
+            669,
+            673,
+            677,
+            683,
+            853,
+            854
+          ],
+          "selected_fit_events": [
+            147,
+            420,
+            338,
+            1137,
+            2219,
+            1125,
+            891,
+            401,
+            44,
+            397,
+            438,
+            2052,
+            1084,
+            239,
+            508,
+            457,
+            107,
+            36,
+            504,
+            194
+          ],
+          "fit_events": 12738
+        },
+        "TH": {
+          "qualified_units": 109,
+          "supported_units": 109,
+          "selected_cluster_ids": [
+            10,
+            14,
+            16,
+            25,
+            30,
+            35,
+            36,
+            41,
+            42,
+            44,
+            45,
+            48,
+            51,
+            52,
+            54,
+            59,
+            62,
+            64,
+            69,
+            72
+          ],
+          "selected_fit_events": [
+            1512,
+            3198,
+            2355,
+            2801,
+            3305,
+            1188,
+            3974,
+            1085,
+            2549,
+            3111,
+            1316,
+            1738,
+            2418,
+            2094,
+            2079,
+            3859,
+            1338,
+            2357,
+            1611,
+            3045
+          ],
+          "fit_events": 46933
+        }
+      },
+      "ap": [
+        {
+          "ap_checks": 2048,
+          "ap_knots": 44108,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 0.0,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 44108,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 0.0,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 44108,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 0.0,
+          "ap_pass": true
+        }
+      ],
+      "bpod": {
+        "bpod_rows": 663,
+        "bpod_rate": 1.0000148705477105,
+        "bpod_p95_s": 5.7065529131250497e-05,
+        "bpod_pass": true
+      },
+      "assay": {
+        "paired_eval_origins": 151,
+        "paired_fit_origins": 150,
+        "exact_per_unit_count_conservation": true,
+        "causal_prefix": [
+          {
+            "cut_s_relative": 60,
+            "origins_compared": 61,
+            "actual_events_held_out": 113160,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.43071095987786157,
+              "250": 1.995090650387581
+            }
+          },
+          {
+            "cut_s_relative": 120,
+            "origins_compared": 121,
+            "actual_events_held_out": 56082,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.43071095987786157,
+              "250": 1.9950906503875805
+            }
+          }
+        ],
+        "shared_ar_poles_1s": [
+          0.06796594852019816,
+          0.11473375115936738
+        ],
+        "gate": {
+          "inner_s": 1.0,
+          "outer_s": 5.0,
+          "endpoints": {
+            "500": {
+              "weight": 1.0,
+              "max_abs_difference_from_250ms": 0.0,
+              "max_abs_difference_from_1s": 3.736210284054758,
+              "exact_250ms_identity": true,
+              "exact_1s_identity": false,
+              "expected_identity": "250"
+            },
+            "5000": {
+              "weight": 0.0,
+              "max_abs_difference_from_250ms": 0.5032827182862505,
+              "max_abs_difference_from_1s": 0.0,
+              "exact_250ms_identity": false,
+              "exact_1s_identity": true,
+              "expected_identity": "1s"
+            }
+          },
+          "descriptive": [
+            {
+              "horizon_s": 1.0,
+              "weight": 1.0,
+              "scored": false,
+              "role": "inner boundary: no locked 250 ms residual head for a 1 s target"
+            },
+            {
+              "horizon_s": 1.5,
+              "weight": 0.95703125,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 2.0,
+              "weight": 0.84375,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 2.5,
+              "weight": 0.68359375,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 3.0,
+              "weight": 0.5,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 3.5,
+              "weight": 0.31640625,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 4.0,
+              "weight": 0.15625,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 4.5,
+              "weight": 0.04296875,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            }
+          ],
+          "one_second": {
+            "horizon_ms": 1000,
+            "status": "not_scored",
+            "locked_250ms_heads_ms": [
+              500,
+              5000
+            ],
+            "reason": "The original M3 250 ms arm has residual heads only for the 500 ms and 5000 ms physical targets. A 1 s target [t,t+1) has no locked 250 ms head; refitting a 1 s head or borrowing another head would change the locked model and cannot be called an independent 1 s test. The 1 s local_causal projection at 1 s is not a 250 ms-vs-1 s matched comparison. Therefore the 1 s endpoint is not scored."
+          }
+        },
+        "arms": {
+          "500": {
+            "1000": {
+              "matched_mse_hz2": 5.401769973670196,
+              "rmse_hz_by_region": [
+                0.9997966704720734,
+                3.13112544703232
+              ],
+              "bias_hz_by_region": [
+                -0.23670680159283825,
+                1.4672207902765908
+              ],
+              "n_origins": 151
+            },
+            "250": {
+              "matched_mse_hz2": 4.342564416931992,
+              "rmse_hz_by_region": [
+                0.9382616678332971,
+                2.7937061184989846
+              ],
+              "bias_hz_by_region": [
+                -0.23644140519908957,
+                1.5167835654068744
+              ],
+              "n_origins": 151
+            },
+            "gate": {
+              "matched_mse_hz2": 4.342564416931992,
+              "rmse_hz_by_region": [
+                0.9382616678332971,
+                2.7937061184989846
+              ],
+              "bias_hz_by_region": [
+                -0.23644140519908957,
+                1.5167835654068744
+              ],
+              "n_origins": 151
+            }
+          },
+          "5000": {
+            "1000": {
+              "matched_mse_hz2": 6.030487160140393,
+              "rmse_hz_by_region": [
+                0.9466720527823154,
+                3.341374918317563
+              ],
+              "bias_hz_by_region": [
+                -0.34616628334574895,
+                2.075566355396982
+              ],
+              "n_origins": 151
+            },
+            "250": {
+              "matched_mse_hz2": 6.042001567263948,
+              "rmse_hz_by_region": [
+                0.947251294655882,
+                3.344655157008066
+              ],
+              "bias_hz_by_region": [
+                -0.3465230185373355,
+                2.073295203902889
+              ],
+              "n_origins": 151
+            },
+            "gate": {
+              "matched_mse_hz2": 6.030487160140393,
+              "rmse_hz_by_region": [
+                0.9466720527823154,
+                3.341374918317563
+              ],
+              "bias_hz_by_region": [
+                -0.34616628334574895,
+                2.075566355396982
+              ],
+              "n_origins": 151
+            }
+          }
+        }
+      },
+      "transport": {
+        "GETs": 6,
+        "bytes": 14277627,
+        "offline_GETs": 0,
+        "ranges": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS096/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d0c0cc-0009-4927-8920-f058df20967b.pqt",
+            "listed_etag": "\"b8dcd24a0a02c7da0e3c4b4e12481ab9-16\"",
+            "object_bytes": 132525985,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS096/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d0c0cc-0009-4927-8920-f058df20967b.pqt",
+            "listed_etag": "\"b8dcd24a0a02c7da0e3c4b4e12481ab9-16\"",
+            "object_bytes": 132525985,
+            "bytes": 8,
+            "byte_range_half_open": [
+              132525977,
+              132525985
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "947f6892ff4ae403cad9bb1addb1ac049bd61777dcbfb7b14237e1e15d869646"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS096/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d0c0cc-0009-4927-8920-f058df20967b.pqt",
+            "listed_etag": "\"b8dcd24a0a02c7da0e3c4b4e12481ab9-16\"",
+            "object_bytes": 132525985,
+            "bytes": 6813,
+            "byte_range_half_open": [
+              132519164,
+              132525977
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "91e8ed6bfe6ce11210a558363fef6e952317dc145b3be3d805e9ad2dc345364c"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS096/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d0c0cc-0009-4927-8920-f058df20967b.pqt",
+            "listed_etag": "\"b8dcd24a0a02c7da0e3c4b4e12481ab9-16\"",
+            "object_bytes": 132525985,
+            "bytes": 8663970,
+            "byte_range_half_open": [
+              16288659,
+              24952629
+            ],
+            "purpose": "times",
+            "row_group": 0,
+            "sha256": "f67e89bfb95b9a052bd6b5530c86ccf7f81196eb9369dfd18e525d7d1e1016a8"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS096/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d0c0cc-0009-4927-8920-f058df20967b.pqt",
+            "listed_etag": "\"b8dcd24a0a02c7da0e3c4b4e12481ab9-16\"",
+            "object_bytes": 132525985,
+            "bytes": 4555332,
+            "byte_range_half_open": [
+              10681642,
+              15236974
+            ],
+            "purpose": "samples",
+            "row_group": 0,
+            "sha256": "2363d84973ab757e60cc2bc20f763c1a8b397d773bfbbb31f4513c2e0a278cf0"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS096/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d0c0cc-0009-4927-8920-f058df20967b.pqt",
+            "listed_etag": "\"b8dcd24a0a02c7da0e3c4b4e12481ab9-16\"",
+            "object_bytes": 132525985,
+            "bytes": 1051500,
+            "byte_range_half_open": [
+              4816963,
+              5868463
+            ],
+            "purpose": "clusters",
+            "row_group": 0,
+            "sha256": "be7778597468fb6fad85523a5be9385dbb647d8d7bdc140449c7d928a4a13235"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS096/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d0c0cc-0009-4927-8920-f058df20967b.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS096/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d0c0cc-0009-4927-8920-f058df20967b.pqt",
+            "range": "bytes=132525977-132525984",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS096/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d0c0cc-0009-4927-8920-f058df20967b.pqt",
+            "range": "bytes=132519164-132525976",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS096/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d0c0cc-0009-4927-8920-f058df20967b.pqt",
+            "range": "bytes=16288659-24952628",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS096/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d0c0cc-0009-4927-8920-f058df20967b.pqt",
+            "range": "bytes=10681642-15236973",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS096/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d0c0cc-0009-4927-8920-f058df20967b.pqt",
+            "range": "bytes=4816963-5868462",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "subject": "UCLA036",
+      "eid": "e2b845a1-e313-4a08-bc61-a5f662ed295e",
+      "pid": "80f6ffdd-f692-450f-ab19-cd6d45bfd73e",
+      "lab": "churchlandlab_ucla",
+      "windows_s_half_open": [
+        [
+          270,
+          450
+        ],
+        [
+          510,
+          690
+        ],
+        [
+          690,
+          870
+        ]
+      ],
+      "engineering_pass": true,
+      "panel": [
+        [
+          729,
+          738,
+          739,
+          742,
+          745,
+          746,
+          747,
+          748,
+          749,
+          756,
+          758,
+          770,
+          792,
+          795,
+          813,
+          815,
+          855,
+          1025,
+          1030,
+          1033
+        ],
+        [
+          115,
+          122,
+          271,
+          282,
+          296,
+          297,
+          304,
+          305,
+          308,
+          312,
+          316,
+          317,
+          321,
+          328,
+          329,
+          332,
+          334,
+          337,
+          338,
+          343
+        ]
+      ],
+      "fit_support": {
+        "Isocortex": {
+          "qualified_units": 29,
+          "supported_units": 20,
+          "selected_cluster_ids": [
+            729,
+            738,
+            739,
+            742,
+            745,
+            746,
+            747,
+            748,
+            749,
+            756,
+            758,
+            770,
+            792,
+            795,
+            813,
+            815,
+            855,
+            1025,
+            1030,
+            1033
+          ],
+          "selected_fit_events": [
+            459,
+            1117,
+            46,
+            2104,
+            496,
+            7504,
+            586,
+            1506,
+            3996,
+            362,
+            1638,
+            909,
+            211,
+            269,
+            21,
+            23,
+            14,
+            2035,
+            713,
+            783
+          ],
+          "fit_events": 24792
+        },
+        "TH": {
+          "qualified_units": 56,
+          "supported_units": 51,
+          "selected_cluster_ids": [
+            115,
+            122,
+            271,
+            282,
+            296,
+            297,
+            304,
+            305,
+            308,
+            312,
+            316,
+            317,
+            321,
+            328,
+            329,
+            332,
+            334,
+            337,
+            338,
+            343
+          ],
+          "selected_fit_events": [
+            1275,
+            136,
+            333,
+            1556,
+            291,
+            48,
+            356,
+            1049,
+            90,
+            120,
+            1074,
+            360,
+            937,
+            658,
+            21,
+            580,
+            1092,
+            2691,
+            882,
+            1094
+          ],
+          "fit_events": 14643
+        }
+      },
+      "ap": [
+        {
+          "ap_checks": 2048,
+          "ap_knots": 292,
+          "ap_sample_rate_hz": 30000.079666,
+          "ap_p99_s": 5.684341886080802e-14,
+          "ap_max_s": 5.684341886080802e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 292,
+          "ap_sample_rate_hz": 30000.079666,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 1.1368683772161603e-13,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 292,
+          "ap_sample_rate_hz": 30000.079666,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 1.1368683772161603e-13,
+          "ap_pass": true
+        }
+      ],
+      "bpod": {
+        "bpod_rows": 476,
+        "bpod_rate": 1.0000167382090794,
+        "bpod_p95_s": 5.090773860594311e-05,
+        "bpod_pass": true
+      },
+      "assay": {
+        "paired_eval_origins": 151,
+        "paired_fit_origins": 150,
+        "exact_per_unit_count_conservation": true,
+        "causal_prefix": [
+          {
+            "cut_s_relative": 60,
+            "origins_compared": 61,
+            "actual_events_held_out": 131729,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.990857366281686,
+              "250": 2.0342885401504986
+            }
+          },
+          {
+            "cut_s_relative": 120,
+            "origins_compared": 121,
+            "actual_events_held_out": 63179,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.990857366281686,
+              "250": 2.0342885401504986
+            }
+          }
+        ],
+        "shared_ar_poles_1s": [
+          0.3780554864168752,
+          0.17534984622433908
+        ],
+        "gate": {
+          "inner_s": 1.0,
+          "outer_s": 5.0,
+          "endpoints": {
+            "500": {
+              "weight": 1.0,
+              "max_abs_difference_from_250ms": 0.0,
+              "max_abs_difference_from_1s": 1.4069816659455618,
+              "exact_250ms_identity": true,
+              "exact_1s_identity": false,
+              "expected_identity": "250"
+            },
+            "5000": {
+              "weight": 0.0,
+              "max_abs_difference_from_250ms": 0.7848990417589095,
+              "max_abs_difference_from_1s": 0.0,
+              "exact_250ms_identity": false,
+              "exact_1s_identity": true,
+              "expected_identity": "1s"
+            }
+          },
+          "descriptive": [
+            {
+              "horizon_s": 1.0,
+              "weight": 1.0,
+              "scored": false,
+              "role": "inner boundary: no locked 250 ms residual head for a 1 s target"
+            },
+            {
+              "horizon_s": 1.5,
+              "weight": 0.95703125,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 2.0,
+              "weight": 0.84375,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 2.5,
+              "weight": 0.68359375,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 3.0,
+              "weight": 0.5,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 3.5,
+              "weight": 0.31640625,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 4.0,
+              "weight": 0.15625,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 4.5,
+              "weight": 0.04296875,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            }
+          ],
+          "one_second": {
+            "horizon_ms": 1000,
+            "status": "not_scored",
+            "locked_250ms_heads_ms": [
+              500,
+              5000
+            ],
+            "reason": "The original M3 250 ms arm has residual heads only for the 500 ms and 5000 ms physical targets. A 1 s target [t,t+1) has no locked 250 ms head; refitting a 1 s head or borrowing another head would change the locked model and cannot be called an independent 1 s test. The 1 s local_causal projection at 1 s is not a 250 ms-vs-1 s matched comparison. Therefore the 1 s endpoint is not scored."
+          }
+        },
+        "arms": {
+          "500": {
+            "1000": {
+              "matched_mse_hz2": 1.4822082831173014,
+              "rmse_hz_by_region": [
+                1.1056180178077373,
+                1.3198580851491164
+              ],
+              "bias_hz_by_region": [
+                0.1910501366408147,
+                0.05280460812256282
+              ],
+              "n_origins": 151
+            },
+            "250": {
+              "matched_mse_hz2": 1.4587169699141012,
+              "rmse_hz_by_region": [
+                1.1055538610615,
+                1.3019925499480445
+              ],
+              "bias_hz_by_region": [
+                0.21862880735727294,
+                0.03541754382567138
+              ],
+              "n_origins": 151
+            },
+            "gate": {
+              "matched_mse_hz2": 1.4587169699141012,
+              "rmse_hz_by_region": [
+                1.1055538610615,
+                1.3019925499480445
+              ],
+              "bias_hz_by_region": [
+                0.21862880735727294,
+                0.03541754382567138
+              ],
+              "n_origins": 151
+            }
+          },
+          "5000": {
+            "1000": {
+              "matched_mse_hz2": 1.3736422333698226,
+              "rmse_hz_by_region": [
+                1.145364350439897,
+                1.198092221609438
+              ],
+              "bias_hz_by_region": [
+                0.3234230323547591,
+                0.12640328549189575
+              ],
+              "n_origins": 151
+            },
+            "250": {
+              "matched_mse_hz2": 1.3947150621123146,
+              "rmse_hz_by_region": [
+                1.1654030255619987,
+                1.1963552617160038
+              ],
+              "bias_hz_by_region": [
+                0.3436885736554205,
+                0.14999812982167546
+              ],
+              "n_origins": 151
+            },
+            "gate": {
+              "matched_mse_hz2": 1.3736422333698226,
+              "rmse_hz_by_region": [
+                1.145364350439897,
+                1.198092221609438
+              ],
+              "bias_hz_by_region": [
+                0.3234230323547591,
+                0.12640328549189575
+              ],
+              "n_origins": 151
+            }
+          }
+        }
+      },
+      "transport": {
+        "GETs": 6,
+        "bytes": 14273928,
+        "offline_GETs": 0,
+        "ranges": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA036/2022-03-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.ba098124-75d2-40c4-bfe4-9b24a224354d.pqt",
+            "listed_etag": "\"b88c3fcb197a238ab95e0095139cc6f3-19\"",
+            "object_bytes": 154716599,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA036/2022-03-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.ba098124-75d2-40c4-bfe4-9b24a224354d.pqt",
+            "listed_etag": "\"b88c3fcb197a238ab95e0095139cc6f3-19\"",
+            "object_bytes": 154716599,
+            "bytes": 8,
+            "byte_range_half_open": [
+              154716591,
+              154716599
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "0900085cb47ec67b9cebbf6b82db681fde02c0cf0627877925b3cf61cda5000b"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA036/2022-03-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.ba098124-75d2-40c4-bfe4-9b24a224354d.pqt",
+            "listed_etag": "\"b88c3fcb197a238ab95e0095139cc6f3-19\"",
+            "object_bytes": 154716599,
+            "bytes": 7453,
+            "byte_range_half_open": [
+              154709138,
+              154716591
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "76c77c1e0acc5069903d9a9dc655b99b108285139c2f20b2772b97f4df2336fd"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA036/2022-03-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.ba098124-75d2-40c4-bfe4-9b24a224354d.pqt",
+            "listed_etag": "\"b88c3fcb197a238ab95e0095139cc6f3-19\"",
+            "object_bytes": 154716599,
+            "bytes": 8669779,
+            "byte_range_half_open": [
+              16269940,
+              24939719
+            ],
+            "purpose": "times",
+            "row_group": 0,
+            "sha256": "3c364d5e363fc856e71e0f879d47ba1a5da53a8bf85e25470652b4b7b5d469cf"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA036/2022-03-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.ba098124-75d2-40c4-bfe4-9b24a224354d.pqt",
+            "listed_etag": "\"b88c3fcb197a238ab95e0095139cc6f3-19\"",
+            "object_bytes": 154716599,
+            "bytes": 4545244,
+            "byte_range_half_open": [
+              10673071,
+              15218315
+            ],
+            "purpose": "samples",
+            "row_group": 0,
+            "sha256": "c3378421b2e3ee13189749aac52357481eca5d3cc08a6c887284c916d71029f3"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA036/2022-03-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.ba098124-75d2-40c4-bfe4-9b24a224354d.pqt",
+            "listed_etag": "\"b88c3fcb197a238ab95e0095139cc6f3-19\"",
+            "object_bytes": 154716599,
+            "bytes": 1051440,
+            "byte_range_half_open": [
+              4815793,
+              5867233
+            ],
+            "purpose": "clusters",
+            "row_group": 0,
+            "sha256": "2e969b59652516a304a38145863200212eb8bcd106736bbe217bb36f94629621"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA036/2022-03-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.ba098124-75d2-40c4-bfe4-9b24a224354d.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA036/2022-03-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.ba098124-75d2-40c4-bfe4-9b24a224354d.pqt",
+            "range": "bytes=154716591-154716598",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA036/2022-03-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.ba098124-75d2-40c4-bfe4-9b24a224354d.pqt",
+            "range": "bytes=154709138-154716590",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA036/2022-03-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.ba098124-75d2-40c4-bfe4-9b24a224354d.pqt",
+            "range": "bytes=16269940-24939718",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA036/2022-03-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.ba098124-75d2-40c4-bfe4-9b24a224354d.pqt",
+            "range": "bytes=10673071-15218314",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA036/2022-03-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.ba098124-75d2-40c4-bfe4-9b24a224354d.pqt",
+            "range": "bytes=4815793-5867232",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "subject": "SWC_054",
+      "eid": "56b57c38-2699-4091-90a8-aba35103155e",
+      "pid": "ce397420-3cd2-4a55-8fd1-5e28321981f4",
+      "lab": "mrsicflogellab",
+      "windows_s_half_open": [
+        [
+          60,
+          240
+        ],
+        [
+          300,
+          480
+        ],
+        [
+          480,
+          660
+        ]
+      ],
+      "engineering_pass": false,
+      "issue": "Isocortex has 19 fit-supported units, under the frozen tier",
+      "transport": {
+        "GETs": 6,
+        "bytes": 14285731,
+        "offline_GETs": 0,
+        "ranges": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mrsicflogellab/Subjects/SWC_054/2020-10-05/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.880e7677-f1a0-4239-bcc3-4423c2c35c65.pqt",
+            "listed_etag": "\"2ad73d6403c1c049a22c518d08b4ed77-14\"",
+            "object_bytes": 114405187,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mrsicflogellab/Subjects/SWC_054/2020-10-05/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.880e7677-f1a0-4239-bcc3-4423c2c35c65.pqt",
+            "listed_etag": "\"2ad73d6403c1c049a22c518d08b4ed77-14\"",
+            "object_bytes": 114405187,
+            "bytes": 8,
+            "byte_range_half_open": [
+              114405179,
+              114405187
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "d8d72ff487e9872c4359f9cd617b20720166de3d46db653fb60bf4c53ccced7d"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mrsicflogellab/Subjects/SWC_054/2020-10-05/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.880e7677-f1a0-4239-bcc3-4423c2c35c65.pqt",
+            "listed_etag": "\"2ad73d6403c1c049a22c518d08b4ed77-14\"",
+            "object_bytes": 114405187,
+            "bytes": 6199,
+            "byte_range_half_open": [
+              114398980,
+              114405179
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "df287185ed13ed3ed041cecc2c56ceb3cfd9fa79ae9cd56b4ace5b88c12310bf"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mrsicflogellab/Subjects/SWC_054/2020-10-05/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.880e7677-f1a0-4239-bcc3-4423c2c35c65.pqt",
+            "listed_etag": "\"2ad73d6403c1c049a22c518d08b4ed77-14\"",
+            "object_bytes": 114405187,
+            "bytes": 8666550,
+            "byte_range_half_open": [
+              16291699,
+              24958249
+            ],
+            "purpose": "times",
+            "row_group": 0,
+            "sha256": "0f74d8a9836ae11fdf4997f46a6fa3d3861d219943f4b66904a898954ddb4dc5"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mrsicflogellab/Subjects/SWC_054/2020-10-05/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.880e7677-f1a0-4239-bcc3-4423c2c35c65.pqt",
+            "listed_etag": "\"2ad73d6403c1c049a22c518d08b4ed77-14\"",
+            "object_bytes": 114405187,
+            "bytes": 4561309,
+            "byte_range_half_open": [
+              10678544,
+              15239853
+            ],
+            "purpose": "samples",
+            "row_group": 0,
+            "sha256": "b64dc0b3c5169681867b5d3886f69297bf819a1b87849bb11835ec53e23d05ba"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mrsicflogellab/Subjects/SWC_054/2020-10-05/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.880e7677-f1a0-4239-bcc3-4423c2c35c65.pqt",
+            "listed_etag": "\"2ad73d6403c1c049a22c518d08b4ed77-14\"",
+            "object_bytes": 114405187,
+            "bytes": 1051661,
+            "byte_range_half_open": [
+              4815993,
+              5867654
+            ],
+            "purpose": "clusters",
+            "row_group": 0,
+            "sha256": "7e3a7d0082875e0dc1044f3ee1b2122650bdb0a8ae32c9e85eddd96e45755bfc"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mrsicflogellab/Subjects/SWC_054/2020-10-05/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.880e7677-f1a0-4239-bcc3-4423c2c35c65.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mrsicflogellab/Subjects/SWC_054/2020-10-05/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.880e7677-f1a0-4239-bcc3-4423c2c35c65.pqt",
+            "range": "bytes=114405179-114405186",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mrsicflogellab/Subjects/SWC_054/2020-10-05/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.880e7677-f1a0-4239-bcc3-4423c2c35c65.pqt",
+            "range": "bytes=114398980-114405178",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mrsicflogellab/Subjects/SWC_054/2020-10-05/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.880e7677-f1a0-4239-bcc3-4423c2c35c65.pqt",
+            "range": "bytes=16291699-24958248",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mrsicflogellab/Subjects/SWC_054/2020-10-05/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.880e7677-f1a0-4239-bcc3-4423c2c35c65.pqt",
+            "range": "bytes=10678544-15239852",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mrsicflogellab/Subjects/SWC_054/2020-10-05/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.880e7677-f1a0-4239-bcc3-4423c2c35c65.pqt",
+            "range": "bytes=4815993-5867653",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "subject": "DY_014",
+      "eid": "4720c98a-a305-4fba-affb-bbfa00a724a4",
+      "pid": "695476f6-4c14-4a2f-b658-948514629079",
+      "lab": "danlab",
+      "windows_s_half_open": [
+        [
+          30,
+          210
+        ],
+        [
+          270,
+          450
+        ],
+        [
+          450,
+          630
+        ]
+      ],
+      "engineering_pass": true,
+      "panel": [
+        [
+          428,
+          429,
+          434,
+          448,
+          485,
+          487,
+          488,
+          489,
+          495,
+          498,
+          500,
+          506,
+          508,
+          510,
+          511,
+          513,
+          515,
+          517,
+          518,
+          520
+        ],
+        [
+          0,
+          6,
+          39,
+          53,
+          62,
+          78,
+          88,
+          90,
+          93,
+          96,
+          103,
+          104,
+          106,
+          120,
+          129,
+          142,
+          144,
+          155,
+          161,
+          162
+        ]
+      ],
+      "fit_support": {
+        "Isocortex": {
+          "qualified_units": 28,
+          "supported_units": 27,
+          "selected_cluster_ids": [
+            428,
+            429,
+            434,
+            448,
+            485,
+            487,
+            488,
+            489,
+            495,
+            498,
+            500,
+            506,
+            508,
+            510,
+            511,
+            513,
+            515,
+            517,
+            518,
+            520
+          ],
+          "selected_fit_events": [
+            1947,
+            274,
+            3621,
+            279,
+            1806,
+            27,
+            1727,
+            1468,
+            4064,
+            1535,
+            1628,
+            1925,
+            1674,
+            1538,
+            2897,
+            68,
+            611,
+            1571,
+            353,
+            822
+          ],
+          "fit_events": 29835
+        },
+        "TH": {
+          "qualified_units": 59,
+          "supported_units": 59,
+          "selected_cluster_ids": [
+            0,
+            6,
+            39,
+            53,
+            62,
+            78,
+            88,
+            90,
+            93,
+            96,
+            103,
+            104,
+            106,
+            120,
+            129,
+            142,
+            144,
+            155,
+            161,
+            162
+          ],
+          "selected_fit_events": [
+            11251,
+            4272,
+            5809,
+            6996,
+            7474,
+            6372,
+            5754,
+            2588,
+            8047,
+            5603,
+            3346,
+            4823,
+            1138,
+            3432,
+            8829,
+            2060,
+            2283,
+            1643,
+            2516,
+            3101
+          ],
+          "fit_events": 97337
+        }
+      },
+      "ap": [
+        {
+          "ap_checks": 2048,
+          "ap_knots": 221,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 2.842170943040401e-14,
+          "ap_max_s": 2.842170943040401e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 221,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 5.684341886080802e-14,
+          "ap_max_s": 5.684341886080802e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 221,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 5.684341886080802e-14,
+          "ap_max_s": 1.1368683772161603e-13,
+          "ap_pass": true
+        }
+      ],
+      "bpod": {
+        "bpod_rows": 608,
+        "bpod_rate": 1.000003949961567,
+        "bpod_p95_s": 5.111485211273247e-05,
+        "bpod_pass": true
+      },
+      "assay": {
+        "paired_eval_origins": 151,
+        "paired_fit_origins": 150,
+        "exact_per_unit_count_conservation": true,
+        "causal_prefix": [
+          {
+            "cut_s_relative": 60,
+            "origins_compared": 61,
+            "actual_events_held_out": 152230,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.6860849239250495,
+              "250": 2.0122747575270967
+            }
+          },
+          {
+            "cut_s_relative": 120,
+            "origins_compared": 121,
+            "actual_events_held_out": 75486,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.6860849239250495,
+              "250": 2.0122747575270967
+            }
+          }
+        ],
+        "shared_ar_poles_1s": [
+          0.17822420662639496,
+          0.0
+        ],
+        "gate": {
+          "inner_s": 1.0,
+          "outer_s": 5.0,
+          "endpoints": {
+            "500": {
+              "weight": 1.0,
+              "max_abs_difference_from_250ms": 0.0,
+              "max_abs_difference_from_1s": 17.763856001649906,
+              "exact_250ms_identity": true,
+              "exact_1s_identity": false,
+              "expected_identity": "250"
+            },
+            "5000": {
+              "weight": 0.0,
+              "max_abs_difference_from_250ms": 7.6929073454646435,
+              "max_abs_difference_from_1s": 0.0,
+              "exact_250ms_identity": false,
+              "exact_1s_identity": true,
+              "expected_identity": "1s"
+            }
+          },
+          "descriptive": [
+            {
+              "horizon_s": 1.0,
+              "weight": 1.0,
+              "scored": false,
+              "role": "inner boundary: no locked 250 ms residual head for a 1 s target"
+            },
+            {
+              "horizon_s": 1.5,
+              "weight": 0.95703125,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 2.0,
+              "weight": 0.84375,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 2.5,
+              "weight": 0.68359375,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 3.0,
+              "weight": 0.5,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 3.5,
+              "weight": 0.31640625,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 4.0,
+              "weight": 0.15625,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 4.5,
+              "weight": 0.04296875,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            }
+          ],
+          "one_second": {
+            "horizon_ms": 1000,
+            "status": "not_scored",
+            "locked_250ms_heads_ms": [
+              500,
+              5000
+            ],
+            "reason": "The original M3 250 ms arm has residual heads only for the 500 ms and 5000 ms physical targets. A 1 s target [t,t+1) has no locked 250 ms head; refitting a 1 s head or borrowing another head would change the locked model and cannot be called an independent 1 s test. The 1 s local_causal projection at 1 s is not a 250 ms-vs-1 s matched comparison. Therefore the 1 s endpoint is not scored."
+          }
+        },
+        "arms": {
+          "500": {
+            "1000": {
+              "matched_mse_hz2": 78.65045560852307,
+              "rmse_hz_by_region": [
+                1.1179416426088067,
+                12.492042174951512
+              ],
+              "bias_hz_by_region": [
+                -0.14808963975163078,
+                -0.0903270658739488
+              ],
+              "n_origins": 151
+            },
+            "250": {
+              "matched_mse_hz2": 48.79352745933708,
+              "rmse_hz_by_region": [
+                1.0974327400292725,
+                9.817468935514182
+              ],
+              "bias_hz_by_region": [
+                -0.10856185649394585,
+                0.15054082003761152
+              ],
+              "n_origins": 151
+            },
+            "gate": {
+              "matched_mse_hz2": 48.79352745933708,
+              "rmse_hz_by_region": [
+                1.0974327400292725,
+                9.817468935514182
+              ],
+              "bias_hz_by_region": [
+                -0.10856185649394585,
+                0.15054082003761152
+              ],
+              "n_origins": 151
+            }
+          },
+          "5000": {
+            "1000": {
+              "matched_mse_hz2": 57.14698581336573,
+              "rmse_hz_by_region": [
+                0.9102499215512124,
+                10.652014678315437
+              ],
+              "bias_hz_by_region": [
+                -0.2924637824253772,
+                -0.2259760724964648
+              ],
+              "n_origins": 151
+            },
+            "250": {
+              "matched_mse_hz2": 53.951717052740705,
+              "rmse_hz_by_region": [
+                0.9254165391694725,
+                10.346353866677527
+              ],
+              "bias_hz_by_region": [
+                -0.30181216441304715,
+                -0.2757492350904004
+              ],
+              "n_origins": 151
+            },
+            "gate": {
+              "matched_mse_hz2": 57.14698581336573,
+              "rmse_hz_by_region": [
+                0.9102499215512124,
+                10.652014678315437
+              ],
+              "bias_hz_by_region": [
+                -0.2924637824253772,
+                -0.2259760724964648
+              ],
+              "n_origins": 151
+            }
+          }
+        }
+      },
+      "transport": {
+        "GETs": 6,
+        "bytes": 14109853,
+        "offline_GETs": 0,
+        "ranges": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_014/2020-07-14/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.3bb96f87-4535-46d7-816c-698c0b481b0f.pqt",
+            "listed_etag": "\"d9af90013353edd7e066a506da06da4a-16\"",
+            "object_bytes": 128495245,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_014/2020-07-14/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.3bb96f87-4535-46d7-816c-698c0b481b0f.pqt",
+            "listed_etag": "\"d9af90013353edd7e066a506da06da4a-16\"",
+            "object_bytes": 128495245,
+            "bytes": 8,
+            "byte_range_half_open": [
+              128495237,
+              128495245
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "d128c59effd7a8d1bfdf42b22ae61aabec676da24da7e592e2755267c11bec18"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_014/2020-07-14/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.3bb96f87-4535-46d7-816c-698c0b481b0f.pqt",
+            "listed_etag": "\"d9af90013353edd7e066a506da06da4a-16\"",
+            "object_bytes": 128495245,
+            "bytes": 6779,
+            "byte_range_half_open": [
+              128488458,
+              128495237
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "37db8ea8123a422a1cf47e62141c31e6ad52848384bc8224c1cdb7e2bbc8b955"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_014/2020-07-14/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.3bb96f87-4535-46d7-816c-698c0b481b0f.pqt",
+            "listed_etag": "\"d9af90013353edd7e066a506da06da4a-16\"",
+            "object_bytes": 128495245,
+            "bytes": 8662581,
+            "byte_range_half_open": [
+              15991433,
+              24654014
+            ],
+            "purpose": "times",
+            "row_group": 0,
+            "sha256": "73a6a8b8f1a8216a54cca6bc1812a9deb27d6be7016879bdf37e3f0e827d06fb"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_014/2020-07-14/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.3bb96f87-4535-46d7-816c-698c0b481b0f.pqt",
+            "listed_etag": "\"d9af90013353edd7e066a506da06da4a-16\"",
+            "object_bytes": 128495245,
+            "bytes": 4520423,
+            "byte_range_half_open": [
+              10550769,
+              15071192
+            ],
+            "purpose": "samples",
+            "row_group": 0,
+            "sha256": "5be57db64dbef465da954537a1101fae2d1e15a46b00ebd38d2ba71b8dc8209d"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_014/2020-07-14/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.3bb96f87-4535-46d7-816c-698c0b481b0f.pqt",
+            "listed_etag": "\"d9af90013353edd7e066a506da06da4a-16\"",
+            "object_bytes": 128495245,
+            "bytes": 920058,
+            "byte_range_half_open": [
+              4816029,
+              5736087
+            ],
+            "purpose": "clusters",
+            "row_group": 0,
+            "sha256": "ec4cd185006effeadf2a7c1753777fef735762e28259380ed065310b074da23c"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_014/2020-07-14/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.3bb96f87-4535-46d7-816c-698c0b481b0f.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_014/2020-07-14/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.3bb96f87-4535-46d7-816c-698c0b481b0f.pqt",
+            "range": "bytes=128495237-128495244",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_014/2020-07-14/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.3bb96f87-4535-46d7-816c-698c0b481b0f.pqt",
+            "range": "bytes=128488458-128495236",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_014/2020-07-14/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.3bb96f87-4535-46d7-816c-698c0b481b0f.pqt",
+            "range": "bytes=15991433-24654013",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_014/2020-07-14/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.3bb96f87-4535-46d7-816c-698c0b481b0f.pqt",
+            "range": "bytes=10550769-15071191",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_014/2020-07-14/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.3bb96f87-4535-46d7-816c-698c0b481b0f.pqt",
+            "range": "bytes=4816029-5736086",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "subject": "KS051",
+      "eid": "0a018f12-ee06-4b11-97aa-bbbff5448e9f",
+      "pid": "16799c7a-e395-435d-a4c4-a678007e1550",
+      "lab": "cortexlab",
+      "windows_s_half_open": [
+        [
+          120,
+          300
+        ],
+        [
+          360,
+          540
+        ],
+        [
+          540,
+          720
+        ]
+      ],
+      "engineering_pass": true,
+      "panel": [
+        [
+          674,
+          691,
+          695,
+          698,
+          699,
+          701,
+          711,
+          715,
+          717,
+          719,
+          722,
+          727,
+          729,
+          732,
+          733,
+          735,
+          740,
+          741,
+          743,
+          759
+        ],
+        [
+          8,
+          12,
+          14,
+          35,
+          69,
+          76,
+          81,
+          100,
+          121,
+          123,
+          125,
+          126,
+          134,
+          143,
+          145,
+          147,
+          152,
+          155,
+          156,
+          161
+        ]
+      ],
+      "fit_support": {
+        "Isocortex": {
+          "qualified_units": 26,
+          "supported_units": 26,
+          "selected_cluster_ids": [
+            674,
+            691,
+            695,
+            698,
+            699,
+            701,
+            711,
+            715,
+            717,
+            719,
+            722,
+            727,
+            729,
+            732,
+            733,
+            735,
+            740,
+            741,
+            743,
+            759
+          ],
+          "selected_fit_events": [
+            269,
+            1853,
+            185,
+            1852,
+            1741,
+            2395,
+            1312,
+            1255,
+            1985,
+            133,
+            1476,
+            2369,
+            237,
+            406,
+            387,
+            383,
+            335,
+            305,
+            685,
+            68
+          ],
+          "fit_events": 19631
+        },
+        "TH": {
+          "qualified_units": 86,
+          "supported_units": 85,
+          "selected_cluster_ids": [
+            8,
+            12,
+            14,
+            35,
+            69,
+            76,
+            81,
+            100,
+            121,
+            123,
+            125,
+            126,
+            134,
+            143,
+            145,
+            147,
+            152,
+            155,
+            156,
+            161
+          ],
+          "selected_fit_events": [
+            3316,
+            10175,
+            2135,
+            1271,
+            1705,
+            560,
+            4241,
+            1354,
+            737,
+            1747,
+            788,
+            160,
+            2483,
+            564,
+            96,
+            1133,
+            809,
+            1080,
+            132,
+            254
+          ],
+          "fit_events": 34740
+        }
+      },
+      "ap": [
+        {
+          "ap_checks": 2048,
+          "ap_knots": 207,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 2.842170943040401e-14,
+          "ap_max_s": 5.684341886080802e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 207,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 5.684341886080802e-14,
+          "ap_max_s": 1.1368683772161603e-13,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 207,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 1.1368683772161603e-13,
+          "ap_pass": true
+        }
+      ],
+      "bpod": {
+        "bpod_rows": 478,
+        "bpod_rate": 1.000010097389911,
+        "bpod_p95_s": 2.4421530940799127e-05,
+        "bpod_pass": true
+      },
+      "assay": {
+        "paired_eval_origins": 151,
+        "paired_fit_origins": 150,
+        "exact_per_unit_count_conservation": true,
+        "causal_prefix": [
+          {
+            "cut_s_relative": 60,
+            "origins_compared": 61,
+            "actual_events_held_out": 93895,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.8842422879582834,
+              "250": 1.3039397652044737
+            }
+          },
+          {
+            "cut_s_relative": 120,
+            "origins_compared": 121,
+            "actual_events_held_out": 48219,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.8842422879582825,
+              "250": 1.303939765204472
+            }
+          }
+        ],
+        "shared_ar_poles_1s": [
+          0.29970532368072605,
+          0.2765990884802766
+        ],
+        "gate": {
+          "inner_s": 1.0,
+          "outer_s": 5.0,
+          "endpoints": {
+            "500": {
+              "weight": 1.0,
+              "max_abs_difference_from_250ms": 0.0,
+              "max_abs_difference_from_1s": 3.9182351371954294,
+              "exact_250ms_identity": true,
+              "exact_1s_identity": false,
+              "expected_identity": "250"
+            },
+            "5000": {
+              "weight": 0.0,
+              "max_abs_difference_from_250ms": 0.7557031396394454,
+              "max_abs_difference_from_1s": 0.0,
+              "exact_250ms_identity": false,
+              "exact_1s_identity": true,
+              "expected_identity": "1s"
+            }
+          },
+          "descriptive": [
+            {
+              "horizon_s": 1.0,
+              "weight": 1.0,
+              "scored": false,
+              "role": "inner boundary: no locked 250 ms residual head for a 1 s target"
+            },
+            {
+              "horizon_s": 1.5,
+              "weight": 0.95703125,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 2.0,
+              "weight": 0.84375,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 2.5,
+              "weight": 0.68359375,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 3.0,
+              "weight": 0.5,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 3.5,
+              "weight": 0.31640625,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 4.0,
+              "weight": 0.15625,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            },
+            {
+              "horizon_s": 4.5,
+              "weight": 0.04296875,
+              "scored": false,
+              "role": "interior: weight described only; no registered 250 ms head"
+            }
+          ],
+          "one_second": {
+            "horizon_ms": 1000,
+            "status": "not_scored",
+            "locked_250ms_heads_ms": [
+              500,
+              5000
+            ],
+            "reason": "The original M3 250 ms arm has residual heads only for the 500 ms and 5000 ms physical targets. A 1 s target [t,t+1) has no locked 250 ms head; refitting a 1 s head or borrowing another head would change the locked model and cannot be called an independent 1 s test. The 1 s local_causal projection at 1 s is not a 250 ms-vs-1 s matched comparison. Therefore the 1 s endpoint is not scored."
+          }
+        },
+        "arms": {
+          "500": {
+            "1000": {
+              "matched_mse_hz2": 5.43410177422466,
+              "rmse_hz_by_region": [
+                1.8272969079057588,
+                2.7439368722343755
+              ],
+              "bias_hz_by_region": [
+                -0.21809175357518373,
+                0.12787350048290586
+              ],
+              "n_origins": 151
+            },
+            "250": {
+              "matched_mse_hz2": 5.110096571060675,
+              "rmse_hz_by_region": [
+                1.8843590994205068,
+                2.5825150389789564
+              ],
+              "bias_hz_by_region": [
+                -0.2879017124097426,
+                0.16433755220349008
+              ],
+              "n_origins": 151
+            },
+            "gate": {
+              "matched_mse_hz2": 5.110096571060675,
+              "rmse_hz_by_region": [
+                1.8843590994205068,
+                2.5825150389789564
+              ],
+              "bias_hz_by_region": [
+                -0.2879017124097426,
+                0.16433755220349008
+              ],
+              "n_origins": 151
+            }
+          },
+          "5000": {
+            "1000": {
+              "matched_mse_hz2": 3.5860744979247903,
+              "rmse_hz_by_region": [
+                1.3802831168102982,
+                2.294987475629884
+              ],
+              "bias_hz_by_region": [
+                -0.1351001159057527,
+                -0.011857574583470122
+              ],
+              "n_origins": 151
+            },
+            "250": {
+              "matched_mse_hz2": 3.5697631815284714,
+              "rmse_hz_by_region": [
+                1.3895792938589948,
+                2.2822348146357068
+              ],
+              "bias_hz_by_region": [
+                -0.11784791247974881,
+                0.002074953216298477
+              ],
+              "n_origins": 151
+            },
+            "gate": {
+              "matched_mse_hz2": 3.5860744979247903,
+              "rmse_hz_by_region": [
+                1.3802831168102982,
+                2.294987475629884
+              ],
+              "bias_hz_by_region": [
+                -0.1351001159057527,
+                -0.011857574583470122
+              ],
+              "n_origins": 151
+            }
+          }
+        }
+      },
+      "transport": {
+        "GETs": 6,
+        "bytes": 14207069,
+        "offline_GETs": 0,
+        "ranges": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS051/2021-05-11/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4038628f-4b3d-425d-87a9-3dc94f6b2c18.pqt",
+            "listed_etag": "\"a44c07885816a8decf261f29e0156d5b-12\"",
+            "object_bytes": 94044118,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS051/2021-05-11/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4038628f-4b3d-425d-87a9-3dc94f6b2c18.pqt",
+            "listed_etag": "\"a44c07885816a8decf261f29e0156d5b-12\"",
+            "object_bytes": 94044118,
+            "bytes": 8,
+            "byte_range_half_open": [
+              94044110,
+              94044118
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "b8b9fa105b454ed560370f1bad2a72d644ebadb4952caa5a68b7a7294bf22fe9"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS051/2021-05-11/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4038628f-4b3d-425d-87a9-3dc94f6b2c18.pqt",
+            "listed_etag": "\"a44c07885816a8decf261f29e0156d5b-12\"",
+            "object_bytes": 94044118,
+            "bytes": 5573,
+            "byte_range_half_open": [
+              94038537,
+              94044110
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "306b3a5bd4dc4bb55ddca83db86d6362c42c171bd2fbcf01ee178d494881dcd8"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS051/2021-05-11/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4038628f-4b3d-425d-87a9-3dc94f6b2c18.pqt",
+            "listed_etag": "\"a44c07885816a8decf261f29e0156d5b-12\"",
+            "object_bytes": 94044118,
+            "bytes": 8671770,
+            "byte_range_half_open": [
+              16075966,
+              24747736
+            ],
+            "purpose": "times",
+            "row_group": 0,
+            "sha256": "936a86652290f35f7d7bb0de178725ff58a167ae124d5b964c2e6d0fa58e9d38"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS051/2021-05-11/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4038628f-4b3d-425d-87a9-3dc94f6b2c18.pqt",
+            "listed_etag": "\"a44c07885816a8decf261f29e0156d5b-12\"",
+            "object_bytes": 94044118,
+            "bytes": 4609505,
+            "byte_range_half_open": [
+              10546069,
+              15155574
+            ],
+            "purpose": "samples",
+            "row_group": 0,
+            "sha256": "f4898f335171e65a06ff59559f699d75d9f9181b7348420e7d87f57d092e9023"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS051/2021-05-11/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4038628f-4b3d-425d-87a9-3dc94f6b2c18.pqt",
+            "listed_etag": "\"a44c07885816a8decf261f29e0156d5b-12\"",
+            "object_bytes": 94044118,
+            "bytes": 920209,
+            "byte_range_half_open": [
+              4816346,
+              5736555
+            ],
+            "purpose": "clusters",
+            "row_group": 0,
+            "sha256": "e2844ddd78bf99f5fc377e9e9fee040bd1dc4ce7974d127e76836680dac803ba"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS051/2021-05-11/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4038628f-4b3d-425d-87a9-3dc94f6b2c18.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS051/2021-05-11/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4038628f-4b3d-425d-87a9-3dc94f6b2c18.pqt",
+            "range": "bytes=94044110-94044117",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS051/2021-05-11/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4038628f-4b3d-425d-87a9-3dc94f6b2c18.pqt",
+            "range": "bytes=94038537-94044109",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS051/2021-05-11/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4038628f-4b3d-425d-87a9-3dc94f6b2c18.pqt",
+            "range": "bytes=16075966-24747735",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS051/2021-05-11/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4038628f-4b3d-425d-87a9-3dc94f6b2c18.pqt",
+            "range": "bytes=10546069-15155573",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS051/2021-05-11/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4038628f-4b3d-425d-87a9-3dc94f6b2c18.pqt",
+            "range": "bytes=4816346-5736554",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "subject": "NYU-48",
+      "eid": "3d59aa1a-b4ba-47fe-b9cf-741b5fdb0c7b",
+      "pid": "a63a7248-9393-478b-9478-64f421ef5eb8",
+      "lab": "angelakilab",
+      "windows_s_half_open": [
+        [
+          90,
+          270
+        ],
+        [
+          330,
+          510
+        ],
+        [
+          510,
+          690
+        ]
+      ],
+      "engineering_pass": false,
+      "issue": "Isocortex has 16 fit-supported units, under the frozen tier",
+      "transport": {
+        "GETs": 6,
+        "bytes": 14334105,
+        "offline_GETs": 0,
+        "ranges": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-48/2021-07-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.2637eef6-b29c-42a9-8e9a-dd8b128b3e89.pqt",
+            "listed_etag": "\"b2e004336afb909d2238319bb9eb154a-7\"",
+            "object_bytes": 55148860,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-48/2021-07-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.2637eef6-b29c-42a9-8e9a-dd8b128b3e89.pqt",
+            "listed_etag": "\"b2e004336afb909d2238319bb9eb154a-7\"",
+            "object_bytes": 55148860,
+            "bytes": 8,
+            "byte_range_half_open": [
+              55148852,
+              55148860
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "65a52e335dc1f7a246982208c56f723eb5e3bf39f0efa638223afe915124f7ec"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-48/2021-07-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.2637eef6-b29c-42a9-8e9a-dd8b128b3e89.pqt",
+            "listed_etag": "\"b2e004336afb909d2238319bb9eb154a-7\"",
+            "object_bytes": 55148860,
+            "bytes": 4949,
+            "byte_range_half_open": [
+              55143903,
+              55148852
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "b155554fbba955f20a513cf9c7f82c5e12245c9a898639a3306dc15e94dfce5d"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-48/2021-07-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.2637eef6-b29c-42a9-8e9a-dd8b128b3e89.pqt",
+            "listed_etag": "\"b2e004336afb909d2238319bb9eb154a-7\"",
+            "object_bytes": 55148860,
+            "bytes": 8671511,
+            "byte_range_half_open": [
+              16190594,
+              24862105
+            ],
+            "purpose": "times",
+            "row_group": 0,
+            "sha256": "d3c7312650f354b6bfae850c2d956bbafb331f54b0377c0497eeb9ab6899b284"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-48/2021-07-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.2637eef6-b29c-42a9-8e9a-dd8b128b3e89.pqt",
+            "listed_etag": "\"b2e004336afb909d2238319bb9eb154a-7\"",
+            "object_bytes": 55148860,
+            "bytes": 4737664,
+            "byte_range_half_open": [
+              10532778,
+              15270442
+            ],
+            "purpose": "samples",
+            "row_group": 0,
+            "sha256": "66e81711bab59b014eccc6026045b328eafeb443f42c3ebf0a36de122391c30b"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-48/2021-07-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.2637eef6-b29c-42a9-8e9a-dd8b128b3e89.pqt",
+            "listed_etag": "\"b2e004336afb909d2238319bb9eb154a-7\"",
+            "object_bytes": 55148860,
+            "bytes": 919969,
+            "byte_range_half_open": [
+              4815198,
+              5735167
+            ],
+            "purpose": "clusters",
+            "row_group": 0,
+            "sha256": "05d9d55ee44c319e710cd88b94793ed96f658d0793cb1977d0506145b92febd1"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-48/2021-07-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.2637eef6-b29c-42a9-8e9a-dd8b128b3e89.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-48/2021-07-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.2637eef6-b29c-42a9-8e9a-dd8b128b3e89.pqt",
+            "range": "bytes=55148852-55148859",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-48/2021-07-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.2637eef6-b29c-42a9-8e9a-dd8b128b3e89.pqt",
+            "range": "bytes=55143903-55148851",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-48/2021-07-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.2637eef6-b29c-42a9-8e9a-dd8b128b3e89.pqt",
+            "range": "bytes=16190594-24862104",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-48/2021-07-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.2637eef6-b29c-42a9-8e9a-dd8b128b3e89.pqt",
+            "range": "bytes=10532778-15270441",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-48/2021-07-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.2637eef6-b29c-42a9-8e9a-dd8b128b3e89.pqt",
+            "range": "bytes=4815198-5735166",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    }
+  ],
+  "transport": {
+    "GETs": 36,
+    "bytes": 85488313,
+    "offline_GETs": 0
+  },
+  "acceptance": {
+    "engineering_complete": false,
+    "endpoints": {
+      "500": {
+        "paired": [
+          {
+            "subject": "KS096",
+            "mse_1000": 5.401769973670196,
+            "mse_gate": 4.342564416931992,
+            "win": true,
+            "relative_gain": 0.1960849058551328
+          },
+          {
+            "subject": "UCLA036",
+            "mse_1000": 1.4822082831173014,
+            "mse_gate": 1.4587169699141012,
+            "win": true,
+            "relative_gain": 0.01584886110189218
+          },
+          {
+            "subject": "DY_014",
+            "mse_1000": 78.65045560852307,
+            "mse_gate": 48.79352745933708,
+            "win": true,
+            "relative_gain": 0.37961545064400753
+          },
+          {
+            "subject": "KS051",
+            "mse_1000": 5.43410177422466,
+            "mse_gate": 5.110096571060675,
+            "win": true,
+            "relative_gain": 0.05962442674534083
+          }
+        ],
+        "wins": 4,
+        "n_scored": 4,
+        "equal_mouse_mean_relative_gain": 0.16279341108659334,
+        "equal_mouse_mean_mse_gain_hz2": 7.8159075555728466,
+        "worst_mouse_relative_gain": 0.01584886110189218,
+        "nonzero_pairs": 4,
+        "descriptive_one_sided_sign_p": 0.0625
+      },
+      "5000": {
+        "paired": [
+          {
+            "subject": "KS096",
+            "mse_1000": 6.030487160140393,
+            "mse_gate": 6.030487160140393,
+            "win": false,
+            "relative_gain": 0.0
+          },
+          {
+            "subject": "UCLA036",
+            "mse_1000": 1.3736422333698226,
+            "mse_gate": 1.3736422333698226,
+            "win": false,
+            "relative_gain": 0.0
+          },
+          {
+            "subject": "DY_014",
+            "mse_1000": 57.14698581336573,
+            "mse_gate": 57.14698581336573,
+            "win": false,
+            "relative_gain": 0.0
+          },
+          {
+            "subject": "KS051",
+            "mse_1000": 3.5860744979247903,
+            "mse_gate": 3.5860744979247903,
+            "win": false,
+            "relative_gain": 0.0
+          }
+        ],
+        "wins": 0,
+        "n_scored": 4,
+        "equal_mouse_mean_relative_gain": 0.0,
+        "equal_mouse_mean_mse_gain_hz2": 0.0,
+        "worst_mouse_relative_gain": 0.0,
+        "nonzero_pairs": 0,
+        "descriptive_one_sided_sign_p": null
+      }
+    },
+    "one_second": {
+      "status": "not_scored",
+      "reason": "The original M3 250 ms arm has residual heads only for the 500 ms and 5000 ms physical targets. A 1 s target [t,t+1) has no locked 250 ms head; refitting a 1 s head or borrowing another head would change the locked model and cannot be called an independent 1 s test. The 1 s local_causal projection at 1 s is not a 250 ms-vs-1 s matched comparison. Therefore the 1 s endpoint is not scored."
+    },
+    "primary_multiscale_supported": false,
+    "technical_5s_guard_identity_verified": false,
+    "technical_5s_guard_equal_mse": false,
+    "guard_interpretation": "construction identity at w=0, not a non-inferiority test or new generalization",
+    "decision": "incomplete_no_replication_claim",
+    "automatic_promotion": "none"
+  },
+  "automatic_promotion": "none",
+  "started_at_utc": "2026-12-09T03:37:12.861284+00:00"
+}
