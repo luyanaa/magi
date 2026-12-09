@@ -158,13 +158,13 @@
    "role": "white measurement noise arm: the observation model contaminates the chart state"
   },
   "m2_colored_process_noise": {
-   "equation": "x_t=s_t exactly; s_{t+1}=A s_t+b+w_t; w_{t+1}=rho w_t+eta_t, eta_t~N(0,Q), rho a scalar in (-0.995,0.995). The closure residual carries its own AR(1) memory inside the dynamics.",
-   "fitting": "Exact EM on the augmented linear-Gaussian state (s,w) with exact observation of the s block and zero observation noise variance on it, enforced structurally, not by a small-variance approximation. Initialize A,b from m0, Q from m0 residuals, rho=0.5, w initialized at zero. Same spectral cap on A and eigenvalue floors.",
+   "equation": "x_t=s_t exactly; s_{t+1}=A s_t+b+w_t+eps_t; w_{t+1}=rho w_t+eta_t, eta_t~N(0,Q_w), eps_t~N(0,Q_s) independent white process noise, rho a scalar in (-0.995,0.995). The closure residual carries its own AR(1) memory inside the dynamics on top of white process noise.",
+   "fitting": "Exact EM on the augmented linear-Gaussian state (s,w) with exact observation of the s block and zero observation noise variance on it, enforced structurally, not by a small-variance approximation. Initialize A,b from m0, Q_s and Q_w each as half the m0 residual covariance, rho=0.5. Same spectral cap on A and eigenvalue floors.",
    "role": "colored process noise arm: closure error memory lives inside the dynamics"
   },
   "m3_joint_noise": {
    "equation": "x_t=s_t+nu_t as in m1 and s_{t+1}=A s_t+b+w_t with w_{t+1}=rho w_t+eta_t as in m2.",
-   "fitting": "Exact EM on the augmented state with white measurement noise. Initialize from the better fitting of the fitted m1 or m2 arm on the fit phase, with the other noise component initialized small but finite (fraction 0.1 of the m0 residual diagonal variance, rho=0.5 if absent). Identifiability of the decomposition is not assumed; the arm is scored by predictive likelihood only and row 7 exists precisely because this decomposition may be unsupported.",
+   "fitting": "Exact EM on the augmented state with white measurement noise. Initialize from the better fitting of the fitted m1 or m2 arm on the fit phase, with the other noise components initialized small but finite (white process noise fraction 0.1 of the m0 residual covariance, measurement noise fraction 0.1 of the m0 residual diagonal variance, rho=0.5 if absent). Identifiability of the decomposition is not assumed; the arm is scored by predictive likelihood only and row 7 exists precisely because this decomposition may be unsupported.",
    "role": "joint noise arm: both contamination channels present"
   },
   "identities": "The names m0, m0h, m1, m2, m3 denote exactly the equations above. Every arm is linear-Gaussian; differences are exclusively in where noise and memory enter. No post-hoc arm may be added."
@@ -181,7 +181,9 @@
    "initial_rho": 0.5,
    "spectral_cap": 0.995,
    "eigenvalue_floor": 1e-06,
-   "boundary_rule": "If a fitted noise covariance reaches the eigenvalue floor or rho reaches a bound, record a boundary flag; boundary fits are valid data, never reverted or hidden."
+   "boundary_rule": "If a fitted noise covariance reaches the eigenvalue floor or rho reaches a bound, record a boundary flag; boundary fits are valid data, never reverted or hidden.",
+   "m2_initialization": "A,b from m0; Q_s and Q_w each 0.5 times the m0 residual covariance Q_m0; rho=0.5.",
+   "m3_initialization": "A,b,rho,Q_s,Q_w (and R if present) inherited from the better fitting of the fitted m1 or m2 arm on the fit phase; components absent there initialized per the m3 fitting rule."
   },
   "evaluation_likelihood": "Every arm is scored by exact causal one-step-ahead predictive log-likelihood. For m0 and m0h the predictor uses only the exact current (and lagged) chart state. For m1, m2 and m3 the predictor is the Kalman one-step predictive distribution given the causal history of the current phase, filtered forward from the phase start, initialized at the stationary mean and stationary covariance of the fitted transition (solving the discrete Lyapunov equation); the extra noise block w of m2 and m3 is initialized at mean zero with its stationary covariance; phases are never chained across boundaries. Parameters are never refit inside calibration or score.",
   "nll_unit": "Mean negative one-step predictive log-likelihood per frame, summed over the 8 latent dimensions per frame (joint Gaussian), then divided by the latent dimension; units nats per dimension per frame. All margins are differences in this unit; positive margin of X over Y means X has lower NLL."
@@ -281,5 +283,13 @@
  "artifacts": {
   "future_execution_lock": "results/magi_hg/nl2_zebrafish_observation_closure_v1_execution_lock.json",
   "future_result": "results/magi_hg/nl2_zebrafish_observation_closure_v1_results.json"
- }
+ },
+ "amendments": [
+  {
+   "date_utc": "2026-12-09",
+   "stage": "post_seal_pre_execution_zero_empirical_access",
+   "reason": "As originally sealed the s-transition of m2/m3 was deterministic given w. The complete-data likelihood is then degenerate, no valid EM M-step exists, and observed log-likelihood is not guaranteed monotone (an implementation check on synthetic data reproduced a decrease at the third iteration). The amendment adds independent white process noise eps~N(0,Q_s) to the s-transition of m2 and m3, making both transitions proper Gaussian regressions so EM is exact and provably monotone. The scientific content of the competition is unchanged: m1 isolates white measurement noise against white process noise; m2 adds colored process noise; m3 combines everything. Boundary behavior (Q_s at the floor) remains a reportable fit outcome.",
+   "change": "m2/m3 s-transition gains eps_t~N(0,Q_s); initialization and fitting text updated accordingly."
+  }
+ ]
 }
