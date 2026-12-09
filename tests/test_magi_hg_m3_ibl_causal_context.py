@@ -1,5 +1,7 @@
 from contextlib import contextmanager
 from io import BytesIO
+import sys
+from urllib.request import Request
 
 import numpy as np
 import pytest
@@ -156,3 +158,48 @@ def test_prior_behavior_exposure_cannot_be_relabelled_as_a_replication(monkeypat
     monkeypatch.setattr(contract, "pinned_json", mismatched_risk_set)
     with pytest.raises(src.IntakeError, match="Cohort overlaps"):
         runner.inputs(cfg)
+
+
+@pytest.mark.parametrize(("case", "expected_gets"), [("ok", 1), ("pre_header", 2), ("body_failure", 1), ("changed", 1)])
+def test_curl_continuation_retries_only_before_a_header(tmp_path, case, expected_gets):
+    base_url = "https://sealed.example/"
+    url = base_url + "release.pqt"
+    receipt = {"url": url, "byte_range_half_open": [10, 14], "listed_etag": '"version"', "bytes": 4,
+               "object_bytes": 44, "purpose": "times"}
+    cli = tmp_path / "curl-fixture"
+    marker = tmp_path / "already_opened"
+    cli.write_text(f"""#!{sys.executable}
+import sys
+from pathlib import Path
+case = {case!r}
+marker = Path({str(marker)!r})
+if case == "pre_header" and not marker.exists():
+    marker.touch()
+    sys.exit(28)
+etag = '"changed"' if case == "changed" else '"version"'
+lines = ['HTTP/1.1 206 Partial Content', 'Content-Range: bytes 10-13/44',
+         'Content-Length: 4', 'ETag: ' + etag, '', '']
+sys.stdout.buffer.write('\\r\\n'.join(lines).encode() + (b'PA' if case == "body_failure" else b'PAR1'))
+sys.exit(18 if case == "body_failure" else 0)
+""")
+    cli.chmod(0o700)
+    policy = contract.pinned_json(runner.CONTINUATION)["continuation"]
+    client = runner.CurlRanges(tmp_path, base_url, {"max_open_retries_per_mouse": 1},
+                               {**policy, "direct_anonymous_https_client": str(cli)}, [receipt])
+    req = Request(url, headers={"Range": "bytes=10-13", "If-Match": '"version"', "Accept-Encoding": "identity"})
+
+    def transfer():
+        with client._open(req) as response:
+            return b"".join(client._read(response, 4))
+
+    if case == "changed":
+        with pytest.raises(src.IntakeError, match="HTTP metadata"):
+            transfer()
+        assert client.bytes_received == 0
+    elif case == "body_failure":
+        with pytest.raises(src.IntakeError, match="not retried"):
+            transfer()
+        assert client.bytes_received == 2
+    else:
+        assert transfer() == b"PAR1"
+    assert client.request_count == expected_gets

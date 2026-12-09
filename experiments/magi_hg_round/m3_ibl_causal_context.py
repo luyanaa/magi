@@ -1,13 +1,17 @@
 """Replay the locked causal behavior comparisons on archived IBL acquisitions."""
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from hashlib import sha256
+from http.client import HTTPException, parse_headers
 from importlib.metadata import version
 import json
 from pathlib import Path
 import platform
+import re
+import subprocess
 from tempfile import TemporaryDirectory, TemporaryFile
 from urllib.parse import urlsplit
 
@@ -22,7 +26,90 @@ from . import m3_ibl_launch_intake as intake, m3_ibl_short_replication as short
 PROTOCOL = {"path": "results/magi_hg/m3_ibl_causal_context_v1_protocol.json",
             "sha256": "da2e36ceccde84a1b1eefe6e909bf3312591c71422c451ade59475e9d7e202af",
             "commit": "0756235e2d726a14743b6b243334733969303f56"}
+CONTINUATION = {"path": "results/magi_hg/m3_ibl_causal_context_v1_transport_continuation.json",
+                "sha256": "823ce47df6db9a290da9c92e71cc3418f492f47491d734a1d43f6e44619426e3",
+                "commit": "50ee94bf679fc3fb0136091d90ffad4a93ae4344"}
 _need = short.require
+
+
+class CurlBody:
+    def __init__(self, url, status, headers, stream):
+        self.url, self.status, self.headers, self.stream = url, status, headers, stream
+
+    def geturl(self):
+        return self.url
+
+    def read(self, size):
+        return self.stream.read1(size)
+
+
+class CurlRanges(src.PublicSources):
+    """Bounded direct curl transport; SHA-256 is checked by ReceiptProjection."""
+    def __init__(self, root, bucket, cap, settings, receipts):
+        self.settings = settings
+        self.expected = {(r["url"], f'bytes={r["byte_range_half_open"][0]}-{r["byte_range_half_open"][1] - 1}'): r
+                         for r in receipts}
+        self.opens = []
+        super().__init__(root, bucket, {"max_http_gets": len(receipts) + cap["max_open_retries_per_mouse"],
+                                       "max_total_bytes": sum(r["bytes"] for r in receipts)})
+
+    @contextmanager
+    def _open(self, request):
+        headers = {k.lower(): v for k, v in request.header_items()}
+        url = request.full_url
+        key = (url, headers.get("range"))
+        want = self.expected.get(key)
+        endpoint = urlsplit(url)
+        _need(want is not None and endpoint.scheme == "https" and endpoint.netloc == urlsplit(self.bucket).netloc
+              and not endpoint.query and not endpoint.fragment and request.get_method() == "GET"
+              and headers.get("if-match") == want["listed_etag"] and headers.get("accept-encoding") == "identity",
+              "Curl continuation received an unregistered or unversioned IBL range")
+        settings = self.settings
+        length = str(want["bytes"])
+        bounds = key[1].removeprefix("bytes=")
+        command = [settings["direct_anonymous_https_client"], "-q", "--noproxy", "*", "--proto", "=https",
+                   "--http1.1", "--silent", "--include", "--no-buffer",
+                   "--connect-timeout", str(settings["connect_timeout_s"]),
+                   "--speed-time", str(settings["zero_throughput_timeout_s"]), "--speed-limit", "1",
+                   "--max-time", str(settings["absolute_transfer_timeout_s"]), "--max-filesize", length,
+                   "--range", bounds, "--header", f'If-Match: {want["listed_etag"]}',
+                   "--header", "Accept-Encoding: identity", url]
+        for attempt in (1, 2):
+            _need(self.request_count < self.budget["max_http_gets"], "Frozen curl request cap exceeded")
+            start_count = self.bytes_received
+            receipt = {"url": url, "range": key[1], "attempt": attempt, "status": None}
+            self.opens.append(receipt)
+            self.request_count += 1
+            with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
+                try:
+                    line = process.stdout.readline(256)
+                    if not line:
+                        rc = process.wait()
+                        receipt["curl_rc"] = rc
+                        if attempt == 1 and rc in (28, 35, 52, 56):
+                            continue
+                        raise src.IntakeError(f"No header for sealed {want['purpose']} range (curl status {rc})")
+                    match = re.fullmatch(rb"HTTP/1\.1 ([0-9]{3})[^\r\n]*\r?\n", line)
+                    _need(match is not None, "Curl returned malformed HTTP status")
+                    status = int(match[1])
+                    receipt["status"] = status
+                    try:
+                        meta = parse_headers(process.stdout)
+                    except HTTPException as exc:
+                        raise src.IntakeError("Curl returned malformed HTTP headers") from exc
+                    _need(status == 206 and meta.get("Content-Length") == length
+                          and meta.get("ETag") == want["listed_etag"] and meta.get("Content-Encoding", "identity") == "identity"
+                          and meta.get("Content-Range") == f'bytes {bounds}/{want["object_bytes"]}',
+                          "Curl HTTP metadata differ from the exact archived range")
+                    yield CurlBody(url, status, meta, process.stdout)
+                    rc = process.wait()
+                    receipt["curl_rc"] = rc
+                    _need(rc == 0, f"Sealed {want['purpose']} body did not complete (curl status {rc}); not retried")
+                    return
+                finally:
+                    receipt["body_bytes"] = self.bytes_received - start_count
+                    if process.poll() is None:
+                        process.kill()
 
 
 class ReceiptProjection(ranges.SpikeProjection):
@@ -81,9 +168,11 @@ def inputs(cfg):
         _need(len(allow) == len(observed) and plan == allow and all(r == frozen_meta[r["purpose"]] for r in observed if r["purpose"] in short.META)
               and all(len(r["sha256"]) == 64 for r in observed) and sum(r["bytes"] for r in observed) == row["selected"]["projected_bytes"],
               "Prior successful byte receipts differ from the sealed projection")
-        jobs.append((row, ref, allow))
-    _need(sum(len(plan) for _, _, plan in jobs) == 42 and sum(len(plan) + remote_cap["max_open_retries_per_mouse"] for _, _, plan in jobs) <= remote_cap["max_gets"]
-          and sum(r["selected"]["projected_bytes"] for r, _, _ in jobs) == remote_cap["max_bytes"], "Upstream byte plan differs from the registered contract")
+        jobs.append((row, ref))
+    requests = sum(len(ref["transport"]["ranges"]) for _, ref in jobs)
+    _need(requests == 42 and requests + len(jobs) * remote_cap["max_open_retries_per_mouse"] <= remote_cap["max_gets"]
+          and sum(r["selected"]["projected_bytes"] for r, _ in jobs) == remote_cap["max_bytes"],
+          "Upstream byte plan differs from the registered contract")
     return old_cfg, base, jobs
 
 
@@ -115,14 +204,13 @@ def load_phases(row, ref, old_cfg, base, remote, scratch, fs, knots):
     return phases, panel
 
 
-def one_mouse(job, cfg, old_cfg, base, cache, scratch):
+def one_mouse(job, cfg, old_cfg, base, cache, scratch, continuation):
     from pyarrow import ArrowInvalid
 
-    row, ref, plan = job
+    row, ref = job
     windows = row["selected"]["windows_s_half_open"]
     cap = cfg["transport"]
-    remote = short.IBLClient(scratch, base, cap, len(plan) + cap["max_open_retries_per_mouse"],
-                             row["selected"]["projected_bytes"], allowed=plan)
+    remote = CurlRanges(scratch, base["sources"]["bucket"], cap, continuation, ref["transport"]["ranges"])
     result = {"subject": row["subject"], "eid": row["eid"], "pid": row["pid"], "lab": row["lab"],
               "windows_s_half_open": windows, "engineering_pass": False}
     try:
@@ -144,6 +232,12 @@ def one_mouse(job, cfg, old_cfg, base, cache, scratch):
 
 def main():
     cfg = contract.pinned_json(PROTOCOL)
+    transport_lock = contract.pinned_json(CONTINUATION)
+    settings = transport_lock["continuation"]
+    _need(transport_lock["parent_protocol"] == PROTOCOL
+          and all(settings[k] == cfg["transport"][k] for k in ("max_gets", "max_bytes"))
+          and settings["connect_timeout_s"] == cfg["transport"]["socket_timeout_s"],
+          "Transport continuation changed the frozen protocol")
     recorded = cfg["runtime"]
     packages = {"python": platform.python_version(), "numpy": version("numpy"), "pyarrow": version("pyarrow")}
     _need(all(recorded[k] == v for k, v in packages.items()), "Python/NumPy/PyArrow differ from the locked runtime")
@@ -153,19 +247,21 @@ def main():
     cache = Path.home() / "Library/Caches/magi-hg" / cfg["transport"]["cache_dir_name"]
     _need(cache.is_dir() and not cache.is_symlink(), "The frozen offline sidecar cache is missing")
     began = datetime.now(timezone.utc).isoformat()
-    with TemporaryDirectory(prefix="magi-ibl-context-") as temp, ThreadPoolExecutor(max_workers=3) as pool:
-        futures = [pool.submit(one_mouse, job, cfg, old_cfg, base, cache, Path(temp)) for job in jobs]
-        animals = []
-        for future in futures:
+    with TemporaryDirectory(prefix="magi-ibl-context-") as temp, ThreadPoolExecutor(max_workers=settings["max_in_flight"]) as pool:
+        futures = [pool.submit(one_mouse, job, cfg, old_cfg, base, cache, Path(temp), settings) for job in jobs]
+        by_subject = {}
+        for future in as_completed(futures):
             a = future.result()
-            animals.append(a)
+            by_subject[a["subject"]] = a
             print(f'[M3 context] {a["subject"]}: {"PASS" if a["engineering_pass"] else a["issue"]}', flush=True)
+        animals = [by_subject[s] for s in cfg["cohort_order"]]
     totals = {k: sum(a["transport"][k] for a in animals) for k in ("GETs", "bytes")}
     totals.update(offline_sidecar_GETs=0, offline_sidecars=sum(a.get("offline_sidecars", 0) for a in animals))
     _need(totals["GETs"] <= cfg["transport"]["max_gets"] and totals["bytes"] <= cfg["transport"]["max_bytes"],
           "Global causal context transport exceeded its cap")
     verdict = assay.verdict(animals, cfg)
     result = {"schema": "magi_hg.m3_ibl.causal_context.result.v1", "protocol": PROTOCOL, "sources": cfg["sources"],
+              "transport_continuation": CONTINUATION,
               "runner_sha256": {str(p.relative_to(contract.ROOT)): temporal._sha(p) for p in
                                  (Path(__file__).resolve(), Path(assay.__file__).resolve())},
               "started_at_utc": began, "runtime": packages, "animals": animals, "transport": totals, "verdict": verdict}
