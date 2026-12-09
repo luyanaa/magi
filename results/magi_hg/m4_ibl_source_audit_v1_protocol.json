@@ -1,0 +1,31 @@
+{
+  "schema": "magi_hg.m4_ibl.source_audit.protocol.v1",
+  "scope": "Read-only follow-up to M4 fit-first on its exact six frozen subjects and insertions (ranks 31–36). Audit publicly listed source-side time partitions and corroborate AP metadata to its published synchronization asset. This is not an amended M4 intake, a clock-alignment validation, a new candidate search, or a prediction run.",
+  "isolation": "Do not read, checksum, rerun, or modify Blind-6, earlier scores, the frozen M4 decisions, human data or stimulation. Do not fetch spike rows, Parquet data pages, spike-array files, AP/LF waveforms or sync-array values. No behavior files, no account login, no uploads, no whole sorting object, and no locally made shard by opening the mixed source. No training/evaluation split or panel is created even for favorable source findings.",
+  "parents": {
+    "fit_first_protocol": {"path": "results/magi_hg/m4_ibl_fit_first_v1_protocol.json", "sha256": "87ecfe5b419d9e9285b6df50c978ea952c37c34a5939ef4fdc9234504470da61"},
+    "fit_first_receipt": {"path": "results/magi_hg/m4_ibl_fit_first_v1_admission.json", "sha256": "bef74fad86ab633de73ca24c5b4dff8c62f33305f81aa38ada492053f1deb307"},
+    "public_source": {"path": "results/magi_hg/m0_ibl_v1_protocol.json", "sha256": "afbe22e4e8534c23ec0eac3f863922a53a55eaeff02d4bc48ea843658a685a82"}
+  },
+  "source_code_sha256": {
+    "experiments/magi_hg_round/m4_ibl_fit_first.py": "4dbc6b6f705fc52dca24eddc2082daaadcc718ce15d6d81b6af861c9d1d70e75",
+    "experiments/magi_hg_round/m0_ibl_sources.py": "6de1b0c8cb84d474ccaf39883be5c4d3a33231b345926fcd51a1a917a857be9b",
+    "experiments/magi_hg_round/m0_ibl_ranges.py": "6387dc6607b1b426df874df7127e909d855fcf954be59dbdcf0607815d7a17a9",
+    "experiments/magi_hg_round/m2_ibl_loao_v2.py": "2092ce5f5467662713123a4f762f0f0811fe51f26023dd7a470492cddd5f574d",
+    "experiments/magi_hg_round/m3_ibl_short_replication.py": "f4eb309e051426c18985983e1361357093d611e922893a16620fe707d65ff0d7"
+  },
+  "listing": {
+    "rule": "List only the exact six previous session prefixes on the inherited public BWM S3 bucket. Snapshot must match the prior listing URL, complete key count, byte count and SHA-256; report a mismatch or unavailable listing without substituting assets. Within each matching listing, enumerate the exact frozen sorter folder and separately identify alternate event-like objects, partition-like names and candidate index descriptors in the selected probe's ALF subtree or spike/source-partition descriptors elsewhere in the same session. A path name, a raw compressed AP chunk index, an ordinary session-wide spike array or a Parquet row group is not a certified independently timed source shard.",
+    "dictionary": "Inventory only: include all object keys and receipts under the exact sorter directory, and any names containing spike/sort/shard/partition plus a recognized event or index extension relevant to that probe. Other probe paths are not alternative sources. Do not guess a time-index format or read undocumentable index names, and distinguish named candidates from proven partitions. Approval to run later requires an authoritative source-side map with per-object integrity identities, exact session-time bounds, published sorter/insertion linkage, and disjoint byte access across fit and reserved phases. This audit does not accept filename-only evidence or recreate an index from hidden pulse values."
+  },
+  "footer": {
+    "rule": "Find exactly one passingSpikes.table UUID object in the frozen sorter revision of each insertion. For ranks 31–35, require key, length and ETag equality to the prior fit-first receipt and reuse its footer evidence without re-requesting it. Rank 36 had no footer due to the earlier all-or-nothing AP ambiguity: independently probe only its same-listing unique sorting object's 4-byte head, 8-byte trailer and bounded plain Parquet footer, without requiring or choosing an AP source. Reapply the frozen physical group/embargo gate and record advertised time-column and companion column/offset index flags. Do not follow page indexes or transport any spike column even if one is advertised."
+  },
+  "ap": {
+    "rule": "Within each exact session and raw_ephys_data/probe directory, enumerate every release-pattern SpikeGLX AP .meta and published .sync NPY, plus recording companions by key only. Read each bounded AP .meta candidate with matching listed size/ETag, recording only SHA-256 and non-sensitive header fields. Corroborate an exact acquisition-stem join only when there is one published sync object and exactly one AP metadata object with that full stem (including imec suffix) and valid positive numeric sample rate/saved channel count. Matching only probe label, imec number, sample rate, filename order or a newer file is insufficient. If two exact paths share the same full digest report content equivalence but not unique file selection; different digests remain ambiguous. A unique stem join despite multiple AP files is source pairing evidence only, not proof of the actual spike/sample-to-session map and not a change to the historical all-file uniqueness rule.",
+    "ap_meta_limit_bytes": 65536,
+    "max_meta_candidates_per_mouse": 4
+  },
+  "transport": {"max_gets_per_mouse": 18, "max_bytes_per_mouse": 1572864, "socket_timeout_s": 22, "rule": "Only anonymous official static endpoints per candidate. Scope requests to a single complete listing, rank 36's metadata-only exact ranges, and listed AP .meta full bytes. Use inherited one transient pre-response retry only, no body fallback or full data fetch. Do not store provider AP text, absolute acquisition paths, or numeric sync/event data. Separate registries for the two evidence types and no automatic promotion."},
+  "artifacts": {"result": "results/magi_hg/m4_ibl_source_audit_v1_results.json", "report": "docs/MAGI_HG_M4_SOURCE_AUDIT.zh-CN.md"}
+}
