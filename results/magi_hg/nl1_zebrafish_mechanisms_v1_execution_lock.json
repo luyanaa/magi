@@ -1,0 +1,61 @@
+{
+  "schema": "magi_hg.nl1.zebrafish_dev.execution_lock.v1",
+  "protocol": {
+    "path": "results/magi_hg/nl1_zebrafish_mechanisms_v1_protocol.json",
+    "sha256": "3bd7126605e2c938c1d5d4424cd82d0be4bbd7f21928ddd970e196a3e2364432",
+    "commit": "ac7998e19ff1e37ba5b6261cd47eec2956762d8f"
+  },
+  "implementation_commit": "1909933e1581babd8e99265bcc3329bbed8895cb",
+  "lane": "two_fish_nl1_development_only",
+  "blind_6": false,
+  "result_path": "results/magi_hg/nl1_zebrafish_mechanisms_v1_results.json",
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 HDF5_PLUGIN_PATH='' /tmp/magi_oblas_env/oblas_venv/bin/python -u -X faulthandler -m experiments.magi_hg_round.nl1_zebrafish_dev",
+  "runtime": {
+    "python": "3.12.16",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "h5py": "3.16.0",
+      "hdf5plugin": "7.1.0",
+      "pytest": "9.1.1",
+      "torch": "2.15.0"
+    },
+    "hdf5": "2.0.0",
+    "blas": {
+      "name": "scipy-openblas",
+      "version": "0.3.31.188.0"
+    },
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "synthetic_verification": {
+    "files": [
+      "tests/test_magi_hg_nl1_zebrafish_dev.py"
+    ],
+    "pytest_options": [
+      "-x",
+      "-q"
+    ],
+    "passed": 19,
+    "exit_code": 0,
+    "real_signal_access": false,
+    "notes": "Scale reductions are test-only (latent dim 3, rank 1, shorter phases, support floor monkeypatched to 5). Generation frames stay above the max ACF lag 18 as the PG2 metric definitions require. Mechanism worlds use identifiability-regime parameters (switch-mean delta 2.0/noise 0.04; flip-sustained saturating oscillator) because the locked matched design structurally shrinks weak mechanisms below detectability; the implementation under test is byte-identical to the sealed run."
+  },
+  "code_sha256": {
+    "experiments/magi_hg_round/nl1_zebrafish_dev.py": "34c4b9e3c3b4416fce1a425fa00813a48b61ab44f0aee516a4fcf7e90c4b0fba",
+    "experiments/magi_hg_round/nl1_comparison.py": "db5bbcb2ae2d5417591a805c466db34a41aff6d906597c6ef94de530a6fe8350",
+    "experiments/magi_hg_round/nl1_zebrafish_io.py": "797e42c4df0e952fc969445fb2308ba7afeaf8c6ffe5fbed8016024b15b25503",
+    "experiments/magi_hg_round/nl1_chart.py": "46056742512067eaa50f4e545201d7674455c4690488b90ca7d2ed629382ef0d",
+    "experiments/magi_hg_round/nl1_models.py": "23f12e27d0d70980fe209ac104d129c8da17e038033c7699878ff25305e0d5ec",
+    "experiments/magi_hg_round/nl1_generation.py": "50f6dd93fb03ac2c06320151e205e18759f2108b20c31a6a940f1d78af65de86",
+    "experiments/magi_hg_round/nl0_residual_diagnostics.py": "00e30ba583c7047649f0dad3b62458b53150a88e3108a33b530ecd9ab3bf0a14",
+    "experiments/magi_hg_round/nl0_zebrafish_diagnostics.py": "b53552db24442915a894e561e509f94aae8da363a629d525aa7990dc5e7683ec",
+    "experiments/magi_hg_round/nl0_zebrafish_io.py": "195893af7e46927a99e5b5ad5e621fdae5bd01c791d650c998cf83101b74af01",
+    "experiments/magi_hg_round/launch_contract.py": "5fb6c26d9eb41dbbb6668452336f5d3a944fcecb37a41d97ae75faa533b81243",
+    "tests/test_magi_hg_nl1_zebrafish_dev.py": "b8dc10d636b9220204a9374a50c0a9c359d76177e3b533770759229203e11f08"
+  }
+}
