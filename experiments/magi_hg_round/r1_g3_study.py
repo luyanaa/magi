@@ -14,8 +14,10 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
+from http.client import IncompleteRead
 import argparse
 # Warm pyarrow's native runtime at process start, before ANY heap churn.
 # Evidence: in the real run, first-time pyarrow import after the zebrafish
@@ -31,7 +33,10 @@ import json
 import math
 from pathlib import Path
 import platform
+from ssl import SSLEOFError
+from tempfile import TemporaryDirectory
 import time
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -348,6 +353,67 @@ def _runtime_bpod_receipt(spec: dict, materials: dict, offline) -> tuple[dict, d
     return {**spec, "v3_record": {**record, "bpod": observed}}, witness
 
 
+class _CachedBoundRanges(m3abc.BoundRanges):
+    """Spool only complete SHA-pinned ranges; don't expose truncated bodies to Parquet."""
+
+    def __init__(self, root, bucket, receipts, timeout):
+        super().__init__(root, bucket, receipts, timeout)
+        self.by_header = {(url, f"bytes={lo}-{hi - 1}"): (url, (lo, hi))
+                          for url, (lo, hi) in self.expected}
+        self.wire_bytes = 0
+
+    def _fill(self, key, request, path, expected):
+        size = expected["bytes"]
+        with TemporaryDirectory(dir=self.root, prefix=".range-") as temp:
+            partial = Path(temp) / "range"
+            for attempt in (1, 2):
+                remaining = size
+                digest = hashlib.sha256()
+                with super()._open(request) as response, partial.open("wb") as out:
+                    while remaining:
+                        try:
+                            chunk = response.read(min(1 << 20, remaining))
+                        except (IncompleteRead, ConnectionResetError, SSLEOFError, TimeoutError) as exc:
+                            self.wire_bytes += len(getattr(exc, "partial", b""))
+                            break
+                        if not chunk:
+                            break
+                        out.write(chunk)
+                        digest.update(chunk)
+                        self.wire_bytes += len(chunk)
+                        remaining -= len(chunk)
+                if not remaining:
+                    m3abc._need(digest.hexdigest() == expected["sha256"], "IBL range digest changed")
+                    partial.replace(path)
+                    return
+                m3abc._need(attempt == 1, f"Truncated pinned IBL {expected['purpose']} range after exact replay")
+                self.requested.remove(key)
+
+    @contextmanager
+    def _open(self, request):
+        headers = {k.lower(): v for k, v in request.header_items()}
+        key = self.by_header.get((request.full_url, headers.get("range")))
+        expected = self.expected.get(key)
+        m3abc._need(expected is not None and key not in self.requested and request.get_method() == "GET"
+                    and headers.get("if-match") == expected["listed_etag"]
+                    and headers.get("accept-encoding") == "identity", "Unregistered or repeated IBL cache range")
+        path = self.root / expected["sha256"]
+        m3abc._need(not path.is_symlink(), "Symlink in verified IBL range cache")
+        if not path.exists():
+            self._fill(key, request, path, expected)
+        else:
+            self.requested.add(key)
+        size = expected["bytes"]
+        lo, hi = key[1]
+        with path.open("rb") as body:
+            m3abc._need(path.stat().st_size == size, "IBL range cache length changed")
+            yield SimpleNamespace(
+                status=206, geturl=lambda: key[0], read=body.read,
+                headers={"Content-Length": str(size), "ETag": expected["listed_etag"],
+                         "Content-Range": f"bytes {lo}-{hi - 1}/{expected['object_bytes']}"},
+            )
+
+
 def _load_ibl_dev_cohort(proto: dict, m3_proto: dict, cache_root: Path) -> tuple[list[dict], list[dict], dict]:
     refs, pins = m3abc.frozen_references(m3_proto)
     materials = intake._load_materials(cache_root / "ibl-m0-v1", cache_root / "ibl-m2-loao-v3")
@@ -366,8 +432,8 @@ def _load_ibl_dev_cohort(proto: dict, m3_proto: dict, cache_root: Path) -> tuple
     with ThreadPoolExecutor(max_workers=3) as pool:
         def _fetch_one(spec):
             ref = refs[spec["subject"]]
-            transport = m3abc.BoundRanges(
-                materials[f"{spec['cache']}_cache"],
+            transport = _CachedBoundRanges(
+                cache_root / "ibl-r1-verified-ranges",
                 materials["m0_protocol"]["sources"]["bucket"],
                 ref["transport"]["ranges"],
                 bounds["socket_timeout_s"],
@@ -389,7 +455,8 @@ def _load_ibl_dev_cohort(proto: dict, m3_proto: dict, cache_root: Path) -> tuple
                 "spec": spec,
                 "admitted": admitted,
                 "bpod_witness": bpod_witness,
-                "transport": {"GETs": transport.request_count, "bytes": transport.bytes_received},
+                "transport": {"GETs": transport.request_count, "bytes": transport.bytes_received,
+                              "wire_bytes": transport.wire_bytes},
             }
 
         futs = [pool.submit(_fetch_one, s) for s in specs]
@@ -401,6 +468,7 @@ def _load_ibl_dev_cohort(proto: dict, m3_proto: dict, cache_root: Path) -> tuple
     totals = {
         "GETs": sum(a["transport"]["GETs"] for a in ordered),
         "bytes": sum(a["transport"]["bytes"] for a in ordered),
+        "wire_bytes": sum(a["transport"]["wire_bytes"] for a in ordered),
         "bpod_replay": {a["spec"]["subject"]: a["bpod_witness"] for a in ordered
                         if a["bpod_witness"] is not None},
     }
