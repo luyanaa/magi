@@ -516,8 +516,11 @@ def _d4_innovation(full: FullFit, model: pg2.Generator, starts: np.ndarray, orig
     return payload
 
 
-def _fraction_change(candidate: float, baseline: float) -> float:
-    return float((baseline - candidate) / baseline) if baseline else float("nan")
+def _fraction_change(candidate: float, baseline: float) -> float | None:
+    if not np.isfinite(baseline) or baseline == 0.0:
+        return None
+    value = float((baseline - candidate) / baseline)
+    return value if np.isfinite(value) else None
 
 
 def _compare_windows(candidate: dict, baseline: dict, metrics: tuple[str, ...] = METRICS) -> dict:
@@ -609,6 +612,24 @@ def _family_summary(fish: dict) -> dict:
                                    float(d4[name]["mean"]["temporal_cov"]), float(d4["gaussian"]["mean"]["temporal_cov"]))}
                         for name in ("joint_row_shuffled", "joint_row_sequential")}
     return summary
+
+
+def _finite_clean(value, path: str = "report", issues: list[str] | None = None):
+    """Replace non-finite report floats with null and record their paths."""
+    if issues is None:
+        issues = []
+    if isinstance(value, dict):
+        return {key: _finite_clean(item, f"{path}.{key}", issues) for key, item in value.items()}
+    if isinstance(value, np.ndarray):
+        return _finite_clean(value.tolist(), path, issues)
+    if isinstance(value, (list, tuple)):
+        return [_finite_clean(item, f"{path}[{index}]", issues) for index, item in enumerate(value)]
+    if isinstance(value, np.generic):
+        value = value.item()
+    if isinstance(value, float) and not np.isfinite(value):
+        issues.append(path)
+        return None
+    return value
 
 
 def _acceptance(fish: dict, frozen: dict, parity: dict, proto: dict) -> dict:
@@ -753,7 +774,9 @@ def main() -> None:
         "summary": summary,
         "acceptance": acceptance,
     }
-    encoded = json.dumps(report, indent=2, allow_nan=False) + "\n"
+    report["nonfinite_values"] = []
+    safe = _finite_clean(report, "report", report["nonfinite_values"])
+    encoded = json.dumps(safe, indent=2, allow_nan=False) + "\n"
     with OUTPUT.open("x", encoding="utf-8") as file:
         file.write(encoded)
     print(f"[PG2-D] wrote {OUTPUT.relative_to(ROOT)} ({report['elapsed_s']:.2f}s)", flush=True)
