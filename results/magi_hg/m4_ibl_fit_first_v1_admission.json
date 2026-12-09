@@ -1,0 +1,1333 @@
+{
+  "schema": "magi_hg.m4_ibl.fit_first.admission.v1",
+  "protocol": {
+    "path": "results/magi_hg/m4_ibl_fit_first_v1_protocol.json",
+    "sha256": "87ecfe5b419d9e9285b6df50c978ea952c37c34a5939ef4fdc9234504470da61",
+    "commit": "45515392a02b2d12f28ce9e890808ff1356129eb"
+  },
+  "reader_sha256": "4dbc6b6f705fc52dca24eddc2082daaadcc718ce15d6d81b6af861c9d1d70e75",
+  "started_at_utc": "2026-12-09T03:59:07.871383+00:00",
+  "registry": {
+    "coverage": {
+      "resolved_insertions": 699,
+      "eids": 459,
+      "mice": 139,
+      "published_cluster_rows": 621733,
+      "published_good_unit_rows": 75708,
+      "single_insertion_coverage_before_snr": {
+        "20": {
+          "resolved_insertions": 41,
+          "distinct_mice": 36
+        },
+        "10": {
+          "resolved_insertions": 67,
+          "distinct_mice": 53
+        },
+        "5": {
+          "resolved_insertions": 86,
+          "distinct_mice": 62
+        }
+      }
+    },
+    "excluded_subjects": [
+      "CSHL052",
+      "CSHL055",
+      "CSHL058",
+      "CSHL059",
+      "CSH_ZAD_019",
+      "CSH_ZAD_029",
+      "DY_008",
+      "DY_010",
+      "DY_011",
+      "DY_014",
+      "DY_020",
+      "KS023",
+      "KS044",
+      "KS051",
+      "KS094",
+      "KS096",
+      "MFD_07",
+      "MFD_09",
+      "NYU-48",
+      "SWC_054",
+      "UCLA006",
+      "UCLA015",
+      "UCLA034",
+      "UCLA036",
+      "UCLA037",
+      "ZFM-01935",
+      "ZFM-01936",
+      "ZFM-02373",
+      "ZM_2240",
+      "ZM_2241"
+    ],
+    "remaining_gross_candidates": 6,
+    "GETs": 0,
+    "received_bytes": 0,
+    "objects": [
+      {
+        "url": "https://raw.githubusercontent.com/int-brain-lab/paper-brain-wide-map/118fc36cb3602934466ad2c6087c2b3b441f9f1f/brainwidemap/fixtures/2023_12_bwm_release.csv",
+        "bytes": 82913,
+        "sha256": "db9edfc6f5d92a4df81d488bfb1068f43526a13717bb8fc7da2aecdd28876ac4",
+        "listed_etag": null,
+        "cached": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/int-brain-lab/iblatlas/b6e23a17a4e5b4740a64f75d698a83dd73cc6f7b/iblatlas/allen_structure_tree.csv",
+        "bytes": 223034,
+        "sha256": "63654b8d35c7c1b5665636b645da774776ee8263658192f5dca1e815095e9147",
+        "listed_etag": null,
+        "cached": true
+      },
+      {
+        "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/2026_Q2_IBL_et_al_BWM/clusters.pqt",
+        "bytes": 112325731,
+        "sha256": "b4e50f8ba09e29e67aa8e5196cb430a99d61ff3a38fe2159f54725f888d7c418",
+        "listed_etag": null,
+        "cached": true
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "rank": 31,
+      "subject": "ZFM-01576",
+      "eid": "9e9c6fc0-4769-4d83-9ea4-b59a1230510e",
+      "pid": "6eb8be8d-d089-43c6-b2e4-a6558ca16dcf",
+      "lab": "mainenlab",
+      "probe_name": "probe00",
+      "status": "no_isolated_fit_projection",
+      "stage": "footer",
+      "sorted_asset": {
+        "key": "data/mainenlab/Subjects/ZFM-01576/2020-12-03/001/alf/probe00/pykilosort/#2024-05-06#/passingSpikes.table.e4ba2e42-24c8-4d85-82f5-eecba025523c.pqt",
+        "size": 95916874,
+        "etag": "\"6b5803c32aabdd1d2a9605f8c9aceed9-12\""
+      },
+      "footer": {
+        "sha256": "26841fe15c21fe7c50f505fca29715e80f03f7e3bdccfbabf0fb341197b68839",
+        "upper_bytes": 54605904,
+        "metadata_bytes": 5585
+      },
+      "row_groups": [
+        {
+          "row_group": 0,
+          "time_bounds_s_inclusive": [
+            0.0016709597486493188,
+            2263.99182551265
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 14311914,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 1,
+          "time_bounds_s_inclusive": [
+            2263.996125512579,
+            3851.5468876488953
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 14183558,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 2,
+          "time_bounds_s_inclusive": [
+            3851.5473209821807,
+            5297.853778048844
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 13657079,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 3,
+          "time_bounds_s_inclusive": [
+            5297.85427804878,
+            6558.293286111311
+          ],
+          "num_rows": 958793,
+          "projection_column_bytes": 12447768,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        }
+      ],
+      "physical_screen": {
+        "grid_points": 60,
+        "otherwise_projectable": 59,
+        "fit_groups_cross_fit_stop": 59,
+        "fit_groups_share_calibration_or_evaluation": 59,
+        "isolated_complete_fit_plans": 0,
+        "first_otherwise_projectable": {
+          "windows_s_half_open": [
+            [
+              30,
+              210
+            ],
+            [
+              270,
+              450
+            ],
+            [
+              450,
+              630
+            ]
+          ],
+          "row_groups_per_window": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "projected_bytes": 14317499
+        }
+      },
+      "metadata_transport": {
+        "GETs": 4,
+        "received_bytes": 57794,
+        "objects": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fmainenlab%2FSubjects%2FZFM-01576%2F2020-12-03%2F001%2F&max-keys=500",
+            "bytes": 52209,
+            "sha256": "d7a31ebc134c86dc82add581302553969bb5441a917daf84f042430f37902a15",
+            "key_count": 150
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-01576/2020-12-03/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.e4ba2e42-24c8-4d85-82f5-eecba025523c.pqt",
+            "listed_etag": "\"6b5803c32aabdd1d2a9605f8c9aceed9-12\"",
+            "object_bytes": 95916874,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-01576/2020-12-03/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.e4ba2e42-24c8-4d85-82f5-eecba025523c.pqt",
+            "listed_etag": "\"6b5803c32aabdd1d2a9605f8c9aceed9-12\"",
+            "object_bytes": 95916874,
+            "bytes": 8,
+            "byte_range_half_open": [
+              95916866,
+              95916874
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "b8b9fa105b454ed560370f1bad2a72d644ebadb4952caa5a68b7a7294bf22fe9"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-01576/2020-12-03/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.e4ba2e42-24c8-4d85-82f5-eecba025523c.pqt",
+            "listed_etag": "\"6b5803c32aabdd1d2a9605f8c9aceed9-12\"",
+            "object_bytes": 95916874,
+            "bytes": 5573,
+            "byte_range_half_open": [
+              95911293,
+              95916866
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "0f0032de9a35118194ac26d0afd214714e0fc8e973fb4c737d46d4d3f5e8c205"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fmainenlab%2FSubjects%2FZFM-01576%2F2020-12-03%2F001%2F&max-keys=500",
+            "range": null,
+            "attempt": 1,
+            "status": 200
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-01576/2020-12-03/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.e4ba2e42-24c8-4d85-82f5-eecba025523c.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-01576/2020-12-03/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.e4ba2e42-24c8-4d85-82f5-eecba025523c.pqt",
+            "range": "bytes=95916866-95916873",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-01576/2020-12-03/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.e4ba2e42-24c8-4d85-82f5-eecba025523c.pqt",
+            "range": "bytes=95911293-95916865",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "rank": 32,
+      "subject": "ibl_witten_18",
+      "eid": "4ef13091-1bc8-4f32-9619-107bdf48540c",
+      "pid": "aec2b14f-5dbc-400b-bf2e-dd13e711e2ff",
+      "lab": "wittenlab",
+      "probe_name": "probe00",
+      "status": "no_isolated_fit_projection",
+      "stage": "footer",
+      "sorted_asset": {
+        "key": "data/wittenlab/Subjects/ibl_witten_18/2020-09-02/001/alf/probe00/pykilosort/#2024-05-06#/passingSpikes.table.d67a9d89-a9ad-4d7f-a8b2-634f1ab732ff.pqt",
+        "size": 121410597,
+        "etag": "\"052b345b20d05531d6f48eb443a64a54-15\""
+      },
+      "footer": {
+        "sha256": "c7f713b01c791fa6150de08f67fb4bb6e43d5e3f94a543934b5ef2593e7654f4",
+        "upper_bytes": 65314280,
+        "metadata_bytes": 6791
+      },
+      "row_groups": [
+        {
+          "row_group": 0,
+          "time_bounds_s_inclusive": [
+            0.0014,
+            1115.3218666666667
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 12923685,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 1,
+          "time_bounds_s_inclusive": [
+            1115.3222666666666,
+            2024.5829
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 12651547,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 2,
+          "time_bounds_s_inclusive": [
+            2024.5846666666666,
+            2871.601166666667
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 12148447,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 3,
+          "time_bounds_s_inclusive": [
+            2871.6012333333333,
+            3697.1570333333334
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 12199477,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 4,
+          "time_bounds_s_inclusive": [
+            3697.1570666666667,
+            4570.2994
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 12039774,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 5,
+          "time_bounds_s_inclusive": [
+            4570.2995,
+            4794.2753
+          ],
+          "num_rows": 253484,
+          "projection_column_bytes": 3344559,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        }
+      ],
+      "physical_screen": {
+        "grid_points": 60,
+        "otherwise_projectable": 59,
+        "fit_groups_cross_fit_stop": 59,
+        "fit_groups_share_calibration_or_evaluation": 57,
+        "isolated_complete_fit_plans": 0,
+        "first_otherwise_projectable": {
+          "windows_s_half_open": [
+            [
+              30,
+              210
+            ],
+            [
+              270,
+              450
+            ],
+            [
+              450,
+              630
+            ]
+          ],
+          "row_groups_per_window": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "projected_bytes": 12930476
+        }
+      },
+      "metadata_transport": {
+        "GETs": 4,
+        "received_bytes": 54288,
+        "objects": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fwittenlab%2FSubjects%2Fibl_witten_18%2F2020-09-02%2F001%2F&max-keys=500",
+            "bytes": 47497,
+            "sha256": "14657848cf61de9e65dd0464072c4527af7849d0ffd024fe8447035de0d5d769",
+            "key_count": 134
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/wittenlab/Subjects/ibl_witten_18/2020-09-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d67a9d89-a9ad-4d7f-a8b2-634f1ab732ff.pqt",
+            "listed_etag": "\"052b345b20d05531d6f48eb443a64a54-15\"",
+            "object_bytes": 121410597,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/wittenlab/Subjects/ibl_witten_18/2020-09-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d67a9d89-a9ad-4d7f-a8b2-634f1ab732ff.pqt",
+            "listed_etag": "\"052b345b20d05531d6f48eb443a64a54-15\"",
+            "object_bytes": 121410597,
+            "bytes": 8,
+            "byte_range_half_open": [
+              121410589,
+              121410597
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "d128c59effd7a8d1bfdf42b22ae61aabec676da24da7e592e2755267c11bec18"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/wittenlab/Subjects/ibl_witten_18/2020-09-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d67a9d89-a9ad-4d7f-a8b2-634f1ab732ff.pqt",
+            "listed_etag": "\"052b345b20d05531d6f48eb443a64a54-15\"",
+            "object_bytes": 121410597,
+            "bytes": 6779,
+            "byte_range_half_open": [
+              121403810,
+              121410589
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "5cf2aab717b43fd4dcf496b7d3302bea9a09ce798c3d7bb15952b7cb43849d49"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fwittenlab%2FSubjects%2Fibl_witten_18%2F2020-09-02%2F001%2F&max-keys=500",
+            "range": null,
+            "attempt": 1,
+            "status": 200
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/wittenlab/Subjects/ibl_witten_18/2020-09-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d67a9d89-a9ad-4d7f-a8b2-634f1ab732ff.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/wittenlab/Subjects/ibl_witten_18/2020-09-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d67a9d89-a9ad-4d7f-a8b2-634f1ab732ff.pqt",
+            "range": "bytes=121410589-121410596",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/wittenlab/Subjects/ibl_witten_18/2020-09-02/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d67a9d89-a9ad-4d7f-a8b2-634f1ab732ff.pqt",
+            "range": "bytes=121403810-121410588",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "rank": 33,
+      "subject": "DY_018",
+      "eid": "54238fd6-d2d0-4408-b1a9-d19d24fd29ce",
+      "pid": "f26a6ab1-7e37-4f8d-bb50-295c056e1062",
+      "lab": "danlab",
+      "probe_name": "probe00",
+      "status": "no_isolated_fit_projection",
+      "stage": "footer",
+      "sorted_asset": {
+        "key": "data/danlab/Subjects/DY_018/2020-10-15/001/alf/probe00/pykilosort/#2024-05-06#/passingSpikes.table.03293e94-7e64-4d5b-89b8-11c6ce3f2fd5.pqt",
+        "size": 107452775,
+        "etag": "\"20bc87731b38495b31237e0a549c908d-13\""
+      },
+      "footer": {
+        "sha256": "3dbd385225b97a28a0b3ab35e7bf53af006211f893c596007765e6be14ec970e",
+        "upper_bytes": 60791776,
+        "metadata_bytes": 6195
+      },
+      "row_groups": [
+        {
+          "row_group": 0,
+          "time_bounds_s_inclusive": [
+            0.002240508766751137,
+            1053.4212497073256
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 14131054,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 1,
+          "time_bounds_s_inclusive": [
+            1053.4213163717695,
+            1961.917295898387
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 14065228,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 2,
+          "time_bounds_s_inclusive": [
+            1961.9173292350536,
+            2831.954291778981
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 13606913,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 3,
+          "time_bounds_s_inclusive": [
+            2831.955591908972,
+            3910.45304892391
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 13879506,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 4,
+          "time_bounds_s_inclusive": [
+            3910.45338222391,
+            4295.983225384297
+          ],
+          "num_rows": 364539,
+          "projection_column_bytes": 5102880,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        }
+      ],
+      "physical_screen": {
+        "grid_points": 60,
+        "otherwise_projectable": 59,
+        "fit_groups_cross_fit_stop": 59,
+        "fit_groups_share_calibration_or_evaluation": 55,
+        "isolated_complete_fit_plans": 0,
+        "first_otherwise_projectable": {
+          "windows_s_half_open": [
+            [
+              30,
+              210
+            ],
+            [
+              270,
+              450
+            ],
+            [
+              450,
+              630
+            ]
+          ],
+          "row_groups_per_window": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "projected_bytes": 14137249
+        }
+      },
+      "metadata_transport": {
+        "GETs": 4,
+        "received_bytes": 97588,
+        "objects": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fdanlab%2FSubjects%2FDY_018%2F2020-10-15%2F001%2F&max-keys=500",
+            "bytes": 91393,
+            "sha256": "58d6a983483100c21c3949f74f67d93860950ea25c11c58689106efb7232eef7",
+            "key_count": 269
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_018/2020-10-15/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.03293e94-7e64-4d5b-89b8-11c6ce3f2fd5.pqt",
+            "listed_etag": "\"20bc87731b38495b31237e0a549c908d-13\"",
+            "object_bytes": 107452775,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_018/2020-10-15/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.03293e94-7e64-4d5b-89b8-11c6ce3f2fd5.pqt",
+            "listed_etag": "\"20bc87731b38495b31237e0a549c908d-13\"",
+            "object_bytes": 107452775,
+            "bytes": 8,
+            "byte_range_half_open": [
+              107452767,
+              107452775
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "e9180fc6ebb002871e9b03d7405c898916cbf5f1b221a8f00ca4912ffce658d3"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_018/2020-10-15/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.03293e94-7e64-4d5b-89b8-11c6ce3f2fd5.pqt",
+            "listed_etag": "\"20bc87731b38495b31237e0a549c908d-13\"",
+            "object_bytes": 107452775,
+            "bytes": 6183,
+            "byte_range_half_open": [
+              107446584,
+              107452767
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "37a4354c9f005676fc60bb6bb61ca90714896c38f93aed2250d9e129ff685b8e"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fdanlab%2FSubjects%2FDY_018%2F2020-10-15%2F001%2F&max-keys=500",
+            "range": null,
+            "attempt": 1,
+            "status": 200
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_018/2020-10-15/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.03293e94-7e64-4d5b-89b8-11c6ce3f2fd5.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_018/2020-10-15/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.03293e94-7e64-4d5b-89b8-11c6ce3f2fd5.pqt",
+            "range": "bytes=107452767-107452774",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_018/2020-10-15/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.03293e94-7e64-4d5b-89b8-11c6ce3f2fd5.pqt",
+            "range": "bytes=107446584-107452766",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "rank": 34,
+      "subject": "ZFM-02368",
+      "eid": "a4a74102-2af5-45dc-9e41-ef7f5aed88be",
+      "pid": "0b8ea3ec-e75b-41a1-9442-64f5fbc11a5a",
+      "lab": "mainenlab",
+      "probe_name": "probe00",
+      "status": "no_isolated_fit_projection",
+      "stage": "footer",
+      "sorted_asset": {
+        "key": "data/mainenlab/Subjects/ZFM-02368/2021-06-01/001/alf/probe00/pykilosort/#2024-05-06#/passingSpikes.table.48094975-62fc-4ebe-9838-12269720aaf2.pqt",
+        "size": 145465368,
+        "etag": "\"6dfda408c6c9b8eb02ed452b80fc47fa-18\""
+      },
+      "footer": {
+        "sha256": "50f0e1ed5a8ac2f544aa1a304172ab23011a252cde85cb04f819a29ec08fd02a",
+        "upper_bytes": 81766887,
+        "metadata_bytes": 6832
+      },
+      "row_groups": [
+        {
+          "row_group": 0,
+          "time_bounds_s_inclusive": [
+            0.04144036928208297,
+            555.9701349941778
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 14147806,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 1,
+          "time_bounds_s_inclusive": [
+            555.9709016645475,
+            1099.7855924844418
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 14123776,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 2,
+          "time_bounds_s_inclusive": [
+            1099.78589247956,
+            1690.606927154827
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 13892699,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 3,
+          "time_bounds_s_inclusive": [
+            1690.6071271323383,
+            2312.8364623425573
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 13714888,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 4,
+          "time_bounds_s_inclusive": [
+            2312.8365290326083,
+            2860.875051767665
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 13223294,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 5,
+          "time_bounds_s_inclusive": [
+            2860.875084969475,
+            3347.9935310531173
+          ],
+          "num_rows": 1005581,
+          "projection_column_bytes": 12657592,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        }
+      ],
+      "physical_screen": {
+        "grid_points": 60,
+        "otherwise_projectable": 59,
+        "fit_groups_cross_fit_stop": 59,
+        "fit_groups_share_calibration_or_evaluation": 53,
+        "isolated_complete_fit_plans": 0,
+        "first_otherwise_projectable": {
+          "windows_s_half_open": [
+            [
+              30,
+              210
+            ],
+            [
+              270,
+              450
+            ],
+            [
+              450,
+              630
+            ]
+          ],
+          "row_groups_per_window": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "projected_bytes": 28278414
+        }
+      },
+      "metadata_transport": {
+        "GETs": 4,
+        "received_bytes": 96145,
+        "objects": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fmainenlab%2FSubjects%2FZFM-02368%2F2021-06-01%2F001%2F&max-keys=500",
+            "bytes": 89313,
+            "sha256": "24d3e28d6515b759ec5438c1f8579cde72b6d7d16e8a20897d285a27f296ff0c",
+            "key_count": 259
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02368/2021-06-01/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.48094975-62fc-4ebe-9838-12269720aaf2.pqt",
+            "listed_etag": "\"6dfda408c6c9b8eb02ed452b80fc47fa-18\"",
+            "object_bytes": 145465368,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02368/2021-06-01/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.48094975-62fc-4ebe-9838-12269720aaf2.pqt",
+            "listed_etag": "\"6dfda408c6c9b8eb02ed452b80fc47fa-18\"",
+            "object_bytes": 145465368,
+            "bytes": 8,
+            "byte_range_half_open": [
+              145465360,
+              145465368
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "588f28de2d76be328ec9ada50f611de66bff8c17e2794d718251698aa32a8d7f"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02368/2021-06-01/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.48094975-62fc-4ebe-9838-12269720aaf2.pqt",
+            "listed_etag": "\"6dfda408c6c9b8eb02ed452b80fc47fa-18\"",
+            "object_bytes": 145465368,
+            "bytes": 6820,
+            "byte_range_half_open": [
+              145458540,
+              145465360
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "4d632265e9f75fe096f625a30ac6f68a3c746d3967d5dbf893a7b481615d09ec"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fmainenlab%2FSubjects%2FZFM-02368%2F2021-06-01%2F001%2F&max-keys=500",
+            "range": null,
+            "attempt": 1,
+            "status": 200
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02368/2021-06-01/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.48094975-62fc-4ebe-9838-12269720aaf2.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02368/2021-06-01/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.48094975-62fc-4ebe-9838-12269720aaf2.pqt",
+            "range": "bytes=145465360-145465367",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02368/2021-06-01/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.48094975-62fc-4ebe-9838-12269720aaf2.pqt",
+            "range": "bytes=145458540-145465359",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "rank": 35,
+      "subject": "CSHL049",
+      "eid": "c99d53e6-c317-4c53-99ba-070b26673ac4",
+      "pid": "531423f6-d36d-472b-8234-c8f7b8293f79",
+      "lab": "churchlandlab",
+      "probe_name": "probe00",
+      "status": "no_isolated_fit_projection",
+      "stage": "footer",
+      "sorted_asset": {
+        "key": "data/churchlandlab/Subjects/CSHL049/2020-01-09/001/alf/probe00/pykilosort/#2024-05-06#/passingSpikes.table.121451d8-8b34-4b52-a8cc-d90864963093.pqt",
+        "size": 34728096,
+        "etag": "\"5061efb1eb6014fe7e2e70d5815974f1-5\""
+      },
+      "footer": {
+        "sha256": "9dadc68898a0d1c7dbbdb18027e474a49370d830c2ce4b346ef393ac0312862c",
+        "upper_bytes": 19171140,
+        "metadata_bytes": 4365
+      },
+      "row_groups": [
+        {
+          "row_group": 0,
+          "time_bounds_s_inclusive": [
+            0.004333333333333333,
+            3219.12
+          ],
+          "num_rows": 1048576,
+          "projection_column_bytes": 13448129,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        },
+        {
+          "row_group": 1,
+          "time_bounds_s_inclusive": [
+            3219.122,
+            4172.968833333333
+          ],
+          "num_rows": 427201,
+          "projection_column_bytes": 5718646,
+          "page_index_flags": {
+            "clusters": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "samples": {
+              "column_index": false,
+              "offset_index": false
+            },
+            "times": {
+              "column_index": false,
+              "offset_index": false
+            }
+          }
+        }
+      ],
+      "physical_screen": {
+        "grid_points": 60,
+        "otherwise_projectable": 59,
+        "fit_groups_cross_fit_stop": 59,
+        "fit_groups_share_calibration_or_evaluation": 59,
+        "isolated_complete_fit_plans": 0,
+        "first_otherwise_projectable": {
+          "windows_s_half_open": [
+            [
+              30,
+              210
+            ],
+            [
+              270,
+              450
+            ],
+            [
+              450,
+              630
+            ]
+          ],
+          "row_groups_per_window": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "projected_bytes": 13452494
+        }
+      },
+      "metadata_transport": {
+        "GETs": 4,
+        "received_bytes": 54526,
+        "objects": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fchurchlandlab%2FSubjects%2FCSHL049%2F2020-01-09%2F001%2F&max-keys=500",
+            "bytes": 50161,
+            "sha256": "4e897b47d52cfe40969420611319975e54ed4d6e1dd64e132b938f4a3f7abfa7",
+            "key_count": 143
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL049/2020-01-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.121451d8-8b34-4b52-a8cc-d90864963093.pqt",
+            "listed_etag": "\"5061efb1eb6014fe7e2e70d5815974f1-5\"",
+            "object_bytes": 34728096,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL049/2020-01-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.121451d8-8b34-4b52-a8cc-d90864963093.pqt",
+            "listed_etag": "\"5061efb1eb6014fe7e2e70d5815974f1-5\"",
+            "object_bytes": 34728096,
+            "bytes": 8,
+            "byte_range_half_open": [
+              34728088,
+              34728096
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "a08bc3d0903ec5c4b5eb5ddc11e4007bad9862f16cf36f9bccb629f126f0433f"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL049/2020-01-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.121451d8-8b34-4b52-a8cc-d90864963093.pqt",
+            "listed_etag": "\"5061efb1eb6014fe7e2e70d5815974f1-5\"",
+            "object_bytes": 34728096,
+            "bytes": 4353,
+            "byte_range_half_open": [
+              34723735,
+              34728088
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "73bc9e82f01c4fdbb1941a0ff8886f252768a55eb2f82557fc79c286d6052630"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fchurchlandlab%2FSubjects%2FCSHL049%2F2020-01-09%2F001%2F&max-keys=500",
+            "range": null,
+            "attempt": 1,
+            "status": 200
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL049/2020-01-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.121451d8-8b34-4b52-a8cc-d90864963093.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL049/2020-01-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.121451d8-8b34-4b52-a8cc-d90864963093.pqt",
+            "range": "bytes=34728088-34728095",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL049/2020-01-09/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.121451d8-8b34-4b52-a8cc-d90864963093.pqt",
+            "range": "bytes=34723735-34728087",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "rank": 36,
+      "subject": "ibl_witten_13",
+      "eid": "ebe090af-5922-4fcd-8fc6-17b8ba7bad6d",
+      "pid": "11a5a93e-58a9-4ed0-995e-52279ec16b98",
+      "lab": "wittenlab",
+      "probe_name": "probe01",
+      "status": "intake_or_integrity_block",
+      "stage": "catalog",
+      "issue": "ap_meta: ambiguous",
+      "metadata_transport": {
+        "GETs": 1,
+        "received_bytes": 51898,
+        "objects": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fwittenlab%2FSubjects%2Fibl_witten_13%2F2019-12-03%2F001%2F&max-keys=500",
+            "bytes": 51898,
+            "sha256": "dbc439ab4ee5ebb0ff68a6e1dd1ca0e2d4e806b800b73cd27dcae349e66ecf1e",
+            "key_count": 149
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fwittenlab%2FSubjects%2Fibl_witten_13%2F2019-12-03%2F001%2F&max-keys=500",
+            "range": null,
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    }
+  ],
+  "decision": {
+    "fit_admitted_subjects": [],
+    "required_mice": 6,
+    "status": "unscored_incomplete_fit_admission",
+    "outcome_split_created": false,
+    "calibration_or_test_capability_granted": false,
+    "prediction_scores": null,
+    "automatic_promotion": "none"
+  }
+}
