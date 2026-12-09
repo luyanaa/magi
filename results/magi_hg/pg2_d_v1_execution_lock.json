@@ -1,16 +1,24 @@
 {
   "schema": "magi_hg.pg2_d.execution_lock.v1",
   "protocol_sha256": "4908e32da0a8ff0a3b045f3fec6efef9458e3039f69aa88ff2c5abee66f9b6b1",
-  "runner_sha256": "e464d3bc08613fd042a07c2ea1b63ad68e8170f5a995cbb4637c01ea31662b3a",
-  "tests_sha256": "46f00ac5dc7b409b7b7632b9ff60fe12d9177fd52ab58a0dd81980212e04c556",
-  "runner_commit": "6501dc05446c254d29c91ae60fd3ab4a096cea5f",
-  "supersedes_lock_commit": "f4f41da5ba9c80c3a6bff094a18beb751c6b372e",
+  "original_protocol_commit": "e2995c9c90c986935b0c169a89d7c0ff6e09dd7a",
+  "original_protocol_locked_before_trace_read": true,
+  "trace_read_history": "No trace content was read before the original protocol commit. Trace content was first read during the first pre-final attempt after lock 95d333e05d; that attempt stopped before writing a result.",
+  "runner_sha256": "08585ffae852a9e510d1865dd8aa0d3379e7baaa0292c68f2837cce5680b0c9d",
+  "tests_sha256": "35d92e60bb5176ebbbe073ab8d698479f776f1ebb0a453b739de07d68d07b4b2",
+  "runner_commit": "b9b2bc0dc1ff2ed0f8c975d4b6a4011dec250119",
+  "supersedes_lock_commit": "8fd5bd34b5d8c29cd80698362279af6ed49dea51",
+  "final_runner_relocked_before_final_score": true,
+  "pre_final_attempts": [
+    {"attempt": 1, "lock_commit": "95d333e05dd5c9bccbcd5d01ce56fca93526807c", "stop": "batched readout orientation", "result_written": false},
+    {"attempt": 2, "lock_commit": "7beeb9d1ff73796161fc66401766d7c70a1be7e1", "stop": "archived-result nesting", "result_written": false},
+    {"attempt": 3, "lock_commit": "f4f41da5ba9c80c3a6bff094a18beb751c6b372e", "stop": "non-finite JSON metrics", "result_written": false},
+    {"attempt": 4, "lock_commit": "8fd5bd34b5d8c29cd80698362279af6ed49dea51", "stop": "baseline parity gate failed", "result_written": true, "ledger": "results/magi_hg/pg2_d_v1_results_parity_failed.json"}
+  ],
   "pg2_protocol_sha256": "5817dbda3152f576a28afcf5945f2419d233d75f150cf1ff15583d7c83cf1d0c",
   "pg2_runner_sha256": "df9b07a01ddcbeecf1dab91e7d5b75d8c0d48e680fdedbda04e1727378585ebb",
   "pg2_results_sha256": "aa1f08e7fb4f6ac7af00e8e65f7786209fd27bab9ec2f39535bdde4620126166",
   "pg1_protocol_sha256": "19b43436e8b9cc398e498d2b0a12975addd7ea1c866ddf97b66f75001a6590ce",
   "pg1_loader_sha256": "615cfd97af0b436869e97da62f702c957e89f0fdf8cd99c4e316a7a309cc189d",
-  "locked_before_trace_read": true,
-  "pre_result_stop": "Three locked attempts stopped before writing any result file: batched readout orientation, archived-result nesting, then non-finite JSON metrics. No scored output exists from those attempts; this corrected runner is re-locked before the scoring run.",
-  "note": "Frozen before the single PG2-D scoring run. Any runner or test change requires a new lock and is not part of this result."
+  "note": "The original protocol was frozen before any trace read. The final corrected runner is re-locked here before the final scoring attempt. Earlier attempts are enumerated with their outcomes; no earlier result numbers are used in the final report."
 }
