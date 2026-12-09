@@ -31,7 +31,7 @@ def generation_origins(proto: dict) -> np.ndarray:
     first = info['first_eligible_generation_origin']
     stop = info['score_frames'][1]
     frames = proto['evaluation']['conditional_generation']['frames']
-    count = proto['evaluation']['conditional_generation']['origins_count']
+    count = 16  # protocol text: 16 evenly spaced integer-floor selections
     grid = np.arange(first, stop - frames, frames)
     if len(grid) < count:
         raise DiagnosticError('Insufficient nonoverlapping generation origins')
@@ -210,16 +210,22 @@ def assimilate_window(fit, arm: str, filts: dict, models: dict, latent_score: np
         Ho_c = H
         Ho_p = Hp[even] @ H
         R_p = np.diag(obs_var[even])
+        nis_probe = 0.0
         for k in range(W):
             frame = t + k
             z_c = latent_score[frame]
             mu, P = _kalman_update(mu, P, Ho_c, z_c, RR)
             z_p = probe_std[frame, even] - beta[even]
+            # assimilation NIS of the partial probe update, accumulated per window
+            S_p = _sym(Ho_p @ P @ Ho_p.T + R_p)
+            eig, vec = np.linalg.eigh(S_p)
+            resid = z_p - Ho_p @ mu
+            nis_probe += float(resid @ ((vec / eig) @ vec.T) @ resid)
             mu, P = _kalman_update(mu, P, Ho_p, z_p, R_p)
             mu = F @ mu + c
             P = _sym(F @ P @ F.T + QQ)
         x_mean = H @ mu
-        return beta + x_mean @ M
+        return beta + x_mean @ M, nis_probe
     # exact-state arms: context through t+W-1 exactly known; propagate one step
     last = t + W - 1
     if arm == 'm0':
@@ -230,7 +236,7 @@ def assimilate_window(fit, arm: str, filts: dict, models: dict, latent_score: np
     else:
         mu0, phi = fit.sp['mu'], fit.sp['phi']
         x_mean = mu0 + phi * (latent_score[last] - mu0)
-    return beta + x_mean @ M
+    return beta + x_mean @ M, None
 
 
 # ---------------------------------------------------------------------------

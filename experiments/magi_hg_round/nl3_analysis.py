@@ -187,7 +187,7 @@ def innovation_stats(fit: ArmFit3, latent_score: np.ndarray, floor: float) -> di
     d = latent_score.shape[1]
     out = {}
     # normalized chi2_8 central 90% band [2.732642634, 15.50731306] / 8, frozen in the protocol
-    band_lo, band_hi = 0.3415803293, 1.9384141325
+    band_lo, band_hi = 0.3415795991874577, 1.9384141319831816
     for arm in ARMS:
         if arm in STATE_SPACE:
             moments = n3.innovation_moments(latent_score, predictive_model(fit, arm, floor))
