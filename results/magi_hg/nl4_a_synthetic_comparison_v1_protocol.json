@@ -1,0 +1,57 @@
+{
+  "schema": "magi_hg.nl4_a.synthetic_comparison.protocol.v1",
+  "scope": "Fit-and-score acceptance and descriptive comparison on synthetic trajectories only. No animal data or fitted animal artifacts, no Blind-6 access, no NL3 execution or modification, and no real-data or mechanism promotion. A future animal development run requires its own admission/execution lock.",
+  "parent": {"path": "results/magi_hg/nl4_0_synthetic_equivalence_v1_results.json", "sha256": "6272d2098a4e3f41a1e15bc6d8edc1f9e636849015d07f37baeb6338770a66d0"},
+  "seed": 630916,
+  "dimension": 8,
+  "probes": 512,
+  "fit_frames": 1024,
+  "score_frames": 1024,
+  "warmup_frames": 64,
+  "worlds": ["explicit_ar2", "colored_measurement", "coupled_memory"],
+  "replicates_per_world": 3,
+  "generator": {
+    "rule": "Use block-rotation matrices for the eight core coordinates (block angles are fixed); base bias spans -0.02..0.02. True process variances on x span 0.06..0.12. explicit_ar2 uses exact observed x, the AR2 radii and diagonal lag2 coefficients below. colored_measurement uses the base radii, an autonomous four-coordinate colored channel, the edge-to-core loading below, and independent white chart measurement variance 0.02. coupled_memory uses the same memory decay and loading with feedback from the first four core coordinates, coupled basin radii, and white chart measurement variance 0.02. Aux innovations are white with variance 0.025 for both augmented worlds. Stationary starts, no burn-in. Independently simulate fit and score from each world/replicate. The synthetic probe map is iid row-normalized Gaussian, fixed across worlds (one declared seed), with probe noise SD linearly spaced 0.25..0.45. Score probes are generated only after forecasts are frozen.",
+    "angles": [0.12, 0.23, 0.39, 0.51],
+    "ar2_radii": [0.63, 0.59, 0.55, 0.51],
+    "ar2_lag2": [0.25, 0.24, 0.22, 0.21, 0.19, 0.18, 0.16, 0.15],
+    "colored_radii": [0.83, 0.79, 0.75, 0.7],
+    "coupled_radii": [0.52, 0.49, 0.46, 0.42],
+    "memory_decay": [0.25, 0.5, 0.7, 0.8],
+    "memory_loading": [0.24, 0.21, 0.14, 0.09]
+  },
+  "training": {
+    "ridge_relative": 0.001,
+    "eigenvalue_floor": 0.000001,
+    "radius_limit": 0.999,
+    "memory_decay": [0.25, 0.5, 0.7, 0.8],
+    "em": {"max_iterations": 60, "relative_loglik_tolerance": 1e-8, "initial_noise_fractions": [0.2, 0.5, 0.8], "initial_rho": 0.5},
+    "readout_rule": "Common eight-coordinate synthetic chart; standardize chart and probes on their fit phase only. Fit one affine ridge readout from observed chart to standardized probes, with diagonal residual probe variance floored at 1e-4. Reuse that same readout and probe noise for all arms. No heldout target or context influences parameters, initial choice or normalization.",
+    "stability_rule": "Require full transition spectral radius <= 0.999 (roundoff tolerance 1e-12); never cap Euclidean operator norm. Direct VAR(p) may scale lag j by g^j if the radius would exceed the limit, then recomputes intercept and covariance on fit only. VARMA uses scalar spectral rescaling of AR and MA matrices before residual recomputation and checks invertibility. GLE retains fixed memory decay and must meet the common guard. Augmented EM retains last accepted training-likelihood fit on destabilizing or likelihood-decreasing proposals; record cap and stopping condition. Different fit policies and total dimensions are reported, not claimed identical optimizers."
+  },
+  "arms": {
+    "ar1": "A0 VAR(1), fit-only ridge and Gaussian residual covariance",
+    "ar2": "A1 VAR(2), exact companion roots, fit-only ridge and Gaussian residual covariance",
+    "ar4": "A2 regularized VAR(4), same ridge and stable companion policy",
+    "gle": "A3 four fixed stable exponential memory states, driven by first four chart coordinates, no auxiliary driving noise, fit-only ridge on core and memory; filtered pre-fit warmup",
+    "arma": "A4 VARMA(1,1), ridge Hannan-Rissanen with preliminary VAR(4), recompute the covariance from fitted causal innovations; prediction-state realization includes shared process-output innovations",
+    "m1": "A5 NL2 white-process plus white-measurement state space, capped fit-only EM budget",
+    "m3": "A6 NL2 colored process plus white measurement, m1/m2 training-only initializer choice and capped fit-only EM budget",
+    "augmented": "A7 8+4 free augmented transition and process covariance with H=[I,0], white chart measurement covariance; initialize signal/memory from A3, auxiliary covariance 0.05*I and white measurement covariance 0.1*diag(A3 core innovations), fit-only EM with accepted likelihood trace",
+    "sp": "diagonal damped stochastic persistence, fit-only using the NL3 baseline formula",
+    "iid": "iid Gaussian chart snapshots using fit-only mean/full covariance and common readout, no temporal state"
+  },
+  "evaluation": {
+    "horizon": 55,
+    "nll_prefixes": [1, 2, 4, 8, 16, 55],
+    "windows": 16,
+    "paired_draws": 64,
+    "variogram_lags": [1, 2, 4, 8],
+    "truth_origins": "After 64 frames of independent score history, make a nonoverlapping 55-frame grid and take 16 evenly spaced origins. Every arm gets exactly the same context through origin and no future context. Freeze forecast laws and deterministic seed keys before simulated score-probe release.",
+    "scores": "Primary exact joint probe log score for same origin and prefixes, using whitened QR reduction of the common readout plus exact model-common complement. Report nats per probe per frame as well as pairwise differences per informative projection dimension per frame. Do not compare chart NLL from another experiment. Separately report dimension-normalized path_es using 64 shared observation-space chart draws and common probe noise (preserve each marginal), and exact Gaussian p=1 variogram with cyclic adjacent probe indices (both directed orders) at each positive lag, equally weighted across lags. No joint win gate. Archive per-window values, both fixed anchors ar2/sp, and descriptive world averages only.",
+    "causality_tolerance": 1e-10,
+    "verification": "Use NL4-0's accepted synthetic result as prerequisite. Verify chart-conditioned joint predictions against causal prefix truncation on each fitted arm. On small synthetic unit witnesses, verify exact QR versus dense joint log score, low-rank ES against full-probe distances, innovation cross term against direct Gaussian conditioning, and exact variogram against analytic covariance. Reject nonfinite or unstable arms. No required winner, no biological independence or powered ranking claim."
+  },
+  "seed_rule": "One NumPy SeedSequence([seed, purpose, world_index, replicate, optional_origin]) per role: 0 common synthetic probe map; 1 fit chart; 2 fit probes; 3 score chart; 4 score probes (post-freeze); 5 common forecast draw and common probe noise. No real traces or external state.",
+  "artifact": "results/magi_hg/nl4_a_synthetic_comparison_v1_results.json"
+}
