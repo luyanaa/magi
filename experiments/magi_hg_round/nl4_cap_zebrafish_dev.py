@@ -24,7 +24,7 @@ from .nl4_cap_models import ARMS, fit_capacity
 PROTOCOL = {
     'path': 'results/magi_hg/nl4_cap_zebrafish_dev_v1_protocol.json',
     'sha256': 'f47dc68a860f8e6ee103a5c9cd70f1d14f8ed3871b6cb634c2608d4d199e2ae6',
-    'commit': 'cd37565bc4dcba6f4efd6be9ec0d509960519317',
+    'commit': '9a2261b1351c90783f5ab857303482ba7da4d747',
 }
 LOCK_SCHEMA = 'magi_hg.nl4_cap.zebrafish_dev.execution_lock.v1'
 RESULT_SCHEMA = 'magi_hg.nl4_cap.zebrafish_dev.result.v1'
@@ -198,7 +198,8 @@ def _score(trace, pre, fit_detail, cfg, previous, origins, reference):
     effects = _comparisons(values, pre.bootstrap, archived_b, reference['nl4a']['per_origin'],
                            columns, previous)
     joint = columns.index(f'joint_nll_per_probe_frame_h{h}')
-    ladders = _ladders(values, archived_b, reference['nl4a']['per_origin'], old_cols, joint, pre.bootstrap)
+    ladders = _ladders(values, archived_b, reference['nl4a']['per_origin'], old_cols,
+                       joint, columns[joint], pre.bootstrap)
     return {'fish': trace.fish, 'fit': fit_detail, 'score_columns': columns,
             'freeze_sha256': pre.receipt['sha256'],
             'reference_replay_nl4b_max_abs_error': replay_b,
@@ -230,13 +231,14 @@ def _comparisons(values, bootstrap, archived_b, archived_a, columns, previous):
     return effects
 
 
-def _ladders(values, archived_b, archived_a, old_cols, joint, bootstrap):
-    """Descriptive adjacent-rung increments on joint h55 NLL; positive favours the larger rung."""
+def _ladders(values, archived_b, archived_a, old_cols, joint, joint_name, bootstrap):
+    """Descriptive adjacent-rung increments on joint-horizon NLL; positive favours the larger rung."""
     per_window = {name: x[:, joint] for name, x in values.items()}
+    index = old_cols.index(joint_name)
     for name in NL4B_ANCHORS:
-        per_window[name] = np.asarray(archived_b[name])[:, old_cols.index(f'joint_nll_per_probe_frame_h55')]
+        per_window[name] = np.asarray(archived_b[name])[:, index]
     for name in NL4A_ANCHORS:
-        per_window[name] = np.asarray(archived_a[name])[:, old_cols.index(f'joint_nll_per_probe_frame_h55')]
+        per_window[name] = np.asarray(archived_a[name])[:, index]
     increments = {}
     for ladder, rungs in LADDERS.items():
         for low, high in zip(rungs, rungs[1:]):
