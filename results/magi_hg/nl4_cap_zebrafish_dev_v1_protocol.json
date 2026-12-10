@@ -49,7 +49,6 @@
     "arm_order": [
       "ar8",
       "ar16",
-      "core8",
       "free12",
       "free16",
       "free24",
@@ -72,7 +71,7 @@
       "free16": 16,
       "free24": 24
     },
-    "fitting_rule": "All fits use only fit context frames [0,3780) of the 8-PC training core chart, with the inherited warmup 64, radius guard 0.9999, ridge 0.001 and eigenvalue floor 1e-6, and the inherited monotone revert-and-stop EM discipline (60-iteration cap, relative tolerance 1e-8) where EM applies. free12, ar4 and sp are exactly the inherited NL4-B estimators. ar8 and ar16 are exactly the inherited closed-form ridge VAR constructor at orders 8 and 16 with its radius power scaling, giving companion states of 64 and 128 dimensions. mem8x8 and mem8x16 are exactly the NL4-observation corrected-covariance constrained memory EM (fixed nonzero core-to-memory coupling, diagonal memory decay, zero memory intercept, block-diagonal process covariance, residual second moment using the full corrected expression), at memory widths 8 and 16. free16 and free24 are exactly the inherited free EM (fully free transition, intercept, full process and measurement covariances) initialized from the width-matched GLE realization. GLE width rule: memory unit i reads core channel i mod 8 with unit coupling (row-tiled identity beyond width 8); width 4 keeps the inherited fixed decay spectrum [0.25, 0.5, 0.7, 0.8]; widths 8 and 16 use the pinned geometric time-constant spectrum tau_i = 0.5 * 32^(i/(k-1)) for i = 0..k-1 with decay exp(-1/tau_i). The same width-4 GLE initializer feeds mem8x4_corrected, and width-matched GLE initializers feed mem8x8, mem8x16, free16 and free24.",
+    "fitting_rule": "All fits use only fit context frames [0,3780) of the 8-PC training core chart, with the inherited warmup 64, radius guard 0.9999, ridge 0.001 and eigenvalue floor 1e-6, and the inherited monotone revert-and-stop EM discipline (60-iteration cap, relative tolerance 1e-8) where EM applies. free12, ar4 and sp are exactly the inherited NL4-B estimators and are bitwise-replay-verified in loop; mem8x4_corrected is exactly the NL4-observation width-4 corrected fit and is bitwise-replay-verified in loop. core8 and mem8x4 enter only as NL4-B archived descriptive anchors, never as refits. ar8 and ar16 are exactly the inherited closed-form ridge VAR constructor at orders 8 and 16 with its radius power scaling, giving companion states of 64 and 128 dimensions. mem8x8 and mem8x16 are exactly the NL4-observation corrected-covariance constrained memory EM (fixed nonzero core-to-memory coupling, diagonal memory decay, zero memory intercept, block-diagonal process covariance, residual second moment using the full corrected expression), at memory widths 8 and 16. free16 and free24 are exactly the inherited free EM (fully free transition, intercept, full process and measurement covariances) initialized from the width-matched GLE realization. GLE width rule: memory unit i reads core channel i mod 8 with unit coupling (row-tiled identity beyond width 8); width 4 keeps the inherited fixed decay spectrum [0.25, 0.5, 0.7, 0.8]; widths 8 and 16 use the pinned geometric time-constant spectrum tau_i = 0.5 * 32^(i/(k-1)) for i = 0..k-1 with decay exp(-1/tau_i). The same width-4 GLE initializer feeds mem8x4_corrected, and width-matched GLE initializers feed mem8x8, mem8x16, free16 and free24.",
     "parameter_accounting": "Slot counts are descriptive accounting, not model selection. Indicative totals by the inherited counting rule: ar8 584, ar16 1096, mem8x8 250, mem8x16 344, free16 488, free24 972."
   },
   "evaluation": {
@@ -90,5 +89,6 @@
   "artifacts": {
     "execution_lock": "results/magi_hg/nl4_cap_zebrafish_dev_v1_execution_lock.json",
     "result": "results/magi_hg/nl4_cap_zebrafish_dev_v1_results.json"
-  }
+  },
+  "amendments": "Pre-execution amendment at the implementation commit: arm_order now lists exactly the ten fitted arms in fitting order; core8/mem8x4/ar1/ar2/m1/m3 are descriptive archived anchors only. No gate, arm definition, seed or evaluation geometry changed; nothing was executed under the original wording."
 }
