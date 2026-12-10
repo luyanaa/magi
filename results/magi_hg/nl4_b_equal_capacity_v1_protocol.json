@@ -1,0 +1,98 @@
+{
+  "schema": "magi_hg.nl4_b.zebrafish_dev.protocol.v1",
+  "scope": "Offline historical development replay of the same two registered traces used by NL4-A (5112020_f0_ok, 5112020_f1_ok), answering whether the NL4-A twelve-state gain is attributable to the explicit eight-core-plus-four-memory structure or merely to twelve free latent dimensions at equal observed information. No new animals, corpus, stimulus, behavior or metadata; no calibration decode; no NL3 execution or revision; no Blind-6 access; no independent biological confirmation and no promotion.",
+  "blind_6": false,
+  "promotion": "none",
+  "parents": {
+    "admission": {
+      "path": "results/magi_hg/nl3_zebrafish_generation_v1_protocol.json",
+      "sha256": "2d4b9719933888ef0c227e4c48e964bb2bbce12b24b7106cac05631434860727"
+    },
+    "nl4a_protocol": {
+      "path": "results/magi_hg/nl4_a_zebrafish_dev_v1_protocol.json",
+      "sha256": "1fac19e970f0363186cf9df212072bf9974d22b33984c51280deecad89772711"
+    },
+    "nl4a_lock": {
+      "path": "results/magi_hg/nl4_a_zebrafish_dev_v1_execution_lock.json",
+      "sha256": "1cd42a83e26520d4e2f663d8b24b9d01ba30ddbe4d1db011ca6d0e3e21c430fa"
+    },
+    "nl4a_results": {
+      "path": "results/magi_hg/nl4_a_zebrafish_dev_v1_results.json",
+      "sha256": "039d19882729641950c9c53f38bbb8dc858e0340f8381d4ad0a0e7e552fef1d5"
+    },
+    "synthetic_protocol": {
+      "path": "results/magi_hg/nl4_a_synthetic_comparison_v1_protocol.json",
+      "sha256": "7df8d86cf073c967be3ca8f585f84da9c0cc2f6e7545e2b5e181a3b58480b598"
+    },
+    "synthetic_acceptance": {
+      "path": "results/magi_hg/nl4_a_synthetic_comparison_v1_results.json",
+      "sha256": "816bfc6757c517f1442825d8c6360cf415d01df857e0b6a93bc9c87f7150e649"
+    }
+  },
+  "fish": ["5112020_f0_ok", "5112020_f1_ok"],
+  "files": ["5112020_f0_ok/traces.h5", "5112020_f1_ok/traces.h5"],
+  "cache_root_relative_to_home": "Library/Caches/magi-zebrafish-crossfish/palieri-10281421",
+  "read_authority": "File identities, ordered fit-only PG1 context/probe panels, raw axes/dtype and half-open intervals are inherited byte-for-byte from the pinned admission protocol and PG1 receipt. Verify both exact regular files through no-symlink path walking and their SHA-256 before HDF5 decoding. No discovery, substitute, override or access to a sibling cache. Only the in-file hard-linked traces dataset is eligible. Validate both disjoint 512-channel panels before opening any trace. The archived NL4-A result is read only as a reproduction reference; it contains no new signal.",
+  "information": {
+    "fit_frames": [0, 3780],
+    "score_frames": [5040, 7560],
+    "embargo_frames": [[3780, 3908], [4912, 5040]],
+    "unused_calibration_frames": [3908, 4912],
+    "clock_s_nominal": 0.5,
+    "release_rule": "For each authorized fish, decode fit context and fit probes once, then score context once. Do not decode the calibration phase. Fit solely on fit data and reset stationary priors at score start. Before either heldout probe decode, freeze both fish's fitted models, common chart/readout, origin-conditioned predictive laws and seed streams; verify causality by full versus cut prefix. Then release both and decode score probes once per fish. Score probes never enter model fitting, selection, conditioning, stability handling or forecasting. Never decode embargoed intervals. Stop on a failed gate, not on an unfavorable score."
+  },
+  "seed": 630917,
+  "chart": {"latent_dimension": 8, "scale_floor": 0.000001, "pca_resolution_relative": 1e-12, "ridge_relative": 0.001},
+  "chart_rule": "Inherit the NL1/NL2/NL4-A fit-only scaler, PCA basis/sign/orientation and shared affine ridge probe readout with diagonal residual variance floor, and hold them fixed for every arm. All five arms forecast the same standardized eight-channel chart and are scored against the same probe truths. State and observation dimensions are the only varied axes; observation dimension, readout class, probe scoring, windows and measurement temperature are unchanged from NL4-A, so every contrast is matched in observed information.",
+  "training": {
+    "arm_order": ["core8", "mem8x4", "free12", "ar4", "sp"],
+    "radius_limit": 0.9999,
+    "warmup_frames": 64,
+    "em": {"max_iterations": 60, "relative_loglik_tolerance": 1e-8, "initial_noise_fractions": [0.2, 0.5, 0.8]},
+    "method": "Same fit primitives, warmup, radius guard and likelihood-revert discipline as the accepted NL4-A synthetic and development runs. core8 is exactly the NL4-A m1 estimator: three initial noise fractions, best final fit log-likelihood, 60-iteration ceiling each. free12 is exactly the NL4-A augmented estimator: initialized from the same fit-only GLE realization and then a fully free twelve-by-twelve transition, twelve intercepts, full twelve-by-twelve process covariance and full eight-by-eight measurement covariance, with monotone EM and revert-and-stop. mem8x4 is new: it starts from the same GLE realization, forces the four memory rows to [0 | D] with a diagonal decay D estimated by the scalar least-squares ratio sum_t E[r_i(t+1) r_i(t)] / sum_t E[r_i(t)^2], forces the four memory intercepts to zero, forces the memory block of the process covariance to be diagonal and the memory-core process cross-covariance to zero, and keeps the full eight-by-eight measurement covariance. It uses exactly the same 60-iteration ceiling, relative tolerance, monotone likelihood revert-and-stop and radius guard as free12; no extra starts, no rescue, no tuning on score. ar4 is the NL4-A VAR(4) fit with lag-root rescaling; sp is the NL4-A diagonal damped stochastic-persistence fit. No arm is added, dropped or selected after scoring.",
+    "state_and_parameter_structure": "mem8x4 and free12 both carry twelve latent states and observe the same eight chart coordinates through H=[I_8,0]; they differ only in transition and process-covariance structure. mem8x4: z' = F_z z + B r + c + w, r' = D r + xi, x = z + v, with D diagonal, Q = block_diag(Q_z, diag(q_r)), R full. free12: u' = F u + c + w with full F and full Q, x = [I_8,0] u + v. core8 is the eight-state free model with full Q and full R. ar4 is a thirty-two-state companion realization of a fourth-order VAR. The NL4-A augmented arm is, after EM, a free twelve-state model; NL4-B therefore adds the constrained twelve-state memory arm so that the structured arm has the same state dimension but a strictly smaller parameter space than free12.",
+    "capacity_accounting": {
+      "free_parameter_slots": {"core8": 144, "mem8x4": 184, "free12": 270, "ar4": 300, "sp": 24},
+      "basis": "Counted free slots: transition, intercept, symmetric process covariance and symmetric measurement covariance. mem8x4 counts four diagonal decays and four diagonal memory variances. Slot counts are accounting, not model selection; EM effective degrees of freedom differ and are not claimed equal.",
+      "budget_asymmetry": "core8 alone receives the inherited three-start policy; mem8x4, free12, ar4 and sp each receive one fit. This asymmetry can only improve core8 relative to the others and is reported, not corrected after the fact."
+    },
+    "stability_report": "For each fitted realization report spectral radius and max Euclidean operator norm of F^h for h=1 through 55, the EM stopping condition, accepted updates and final majorization state. Transient norms are coordinate-dependent diagnostics, not constraints or paired scores."
+  },
+  "evaluation": {
+    "horizon": 55,
+    "nll_prefixes": [1, 2, 4, 8, 16, 55],
+    "windows": 16,
+    "draws": 64,
+    "variogram_lags": [1, 2, 4, 8],
+    "causality_tolerance": 1e-10,
+    "anchors": ["ar4", "sp"],
+    "bootstrap_block_windows": 4,
+    "bootstrap_resamples": 512,
+    "first_origin": 5159,
+    "origins": "Absolute origins: stride 55 from 5159, stop exclusive at 7560-55; take 16 equally spaced integer-floor selections, identical to the NL4-A grid. Conditional targets are t+1 through t+55. Same windows and raw probe truths for all arms and all horizon prefixes.",
+    "scores": "Primary: 55-frame exact joint standardized probe log score, with whitened QR reduction and exact model-common complement. Report nats per actual probe per frame and paired advantages in nats per informative projection dimension per frame. Report the other fixed prefixes, 64 common-chart-normal path_es with common independent readout noise, and the exact directed cyclic cross-lag p=1 variogram separately. For each fish and each predeclared anchor, report gain as anchor minus candidate on every score; positive gain therefore means the candidate is better for every lower-is-better score. Use the same paired circular block indices across arms and all scores, with descriptive 2.5/97.5 window-block percentiles and equal-fish averages of raw score means. No p-value, conjunction or promotion claim.",
+    "rng_rule": "SeedSequence([base_seed, fish_index, purpose, absolute_origin]) for common score draws with purpose 5; seed [base_seed, fish_index, 100] for the paired bootstrap. These are the NL4-A stream identities, reused deliberately so that the four reproduced arms can be checked bitwise against the archived NL4-A per-window scores. Fix all stream identities and all forecast laws before the first score probe decode."
+  },
+  "reproduction_contract": {
+    "rule": "core8, free12, ar4 and sp are fitted by the identical code paths and configuration as the archived NL4-A m1, augmented, ar4 and sp. Before any architectural claim is read, compare every per-window score of those four arms with the archived NL4-A per_origin values and compare the archived fit metadata. A maximum absolute per-window deviation above 1e-9, or a state-dimension, radius or stopping-condition mismatch, is a diagnostic failure of the replay and fails the run closed.",
+    "purpose": "Guarantees that the NL4-B comparison is computed on the same chart, windows, common random numbers and fit policies as NL4-A, and that only the new mem8x4 arm is new."
+  },
+  "decision": {
+    "sign_convention": "All archived margins are anchor minus candidate on lower-is-better scores. Positive means the candidate scored better. h55 joint NLL is the primary score; path_es and cross-lag variogram are secondary.",
+    "support": "A contrast is supported in a fish when the point margin is positive and the 2.5th percentile of the paired circular-block window bootstrap is strictly positive. A contrast is supported overall only when it is supported in both fish. Failure in either fish leaves the contrast undecided, never reversed.",
+    "nesting_check": "Because mem8x4 is a strict parameter restriction of free12, the free12 fit log-likelihood must be at least the mem8x4 fit log-likelihood minus 1e-8 times its magnitude. A violation is archived as optimization_anomaly and reported; it does not crash the run.",
+    "synthesis_order": [
+      "lagged_linear_dominates: ar4 supported over both mem8x4 and free12 on h55 joint NLL.",
+      "memory_structure_dominates: mem8x4 supported over free12 on h55 joint NLL.",
+      "capacity_without_structure: free12 supported over core8 and free12 supported over mem8x4 on h55 joint NLL.",
+      "no_equal_state_gain: neither free12 nor mem8x4 supported over core8 on h55 joint NLL.",
+      "mixed: any other pattern."
+    ],
+    "secondary_conflict": "If the h55 joint NLL and path_es point directions disagree in both fish for the selected synthesis contrast, label score_conflict and restrict the claim to the two scores separately. Do not average scores with different units and do not promote a model.",
+    "claim_limit": "Two development fish, sixteen overlapping-window starts per fish and paired block intervals are descriptive within-fish evidence, not independent-animal replication. No biological mechanism, generalization or promotion may be inferred."
+  },
+  "artifacts": {
+    "execution_lock": "results/magi_hg/nl4_b_equal_capacity_v1_execution_lock.json",
+    "result": "results/magi_hg/nl4_b_equal_capacity_v1_results.json"
+  }
+}
