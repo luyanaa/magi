@@ -1,0 +1,77 @@
+{
+ "schema": "magi_hg.nl5_fix.zebrafish_dev.protocol.v1",
+ "scope": "Offline development repair experiment on exactly the two NL4-B development traces. NL5's chart-nonlinearity evidence stands (dimension-matched, valid), but its kernel instruments shared one bandwidth estimated in the 32-dimensional space across 8/32/512-dimensional inputs, which invalidates the raw512 kernel-oracle attribution (Gram collapse: median-distance kernel value 0.0005, only 21.9% of pairs above 0.01 on fish 0) and handicaps the lin8 kernel emission (median-distance kernel value 0.883, kernel compressed into its near-linear regime). This experiment re-tests ONLY the two instrument-invalidated claims with per-input-space bandwidths, blocked time-series cross-validation replacing i.i.d. GCV, nested linear+kernel-residual oracle construction separating the nonlinear margin from linear-extraction loss, and honest out-of-fold residual noise for kernel emission. It does not re-test chart nonlinearity, does not re-run the affine width ladder, does not revise any NL5 archive. No new animals, no corpus search or network, no stimulus, calibration, embargo or Blind-6 decode, no NL3 execution or revision, no promotion. These animals and windows were scored before in NL4-A/B/observation/capacity/nonlinear; this comparison is not independent confirmation.",
+ "fish": [
+  "5112020_f0_ok",
+  "5112020_f1_ok"
+ ],
+ "blind_6": false,
+ "promotion": "none",
+ "parents": {
+  "protocol": {
+   "path": "results/magi_hg/nl5_nonlin_zebrafish_dev_v1_protocol.json",
+   "sha256": "f58da1f59ce132aa177d50f006448b56fed91933e6d3b08ab906e2780845be23"
+  },
+  "execution_lock": {
+   "path": "results/magi_hg/nl5_nonlin_zebrafish_dev_v1_execution_lock.json",
+   "sha256": "f84e64208116157980ff56c3657b43adaf390a668ddccd51811a96bffa588a83"
+  },
+  "result": {
+   "path": "results/magi_hg/nl5_nonlin_zebrafish_dev_v1_results.json",
+   "sha256": "dea90189b1c83769fd99b9e8454dce82a2f5ac87caed40eb3a8090e77790fa29"
+  }
+ },
+ "artifacts": {
+  "execution_lock": "results/magi_hg/nl5_fix_zebrafish_dev_v1_execution_lock.json",
+  "result": "results/magi_hg/nl5_fix_zebrafish_dev_v1_results.json"
+ },
+ "read_authority": "Inherit NL4-B's byte-pinned trace paths, hard-link/layout checks, two ordered and disjoint 512-channel panels, complete-file identity hashing, fitting [0,3780) and score [5040,7560) frame decodes, exactly as in NL5. Admit both exact traces before any panel decode. No other path, panel, phase or source is eligible. Decode each permitted phase/role once. Freeze the fit-only charts, all kernel hyperparameters (per-input bandwidths, blocked-CV-selected bandwidth multipliers and penalties), the fitted lin8 dynamical law, the predictive states at each origin, all readouts, all oracles, all scoring maps and paired random streams before either score-probe decode. A failed gate stops execution, an unfavorable valid score does not.",
+ "model": {
+  "chart": "Exactly the NL5 lin8 linear chart: the inherited standardized fit-context PCA basis truncated to eight columns, rows scaled by the inherited per-column fit-segment latent standard deviations. Bitwise identical construction; no lin16/lin32/kpca8 charts are fitted.",
+  "dynamics": "Exactly the inherited NL4-B free-latent estimator as in NL5 (width-4 GLE initialization reading the first four chart dimensions, free EM, 60-iteration cap, relative tolerance 1e-8, monotone revert-and-stop, radius guard 0.9999, ridge 0.001, eigenvalue floor 1e-6, warmup 64), fitted once on the lin8 chart. The fit is a deterministic replay of the NL5 lin8 fit; it is guarded end-to-end by the lin8_aff score replay gate below.",
+  "emission_arms": {
+   "lin8_aff": "The inherited affine probe readout on the lin8 chart, replay guard only (not a candidate).",
+   "lin8_ker": "RBF kernel ridge readout from lin8 chart rows to standardized probes with per-input bandwidth and blocked-CV hyperparameters as specified under kernel_selection. Noise model: diagonal standard deviation of out-of-fold blocked-CV residuals at the selected hyperparameters, floor 1e-4. Predictive mean path: the exact closed-form RBF-Gaussian moment integral, unchanged from NL5."
+  },
+  "kernel_selection": {
+   "centers": "Every kernel machine uses a fixed center set: the fit-segment input rows at indices unique(round(linspace(0, n_fit-1, 1024))), in time order; this gives near-uniform spacing over the full fit segment. If fewer than 1024 unique rows result the run fails closed. The identical time indices index every input space, so all machines share one time grid. All bandwidth estimation, cross-validation, final coefficient fitting and out-of-fold residual estimation use exactly these rows.",
+   "bandwidth": "Per input space independently: sigma_d is the median of pairwise Euclidean distances (upper triangle, diagonal excluded) over all center rows of that space; gamma_d = 1/(2 sigma_d^2). Candidate bandwidths are gamma_d * mult for mult in [0.25, 1, 4]; larger mult is a narrower kernel.",
+   "penalty_grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+   ],
+   "blocked_cv": "K=5 contiguous equal-length folds over the time-ordered center rows (1024 rows: five folds of 204 rows plus remainder distributed one extra row to the earliest folds; deterministic). For each (mult, lam) pair, held-out predictions are computed per fold from a kernel-ridge fit on the remaining folds with penalty lam*n_train*I, and the mean squared error over all held-out rows and channels is the selection criterion. Selection iterates mult in descending order and lam in descending order, updating only on strict improvement (relative tolerance 1e-12), so ties retain the larger bandwidth multiplier and then the larger penalty.",
+   "final_fit": "Refit on all center rows at the selected (mult, lam); coefficients solve (K + lam*n*I) alpha = Y_centered; intercept is the channel mean.",
+   "nested": "Nested oracles add a kernel stage on top of the inherited linear stage. The linear stage is the exact NL5 affine-oracle ridge (ridge_relative 1e-3, unpenalized channel-mean intercept) fit on ALL fit-segment rows of the input space. Kernel-stage targets are blocked out-of-fold linear residuals on the center rows: for each CV fold (the same five contiguous center-row blocks) the linear ridge is refit on all fit rows OUTSIDE the fold's closed time span, and residuals of the held-out center rows are collected. The kernel stage is then selected and fitted on these residuals with the same blocked-CV rule. At evaluation the nested prediction is full-linear(x) + kernel(x)."
+  },
+  "oracle_inputs": {
+   "lin8": "NL5 lin8 latent rows (fit segment).",
+   "pc32": "The NL5 standardized 32-PC representation rows (PCA-projected rows standardized per column), identical construction.",
+   "raw512": "The standardized raw 512-channel context rows, identical construction.",
+   "delay32": "Descriptive only: concatenation [pc32(t-1), pc32(t)] per frame (64 wide); undefined at the first row of each contiguous segment, which drops out of fitting and evaluation for this input. Same center/bandwidth/CV rules on the surviving rows."
+  },
+  "oracle_inventory": {
+   "affine": "Exact NL5 affine-oracle construction on all fit rows for inputs lin8, pc32, raw512 (pc32 affine equals the NL5 lin32 oracle input distribution up to the identical construction; reported under names aff_lin8, aff_pc32, aff_raw512).",
+   "pure_kernel": "Per-input kernel ridge on center rows for inputs pc32, raw512: ker_pc32, ker_raw512.",
+   "nested": "Nested linear+kernel-residual oracles for inputs pc32, raw512: nest_pc32, nest_raw512.",
+   "delay_descriptive": "Nested oracle on delay32 input: nest_delay32, descriptive only, excluded from every gate."
+  }
+ },
+ "evaluation": {
+  "paired_geometry": "Inherit NL4-B seeds, 16 non-overlapping target windows, 55 frames at nominal 0.5 s, 64 draws, 512 resamples of circular blocks of four windows, one paired resample sequence per fish, identical stream construction and consumption order as NL5. Chart-space normal draws and probe noise realizations are the identical inherited streams.",
+  "reference_replay": "Chain guard: lin8_aff per-window scores (all joint NLL prefixes, projected prefixes, path_es, cross-lag variogram, probe_mse) must reproduce the archived NL5 lin8_aff per-window scores within absolute 1e-9, or fail closed. Archive the maximum discrepancy.",
+  "oracle_scoring": "Static acausal oracle evaluation identical to NL5: per-frame regression to standardized probe targets on each score window, per-probe-frame MSE per window. Not achievable forecasts, floors or architecture inputs.",
+  "emission_scoring": "lin8_ker path energy score on standardized probe paths: the identical chart-space draws of the affine arm mapped through the kernel readout, plus the identical probe noise realization scaled by the kernel readout's own out-of-fold residual sd (each arm carries its own predictive noise scale; realizations are paired). Secondary: probe mean-path MSE against the exact closed-form predictive mean path. No NLL and no variogram for the kernel arm, as in NL5."
+ },
+ "decision": {
+  "es_min_relative_gain_percent": 10.0,
+  "probe_mse_max_relative_loss_percent": 1.0,
+  "oracle_min_relative_mse_gain_percent": 10.0,
+  "rule": "Positive gain is baseline minus candidate on lower-is-better scores; relative gains in percent. oracle_margin_pass: per fish, EITHER nested oracle (nest_pc32 over aff_pc32, or nest_raw512 over aff_raw512) shows relative MSE reduction >= 10 percent with 2.5th window-block percentile > 0; the either-space construction is a lenient discovery gate and is documented as such. emission_nonlinearity_pass: per fish, lin8_ker over lin8_aff point relative path-ES gain >= 10 percent, 2.5th window-block percentile of the relative ES gain > 0, and lower window-block percentile of relative probe-MSE gain >= -1 percent. These are engineering diagnostic flags in reused development data, not model equivalence claims.",
+  "interpretation": "Frozen reading, descriptive only. oracle_margin pass with emission fail: nonlinear probe information exists in the static representation but is not causally exploitable by the lin8 emission channel (nonlinear_information_static_not_exploitable). oracle_margin fail with emission fail: nonlinear probe information is scarce within the measured input hierarchy, now with valid instruments (nonlinear_information_scarce_confirmed). emission pass regardless of oracle outcome: nonlinear probe encoding on linear dynamics (nonlinear_probe_encoding_on_linear_dynamics). Pure-kernel oracle comparisons against NL5's invalidated values are reported as repair verification, not gates. Any gate pass is contingent on the locked synthetic positive-control receipt demonstrating detection power at 10 percent injected nonlinear margin with controlled false positives at zero margin."
+ }
+}
