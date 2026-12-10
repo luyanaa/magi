@@ -1,0 +1,42 @@
+{
+  "schema": "magi_hg.nl4_obs.zebrafish_dev.protocol.v1",
+  "scope": "Offline development reanalysis of exactly the two NL4-B development traces. Test wider measurement and probe emission at fixed dynamical state dimension; no new animals, no corpus search or network, no stimulus, calibration, embargo or Blind-6 decode, no NL3 execution or revision, no promotion. These animals and windows were scored before in NL4-A/B; this comparison is not independent confirmation.",
+  "fish": ["5112020_f0_ok", "5112020_f1_ok"],
+  "blind_6": false,
+  "promotion": "none",
+  "parents": {
+    "protocol": {"path": "results/magi_hg/nl4_b_equal_capacity_v1_protocol.json", "sha256": "ff9f813beb96b3d8614324cb700edd2b4432664dcba29e9f9bcba123ec25e8f6"},
+    "execution_lock": {"path": "results/magi_hg/nl4_b_equal_capacity_v1_execution_lock.json", "sha256": "5d75339bf8f7f292b0e4d0279f2365f4b9797f24d97bb8e1d70b0fde49cbf898"},
+    "result": {"path": "results/magi_hg/nl4_b_equal_capacity_v1_results.json", "sha256": "2b0bc19559e21e3e956f9d1a28da80e5a88e33323d251bb5ccc6f9413e8ba450"}
+  },
+  "read_authority": "Inherit NL4-B's byte-pinned trace paths, hard-link/layout checks, two ordered and disjoint 512-channel panels, complete-file identity hashing, fitting [0,3780) and score [5040,7560) frame decodes. Admit both exact traces before any panel decode. No other path, panel, phase or source is eligible. Decode each permitted phase/role once. Freeze the fit-only charts, both fish's predictive laws at each origin, all scoring maps and paired random streams before either score-probe decode. Acausal oracle use of future score context is permitted only after this barrier and only for a separate representation score; no oracle score selects or changes any forecast. A failed gate stops execution, an unfavorable valid score does not.",
+  "model": {
+    "observation_dimensions": [8, 16, 32],
+    "dynamic_dimension": 12,
+    "auxiliary_ridge": 0.001,
+    "measurement_eigenvalue_floor": 0.000001,
+    "basis_rule": "Repeat the NL4-B fit-only 8-PC chart exactly, then append ordered PCs 9–32 from a fit-only PCA of the very same standardized context. Confirm the first 8 PCA columns agree with the sealed chart to 1e-12; retain the original 8-PC values for all arms. Fix the trained scales; never change the physical 512 context and 512 probe channels. Fit static affine ridge probe readouts at widths 8, 16 and 32, using the inherited ridge, single identical probe standardization, and identical diagonal decoder-residual floor. The 16-PC map is for the oracle only.",
+    "dynamics_rule": "Fit exactly the inherited free12 on the training core chart, with the same GLE initialization, 60-iteration cap and 0.9999 radius guard. Share F, intercept, Q and stationary prior across all free12 and wide arms; no wider-state adaptation, no alternate starts, no tuning on score. ar4 and sp are the exact inherited chart-8 anchors, not capacity-matched arms. The score-time predictive state is s[t+1] given context through t; start from the fitted stationary prior at the score boundary.",
+    "wide_emission_rule": "Keep x_c|s = H_c s + e_c unchanged. Estimate x_a|s,x_c = b_a + B s + J x_c + e_a using only the frozen core-model RTS posterior on training core context plus training extra PCs. Regression on smoothed state plus measured core uses the posterior state covariance in the Gram, an unpenalized intercept, and the declared ridge on all slopes. Estimate the full conditional extra measurement covariance by the mean outer product of posterior-mean residuals plus B * mean(P_smoothed) * B^T, with eigenvalue floor. Time-white e_a is independent of e_c and the state innovations. Form the joint new emission [H_c; B+J H_c] with core–extra noise cross-covariance J R_c and extra conditional noise; do not treat orthogonal PCA scores as independent sensors. Center only by the fitted b_a, compensate the 32-PC probe intercept exactly. For partial conditioning, restrict the joint measurement law to its 8/16/32 row prefix; the future output law stays 32-dimensional and includes all modeled chart-observation noise. No future context or probe is consumed by generation. This is a fit-only expected-regression projection, not joint MLE or a claim of correct biological noise.",
+    "arms_obs_emit": {"free12": [8, 8], "wide32_obs8": [8, 32], "wide32_obs16": [16, 32], "wide32_obs32": [32, 32], "ar4": [8, 8], "sp": [8, 8], "mem8x4_corrected": [8, 8]},
+    "correction_rule": "Separate after-the-fact NL4-B arithmetic diagnostic, excluded from the observation-design decision: repeat only the constrained mem8x4 fit with inherited initialization, budget and guards, fixing the transition residual covariance to (G11 - W M^T - M W^T + W G W^T)/T for W=[F,c], M=E[next*features^T] summed and G=E[features*features^T] summed. Keep core covariance update as in NL4-B (normal equations apply); use the full expression on the four constrained memory rows before keeping their diagonal and the eigenvalue floor. Archive the first pre-floor auxiliary variance update with and without the fix, stop and likelihood, and paired comparisons against historical mem8x4/core8 and reproduced free12/ar4. Use the prior descriptive direction rule (point and lower window percentile >0) for these comparisons only. Do not change NL4-B history or count this as confirmation of a mechanism."
+  },
+  "evaluation": {
+    "paired_geometry": "Inherit NL4-B seeds, 16 non-overlapping target windows, 55 frames at nominal 0.5 s, all NLL prefixes, 64 draws, cyclic variogram lags, and 512 resamples of circular blocks of four windows. Use the same 512 standardized heldout probe truths and windows for every arm. Audit full versus cut context prefixes at first and penultimate origins, binding the fitted and frozen law before releasing scores.",
+    "scores": "Primary: exact joint 55-frame NLL per actual standardized probe per frame. Include the orthogonal complement and scale term for each output map; projected-score values across different readouts are not a common metric. Also report the other inherited prefixes, conditional path energy score, cyclic cross-lag variogram, and probe mean-path MSE. The 8-PC streams use NL4-B exact chart normals and probe noise; draw the extra 24 chart normals after those, nesting per frame and sharing raw probe white noises across all arms. Use one paired resample sequence per fish across all endpoints; report equal-fish means but use no pooled-window animal significance.",
+    "oracle": "Use the true future context PC scores at the same target frames through the frozen static readout (8/16/32), report deterministic standardized probe MSE. This is an acausal reconstruction diagnostic, not an achievable forecast, an irreducible floor or an architecture-selection input.",
+    "reference_replay": "The inherited free12, ar4 and sp must reproduce all common NL4-B per-window scores (all prefixes, including projected scores for this check only, path_es and variogram) within absolute 1e-9, or fail closed. Archive the maximum discrepancy and the fixed dynamical state identity. Corrected mem8x4 is not subject to historical score equality."
+  },
+  "decision": {
+    "primary_candidate": "wide32_obs32",
+    "historical_baselines": ["free12", "ar4", "sp"],
+    "min_nll_gain": 0.001,
+    "path_es_max_relative_loss_percent": 1.0,
+    "oracle_min_relative_mse_gain_percent": 10.0,
+    "rule": "Positive is baseline minus candidate. Each forecast flag requires both fish separately: point h55 NLL gain >= 0.001 nats per probe-frame, 2.5th window-block percentile >0, and lower percentile of relative path-ES gain >= -1 percentage point. Main flag compares wide32_obs32 to each historical baseline, requiring all. Same rule separately tests output redesign (wide32_obs8 vs free12) and added conditioning (wide32_obs32 vs wide32_obs8 at fixed output map); 16-PC conditioning is descriptive, not eligible for choosing a winner. Oracle flag requires 32 vs 8 point MSE reduction >=10% and lower window-block percentile >0 in both fish. These are engineering diagnostic flags in reused data, not model equivalence, statistical power, population effects or promotion."
+  },
+  "artifacts": {
+    "execution_lock": "results/magi_hg/nl4_obs_zebrafish_dev_v1_execution_lock.json",
+    "result": "results/magi_hg/nl4_obs_zebrafish_dev_v1_results.json"
+  }
+}
