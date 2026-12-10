@@ -1,0 +1,94 @@
+{
+  "schema": "magi_hg.nl4_cap.zebrafish_dev.protocol.v1",
+  "scope": "Offline development reanalysis of exactly the two NL4-B development traces. Extrapolate dynamical state capacity along three orthogonal ladders at fixed 8-PC chart and emission: the lagged-linear AR ladder (ar8, ar16), the free-latent ladder (free16, free24), and the fixed-coupling diagonal-decay memory-width ladder (mem8x8, mem8x16). No new animals, no corpus search or network, no stimulus, calibration, embargo or Blind-6 decode, no NL3 execution or revision, no promotion. These animals and windows were scored before in NL4-A/B/observation; this comparison is not independent confirmation.",
+  "fish": [
+    "5112020_f0_ok",
+    "5112020_f1_ok"
+  ],
+  "blind_6": false,
+  "promotion": "none",
+  "parents": {
+    "protocol": {
+      "path": "results/magi_hg/nl4_obs_zebrafish_dev_v1_protocol.json",
+      "sha256": "5da265bd733afe3f6776ca5365d15b25933fc110e113c215864cad566726f476"
+    },
+    "execution_lock": {
+      "path": "results/magi_hg/nl4_obs_zebrafish_dev_v1_execution_lock.json",
+      "sha256": "78dd7d607b93190d7a7fbcdf0e948aac1cf63fce41114c687ac3d15d77efb70d"
+    },
+    "result": {
+      "path": "results/magi_hg/nl4_obs_zebrafish_dev_v1_results.json",
+      "sha256": "7453fd4c7524f856ef472c350cbabb419ee99835c09bbe3474aa2642000c515a"
+    },
+    "nl4_b_result": {
+      "path": "results/magi_hg/nl4_b_equal_capacity_v1_results.json",
+      "sha256": "2b0bc19559e21e3e956f9d1a28da80e5a88e33323d251bb5ccc6f9413e8ba450"
+    },
+    "nl4_a_result": {
+      "path": "results/magi_hg/nl4_a_zebrafish_dev_v1_results.json",
+      "sha256": "039d19882729641950c9c53f38bbb8dc858e0340f8381d4ad0a0e7e552fef1d5"
+    }
+  },
+  "read_authority": "Inherit NL4-B's byte-pinned trace paths, hard-link/layout checks, two ordered and disjoint 512-channel panels, complete-file identity hashing, fitting [0,3780) and score [5040,7560) frame decodes. Admit both exact traces before any panel decode. No other path, panel, phase or source is eligible. Decode each permitted phase/role once. Freeze the fit-only charts, all fitted dynamical laws, the predictive states at each origin, all scoring maps and paired random streams before either score-probe decode. A failed gate stops execution, an unfavorable valid score does not.",
+  "model": {
+    "observation_dimension": 8,
+    "chart_rule": "Repeat the NL4-B fit-only 8-PC chart exactly: the very same standardized fit context, the same PCA basis, scales and latent scales, the same affine probe readout with inherited ridge and diagonal decoder-residual floor, the same probe standardization. No observation-side change at all; every capacity difference lives in the dynamics.",
+    "reference_arms": [
+      "free12",
+      "ar4",
+      "sp"
+    ],
+    "new_arms": [
+      "ar8",
+      "ar16",
+      "mem8x8",
+      "mem8x16",
+      "free16",
+      "free24"
+    ],
+    "arm_order": [
+      "ar8",
+      "ar16",
+      "core8",
+      "free12",
+      "free16",
+      "free24",
+      "mem8x4_corrected",
+      "mem8x8",
+      "mem8x16",
+      "ar4",
+      "sp"
+    ],
+    "state_dimensions": {
+      "core8": 8,
+      "mem8x4_corrected": 12,
+      "free12": 12,
+      "ar4": 32,
+      "sp": 8,
+      "ar8": 64,
+      "ar16": 128,
+      "mem8x8": 16,
+      "mem8x16": 24,
+      "free16": 16,
+      "free24": 24
+    },
+    "fitting_rule": "All fits use only fit context frames [0,3780) of the 8-PC training core chart, with the inherited warmup 64, radius guard 0.9999, ridge 0.001 and eigenvalue floor 1e-6, and the inherited monotone revert-and-stop EM discipline (60-iteration cap, relative tolerance 1e-8) where EM applies. free12, ar4 and sp are exactly the inherited NL4-B estimators. ar8 and ar16 are exactly the inherited closed-form ridge VAR constructor at orders 8 and 16 with its radius power scaling, giving companion states of 64 and 128 dimensions. mem8x8 and mem8x16 are exactly the NL4-observation corrected-covariance constrained memory EM (fixed nonzero core-to-memory coupling, diagonal memory decay, zero memory intercept, block-diagonal process covariance, residual second moment using the full corrected expression), at memory widths 8 and 16. free16 and free24 are exactly the inherited free EM (fully free transition, intercept, full process and measurement covariances) initialized from the width-matched GLE realization. GLE width rule: memory unit i reads core channel i mod 8 with unit coupling (row-tiled identity beyond width 8); width 4 keeps the inherited fixed decay spectrum [0.25, 0.5, 0.7, 0.8]; widths 8 and 16 use the pinned geometric time-constant spectrum tau_i = 0.5 * 32^(i/(k-1)) for i = 0..k-1 with decay exp(-1/tau_i). The same width-4 GLE initializer feeds mem8x4_corrected, and width-matched GLE initializers feed mem8x8, mem8x16, free16 and free24.",
+    "parameter_accounting": "Slot counts are descriptive accounting, not model selection. Indicative totals by the inherited counting rule: ar8 584, ar16 1096, mem8x8 250, mem8x16 344, free16 488, free24 972."
+  },
+  "evaluation": {
+    "paired_geometry": "Inherit NL4-B seeds, 16 non-overlapping target windows, 55 frames at nominal 0.5 s, all NLL prefixes, 64 draws, cyclic variogram lags, 512 resamples of circular blocks of four windows, and one paired resample sequence per fish. Use the same 512 standardized heldout probe truths and windows for every arm. Audit full versus cut context prefixes at first and penultimate origins, binding every fitted and frozen law before releasing scores.",
+    "scores": "Primary: exact joint 55-frame NLL per actual standardized probe per frame; also the other inherited prefixes, conditional path energy score, cyclic cross-lag variogram and probe mean-path MSE. Draw the exact inherited width-8 chart normals then shared probe white noise in the NL4-observation order so every arm consumes the identical paired streams. Report equal-fish means but use no pooled-window animal significance.",
+    "reference_replay": "The inherited free12, ar4 and sp must reproduce all archived NL4-observation per-window scores (all joint prefixes, projected prefixes for this check only, path_es and variogram) within absolute 1e-9, or fail closed. The width-4 memory-width anchor mem8x4_corrected must additionally reproduce all nine archived columns including probe_mse within 1e-9, or fail closed. Archive the maximum discrepancies. ar8, ar16, mem8x8, mem8x16, free16 and free24 are new and subject to no historical equality.",
+    "descriptive_anchors": "Load core8 and mem8x4 per-window scores from the pinned NL4-B archive, and ar1, ar2, m1, m3 per-window scores from the pinned NL4-A archive, strictly as descriptive ladder context (never as gate inputs). Layout: NL4-B/NL4-A rows carry 14 columns (6 joint prefixes, 6 projected prefixes, path_es, variogram) with identical window origins; use the joint/path_es/variogram positions only."
+  },
+  "decision": {
+    "min_nll_gain": 0.001,
+    "path_es_max_relative_loss_percent": 1.0,
+    "rule": "Positive gain is baseline minus candidate on lower-is-better scores. Each flag requires both fish separately: point h55 joint NLL gain >= 0.001 nats per probe-frame, 2.5th window-block percentile of the gain > 0, and lower window-block percentile of relative path-ES gain >= -1 percentage point. capacity_scaling_pass: free24 over free12 passes. lag_scaling_pass: ar8 over ar4 passes. memory_width_pass: both mem8x8 over mem8x4_corrected and mem8x16 over mem8x4_corrected pass. structure_at_capacity_pass: both free16 over mem8x8 and free24 over mem8x16 pass. These are engineering diagnostic flags in reused development data, not model equivalence, statistical power, population effects or promotion evidence. Ladder increments between adjacent rungs (ar1-ar2-ar4-ar8-ar16, free12-free16-free24, mem8x4_corrected-mem8x8-mem8x16) are published descriptively without a gate.",
+    "saturation_report": "Descriptive only: per-rung equal-fish joint h55 NLL, path_es and probe_mse means on both ladders plus the historical low-capacity anchors, with per-window paired bootstrap quantiles for adjacent-rung increments, labelled as descriptive."
+  },
+  "artifacts": {
+    "execution_lock": "results/magi_hg/nl4_cap_zebrafish_dev_v1_execution_lock.json",
+    "result": "results/magi_hg/nl4_cap_zebrafish_dev_v1_results.json"
+  }
+}
