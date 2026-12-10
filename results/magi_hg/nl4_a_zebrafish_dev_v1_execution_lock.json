@@ -1,0 +1,72 @@
+{
+  "schema": "magi_hg.nl4_a.zebrafish_dev.execution_lock.v1",
+  "protocol": {
+    "path": "results/magi_hg/nl4_a_zebrafish_dev_v1_protocol.json",
+    "sha256": "1fac19e970f0363186cf9df212072bf9974d22b33984c51280deecad89772711",
+    "commit": "4e263bd5ce87e81548c199409c311b149e55d980"
+  },
+  "fish": [
+    "5112020_f0_ok",
+    "5112020_f1_ok"
+  ],
+  "blind_6": false,
+  "code_commit": "6bca7e2999763fe1221fa91f426b786ca0ef5811",
+  "code_sha256": {
+    "tools/p4_a_realization_audit.py": "ccfce2e141270053270afcf496ee96c7b49f323e8e8ac05de12ee651969bad1d",
+    "experiments/magi_hg_round/launch_contract.py": "5fb6c26d9eb41dbbb6668452336f5d3a944fcecb37a41d97ae75faa533b81243",
+    "experiments/magi_hg_round/nl0_residual_diagnostics.py": "00e30ba583c7047649f0dad3b62458b53150a88e3108a33b530ecd9ab3bf0a14",
+    "experiments/magi_hg_round/nl1_models.py": "23f12e27d0d70980fe209ac104d129c8da17e038033c7699878ff25305e0d5ec",
+    "experiments/magi_hg_round/nl2_analysis.py": "3ff3a7bd1f170853f745c8bf7c21446626967a86438a3d1322e8400ca52578f4",
+    "experiments/magi_hg_round/nl2_statespace.py": "e9522b8f7d6964512bc687e9ef59e2ac31e83001d5d85194ce45537d93a90280",
+    "experiments/magi_hg_round/nl3_statespace.py": "5db8a12f654787693a0d58a16d2886d68e26bb9f66bf8f94337420765e09b094",
+    "experiments/magi_hg_round/nl4_a_models.py": "cf15459710287997ce50ad53718e91e5ad748fe0e98eb01153266fb0e94fb43e",
+    "experiments/magi_hg_round/nl4_a_scoring.py": "2bcc476ac45f6e56285a93c48c667a1e07753130fce3224cc5fb99116540443e",
+    "experiments/magi_hg_round/nl0_zebrafish_diagnostics.py": "b53552db24442915a894e561e509f94aae8da363a629d525aa7990dc5e7683ec",
+    "experiments/magi_hg_round/nl0_zebrafish_io.py": "195893af7e46927a99e5b5ad5e621fdae5bd01c791d650c998cf83101b74af01",
+    "experiments/magi_hg_round/nl1_chart.py": "46056742512067eaa50f4e545201d7674455c4690488b90ca7d2ed629382ef0d",
+    "experiments/magi_hg_round/nl4_a_zebrafish_dev.py": "8d631adaa0da4183a1209731747d93cda5a192121a24a2c3e81cb01f1f4a4ed0",
+    "tests/test_magi_hg_nl4_a_zebrafish_dev.py": "fd8cbf23fe695a3f58d66c94cc2fa4e45c455244fa10882522f058e0b020d9fd",
+    "tests/test_magi_hg_nl4_a_synthetic.py": "1aa24edbd51e8502fda813ebe3b1ecf64809973904f688df59f4598428d6d1bd",
+    "tests/test_magi_hg_nl4_0_synthetic_equivalence.py": "354e808a69be1b2c53086b947e11f57e3e878f7739f76f55379bd9ba1b368b9e",
+    "tests/test_magi_hg_nl0_zebrafish_dev.py": "2b6f33bab6ccaa7df1e18407ab693c09d0b7bb65a6038856945a76d0c2d3bea4"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "h5py": "3.16.0",
+      "hdf5plugin": "7.1.0"
+    },
+    "blas": {
+      "name": "scipy-openblas",
+      "version": "0.3.31.188.0"
+    },
+    "hdf5": "2.0.0",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "hdf5_plugin_path": ""
+  },
+  "result_path": "results/magi_hg/nl4_a_zebrafish_dev_v1_results.json",
+  "synthetic_verification": {
+    "files": [
+      "tests/test_magi_hg_nl4_a_zebrafish_dev.py",
+      "tests/test_magi_hg_nl4_a_synthetic.py",
+      "tests/test_magi_hg_nl4_0_synthetic_equivalence.py",
+      "tests/test_magi_hg_nl0_zebrafish_dev.py"
+    ],
+    "pytest_options": [
+      "-x",
+      "-q"
+    ],
+    "exit_code": 0,
+    "passed": 31,
+    "real_signal_access": false,
+    "notes": "Isolated temporary HOME; tracked receipts and synthetic HDF5/arrays only. Tests cover both-fish barrier, no calibration/embargo decode, probe/future poisoning, first/second trace identity, report pairing and dense score checks."
+  }
+}
