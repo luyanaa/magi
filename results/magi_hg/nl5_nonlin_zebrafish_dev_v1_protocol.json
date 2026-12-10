@@ -1,0 +1,106 @@
+{
+ "artifacts": {
+  "execution_lock": "results/magi_hg/nl5_nonlin_zebrafish_dev_v1_execution_lock.json",
+  "result": "results/magi_hg/nl5_nonlin_zebrafish_dev_v1_results.json"
+ },
+ "blind_6": false,
+ "decision": {
+  "es_min_relative_gain_percent": 10.0,
+  "interpretation": "Frozen reading, descriptive only: oracle pass with both causal gates failing attributes the bottleneck to causal exploitability (nonlinear probe information exists but is temporally unstructured or encoded in a causally unpredictable form); oracle fail attributes causal failure to scarcity of nonlinear probe information in the static representation; chart pass with emission fail supports nonlinearly linearizable dynamics with linear emission; emission pass with chart fail supports nonlinear probe encoding on linear dynamics. The linear oracle width ladder (8/32/512) bounds the width-confound of any kernel-chart causal gain.",
+  "oracle_min_relative_mse_gain_percent": 10.0,
+  "probe_mse_max_relative_loss_percent": 1.0,
+  "rule": "Positive gain is baseline minus candidate on lower-is-better scores; relative gains in percent. Each causal flag requires both fish separately: point relative path-ES gain >= 10 percent, 2.5th window-block percentile of the relative ES gain > 0, and lower window-block percentile of relative probe-MSE gain >= -1 percent. chart_nonlinearity_pass: both kpca8_aff over lin8_aff and kpca8_aff over lin32_aff pass. emission_nonlinearity_pass: both lin8_ker over lin8_aff and kpca8_ker over kpca8_aff pass. oracle_information_pass: per fish, kernel-oracle on raw-512 over linear-oracle on raw-512 relative MSE reduction >= 10 percent with 2.5th window-block percentile > 0. These are engineering diagnostic flags in reused development data, not model equivalence, statistical power, population effects or promotion evidence."
+ },
+ "evaluation": {
+  "oracle": "Static acausal oracle family, all fit on the fit segment only and evaluated per frame on score windows, regression to standardized probes: linear ridge at input widths 8, 32 and 512 (raw standardized context channels); kernel ridge (shared gamma, same GCV rule) on the standardized 32-PC representation and on the raw standardized 512-channel context. Report per-probe-frame MSE per window. Acausal reconstruction diagnostics; not achievable forecasts, floors or architecture inputs.",
+  "paired_geometry": "Inherit NL4-B seeds, 16 non-overlapping target windows, 55 frames at nominal 0.5 s, 64 draws, cyclic variogram lags, 512 resamples of circular blocks of four windows, one paired resample sequence per fish. Same windows and raw probe truths for every arm. Chart-space normal draws are generated in the inherited order (width-8 narrow block first, then shared probe white noise, then the width-24 tail nested per frame); width-8 arms consume the narrow block, wider arms the per-frame nesting, kernel-chart arms the narrow block. Audit full versus cut context prefixes at first and penultimate origins, binding every fitted and frozen law before releasing scores.",
+  "reference_replay": "lin8_aff must reproduce all archived NL4-B free12 per-window scores (all joint prefixes, projected prefixes for this check only, path_es, variogram) within absolute 1e-9, or fail closed. Archive the maximum discrepancy.",
+  "scores": "Primary for all arms: conditional path energy score on standardized probe paths (lower better). Affine-readout arms use the exact inherited Monte Carlo construction; kernel-readout arms map the identical chart-space draws through their kernel readout and add the same paired probe noise, evaluating the true non-Gaussian rollout. Secondary: probe mean-path MSE against the exact predictive probe mean path (exact closed-form for both readout families). Affine-readout arms additionally report the exact inherited joint NLL prefixes, projected prefixes and cross-lag variogram for backward replay comparability. Kernel-readout arms report no NLL and no variogram: their predictive distributions are non-Gaussian and no exact joint density exists; nothing approximate is substituted. Report equal-fish means but use no pooled-window animal significance."
+ },
+ "fish": [
+  "5112020_f0_ok",
+  "5112020_f1_ok"
+ ],
+ "model": {
+  "arm_order": [
+   "lin8_aff",
+   "lin16_aff",
+   "lin32_aff",
+   "kpca8_aff",
+   "lin8_ker",
+   "kpca8_ker"
+  ],
+  "arms": {
+   "kpca8_aff": {
+    "chart": "kernel8",
+    "readout": "affine"
+   },
+   "kpca8_ker": {
+    "chart": "kernel8",
+    "readout": "kernel"
+   },
+   "lin16_aff": {
+    "chart": "linear16",
+    "readout": "affine"
+   },
+   "lin32_aff": {
+    "chart": "linear32",
+    "readout": "affine"
+   },
+   "lin8_aff": {
+    "chart": "linear8",
+    "readout": "affine",
+    "reference": "bitwise replay of NL4-B free12"
+   },
+   "lin8_ker": {
+    "chart": "linear8",
+    "readout": "kernel"
+   }
+  },
+  "chart_widths": [
+   8,
+   16,
+   32
+  ],
+  "charts": {
+   "kernel": "RBF kernel PCA of the fit-segment standardized 32-PC representation (the linear width-32 chart input before columnwise rescaling: PCA-projected rows standardized per column). Kernel k(u,v) = exp(-gamma ||u-v||^2); sigma is the median of pairwise Euclidean distances (upper triangle, diagonal excluded) over the pinned deterministic subsample of every 7th fit row; gamma = 1/(2 sigma^2). The identical gamma is shared by the kernel chart, both kernel readouts and both kernel oracles. Fit-segment Gram matrix centered in feature space; the top-8 eigenvectors by eigenvalue, components rescaled per fit-segment standard deviation (floor 1e-6). Out-of-sample extension uses the same stored centering statistics. Fully deterministic; no random features.",
+   "linear": "For width w in {8,16,32}: the inherited standardized fit-context PCA basis (pca_resolution_relative 1e-12, scale_floor 1e-6) truncated to the first w columns, rows scaled by per-column fit-segment standard deviation (floor 1e-6). Width 8 must reproduce the NL4-B chart bitwise (1e-12 tolerance on the basis prefix, scales and latent scales); widths 16/32 must preserve the width-8 prefix bitwise in the same sense."
+  },
+  "dynamics": "Exactly the inherited NL4-B free-latent estimator: width-4 GLE initialization reading the first four chart dimensions, then free EM (full transition, intercept, full process and measurement covariances; 60-iteration cap, relative tolerance 1e-8, monotone revert-and-stop; radius guard 0.9999, ridge 0.001, eigenvalue floor 1e-6, warmup 64), refitted independently per chart. State dimension is chart width + 4 for every arm: dynamical capacity is matched across arms by construction.",
+  "kernel_chart_width": 8,
+  "readouts": {
+   "affine": "Exactly the inherited affine probe readout: ridge 1e-3, fit on fit-segment chart rows versus standardized probes, diagonal decoder-residual sd floor 1e-4.",
+   "kernel": "RBF kernel ridge regression from chart rows to standardized probes, fit on the fit segment only. Targets centered per channel; coefficients alpha solve (K + lam*n*I) alpha = Y_centered; intercept is the channel mean. lam selected by minimizing GCV(lam) = (sum of squared residuals over all channels and rows / (n*C)) / (1 - tr(H)/n)^2 with H = K(K + lam*n*I)^-1, over the pinned grid [1e-4, 1e-3, 1e-2, 1e-1, 1, 10]; ties break to the larger lam. The selection uses the fit-segment Gram eigendecomposition and is part of the frozen fit. Noise model: diagonal residual sd with floor 1e-4, same construction as affine. Predictive use: the exact predictive probe mean per frame is the closed-form RBF-Gaussian moment integral E[g(x)], x Gaussian (identity verified against Monte Carlo in synthetic verification); energy-score draws are taken in chart space and mapped through g plus the diagonal noise, so the energy score evaluates the true non-Gaussian rollout."
+  }
+ },
+ "parents": {
+  "execution_lock": {
+   "path": "results/magi_hg/nl4_cap_zebrafish_dev_v1_execution_lock.json",
+   "sha256": "e89f0c875c5e524cb2439e8e7b330695a7fe7870f1f1958d97f7cb9ea412ea88"
+  },
+  "nl4_a_result": {
+   "path": "results/magi_hg/nl4_a_zebrafish_dev_v1_results.json",
+   "sha256": "039d19882729641950c9c53f38bbb8dc858e0340f8381d4ad0a0e7e552fef1d5"
+  },
+  "nl4_b_result": {
+   "path": "results/magi_hg/nl4_b_equal_capacity_v1_results.json",
+   "sha256": "2b0bc19559e21e3e956f9d1a28da80e5a88e33323d251bb5ccc6f9413e8ba450"
+  },
+  "nl4_obs_result": {
+   "path": "results/magi_hg/nl4_obs_zebrafish_dev_v1_results.json",
+   "sha256": "7453fd4c7524f856ef472c350cbabb419ee99835c09bbe3474aa2642000c515a"
+  },
+  "protocol": {
+   "path": "results/magi_hg/nl4_cap_zebrafish_dev_v1_protocol.json",
+   "sha256": "f47dc68a860f8e6ee103a5c9cd70f1d14f8ed3871b6cb634c2608d4d199e2ae6"
+  },
+  "result": {
+   "path": "results/magi_hg/nl4_cap_zebrafish_dev_v1_results.json",
+   "sha256": "328ca58c534ddbd4f1d52cce3d02c8249941f4870063db6d3b6e16f17ea8bd52"
+  }
+ },
+ "promotion": "none",
+ "read_authority": "Inherit NL4-B's byte-pinned trace paths, hard-link/layout checks, two ordered and disjoint 512-channel panels, complete-file identity hashing, fitting [0,3780) and score [5040,7560) frame decodes. Admit both exact traces before any panel decode. No other path, panel, phase or source is eligible. Decode each permitted phase/role once. Freeze the fit-only charts (all widths and the kernel chart), the kernel hyperparameters (gamma, GCV-selected penalties, kernel-PCA eigen-systems), all fitted dynamical laws, the predictive states at each origin, all readouts, all scoring maps and paired random streams before either score-probe decode. A failed gate stops execution, an unfavorable valid score does not.",
+ "schema": "magi_hg.nl5_nonlin.zebrafish_dev.protocol.v1",
+ "scope": "Offline development reanalysis of exactly the two NL4-B development traces. Test whether chart nonlinearity or probe-emission nonlinearity carries causally exploitable probe-predictive structure, with RBF-kernel nonlinear observables at fixed dynamical family and evaluation geometry, plus static kernel-oracle attribution separating information scarcity from causal exploitation failure. No new animals, no corpus search or network, no stimulus, calibration, embargo or Blind-6 decode, no NL3 execution or revision, no promotion. These animals and windows were scored before in NL4-A/B/observation/capacity; this comparison is not independent confirmation."
+}
