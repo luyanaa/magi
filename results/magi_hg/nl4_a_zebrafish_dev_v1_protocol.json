@@ -1,0 +1,51 @@
+{
+  "schema": "magi_hg.nl4_a.zebrafish_dev.protocol.v1",
+  "scope": "Only offline historical development replay of 5112020_f0_ok and 5112020_f1_ok. No additional corpus, stimulus, behavior, metadata log or Blind-6 access; no NL3 execution or revision and no independent biological confirmation or promotion. One execution gated by an independent code/runtime/synthetic-test lock.",
+  "blind_6": false,
+  "promotion": "none",
+  "parents": {
+    "admission": {"path": "results/magi_hg/nl3_zebrafish_generation_v1_protocol.json", "sha256": "2d4b9719933888ef0c227e4c48e964bb2bbce12b24b7106cac05631434860727"},
+    "synthetic_protocol": {"path": "results/magi_hg/nl4_a_synthetic_comparison_v1_protocol.json", "sha256": "7df8d86cf073c967be3ca8f585f84da9c0cc2f6e7545e2b5e181a3b58480b598"},
+    "synthetic_acceptance": {"path": "results/magi_hg/nl4_a_synthetic_comparison_v1_results.json", "sha256": "816bfc6757c517f1442825d8c6360cf415d01df857e0b6a93bc9c87f7150e649"}
+  },
+  "fish": ["5112020_f0_ok", "5112020_f1_ok"],
+  "files": ["5112020_f0_ok/traces.h5", "5112020_f1_ok/traces.h5"],
+  "cache_root_relative_to_home": "Library/Caches/magi-zebrafish-crossfish/palieri-10281421",
+  "read_authority": "File identities, ordered fit-only PG1 context/probe panels, raw axes/dtype and half-open intervals are inherited byte-for-byte from the pinned admission protocol and PG1 receipt. Verify both exact regular files through no-symlink path walking and their SHA-256 before HDF5 decoding. No discovery, substitute, override or access to a sibling cache. Only the in-file hard-linked traces dataset is eligible. Validate both disjoint 512-channel panels before opening any trace.",
+  "information": {
+    "fit_frames": [0, 3780],
+    "score_frames": [5040, 7560],
+    "embargo_frames": [[3780, 3908], [4912, 5040]],
+    "unused_calibration_frames": [3908, 4912],
+    "clock_s_nominal": 0.5,
+    "release_rule": "For each authorized fish, decode fit context and fit probes once, then score context once. Do not decode the calibration phase. Fit solely on fit data and reset stationary priors at score start. Before either heldout probe decode, freeze both fish's fitted models, common chart/readout, origin-conditioned predictive laws and seed streams; verify causality by full versus cut prefix. Then release both and decode score probes once per fish. Score probes never enter model fitting, selection, conditioning, stability handling or forecasting. Never decode embargoed intervals. Stop on a failed gate, not on an unfavorable score."
+  },
+  "seed": 630917,
+  "chart": {"latent_dimension": 8, "scale_floor": 0.000001, "pca_resolution_relative": 1e-12, "ridge_relative": 0.001},
+  "chart_rule": "Reuse NL1 fit-only scaler, PCA basis/sign/orientation and shared affine ridge probe readout with diagonal residual variance floor. Use the identical affine map on observed chart forecasts including chart observation noise. All ten arms predict the same standardized probe observations. No change to observation dimension, readout class, or measurement temperature in this A experiment.",
+  "training": {
+    "arm_order": ["ar1", "ar2", "ar4", "gle", "arma", "m1", "m3", "augmented", "sp", "iid"],
+    "radius_limit": 0.9999,
+    "method": "Same exact arm implementations and fit policies as the accepted NL4-A synthetic run. Direct fit warmup is 64 frames. Same 60-iteration ceiling for every EM invocation; report caps/boundaries, do not call the fits converged unless the estimator says so. In the development run the common spectral-radius guard is 0.9999, matching the existing EM transition rejection bound while leaving the documented near-unit dev companions admissible. No Euclidean norm cap. Direct VAR lag-root rescaling and VARMA AR/MA root guards are exactly the synthetic implementations; no extra rescue for an inadmissible fit or GLE. Do not add starts, extend iteration budgets or tune on score.",
+    "stability_report": "For each fitted realization report spectral radius and max Euclidean operator norm of F^h for h=1 through 55. Transient norms are coordinate-dependent diagnostics, not constraints or paired scores."
+  },
+  "evaluation": {
+    "horizon": 55,
+    "nll_prefixes": [1, 2, 4, 8, 16, 55],
+    "windows": 16,
+    "draws": 64,
+    "variogram_lags": [1, 2, 4, 8],
+    "causality_tolerance": 1e-10,
+    "anchors": ["ar2", "sp", "m3"],
+    "bootstrap_block_windows": 4,
+    "bootstrap_resamples": 512,
+    "first_origin": 5159,
+    "origins": "Absolute origins: stride 55 from 5159, stop exclusive at 7560-55; take 16 equally spaced integer-floor selections, same as the pinned development generation grid. Conditional targets are t+1 through t+55. Same windows and raw probe truths for all arms and all horizon prefixes.",
+    "scores": "Primary: 55-frame exact joint standardized probe log score, with whitened QR reduction and exact model-common complement. Report nats per actual probe per frame and paired advantages in nats per informative projection dimension per frame (not the NL3 chart score). Report other fixed prefixes, 64 common-chart-normal path_es with common independent readout noise, and exact directed cyclic cross-lag p=1 variogram separately. For each fish and predeclared anchor, use the same paired circular block indices across arms and all scores; report gain as anchor minus candidate, and path_es percent gain as 100 times that difference divided by the anchor mean when positive. Each interval uses descriptive 2.5/97.5 percentiles on ordered paired windows, not independent animal inference. Use equal-fish averages of the raw score means, no conjunction or promotion threshold.",
+    "rng_rule": "SeedSequence([base_seed, fish_index, purpose, absolute_origin]) for common score draws with purpose 5; seed [base_seed, fish_index, 100] for the paired bootstrap. Fix stream identities and all forecast laws before the first score probe decode."
+  },
+  "artifacts": {
+    "execution_lock": "results/magi_hg/nl4_a_zebrafish_dev_v1_execution_lock.json",
+    "result": "results/magi_hg/nl4_a_zebrafish_dev_v1_results.json"
+  }
+}
