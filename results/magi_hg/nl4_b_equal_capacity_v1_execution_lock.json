@@ -2,8 +2,8 @@
   "schema": "magi_hg.nl4_b.zebrafish_dev.execution_lock.v1",
   "protocol": {
     "path": "results/magi_hg/nl4_b_equal_capacity_v1_protocol.json",
-    "sha256": "240798592191063c57fe025fac06a672c96873f89021a1d96c49489eedb144d4",
-    "commit": "cb86e8f7aa35eefce52c6974862a0396edf17767"
+    "sha256": "ff9f813beb96b3d8614324cb700edd2b4432664dcba29e9f9bcba123ec25e8f6",
+    "commit": "df3643f9221ea3ebc640bb3a990f34a6666449b3"
   },
   "fish": [
     "5112020_f0_ok",
@@ -25,9 +25,9 @@
     "experiments/magi_hg_round/nl0_zebrafish_io.py": "195893af7e46927a99e5b5ad5e621fdae5bd01c791d650c998cf83101b74af01",
     "experiments/magi_hg_round/nl1_chart.py": "46056742512067eaa50f4e545201d7674455c4690488b90ca7d2ed629382ef0d",
     "experiments/magi_hg_round/nl4_a_zebrafish_dev.py": "8d631adaa0da4183a1209731747d93cda5a192121a24a2c3e81cb01f1f4a4ed0",
-    "experiments/magi_hg_round/nl4_b_models.py": "2171c3c2697a580ca36dca2d52898642dbe947cee1547091e7ad907eb2696bb9",
-    "experiments/magi_hg_round/nl4_b_zebrafish_dev.py": "6d8f194e9ea369f5a4f0d5266ce906ce5c1b714f1dd22cfa481291a8ad608df8",
-    "tests/test_magi_hg_nl4_b_models.py": "5b8667fd8207ac29e2fcbce67197108614f6f8dfc87de4946e269458f90d2a26",
+    "experiments/magi_hg_round/nl4_b_models.py": "01f1c23581e4faa89afdae81d599fee486cd158049db88e4a41b1368d26abfbe",
+    "experiments/magi_hg_round/nl4_b_zebrafish_dev.py": "df0afa7e53ad290a1cc980c0f0852104cc85f2cea075097d6ea888da982b0f0b",
+    "tests/test_magi_hg_nl4_b_models.py": "5a1e0e13a9f2a727593bbf39df422b9e89c2ad8c68028c038396625016e0ad1a",
     "tests/test_magi_hg_nl4_b_zebrafish_dev.py": "708ab9550a025daa639db6824c6f56439894f939d8726511c53be080999e42dd",
     "tests/test_magi_hg_nl4_a_zebrafish_dev.py": "fd8cbf23fe695a3f58d66c94cc2fa4e45c455244fa10882522f058e0b020d9fd",
     "tests/test_magi_hg_nl4_a_synthetic.py": "1aa24edbd51e8502fda813ebe3b1ecf64809973904f688df59f4598428d6d1bd",
@@ -69,9 +69,9 @@
       "-x",
       "-q"
     ],
-    "passed": 44,
+    "passed": 45,
     "exit_code": 0,
     "real_signal_access": false,
-    "notes": "Synthetic fixtures and tracked receipts only: constrained-structure checks, EM monotonicity, bitwise determinism, scope/lock rejection, freeze-before-release, reproduction gate. No fish data is read by any test."
+    "notes": "Synthetic fixtures and tracked receipts only: fixed-coupling structure, initial-transition identity, EM monotonicity, bitwise determinism, scope/lock rejection, freeze-before-release, reproduction gate. No fish data is read by any test."
   }
 }
