@@ -1,10 +1,11 @@
 """NL4-B equal-state-capacity realizations: constrained memory versus free states.
 
 `mem8x4` keeps twelve latent states and the eight observed chart coordinates of
-`free12`, but restricts the four memory rows to a diagonal decay, zero memory
-intercept, zero memory-to-core process cross-covariance and a diagonal memory
-process block. `free12` fits the same state dimension without those constraints.
-`core8` is the eight-state free model. No fit here sees score data.
+`free12`, but retains the GLE core-to-memory input block (fixed), estimates only
+a diagonal memory decay, and fixes a zero memory intercept, zero memory-to-core
+process cross-covariance and a diagonal memory process block. `free12` fits the
+same state dimension without those constraints. `core8` is the eight-state free
+model. No fit here sees score data.
 """
 from __future__ import annotations
 
@@ -39,11 +40,12 @@ def free_parameter_slots(arm: str, core: int = CORE_DIM, memory: int = MEMORY_DI
     raise KeyError(arm)
 
 
-def _assemble(initial_model, core_dim, memory_dim, Fz, B, decays, c, Qz, Qr, R, floor):
+def _assemble(initial_model, core_dim, memory_dim, coupling, Fz, B, decays, c, Qz, Qr, R, floor):
     total = core_dim + memory_dim
     F = np.zeros((total, total))
     F[:core_dim, :core_dim] = Fz
     F[:core_dim, core_dim:] = B
+    F[core_dim:, :core_dim] = coupling
     F[core_dim:, core_dim:] = np.diag(np.asarray(decays, dtype=float))
     intercept = np.concatenate((np.asarray(c, dtype=float), np.zeros(memory_dim)))
     process = block_diag(floor_spd(Qz, floor), floor_spd(np.diag(np.asarray(Qr, dtype=float)), floor))
@@ -61,9 +63,10 @@ def _constrained_augmented(x, base, spec):
     core_cov = 0.5 * (core_cov + core_cov.T)
     memory_cov = 0.05 * np.eye(memory_dim)
     measured = floor_spd(np.diag(0.1 * core_cov.diagonal()), floor)
+    coupling = np.eye(core_dim)[:memory_dim]
 
     def assemble(Fz, B, decays, c, Qz, Qr, R):
-        return _assemble(initial, core_dim, memory_dim, Fz, B, decays, c, Qz, Qr, R, floor)
+        return _assemble(initial, core_dim, memory_dim, coupling, Fz, B, decays, c, Qz, Qr, R, floor)
 
     model = assemble(initial.F[:core_dim, :core_dim], initial.F[:core_dim, core_dim:],
                      np.diag(initial.F)[core_dim:].copy(), initial.c[:core_dim],
@@ -84,10 +87,13 @@ def _constrained_augmented(x, base, spec):
         decays = np.empty(memory_dim)
         for i in range(memory_dim):
             variance = moments['G00'][core_dim + i, core_dim + i]
-            decays[i] = (moments['G10'][core_dim + i, core_dim + i] / variance
+            numerator = (moments['G10'][core_dim + i, core_dim + i]
+                         - coupling[i] @ moments['G00'][:core_dim, core_dim + i])
+            decays[i] = (numerator / variance
                          if variance > 1e-12 else float(np.diag(model.F)[core_dim + i]))
         transition = np.zeros((total, total))
         transition[:core_dim] = np.hstack((Fz, B))
+        transition[core_dim:, :core_dim] = coupling
         transition[core_dim:, core_dim:] = np.diag(decays)
         if transition_radius(transition) > spec['radius_limit']:
             stop = 'unstable_proposal'
@@ -114,7 +120,7 @@ def _constrained_augmented(x, base, spec):
     return Fit(_from_independent(model), {
         'stop': stop, 'fit_loglik_trace': trace, 'accepted_updates': len(trace) - 1,
         'auxiliary_dimension': memory_dim, 'memory_decay': np.diag(model.F)[core_dim:].tolist(),
-        'constraint': 'diagonal_memory_zero_intercept_zero_memory_core_process_cross'})
+        'constraint': 'fixed_gle_coupling_diagonal_decay_zero_intercept_block_diagonal_process'})
 
 
 def fit_arms(x, cfg):

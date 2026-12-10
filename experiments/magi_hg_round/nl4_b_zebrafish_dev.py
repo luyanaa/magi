@@ -27,8 +27,8 @@ FISH = ('5112020_f0_ok', '5112020_f1_ok')
 CACHE = 'Library/Caches/magi-zebrafish-crossfish/palieri-10281421'
 PROTOCOL = {
     'path': 'results/magi_hg/nl4_b_equal_capacity_v1_protocol.json',
-    'sha256': '240798592191063c57fe025fac06a672c96873f89021a1d96c49489eedb144d4',
-    'commit': 'cb86e8f7aa35eefce52c6974862a0396edf17767',
+    'sha256': 'ff9f813beb96b3d8614324cb700edd2b4432664dcba29e9f9bcba123ec25e8f6',
+    'commit': 'df3643f9221ea3ebc640bb3a990f34a6666449b3',
 }
 LOCK_SCHEMA = 'magi_hg.nl4_b.zebrafish_dev.execution_lock.v1'
 RESULT_SCHEMA = 'magi_hg.nl4_b.zebrafish_dev.result.v1'

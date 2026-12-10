@@ -49,13 +49,24 @@ def test_constrained_memory_keeps_its_declared_structure(spec, data):
     model = fit.model
     dim, memory = models.CORE_DIM, models.MEMORY_DIM
     process = model.L @ model.L.T
-    np.testing.assert_array_equal(model.F[dim:, :dim], 0.0)
+    np.testing.assert_array_equal(model.F[dim:, :memory], np.eye(memory))
+    np.testing.assert_array_equal(model.F[dim:, memory:dim], 0.0)
     np.testing.assert_array_equal(model.F[dim:, dim:] - np.diag(np.diag(model.F[dim:, dim:])), 0.0)
     np.testing.assert_array_equal(model.c[dim:], 0.0)
     np.testing.assert_array_equal(process[dim:, :dim], 0.0)
     np.testing.assert_array_equal(process[dim:, dim:] - np.diag(np.diag(process[dim:, dim:])), 0.0)
-    assert fit.detail['constraint'].startswith('diagonal_memory')
+    assert fit.detail['constraint'].startswith('fixed_gle_coupling')
     assert len(fit.detail['memory_decay']) == memory
+
+
+def test_constrained_initial_transition_is_the_gle_realization(spec, data):
+    """Regression: the seal that zeroed the coupling could not support a stationary prior."""
+    frozen = deepcopy(spec)
+    frozen['training']['em']['max_iterations'] = 0
+    base = models._gle(data, frozen['warmup_frames'], frozen['training'])
+    fit = models._constrained_augmented(data, base, frozen['training'])
+    for field in ('F', 'c', 'H'):
+        np.testing.assert_array_equal(getattr(fit.model, field), getattr(base.model, field))
 
 
 def test_arm_order_state_dimensions_and_guards(spec, data):
