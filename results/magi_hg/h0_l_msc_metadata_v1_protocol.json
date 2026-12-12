@@ -1,0 +1,15 @@
+{
+  "schema": "magi_hg.h0_l.msc.metadata.protocol.v1",
+  "scope": "User-requested data preparation only. Anonymous public metadata and object headers on OpenNeuro ds000224 for two H0-T subjects. No imaging GET or ranges, no participant tables, anatomy, events, credentials, external proxies, other subjects, directory listing, downloads of raw signals, longitudinal scoring or promotion. No Blind-6 or NL3. No persistence of raw response bodies, scan dates, times or identifying sidecar fields.",
+  "parents": {
+    "protocol": {"path": "results/magi_hg/h0_t_msc_v1_protocol.json", "sha256": "969fc96dfc20c4e4c859ce924783a2c8bce68b3dc6b344cf4b5f94668e99e415"},
+    "result": {"path": "results/magi_hg/h0_t_msc_v1_results.json", "sha256": "a9c4069ea5dd446d0b2caa1e978c54670f026e5d8365689ca9bb2c0af5986f4c"}
+  },
+  "subjects": ["sub-MSC01", "sub-MSC02"],
+  "sessions": ["ses-func01", "ses-func02", "ses-func03", "ses-func04", "ses-func05", "ses-func06", "ses-func07", "ses-func08", "ses-func09", "ses-func10"],
+  "transport": {"root": "https://s3.amazonaws.com/openneuro.org/ds000224/", "max_requests": 64, "max_total_body_bytes": 4194304, "max_object_body_bytes": 131072, "timeout_s": 20, "max_parallel": 3},
+  "inventory": "First GET dataset_description.json and require inherited open license. GET README for source fingerprint only. For each subject GET {subject}/{subject}_sessions.tsv. For each exact subject/session directory HEAD func/{subject}_{session}_task-rest_bold.nii.gz and GET {subject}_{session}_scans.tsv plus func/{subject}_{session}_task-rest_bold.json. 64 requests maximum, no redirects/retries. Record HTTP status, bytes, ETag, version and SHA-256 of metadata where available. 403/404 mean unavailable at this endpoint, not proof of absence. Other transport or parse failures logged, never substituted. Any unverified license or transport budget stops access. Compare both historical func01 headers with H0-T. HEAD receipts are not content hashes.",
+  "chronology": "Require a unique exact relative rest filename in scans.tsv with full ISO acq_time or a full AcquisitionDateTime in that exact run's sidecar. sessions.tsv dates are corroboration only. Reject conflicting dates or ambiguous duplicate rows. No inferred order from session labels, clock only, object timestamps or acquisition counts. Ten unique ordered dates per person required; retain ordinal within person only. No across-person ordering. All 20 distinct nonempty bounded BOLD HEADs must have ETag and version; historical identities must agree. Even if complete, chronology is provisional pending frozen release and raw hash admission in a separate protocol. Incomplete support is HOLD; no fallback subjects or partial K. Separate metadata transport status from evidence availability.",
+  "result": "results/magi_hg/h0_l_msc_metadata_v1_results.json",
+  "promotion": "none"
+}
