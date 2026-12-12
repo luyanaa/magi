@@ -1,0 +1,31 @@
+{
+  "schema": "magi_hg.h0_l.partial_order.v1",
+  "parents": {
+    "schedule": {
+      "path": "results/magi_hg/h0_l_msc_common_history_v1.json",
+      "sha256": "c562b103def51639ae0ec92e9b3093e66ef63bca223623880606f62b5763d2cd"
+    },
+    "inventory": {
+      "path": "results/magi_hg/h0_l_msc_metadata_v1_results.json",
+      "sha256": "143939567b84915074b905943ecaf5a3f679071912614acb27fe35d7b4b67b3c"
+    },
+    "h0_t": {
+      "path": "results/magi_hg/h0_t_msc_v1_protocol.json",
+      "sha256": "969fc96dfc20c4e4c859ce924783a2c8bce68b3dc6b344cf4b5f94668e99e415"
+    },
+    "archive": {
+      "path": "results/magi_hg/h0_t_msc_v1_results.json",
+      "sha256": "a9c4069ea5dd446d0b2caa1e978c54670f026e5d8365689ca9bb2c0af5986f4c"
+    },
+    "design": {
+      "path": "docs/MAGI_HG_H0_L_MSC_DESIGN.zh-CN.md",
+      "sha256": "0a751aa353d947979e274615bb1ae247e557a6fd0159aff7530d1678ecd05a5d"
+    }
+  },
+  "authorization": "User approved anonymous imaging and template admission for exactly MSC01/02 ses-func01..10. No participants, task, anatomy, signal retention, other animals or promotion. Original recent-K HOLD unchanged.",
+  "design": "Separate partial-order estimand. Use pinned common history schedule and pinned design L1-L3 with no cross-person control. Both disputed sessions depend on 05..08 at K4 and never each other. Fit only after predecessor scoring. 12 nested targets, 192 paired cells. Primary 4 TR risk and savings at K4, subjects reported separately. No scores before separate execution seal.",
+  "stage0": "Inherited H0-T stage0 tests, exactly 20 mandatory runs. Read each to private temporary storage, validate version, ETag, size, MD5 and SHA256 (match both historical func01); run prefix checks; clean up per run. One transport retry only per inherited rules. Spatial/QC failure vetoes cohort, continue inventory for other authorized runs. No replacements. Stop on source integrity failure. No imaging retention.",
+  "max_requests": 68,
+  "max_bytes": 4294967296,
+  "result": "results/magi_hg/h0_l_partial_order_v1_results.json"
+}
