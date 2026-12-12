@@ -372,16 +372,24 @@ def cohort_decision(rows):
             'veto': 'partial-order stage-0 veto remains; this diagnostic cannot score or amend H0-L'}
 
 
+def pinned_input(pin):
+    """Frozen local input read; cloud-sync filesystems occasionally need one immediate retry."""
+    try:
+        return contract.pinned_json(pin)
+    except json.JSONDecodeError:
+        return contract.pinned_json(pin)
+
+
 def main():
-    protocol = contract.pinned_json(PIN)
+    protocol = pinned_input(PIN)
     parents = protocol['parents']
     for key in ('design', 'partial_order_protocol', 'partial_order_results', 'inventory', 'h0_t_protocol', 'h0_t_results', 'raw_prefix_protocol'):
-        contract.pinned_json(parents[key])
-    partial = contract.pinned_json(parents['partial_order_results'])
-    inventory = contract.pinned_json(parents['inventory'])
-    cfg = contract.pinned_json(parents['h0_t_protocol'])
-    archive = contract.pinned_json(parents['h0_t_results'])
-    parent = contract.pinned_json(parents['raw_prefix_protocol'])
+        pinned_input(parents[key])
+    partial = pinned_input(parents['partial_order_results'])
+    inventory = pinned_input(parents['inventory'])
+    cfg = pinned_input(parents['h0_t_protocol'])
+    archive = pinned_input(parents['h0_t_results'])
+    parent = pinned_input(parents['raw_prefix_protocol'])
     validate_scope(protocol, partial)
     cfg['transport'].update(max_gets=protocol['transport']['max_gets'], max_total_bytes=protocol['transport']['max_total_bytes'])
     reg_cfg, out_cfg, stability_cfg = frozen_configs(protocol)

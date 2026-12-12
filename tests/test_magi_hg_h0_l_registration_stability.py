@@ -300,3 +300,25 @@ def test_cohort_decision_truth_table():
     decision = hlr.cohort_decision([row('stable_pass', 'unstable'), row('stable_pass', 'stable_pass')])
     assert decision['r1_any_unstable']
     assert not decision['r1_causal_candidate_validated']
+
+
+def test_pinned_input_retries_only_invalid_json_once_and_never_weakens_hash(monkeypatch):
+    pin = {'path': 'x', 'sha256': 'a' * 64}
+    calls = []
+    def flaky(arg):
+        calls.append(arg)
+        if len(calls) == 1:
+            raise json.JSONDecodeError('Expecting value', '', 0)
+        return {'ok': True}
+    monkeypatch.setattr(hlr.contract, 'pinned_json', flaky)
+    assert hlr.pinned_input(pin) == {'ok': True}
+    assert calls == [pin, pin]
+
+    calls.clear()
+    def corrupt(arg):
+        calls.append(arg)
+        raise ValueError('Input differs from the frozen launch')
+    monkeypatch.setattr(hlr.contract, 'pinned_json', corrupt)
+    with pytest.raises(ValueError):
+        hlr.pinned_input(pin)
+    assert calls == [pin]
