@@ -390,7 +390,7 @@ def main():
                 head = tr.head(url)
                 if head['bytes'] != o['bytes'] or head['etag'] != o['etag_md5']:
                     raise RuntimeError(f"HEAD mismatch {o['key']}: aborting, no partial scoring")
-                dest = os.path.join(WORKDIR, f'object_{kind}.bin')
+                dest = os.path.join(WORKDIR, 'object.dtseries.nii' if kind == 'dtseries' else 'object.confounds.tsv')
                 rec = tr.get(url, dest)
                 if rec['bytes'] != o['bytes'] or rec['md5'] != o['etag_md5']:
                     raise RuntimeError(f"GET checksum mismatch {o['key']}: aborting, no partial scoring")
