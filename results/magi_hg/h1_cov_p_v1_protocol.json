@@ -1,0 +1,35 @@
+{
+  "schema": "magi_hg.h1_cov_p.protocol.v1",
+  "status": "stage0_metadata_only",
+  "scored": false, "promotion": "none", "signal_authorized": false,
+  "prior": {"path":"results/magi_hg/h1_cov_s_v1_protocol.json","sha256":"12be775f28a6d7a00928ae85080778cecf5eb6ac184e8a5c15e5d3bd76bafeb5"},
+  "population": "Independent of the two prior H1-Cov recipients. Study eligibility, not an assertion that the historical cohort was prospectively enrolled. No substitution outside the fixed eight. No reuse of MSC01/02 as donors.",
+  "subjects": ["sub-MSC03", "sub-MSC04", "sub-MSC05", "sub-MSC06", "sub-MSC07", "sub-MSC08", "sub-MSC09", "sub-MSC10"],
+  "sessions": ["ses-func01", "ses-func02", "ses-func03", "ses-func04", "ses-func05", "ses-func06", "ses-func07", "ses-func08", "ses-func09", "ses-func10"],
+  "minimum_people": 4,
+  "release": {"dataset":"OpenNeuroDatasets/ds000224","tag":"1.0.4","commit":"727a0a4e25ec3f7bea1a20c955ea860206b31e77","license":"CC0","description_sha256":"4dc9533e14e1511f416298340a2e4f7c3079f7f9657c8f444c28e807ada989ba","readme_sha256":"2048e9db907b6b8ac3ff950f3dc2fefa9b2d749b19d690765a1e1dd60f451219"},
+  "access": {
+    "approval":"One anonymous public metadata inventory only. Exact paths, no directory or image reads, no confound body, participant table, event, anatomy, other cohort, credentials, proxy, redirect or retry. No retention of tables, absolute dates, times or per-person intervals.",
+    "get_root":"https://raw.githubusercontent.com/OpenNeuroDatasets/ds000224/727a0a4e25ec3f7bea1a20c955ea860206b31e77/",
+    "root_files":["dataset_description.json","README","CHANGES","sessions.json","scans.json"],
+    "tables":"{sub}/{sub}_sessions.tsv and {sub}/{ses}/{sub}_{ses}_scans.tsv",
+    "head_root":"https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000224-fmriprep/",
+    "suffixes":["desc-confounds_timeseries.tsv","space-fsLR_den-91k_bold.dtseries.nii"],
+    "head_paths":"{sub}/{ses}/func/{sub}_{ses}_task-rest_{suffix}",
+    "max_requests":253, "max_text_bytes":2097152, "max_per_text":16384, "workers":4,
+    "policy":"Check pinned open license first. At most 93 text reads and 160 HEAD. HTTP 403/404 means unavailable, not evidence of absence. Read no error bodies. Budget includes all text, even truncated data. Missing required files, malformed rows or transport errors are never filled. Derivative keys and HEAD receipts are not proof of the raw release used to generate them."
+  },
+  "time_gate": {
+    "within":"For all ten sessions require unique exact rest path, same-day agreement with the unique corresponding sessions row, consistent timezone convention, and ten distinct days. Rank by dates only, never by label. First four form immutable library; last six are untouched targets.",
+    "across":"Require affirmative publisher evidence that cross-person ordering and intervals are preserved for the exact objects, or a verifiable common close-before-followup log. Matching date formats, agreement, filenames and publication timestamps do not establish it. Search release texts for clock/correction leads only; no automatic certification. No clock attestation or raw-to-derivative binding currently supplied.",
+    "geometry":"Report the largest potential joint cohort under a hypothetical common clock, not an authorized split. Intersect all open cuts [last baseline day, first target day); strict earlier day, same-day not allowed. Evaluate at each baseline close. Report both within-coherent and complete-header counts. In a verified cohort take largest set passing all gates, breaking ties by sorted subject IDs, never by outcome. Never pool staggered pair-specific cutoffs.",
+    "forward":"No target access before all libraries, controls and QC decisions are sealed. A valid archival split would still be retrospective, not a new prospective collection or online preprocessing. A truly prospective cohort requires governed enrollment and independent acquisition logs."
+  },
+  "matching": {
+    "budget":"4 baseline days and 6 test days per person. Fixed H1 contexts 321,385,449,513,577,641,705,769 after leading NSS, 27 TR of 2.2 s each; 864 TR and 832 within-context pairs per bank. 4 TR future, 100 parcels. No frame replacement, no pooled donor covariance. Each recipient compared with every other bank separately on the same 48 windows, at least three donors. Equal weight per donor, then per person.",
+    "quality":"Before signal scoring require the same scanner/protocol, TR, preprocessing and atlas; corresponding sorted history days across banks at most 14 days apart (thus age-matched relative to any fixed target). Each bank: finite FD on all 864 context frames, <=10% above 0.5 mm and bank mean FD range <=0.05 mm. No target-selected donor, phase change, reordering or imputation. These are design tolerances, not inferred physiological limits. Lock QC and the largest admissible cohort before test access. Incomplete test grid: no primary decision.",
+    "primary":"Inherited H1-Cov-S joint NLL per standardized coordinate, lower is better, same frozen mean/transition and 1/2 mixing. For each day average own minus each donor over paired windows and donors, then median six days per recipient and equal-person mean. Require negative equal-person effect, strict improvement for at least 75% of recipients and every leave-one-person-out equal-person contrast negative (remove that person in both roles and recompute donor averages). A sensitivity deletion may leave only two donors. Require same directional screen vs local and vs additional no-history shrinkage for useful increment. No population p-value; overlapping libraries are dependent.",
+    "mechanism":"Separately frozen correlation transfer: hold local marginal variances fixed while swapping history correlations. Scale-only transfer and secondary metrics descriptive. A failed primary cannot be replaced by a diagnostic. No claim of causal or exclusively neural identity."
+  },
+  "stop":"No score or signal approval at stage zero even if calendar geometry passes. Missing shared-clock evidence, derivative provenance, QC, cohort size or pre-test sealing blocks H1-Cov-P. No offline swap substituted for a forward endpoint."
+}
