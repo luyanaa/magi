@@ -1,0 +1,62 @@
+{
+  "schema": "magi_hg.z_pool.execution_lock.v1",
+  "lane": "z_pool_22_fish_regional_pooling",
+  "protocol": {
+    "path": "results/magi_hg/z_pool_v1_protocol.json",
+    "sha256": "1918f79c8c3ec6d5b58cc376d8e2fdb4e82c483ff419ee8218527f76eb4b86bb",
+    "commit": null,
+    "freeze_note": "Authored before any Z-Pool raw-signal read; parent owns commits."
+  },
+  "parents": {
+    "zmap_protocol": {
+      "path": "results/magi_hg/zmap_v1_protocol.json",
+      "sha256": "89715fed52d7c427163319f96a346728d9fb35514155c71147645997ad6963b6"
+    },
+    "zmap_results": {
+      "path": "results/magi_hg/zmap_v1_results.json",
+      "sha256": "e200f8ae256d84c156dcbd75dbfe5a75db4f2751c0056d435bcaf7896afef280"
+    }
+  },
+  "implementation": {
+    "files": {
+      "experiments/magi_hg_round/z_pool.py": "0311274f51cb93c1f0c97f023c9e9c4ce2d2359d91509de338a5970f7c5fdc4c",
+      "experiments/magi_hg_round/z_pool_model.py": "2af3479e44a5514f02158d6c2af816cc36fe7f369693ca0bf1aa784a330f886d"
+    }
+  },
+  "result_path": "results/magi_hg/z_pool_v1_results.json",
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 uv run --offline --no-project --python 3.12.16 --with numpy==2.4.6 --with scipy==1.17.1 --with h5py==3.16.0 python -m experiments.magi_hg_round.z_pool run --cache \"$HOME/Library/Caches/magi-hg/zmap-iivgob\"",
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "h5py": "3.16.0"
+    },
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "synthetic_validation": {
+    "command": "python -m experiments.magi_hg_round.z_pool selftest",
+    "all_pass": true,
+    "checks": {
+      "known_shared_map": true,
+      "leave_one_fish_out": true,
+      "cross_condition_block": true,
+      "no_mean_transfer": true,
+      "shuffle_breaks_correspondence": true,
+      "missing_fold_not_imputed": true,
+      "origin_interval_containment": true
+    }
+  },
+  "real_signal_access_before_lock": false,
+  "network": false,
+  "blind_6": false,
+  "nl3": false,
+  "scored": false,
+  "promotion": "none"
+}

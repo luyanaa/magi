@@ -1,0 +1,343 @@
+{
+  "schema": "magi_hg.pi3_ibl.protocol.v1",
+  "scope": {
+    "question": "Predict future 1 s net wheel displacement at a fixed 5 s primary horizon from past wheel/task history, and test whether adding the locked 40-unit neural panel history improves paired per-mouse MSE beyond both the behavior-only arm and a same-width 37 s past-shifted neural control.",
+    "layer": "behavior",
+    "design_doc": {
+      "path": "docs/MAGI_HG_PI2_PI3_DESIGN.zh-CN.md"
+    },
+    "causal_context_doc": {
+      "path": "docs/MAGI_HG_M3_IBL_CAUSAL_CONTEXT.zh-CN.md"
+    },
+    "parents": {
+      "short_protocol": {
+        "path": "results/magi_hg/m3_ibl_short_replication_v1_protocol.json",
+        "sha256": "2a4595a9853b891746a3ba087b032c3a15e6f63c5bd64469266b0f1e220f10a6",
+        "commit": "050b506253b0a8dc57e6bf0d71a5e80d4d361347"
+      },
+      "short_split": {
+        "path": "results/magi_hg/m3_ibl_short_replication_v1_split.json",
+        "sha256": "0a1c7749da2dc8e58d711176b42d890b01352469f4f40fbcdd37da05ecab885f",
+        "commit": "cd386163c41029188fde215ba8c266e8b33880cf"
+      },
+      "short_result": {
+        "path": "results/magi_hg/m3_ibl_short_replication_v1_results.json",
+        "sha256": "1a3cc57601e8a9cab0c9696979ea250e38282fcbea2e8327d35b81d28e4b0595",
+        "commit": "8edee8f65fc2088e5883c6c4d2c09a866c054b70"
+      },
+      "causal_protocol": {
+        "path": "results/magi_hg/m3_ibl_causal_context_v1_protocol.json",
+        "sha256": "da2e36ceccde84a1b1eefe6e909bf3312591c71422c451ade59475e9d7e202af",
+        "commit": "0756235e2d726a14743b6b243334733969303f56"
+      },
+      "causal_result": {
+        "path": "results/magi_hg/m3_ibl_causal_context_v1_results.json",
+        "sha256": "d4602509c0c1ca3fd020b5e6319b11e4ffd16076da851606d3839583c80671c9",
+        "commit": "19fad3204d"
+      },
+      "causal_continuation": {
+        "path": "results/magi_hg/m3_ibl_causal_context_v1_transport_continuation.json",
+        "sha256": "823ce47df6db9a290da9c92e71cc3418f492f47491d734a1d43f6e44619426e3",
+        "commit": "50ee94bf679fc3fb0136091d90ffad4a93ae4344"
+      }
+    },
+    "code_sha256": {
+      "experiments/magi_hg_round/m3_ibl_causal_context.py": "862980b8d2c42781b455a89c9658a87dbb2a2b58c16d7a388a8b5ed9b159f415",
+      "experiments/magi_hg_round/m3_ibl_causal_context_assay.py": "9ae44e0f70fe56109688141d2725035da3df437934bf12e8e65ef688493952a9",
+      "experiments/magi_hg_round/m3_ibl_short_assay.py": "b5b0630837ca990d22434eb062e0da2550f83d860f7f0c7e6981616152c0c9fb",
+      "experiments/magi_hg_round/m3_ibl_abc_context.py": "91cca13632343026b4c2525d154967d1c5c8ec9494d8ecc227fe0323d6eee253",
+      "experiments/magi_hg_round/m2_ibl_v3_replay.py": "980d77fb2011bcce85d80ed8921d23fc36bbbedbe4401d0a53d8ba86207becab",
+      "experiments/magi_hg_round/m0_ibl_ranges.py": "6387dc6607b1b426df874df7127e909d855fcf954be59dbdcf0607815d7a17a9",
+      "experiments/magi_hg_round/m3_ibl_launch_intake.py": "5161b0a0bb4fe59ecdf7f8bd65477116f2a81fbbf77189ed2291a6462b192869",
+      "experiments/magi_hg_round/m1_ibl_temporal.py": "13e8dcf9f6b04fec50767600724ab625a8122aa53a02ae847758b12ea8c40525",
+      "experiments/magi_hg_round/m0_ibl.py": "0c4239a60a9b8ebdd1ffddb667b0fc5b2020b70db32ed2fff998e88ce4c041e0"
+    },
+    "exclusions": [
+      "no new animals, labels, sessions, stimuli or raw archives",
+      "no network or download",
+      "never list, read or score Blind-6",
+      "no NL3 run",
+      "no H0 restart",
+      "no existing experiment, lock, split or result is modified",
+      "no leaderboard, promotion or scored claim"
+    ]
+  },
+  "cohort_order": [
+    "ZM_2240",
+    "ZFM-02373",
+    "UCLA034",
+    "ZM_2241",
+    "CSH_ZAD_029",
+    "KS094"
+  ],
+  "data_access": {
+    "local_sidecar_cache": "~/Library/Caches/magi-hg/ibl-m3-short-replication-v1",
+    "sidecar_slots": [
+      "ap_meta",
+      "sync",
+      "trial",
+      "bpod",
+      "wheel_t",
+      "wheel_x"
+    ],
+    "sidecar_count": 36,
+    "sidecar_rule": "Resolve each pinned URL by sha256(url)+suffix inside the frozen cache, verify byte length and SHA-256 against the archived split before np.load/pyarrow.",
+    "neural_manifest": {
+      "source": "results/magi_hg/m3_ibl_causal_context_v1_results.json",
+      "per_animal_key": "transport.ranges",
+      "ranges": 42,
+      "unique_sha256": 36,
+      "bytes": 113434412,
+      "rule": "Exactly the 42 already awarded read-only public S3 ranges, byte-for-byte, no listing and no new object. A caller-supplied local verified range cache named by SHA-256 is the only permitted neural source."
+    },
+    "network": "forbidden for both the local wheel stage and the opt-in neural runner",
+    "wheel_rule": "Wheel timestamps and positions are read only from the pinned wheel_t/wheel_x sidecars; displacement is a difference of recorded positions, never an interpolation or a forward fill."
+  },
+  "information": {
+    "phases": {
+      "fit_s": [
+        0,
+        180
+      ],
+      "calibration_s": [
+        240,
+        420
+      ],
+      "evaluation_s": [
+        420,
+        600
+      ],
+      "relative_to": "each mouse's selected.windows_s_half_open[0]",
+      "gap_before_calibration_s": 60,
+      "calibration_evaluation_contiguous": true
+    },
+    "fit_origins_s_inclusive": [
+      1,
+      150
+    ],
+    "fit_neural_paired_origins_s_inclusive": [
+      39,
+      150
+    ],
+    "evaluation_origins_s_inclusive": [
+      0,
+      150
+    ],
+    "past_shift_s": 37,
+    "neural_inputs": "only the locked two-region 40-unit panel from the fit phase; no unit reselection, no new region and no future phase",
+    "task_inputs": "only start/stim_on/feedback timestamps strictly before the origin, each capped at 180 s; no choice, contrast, result, completion or future event",
+    "target_inputs": "wheel samples strictly before the target-window end; target never enters any feature or transform",
+    "same_rows_rule": "All arms are fitted and scored on the identical paired rows for a mouse and horizon; rows missing a target, a feature window with no support, or the shifted-neural support are dropped from every arm and counted."
+  },
+  "assay": {
+    "target": {
+      "quantity": "net wheel position displacement over a future 1 s window",
+      "unit": "radian",
+      "window_half_open_s": [
+        [
+          "h-1",
+          "h"
+        ]
+      ],
+      "samples_required_per_window": 2,
+      "missing_rule": "exactly missing when fewer than 2 recorded samples fall in [t+h-1,t+h) or no recorded sample precedes t+h-1; never forward-filled, never interpolated"
+    },
+    "horizons_ms": [
+      1000,
+      5000,
+      15000,
+      30000
+    ],
+    "primary_horizon_ms": 5000,
+    "behavior_features": {
+      "lags_s": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "window": "[t-l-1,t-l)",
+      "min_samples": 2,
+      "signed_and_absolute": true,
+      "count": 16,
+      "short_window_value": "exact zero when fewer than two samples"
+    },
+    "task_features": {
+      "streams": [
+        "intervals_0",
+        "stimOn_times",
+        "feedback_times"
+      ],
+      "statistic": "origin minus most recent strictly earlier timestamp",
+      "cap_s": 180,
+      "count": 3
+    },
+    "neural_features": {
+      "bins_s": [
+        [
+          -2,
+          -1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "panel_units": 40,
+      "channels": 80,
+      "value": "spike count per one-second bin (Hz) in the fixed panel slot order"
+    },
+    "past_shift_control": {
+      "shift_s": 37,
+      "bins_s": [
+        [
+          -39,
+          -38
+        ],
+        [
+          -38,
+          -37
+        ]
+      ],
+      "transform": "the same fit-only centering, scaling and PCA basis as the current-neural arm; only the timing differs",
+      "evaluation_support": "calibration+eval counts are a contiguous 360 s stream so every evaluation origin has shifted support; fit rows require origin>=39 s"
+    },
+    "pca": {
+      "fit_rows_only": true,
+      "standardize_columns": true,
+      "primary_dim": 8,
+      "curve": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    "ridge": {
+      "relative_penalty": 0.3,
+      "standardize_columns": true,
+      "intercept": "fit-target mean",
+      "same_penalty_all_arms": true,
+      "note": "PI3-specific penalty fixed by deterministic synthetic null/signal calibration because 80 neural columns over 112 fit rows overfit at the inherited 0.01"
+    },
+    "arms": {
+      "behavior_only": {
+        "features": "wheel history plus task recencies when the trial parquet decodes",
+        "status_if_task_unavailable": "B_wheel reduced arm; not the locked B and cannot enter the primary gate"
+      },
+      "behavior_plus_neural": {
+        "features": "behavior_only plus the 8 fit-only PCA modes of the 80 current-neural columns"
+      },
+      "behavior_plus_past_shift": {
+        "features": "behavior_only plus the same 8 modes applied to 37 s past-shifted neural columns"
+      },
+      "persistence": {
+        "features": "lag-0 signed wheel displacement",
+        "role": "descriptive simple baseline"
+      },
+      "fit_target_mean": {
+        "features": "none",
+        "role": "descriptive null baseline"
+      }
+    },
+    "dimension_curve": {
+      "candidates": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "selection": "descriptive only; primary arm fixed at 8",
+      "d_neural_rule": "smallest k whose fit-internal chronological validation risk (first 75% of paired fit rows train, last 25% validate, all transforms refit inside) is within 2% of the minimum over k; recorded as unidentified if every k loses to the behavior-only validation risk"
+    }
+  },
+  "decision": {
+    "primary_endpoint": "5000 ms paired per-mouse MSE, radians squared",
+    "required_mice": 6,
+    "required_wins": 5,
+    "min_equal_mouse_relative_gain": 0.02,
+    "max_equal_mouse_mean_guard_loss": 0.03,
+    "max_single_mouse_guard_loss": 0.1,
+    "required_controls": [
+      "behavior_only",
+      "behavior_plus_past_shift"
+    ],
+    "supports_rule": "All six engineering-complete mice, task events decoded, at least 5/6 strict improvements over behavior_only, equal-mouse mean relative MSE gain >=2%, and a strictly lower equal-mouse absolute MSE than both behavior_only and behavior_plus_past_shift.",
+    "guard_rule": "Descriptive only for horizons other than 5000 ms; the 5000 ms mean worsening <=3% and no mouse worse than 10%.",
+    "partial_rule": "If the trial parquet, the locked neural ranges or the neural runtime is unavailable, the primary neural verdict is indeterminate_blocked, not a negative result; the wheel-only stage remains descriptive and can never be promoted.",
+    "zero_baseline_rule": "A zero behavior baseline MSE cannot support any relative decision.",
+    "support_floor": {
+      "paired_evaluation_origins": 100,
+      "paired_fit_origins": 112,
+      "response": "mark the mouse support_insufficient and exclude it from gates; no rematching or imputation"
+    }
+  },
+  "engineering": {
+    "sidecar_hashes": "all 36",
+    "wheel_checks": [
+      "timestamps and positions finite",
+      "same length",
+      "timestamps non-decreasing",
+      "recorded first/last span covers every phase",
+      "sample counts and maximum gaps recorded by phase"
+    ],
+    "bpod_checks": [
+      "bpod file SHA-256 equals the pin",
+      "array is [rows,2] with finite ordered starts",
+      "archived bpod_rate/bpod_p95_s/bpod_rows are quoted, not recomputed without the trial parquet"
+    ],
+    "ap_checks": [
+      "only the archived per-phase AP pass receipts are quoted in the wheel-only stage",
+      "the opt-in neural runner recomputes the full AP map check per phase and must match the archive"
+    ],
+    "target_boundary_audit": [
+      "for every origin and horizon, target start/end sample indices satisfy half-open inclusion",
+      "a sample exactly at t+h is excluded",
+      "a truncation at any cut inside the target does not change features before the cut"
+    ],
+    "no_future_rule": "every feature builder is evaluated under a suffix truncation and a positive-control injection outside its window"
+  },
+  "transport": {
+    "neural": {
+      "ranges": 42,
+      "bytes": 113434412,
+      "network_gets": 0,
+      "local_verified_ranges_required": true,
+      "opt_in_flag": "--enable-frozen-ranges"
+    }
+  },
+  "runtime": {
+    "local": {
+      "python": "3.11.17",
+      "numpy": "2.4.6",
+      "pyarrow": "absent; trial parquet and spike ranges unreadable in this interpreter"
+    },
+    "neural": {
+      "python": "3.12.16",
+      "numpy": "2.4.6",
+      "pyarrow": "26.0.1"
+    },
+    "blas_threads": 1
+  },
+  "artifacts": {
+    "protocol": "results/magi_hg/pi3_ibl_v1_protocol.json",
+    "local_result": "results/magi_hg/pi3_ibl_local_v1_results.json",
+    "neural_result": "results/magi_hg/pi3_ibl_neural_v1_results.json",
+    "neural_admission": "results/magi_hg/pi3_ibl_neural_v1_admission.json",
+    "report": "docs/MAGI_HG_PI3_IBL_BEHAVIOR.zh-CN.md"
+  },
+  "ledger": {
+    "scored": false,
+    "promotion": "none",
+    "leaderboard": "not entered",
+    "claim": "offline behavior-layer development analysis over already approved local sidecars; no new raw neural read in the empirical stage"
+  }
+}
