@@ -322,3 +322,15 @@ def test_pinned_input_retries_only_invalid_json_once_and_never_weakens_hash(monk
     with pytest.raises(ValueError):
         hlr.pinned_input(pin)
     assert calls == [pin]
+
+
+def test_pinned_bytes_accepts_non_json_exactly_and_rejects_any_change(tmp_path, monkeypatch):
+    target = tmp_path / 'design.md'
+    payload = '# frozen design\nnot json\n'.encode()
+    target.write_bytes(payload)
+    monkeypatch.setattr(hlr.contract, 'ROOT', tmp_path)
+    pin = {'path': 'design.md', 'sha256': hlr.sha256(payload).hexdigest()}
+    assert hlr.pinned_bytes(pin) == payload
+    target.write_bytes(payload + b' ')
+    with pytest.raises(ValueError):
+        hlr.pinned_bytes(pin)

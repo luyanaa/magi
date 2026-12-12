@@ -372,8 +372,15 @@ def cohort_decision(rows):
             'veto': 'partial-order stage-0 veto remains; this diagnostic cannot score or amend H0-L'}
 
 
+def pinned_bytes(pin):
+    raw = (contract.ROOT / pin['path']).read_bytes()
+    if sha256(raw).hexdigest() != pin['sha256']:
+        raise ValueError(f"Input differs from the frozen launch: {pin['path']}")
+    return raw
+
+
 def pinned_input(pin):
-    """Frozen local input read; cloud-sync filesystems occasionally need one immediate retry."""
+    """Frozen local JSON input read; one immediate retry covers transient cloud-sync reads."""
     try:
         return contract.pinned_json(pin)
     except json.JSONDecodeError:
@@ -383,7 +390,8 @@ def pinned_input(pin):
 def main():
     protocol = pinned_input(PIN)
     parents = protocol['parents']
-    for key in ('design', 'partial_order_protocol', 'partial_order_results', 'inventory', 'h0_t_protocol', 'h0_t_results', 'raw_prefix_protocol'):
+    pinned_bytes(parents['design'])
+    for key in ('partial_order_protocol', 'partial_order_results', 'inventory', 'h0_t_protocol', 'h0_t_results', 'raw_prefix_protocol'):
         pinned_input(parents[key])
     partial = pinned_input(parents['partial_order_results'])
     inventory = pinned_input(parents['inventory'])
