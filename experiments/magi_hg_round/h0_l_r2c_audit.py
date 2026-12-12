@@ -38,29 +38,46 @@ AUDIT_OUT = 'results/magi_hg/h0_l_r2c_v1_audit.json'
 TOL = 1e-9
 
 
+def build_rowlabels(ax1, labels):
+    """v1.1: vertex-index mapping shared by both layers."""
+    name = np.asarray(ax1.name)
+    vertex = np.asarray(ax1.vertex)
+    lv = vertex[np.flatnonzero(name == 'CIFTI_STRUCTURE_CORTEX_LEFT')]
+    rv = vertex[np.flatnonzero(name == 'CIFTI_STRUCTURE_CORTEX_RIGHT')]
+    rowlabel = np.empty(59412, dtype=np.int32)
+    rowlabel[:29696] = labels[:32492][lv]
+    rowlabel[29696:59412] = labels[32492:64984][rv]
+    return rowlabel
+
+
 def extract_same_order(dtseries_path, labels, counts, n_lead):
-    """Layer A: same deterministic order as the driver."""
+    """Layer A: same deterministic order as the driver (v1.1)."""
     import nibabel as nib
     img = nib.load(dtseries_path)
+    ax1 = img.header.get_axis(1)
+    rowlabel = build_rowlabels(ax1, labels)
+    rowcounts = np.bincount(rowlabel, minlength=101).astype(np.float64)
     data = np.asanyarray(img.dataobj).astype(np.float64)
-    cort = data[:, :64984]
+    cort = data[:, :59412]
     T = cort.shape[0]
     sums = np.zeros((T, 101))
-    np.add.at(sums.T, labels, cort.T)
-    mat = sums[:, 1:] / counts[1:]
+    np.add.at(sums.T, rowlabel, cort.T)
+    mat = sums[:, 1:] / rowcounts[1:]
     return np.ascontiguousarray(mat[n_lead:])
 
 
 def independent_extract(dtseries_path, labels, counts, n_lead):
-    """Layer B: independent per-parcel boolean gathers."""
+    """Layer B: independent per-parcel boolean gathers (v1.1)."""
     import nibabel as nib
     img = nib.load(dtseries_path)
+    ax1 = img.header.get_axis(1)
+    rowlabel = build_rowlabels(ax1, labels)
     data = np.asanyarray(img.dataobj).astype(np.float64)
-    cort = data[:, :64984]
+    cort = data[:, :59412]
     T = cort.shape[0]
     mat = np.empty((T, 100))
     for p in range(1, 101):
-        rows = labels == p
+        rows = rowlabel == p
         mat[:, p - 1] = cort[:, rows].sum(axis=1) / rows.sum()
     return np.ascontiguousarray(mat[n_lead:])
 

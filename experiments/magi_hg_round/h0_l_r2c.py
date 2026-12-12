@@ -1,8 +1,17 @@
-"""H0-L-R2-C execution driver: fixed-representation incremental value of same-subject history.
+"""H0-L-R2-C execution driver v1.1: fixed-representation incremental value of same-subject history.
 
-Frozen protocol: results/magi_hg/h0_l_r2c_v1_protocol.json
-  sha256 87bb276033250ad3e7c6a4ab10c4e276bba344452bc4c6fe9f8272a379eb3d8d
+Frozen protocol: results/magi_hg/h0_l_r2c_v1_protocol.json (v1.1 amendment record inside).
 
+AMENDMENT v1.1 (2026-12-12): v1's D9 extraction assumed dense dtseries cortical rows are the
+full 32k mesh in file order. Measured fact on the first real object: fmriprep dense dtseries
+EXCLUDES medial-wall vertices (left rows 29696 = good vertices of 32492, right rows 29716),
+so v1's row indexing was factually inexecutable — the frozen aggregation clause referenced a
+file order that does not exist. v1.1 maps atlas parcels onto data rows through the
+BrainModelAxis VERTEX INDEX instead. Verified lossless: every excluded vertex carries atlas
+label 0 (medial wall) exactly; all 100 parcels survive with unchanged vertex membership;
+minimum parcel size 249 vertices. No model, statistic, estimand, threshold or scoring rule
+changed. v1 aborted before ANY extraction/scoring in both attempts (zero scoring impact,
+transport waste disclosed in results). v1.1 requires fresh user execution approval.
 Implementation decisions frozen HERE because the protocol does not letter-specify them
 (all deterministic, order-independent, no posterior selection):
 
@@ -38,12 +47,16 @@ D7. Risk: R(H) = (1/100) * sum_regions mean_{h in 1..H} ((pred - truth)/sigma_tg
 D8. FD sensitivity: framewise_displacement ('n/a' -> 0.0) > 0.5 mm marks frames for SCORING
     exclusion on the renumbered axis; risk_fd recomputed over kept horizon frames; zero kept
     frames -> null. Fitting never uses FD. Archived as boolean masks only.
-D9. Aggregation: dtseries cortical rows must be exactly vertex-sorted contiguous per
-    hemisphere (LEFT rows 0..32491 = vertices 0..32491 ascending, RIGHT rows 32492..64983
-    likewise), verified per scan from its own BrainModelAxis; ANY deviation aborts the entire
-    run (structural property, not per-object scoring). Parcel signal = arithmetic mean of
-    rows whose pinned dlabel value equals the parcel id (ids 1..100); both hemispheres pooled;
-    subcortical rows never enter.
+D9. Aggregation (v1.1): dtseries cortical rows must have the medial-wall-excluded structure,
+    verified per scan from its own BrainModelAxis: LEFT rows exactly [0, 29696) contiguous
+    with vertex indices strictly ascending within [0, 32492); RIGHT rows exactly
+    [29696, 59412) contiguous likewise. ANY deviation aborts the entire run (structural
+    property, not per-object scoring). Parcel membership is built through the vertex index:
+    full-mesh label array L32k[vertex] from the pinned atlas (atlas rows are ordered by
+    vertex index); rowlabel[row] = L32k[vertex[row]] per hemisphere; rows with rowlabel == 0
+    (medial-wall remnants inside the good-vertices set) are excluded via the label-0 bin.
+    Parcel signal = arithmetic mean of rows whose rowlabel equals the parcel id (ids 1..100);
+    both hemispheres pooled; subcortical rows never enter.
 D10. Donor control: cross-person time predating is NOT established under the frozen estimand;
     donor cells are recorded as unscorable_without_predating_evidence, no values computed.
 D11. Extraction digest: sha256 of the float64 parcel matrix (C order, time-major) archived
@@ -148,19 +161,26 @@ def load_atlas(tr: Transport, pinned: dict):
     return labels, counts
 
 
-def verify_structure(bm) -> None:
-    """D9: dense dtseries cortical rows must be vertex-sorted contiguous per hemisphere."""
+def verify_structure(bm):
+    """D9 (v1.1): dense dtseries cortical rows must be the medial-wall-excluded structure:
+    LEFT rows [0, 29696) contiguous, RIGHT rows [29696, 59412) contiguous, vertex indices
+    strictly ascending within [0, 32492) in each hemisphere. Returns (left_rows, lv, right_rows, rv)."""
     name = np.asarray(bm.name)
     left_rows = np.flatnonzero(name == 'CIFTI_STRUCTURE_CORTEX_LEFT')
     right_rows = np.flatnonzero(name == 'CIFTI_STRUCTURE_CORTEX_RIGHT')
     vertex = np.asarray(bm.vertex)
-    ok = (len(left_rows) == 32492 and len(right_rows) == 32492
-          and left_rows[0] == 0 and left_rows[-1] == 32491
-          and right_rows[0] == 32492 and right_rows[-1] == 64983
-          and np.array_equal(vertex[left_rows], np.arange(32492))
-          and np.array_equal(vertex[right_rows], np.arange(32492)))
+    ok = (len(left_rows) == 29696 and len(right_rows) == 29716
+          and np.array_equal(left_rows, np.arange(29696))
+          and np.array_equal(right_rows, np.arange(29696, 59412)))
     if not ok:
-        raise RuntimeError('D9 structural assumption violated: aborting entire run')
+        raise RuntimeError('D9 row-contiguity assumption violated: aborting entire run')
+    lv = vertex[left_rows]
+    rv = vertex[right_rows]
+    ok = (bool((np.diff(lv) > 0).all()) and bool((np.diff(rv) > 0).all())
+          and lv.max() < 32492 and rv.max() < 32492 and lv.min() >= 0 and rv.min() >= 0)
+    if not ok:
+        raise RuntimeError('D9 vertex-ordering assumption violated: aborting entire run')
+    return left_rows, lv, right_rows, rv
 
 
 def parse_confounds(confounds_bytes: bytes):
@@ -190,7 +210,7 @@ def extract_scan(dtseries_path, confounds_bytes: bytes, labels, counts):
         return {'scorable': False, 'reason': 'axis types wrong'}
     if len(ax1) != 91282:
         return {'scorable': False, 'reason': f'grayordinates {len(ax1)} != 91282'}
-    verify_structure(ax1)
+    left_rows, lv, right_rows, rv = verify_structure(ax1)
     if img.shape[0] != 818:
         return {'scorable': False, 'reason': f'timepoints {img.shape[0]} != 818'}
     nss, fd, n_conf = parse_confounds(confounds_bytes)
@@ -205,11 +225,23 @@ def extract_scan(dtseries_path, confounds_bytes: bytes, labels, counts):
     L = 818 - n_lead
     if L < MIN_LEN:
         return {'scorable': False, 'reason': f'renumbered length {L} < {MIN_LEN}'}
+    # (verify_structure already applied above)
+    # D9 (v1.1): rowlabel[row] = full-mesh label at the row's vertex index; rows are laid out
+    # as [LEFT(0..29695), RIGHT(29696..59411)] then subcortical, so build the row label array
+    # for the cortical block only; subcortical rows never enter.
+    labels_left = labels[:32492]
+    labels_right = labels[32492:64984]
+    rowlabel = np.empty(59412, dtype=np.int32)
+    rowlabel[:29696] = labels_left[lv]
+    rowlabel[29696:59412] = labels_right[rv]
+    rowcounts = np.bincount(rowlabel, minlength=101).astype(np.float64)
+    if not (rowcounts[1:] > 0).all():
+        raise RuntimeError('D9 parcel coverage lost under vertex mapping: aborting entire run')
     data = np.asanyarray(img.dataobj).astype(np.float64)  # (818, 91282)
-    cort = data[:, :64984]  # D9: rows ordered exactly as the dlabel vertex order
+    cort = data[:, :59412]  # cortical rows only, in file order
     sums = np.zeros((818, 101))
-    np.add.at(sums.T, labels, cort.T)
-    mat = sums[:, 1:] / counts[1:]  # (818, 100) time x parcel
+    np.add.at(sums.T, rowlabel, cort.T)
+    mat = sums[:, 1:] / rowcounts[1:]  # (818, 100) time x parcel
     mat = np.ascontiguousarray(mat[n_lead:])
     fd = fd[n_lead:]
     digest = sha256_bytes(mat.tobytes())

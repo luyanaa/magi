@@ -266,11 +266,12 @@
   "dtseries_axes": "axis0 must be SeriesAxis; axis1 BrainModelAxis with 91282 grayordinates",
   "timepoints_required": 818,
   "nss_rule": "count leading consecutive non_steady_state_outlier frames n_nss; renumber axis t_prime = t - n_nss; ANY non-steady-state flag at a non-leading position makes the object unscorable",
-  "failure_rule": "any failed validation marks the object unscorable; no substitution, no repair, no partial credit"
+  "failure_rule": "any failed validation marks the object unscorable; no substitution, no repair, no partial credit",
+  "dtseries_structure": "cortical rows must be LEFT [0,29696) contiguous then RIGHT [29696,59412) contiguous with vertex indices strictly ascending within [0,32492) per hemisphere; any deviation aborts the run"
  },
  "extraction": {
   "route": "fsLR_den-91k dtseries only; MNI volume route and T1w volume route forbidden; smoothAROMAnonaggr forbidden",
-  "aggregation": "per parcel: arithmetic mean over cortical rows whose dlabel value equals the parcel id; row membership determined by the pinned atlas BrainModelAxis applied to the dtseries cortical rows in file order; subcortical grayordinates never enter",
+  "aggregation": "per parcel: arithmetic mean over cortical rows whose rowlabel equals the parcel id; rowlabel[row] is the pinned-atlas full-mesh dlabel value at the row BrainModelAxis VERTEX INDEX (per hemisphere), because fmriprep dense dtseries excludes medial-wall vertices and therefore has no row order coinciding with the atlas file order (v1.1 amendment); rows whose rowlabel is 0 (medial-wall remnants inside the good-vertices set) never enter; subcortical grayordinates never enter",
   "detrend": "causal local level, half-life 60 s, per day independent, identical to H0-T local model",
   "scale": "residual scale from same-day released segment only",
   "confounds_use": "sample exclusion only: leading-NSS renumbering (primary) and FD>0.5mm scoring-exclusion (sensitivity); no regression, no filtering, no time-reversible feature engineering",
@@ -335,5 +336,16 @@
   "no_posterior_shrinkage_selection": true,
   "no_aroma_data": true,
   "phrasing_constraint": "short-window savings are observation-budget savings, never claimed as wall-clock scan-time reduction"
- }
+ },
+ "amendments": [
+  {
+   "version": "v1.1",
+   "date": "2026-12-12",
+   "reason": "v1 extraction clause referenced a file row order that does not exist: dense dtseries excludes medial-wall vertices (left rows 29696/32492, right rows 29716/32492, strictly ascending vertex indices). Measured on the first pinned object before any extraction. v1 aborted in both execution attempts before any extraction or scoring; zero scoring impact; transport waste 154.7 MB (attempt 1, nibabel extension detection bug) plus 2.96 MB (attempt 2 partial, bandwidth collapse) plus 150.3 MB (oracle attempt, structural abort) disclosed in the results transport accounting.",
+   "change": "aggregation row membership now mapped through the BrainModelAxis vertex index; verified lossless: all excluded vertices carry atlas label 0 exactly, all 100 parcels survive unchanged, minimum parcel 249 vertices. No model, statistic, estimand, threshold, scoring rule, scope or invariant changed.",
+   "verification": "extraction cross-validated on real object sub-MSC01/ses-func01: driver aggregation bitwise identical (maxdiff 0.0) to independent per-parcel boolean gathers.",
+   "approval": "pending fresh user execution approval (scope clause requires it)",
+   "driver_sha256_v1_1": "4cd9c972735715b20118651a822c28a3d2f5482ecb473ad30dcdf7226f7f1ddf"
+  }
+ ]
 }
