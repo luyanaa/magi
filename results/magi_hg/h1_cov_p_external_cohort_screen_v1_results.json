@@ -1,0 +1,52 @@
+{
+  "schema": "magi_hg.h1_cov_p.external_cohort_screen.results.v1",
+  "screened_utc": "2026-12-12",
+  "scope": "Targeted public study-level discovery; non-exhaustive. Not a protocol amendment, participant inventory, recruitment, approval or signal analysis. No subject files, data applications or investigator contacts. Rows are study designs, not necessarily mutually independent cohorts. Stop at a sufficient exclusion; unknown dates are not negative evidence.",
+  "parents": [
+    {"path":"results/magi_hg/h1_cov_p_v1_protocol.json", "sha256":"f9133b659895e57f8c09a32e5b9340c86e41111cd78e1892b49c514cbd640c1f"},
+    {"path":"results/magi_hg/h1_multivariate_v1_protocol.json", "sha256":"0f13928554bd3c5cf87ac9e4eca2336977884e56d67c7b7674042746f58007bd"}
+  ],
+  "discovery": {
+    "channels": ["web search", "Agent Reach web search / Exa", "PMC full text", "CoRR", "OpenNeuro study descriptions", "PLOS ONE"],
+    "representative_queries": [
+      "longitudinal precision MRI multiple individuals \"30-minute\" resting scans fMRI daily dataset functional networks dense sampling 10 days",
+      "repeated resting fMRI \"818 volumes\" \"2,200\" WashU 30 min repeated scans 10 days independent dataset",
+      "resting fMRI cohort consecutive days 10 scans every subject daily HNU Hangzhou longitudinal",
+      "多人 长时程 密集采样 静息态磁共振 每人 10次 30分钟 重测 数据集",
+      "HBN SSI Serial Scanning Initiative 12 sessions", "EuskalIBUR resting-state 10 sessions", "Lynch SIMD longitudinal 62 sessions", "Day2Day Environment functional resting state"
+    ]
+  },
+  "requirements": {
+    "membership": "MSC roster remains sealed. Any external cohort needs its own prior lock and access; no mixing. Exclude prior participants, require at least four independent people with ten distinct rest days each on a matched scanner and protocol.",
+    "common_clock": "Source-attested common day offsets or equivalent certified inequalities for fixed participant/run IDs. max(day4) < min(day5). Range of each of the first four ordered days across subjects <=14 days. No subject-specific shifts unless corrected by the custodian. No substitution of relative visit number for a common calendar.",
+    "tr_seconds": 2.2, "minimum_post_nss_history_volumes": 769, "minimum_post_nss_test_volumes": 773,
+    "time_axis": "One continuous resting run; context ends at exclusive origin, targets cover [origin,origin+4). No run concatenation, interpolation, compressed grid or time rescaling. Also require the inherited 100 parcels, provenance, motion gates and a bank freeze before test release."
+  },
+  "sources": {
+    "hnu_release": "https://fcon_1000.projects.nitrc.org/indi/CoRR/html/hnu_1.html",
+    "hnu_methods": "https://doi.org/10.1371/journal.pone.0144963",
+    "hnu_frames": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983579/",
+    "hbn": "https://doi.org/10.1093/gigascience/giw011",
+    "pfm": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13288760/",
+    "breath_hold": "https://openneuro.org/datasets/ds003192/versions/1.0.1",
+    "day": "https://doi.org/10.1186/s12868-017-0383-y",
+    "environment": "https://doi.org/10.1186/s12868-026-01052-z",
+    "simd": "https://doi.org/10.1038/s41586-024-07805-2",
+    "trial": "https://doi.org/10.1038/s41597-025-05189-0",
+    "cast": "https://doi.org/10.18112/openneuro.ds002766.v3.0.2"
+  },
+  "candidates": [
+    {"name":"CoRR HNU1", "n":30, "schedule":"10 scans over about one month per person; nominal three-day spacing, not proof of a common start", "tr_s":2.0, "run_volumes":300, "exclude":"short_run", "evidence":["hnu_release","hnu_methods","hnu_frames"], "locator":"Sample description; MRI Data Acquisition; section 2.1.3 (before preprocessing)."},
+    {"name":"HBN-SSI", "n":13, "schedule":"12 repeat-condition sessions, apart from baseline and full movie. Do not count task runs as rest.", "tr_s":1.46, "run_volumes":420, "exclude":"short_run", "evidence":["hbn"], "locator":"Tables 1 and 2: repeat visits 2-7, 9-14; fMRI column."},
+    {"name":"EuskalIBUR", "n":10, "schedule":"10 weekly sessions, four separate 10-minute resting runs per session. The ds003192 v1.0.1 breath-hold release does not establish access to these resting runs.", "tr_s":1.5, "run_seconds_approx":600, "exclude":"short_run", "evidence":["pfm","breath_hold"], "locator":"STAR Methods, EuskalIBUR (EB); OpenNeuro tasks."},
+    {"name":"Day2day", "n":6, "schedule":"Six completers of eight volunteers, approximately 40-50 sessions; self-scheduled.", "tr_s":2.0, "run_seconds_approx":308, "exclude":"short_run", "evidence":["day"], "locator":"Functional imaging parameters and data collection."},
+    {"name":"Day2Day Environment", "planned_n":30, "schedule":"Protocol only, 25 planned sessions per participant over 3-6 months; not a verified release.", "tr_s":2.0, "run_volumes":150, "exclude":"short_run", "evidence":["environment"], "locator":"Functional resting state sequence."},
+    {"name":"WCM SIMD", "n":6, "schedule":"Depression subgroup in the Nature study, up to 62 visits, two scans per visit. Not 62 visits for everyone.", "tr_s":1.355, "run_volumes":640, "exclude":"short_run", "evidence":["simd"], "locator":"Serial imaging of major depression dataset."},
+    {"name":"WCM-ME", "n":7, "schedule":"Variable number of scans and sessions; no assumption of ten distinct days.", "tr_s":1.355, "run_volumes":640, "exclude":"short_run", "evidence":["pfm"], "locator":"STAR Methods, Weill Cornell Medicine Multi-echo."},
+    {"name":"Psilocybin precision imaging drug trial", "n":7, "schedule":"Two or more 15-minute rest runs per visit; 4-9 MRI visits before first drug imaging, not ten confirmed unexposed days.", "tr_s":1.761, "run_volumes":513, "exclude":"short_run", "evidence":["trial"], "locator":"MRI acquisition and technical validation."},
+    {"name":"Natural Scenes Dataset", "n":8, "schedule":"Only a subset of 7T visits contain rest; task time excluded.", "tr_s":1.6, "run_volumes":188, "exclude":"short_run", "evidence":["pfm"], "locator":"STAR Methods, Natural Scenes Dataset."},
+    {"name":"CAST", "n":3, "schedule":"42-64 consecutive days, 30-minute rest. Two participants also participated in MSC, including one development participant. Not independent; do not merge with MSC.", "exclude":"insufficient_people_and_overlap", "evidence":["pfm","cast"], "locator":"STAR Methods, Cast-induced Plasticity dataset."}
+  ],
+  "verified_candidates": [], "status":"HOLD", "signal_authorized":false, "scored":false, "promotion":"none",
+  "next_gate":"For an unchanged grid, first request only a custodian-side aggregate intersection count (10 qualifying days, no MSC overlap, common cut, first-four-day tolerance, matched acquisition, adequate uninterrupted post-NSS scans). Require >=4 and traceable provenance before any request for individual metadata. A short-run replication is a separate hypothesis execution protocol, not a rescue of this endpoint."
+}
