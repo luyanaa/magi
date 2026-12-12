@@ -1,0 +1,28 @@
+{
+  "schema": "magi_hg.pi2_fixed_y.dev.protocol.v1",
+  "fish": ["5112020_f0_ok", "5112020_f1_ok"],
+  "blind_6": false,
+  "promotion": "none",
+  "scope": "Offline diagnostic on the two PI2-pre development fish only. No new channels, animals, calibration, NL3, network, tuning, leaderboard or causal inference. Inherit PI2-pre contracts and runtime. No overrides; exclusive result creation once after execution lock, audit replay only in memory.",
+  "parents": {
+    "protocol": {"path":"results/magi_hg/pi2_pre_zebrafish_dev_v1_protocol.json", "sha256":"98243d6cbefd7f03039eea714ba9cbb1db5251eb53b7c290113dbde7066579fc"},
+    "execution_lock": {"path":"results/magi_hg/pi2_pre_zebrafish_dev_v1_execution_lock.json", "sha256":"7bda51a4312b91bd8f78b8ba283775a1b2226b7b4645f4cf37311bc34f3de029"},
+    "result": {"path":"results/magi_hg/pi2_pre_zebrafish_dev_v1_results.json", "sha256":"d0051540740f5d2de68971cb90e89e5d7eef0c38c18bff9e135f581bbb0e1cd9"}
+  },
+  "artifacts": {"execution_lock":"results/magi_hg/pi2_fixed_y_dev_v1_execution_lock.json", "result":"results/magi_hg/pi2_fixed_y_dev_v1_results.json"},
+  "estimation": {
+    "outer_edges": [1890,2520,3150,3780],
+    "anchors": {"y8":"y8","ar":"ar","local_mean":"local_mean","persistence":"persistence"},
+    "baseline": "Freeze PI2-pre y8 = direct diagonal AR plus rank-4 Y8 correction. Exact per-origin hashes required for four anchors over all 5 inherited leads. No joint refit, no post-score shrinkage. Keep original absolute paired origins and endpoint MSE.",
+    "nested": "For each outer [b,c), refit Y standardization, projection and AR on [0,b). Fit Y8 correction on inner AR forward errors using PI01 fold edges from 1260 up to and including b, preprocessing from [0,b). Outer t=b..c-h-1. Predict from Y through t only. Convert remaining error to raw units before pooling; normalize by full training Y SD only for second-stage fitting. Save prefix fit and per-fold residual fingerprints and counts. No labels or preprocessing from [b,3780) in fitted outer baseline. Stage two X and extra Y features use full fit [0,3780) projections in common coordinates. No score fitting.",
+    "additions": "Three separate rank 4 RRRs with PI01 penalty, 8 PCs, levels and lagged 4,16 differences trained on identical nested responses: plus_x uses X at t, plus_past uses X at t-120 (fit and score, no wrap), plus_y uses Y at t as additional-capacity control. Add each output at unit weight to identical frozen y8. Contrast estimates model-specific incremental utility only.",
+    "release": "Inherit both-file admission, one read per allowed slice, global predictive freeze including X corrections before either score Y release, first/middle/last prefix checks <=1e-9. Synthetic tests include future suffix, fold support, controls and archive/lock refusal."
+  },
+  "evaluation": {
+    "primary_horizon": 4,
+    "pairs": {"increment":["y8","plus_x"], "timing":["plus_past","plus_x"], "capacity":["plus_y","plus_x"], "vs_ar":["ar","plus_x"], "vs_local":["local_mean","plus_x"], "vs_persistence":["persistence","plus_x"]},
+    "required": ["increment","timing","capacity"],
+    "guard": ["vs_ar","vs_local","vs_persistence"],
+    "rule": "Use PI2-pre summary and decision: each required difference positive on every leave-one-of-four-span mean, each guard positive on full mean on each fish at h=4. Other horizons descriptive. Failure is not evidence of absence. No promotion."
+  }
+}
