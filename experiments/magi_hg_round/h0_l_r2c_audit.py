@@ -175,8 +175,13 @@ def main():
     def key(c):
         return (c['subject'], c['target'], c['K'], c['T'], c['model'])
 
-    orig = {key(c): c for c in res['cells']}
-    aud = {key(c): c for c in audit_cells}
+    # canonicalize both sides through a JSON round-trip: the archived results have
+    # string horizon keys in risk/risk_fd dicts while in-memory rescored cells use
+    # int keys; the round-trip makes the comparison about values, not key types.
+    def canon(c):
+        return json.loads(json.dumps(c, sort_keys=True))
+    orig = {key(c): canon(c) for c in res['cells']}
+    aud = {key(c): canon(c) for c in audit_cells}
     missing_keys = sorted(set(orig) - set(aud))
     extra_keys = sorted(set(aud) - set(orig))
     mismatch = []
