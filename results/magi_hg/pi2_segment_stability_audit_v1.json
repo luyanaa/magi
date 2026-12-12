@@ -1,0 +1,948 @@
+{
+  "derivation_rules": {
+    "gate_weight": "weight = clip(min(ratios), 0, 1); fallback := weight == 0.0.",
+    "inputs_only": "Only the two pinned archived JSON results are read; no raw data, cache, HDF5, Blind-6, or rerun.",
+    "monotone_decay": "all_positive_monotone_decay := all ratios > 0 and ratios[0] > ratios[1] > ratios[2].",
+    "promotion": "none. diagnostic_only=true. No promotion, leaderboard, or NL3 execution.",
+    "ratio_sign_pattern": "mixed_sign requires at least one positive and one negative ratio; sign_flip uses that same condition.",
+    "score_spans": "span_mse[model][4] and gate spans[4] are means over four separate consecutive score spans; ratios and spans must not be index-aligned.",
+    "transfer": "For weight > 0: positive_gain_all_spans_positive requires gain_percent > 0 and all four leave_out > 0; negative_gain_all_spans_negative requires gain_percent < 0 and all four leave_out < 0; otherwise partial or zero.",
+    "unit_increment_contrast": "contrasts.increment.delta equals risk.y8 - risk.plus_x in the fixed-Y archive; its sign means the unit X increment improves loss only if positive.",
+    "unit_increment_leave_one_out": "leave-one-out values are contrasts.increment.leave_one_out_delta[4] as archived; only their signs are classified.",
+    "unit_increment_span_gaps": "unit_increment_span_gaps[i] = span_mse.y8[i] - span_mse.plus_x[i] for score span i.",
+    "validation_blocks": "gate ratios[3] are slopes on three chronological validation blocks."
+  },
+  "diagnostic_only": true,
+  "fixed_y": {
+    "cells": [
+      {
+        "contrast_delta": -0.008424728048102681,
+        "contrast_gain_percent": -5.962739006790571,
+        "fish": "5112020_f0_ok",
+        "horizon": "1",
+        "leave_one_out_all_negative": true,
+        "leave_one_out_all_positive": false,
+        "leave_one_out_delta": [
+          -0.007489167015228522,
+          -0.00947999803784283,
+          -0.008862863551864608,
+          -0.007866883587474708
+        ],
+        "leave_one_out_sign_flip": false,
+        "leave_one_out_sign_pattern": "all_negative",
+        "leave_one_out_sign_stable": true,
+        "unit_increment_all_span_gaps_negative": true,
+        "unit_increment_gap_sign_flip": false,
+        "unit_increment_gap_sign_pattern": "all_negative",
+        "unit_increment_max_gap": -0.00525891807888218,
+        "unit_increment_max_gap_score_span": 1,
+        "unit_increment_min_gap": -0.011231411146725101,
+        "unit_increment_min_gap_score_span": 0,
+        "unit_increment_span_gaps": [
+          -0.011231411146725101,
+          -0.00525891807888218,
+          -0.007110321536816844,
+          -0.010098261429986544
+        ]
+      },
+      {
+        "contrast_delta": -0.034467176397193044,
+        "contrast_gain_percent": -15.066091807152938,
+        "fish": "5112020_f0_ok",
+        "horizon": "4",
+        "leave_one_out_all_negative": true,
+        "leave_one_out_all_positive": false,
+        "leave_one_out_delta": [
+          -0.034928834382711466,
+          -0.037096939899648074,
+          -0.030120039916006158,
+          -0.0357228913904064
+        ],
+        "leave_one_out_sign_flip": false,
+        "leave_one_out_sign_pattern": "all_negative",
+        "leave_one_out_sign_stable": true,
+        "unit_increment_all_span_gaps_negative": true,
+        "unit_increment_gap_sign_flip": false,
+        "unit_increment_gap_sign_pattern": "all_negative",
+        "unit_increment_max_gap": -0.026577885889827874,
+        "unit_increment_max_gap_score_span": 1,
+        "unit_increment_min_gap": -0.047508585840753625,
+        "unit_increment_min_gap_score_span": 2,
+        "unit_increment_span_gaps": [
+          -0.0330822024406377,
+          -0.026577885889827874,
+          -0.047508585840753625,
+          -0.030700031417552898
+        ]
+      },
+      {
+        "contrast_delta": -0.221998332052384,
+        "contrast_gain_percent": -53.46060617460231,
+        "fish": "5112020_f0_ok",
+        "horizon": "16",
+        "leave_one_out_all_negative": true,
+        "leave_one_out_all_positive": false,
+        "leave_one_out_delta": [
+          -0.25314784819281017,
+          -0.23536851981060603,
+          -0.18474469151859255,
+          -0.21473226868752726
+        ],
+        "leave_one_out_sign_flip": false,
+        "leave_one_out_sign_pattern": "all_negative",
+        "leave_one_out_sign_stable": true,
+        "unit_increment_all_span_gaps_negative": true,
+        "unit_increment_gap_sign_flip": false,
+        "unit_increment_gap_sign_pattern": "all_negative",
+        "unit_increment_max_gap": -0.12854978363110553,
+        "unit_increment_max_gap_score_span": 0,
+        "unit_increment_min_gap": -0.33375925365375836,
+        "unit_increment_min_gap_score_span": 2,
+        "unit_increment_span_gaps": [
+          -0.12854978363110553,
+          -0.18188776877771795,
+          -0.33375925365375836,
+          -0.2437965221469542
+        ]
+      },
+      {
+        "contrast_delta": -0.7257244800821923,
+        "contrast_gain_percent": -141.0163944660714,
+        "fish": "5112020_f0_ok",
+        "horizon": "55",
+        "leave_one_out_all_negative": true,
+        "leave_one_out_all_positive": false,
+        "leave_one_out_delta": [
+          -0.7090961334400343,
+          -0.8700304298945963,
+          -0.8364345912382637,
+          -0.4873367657558743
+        ],
+        "leave_one_out_sign_flip": false,
+        "leave_one_out_sign_pattern": "all_negative",
+        "leave_one_out_sign_stable": true,
+        "unit_increment_all_span_gaps_negative": true,
+        "unit_increment_gap_sign_flip": false,
+        "unit_increment_gap_sign_pattern": "all_negative",
+        "unit_increment_max_gap": -0.29280663064497964,
+        "unit_increment_max_gap_score_span": 1,
+        "unit_increment_min_gap": -1.4408876230611456,
+        "unit_increment_min_gap_score_span": 3,
+        "unit_increment_span_gaps": [
+          -0.7756095200086656,
+          -0.29280663064497964,
+          -0.39359414661397785,
+          -1.4408876230611456
+        ]
+      },
+      {
+        "contrast_delta": -0.7039222811716461,
+        "contrast_gain_percent": -68.68342364237,
+        "fish": "5112020_f0_ok",
+        "horizon": "180",
+        "leave_one_out_all_negative": true,
+        "leave_one_out_all_positive": false,
+        "leave_one_out_delta": [
+          -0.7585226553379432,
+          -0.839400090421912,
+          -0.7567821160179363,
+          -0.4609842629087933
+        ],
+        "leave_one_out_sign_flip": false,
+        "leave_one_out_sign_pattern": "all_negative",
+        "leave_one_out_sign_stable": true,
+        "unit_increment_all_span_gaps_negative": true,
+        "unit_increment_gap_sign_flip": false,
+        "unit_increment_gap_sign_pattern": "all_negative",
+        "unit_increment_max_gap": -0.29748885342084874,
+        "unit_increment_max_gap_score_span": 1,
+        "unit_increment_min_gap": -1.4327363359602046,
+        "unit_increment_min_gap_score_span": 3,
+        "unit_increment_span_gaps": [
+          -0.540121158672755,
+          -0.29748885342084874,
+          -0.5453427766327759,
+          -1.4327363359602046
+        ]
+      },
+      {
+        "contrast_delta": -0.013285688158951536,
+        "contrast_gain_percent": -14.553844678770623,
+        "fish": "5112020_f1_ok",
+        "horizon": "1",
+        "leave_one_out_all_negative": true,
+        "leave_one_out_all_positive": false,
+        "leave_one_out_delta": [
+          -0.011786818516276798,
+          -0.015365491193858544,
+          -0.014454609136236363,
+          -0.011535833789434466
+        ],
+        "leave_one_out_sign_flip": false,
+        "leave_one_out_sign_pattern": "all_negative",
+        "leave_one_out_sign_stable": true,
+        "unit_increment_all_span_gaps_negative": true,
+        "unit_increment_gap_sign_flip": false,
+        "unit_increment_gap_sign_pattern": "all_negative",
+        "unit_increment_max_gap": -0.007046279054230539,
+        "unit_increment_max_gap_score_span": 1,
+        "unit_increment_min_gap": -0.018535251267502773,
+        "unit_increment_min_gap_score_span": 3,
+        "unit_increment_span_gaps": [
+          -0.017782297086975776,
+          -0.007046279054230539,
+          -0.009778925227097085,
+          -0.018535251267502773
+        ]
+      },
+      {
+        "contrast_delta": -0.03866000225044647,
+        "contrast_gain_percent": -28.486463379555836,
+        "fish": "5112020_f1_ok",
+        "horizon": "4",
+        "leave_one_out_all_negative": true,
+        "leave_one_out_all_positive": false,
+        "leave_one_out_delta": [
+          -0.041754455838676686,
+          -0.045221978992164506,
+          -0.03315877829203328,
+          -0.0345047958789114
+        ],
+        "leave_one_out_sign_flip": false,
+        "leave_one_out_sign_pattern": "all_negative",
+        "leave_one_out_sign_stable": true,
+        "unit_increment_all_span_gaps_negative": true,
+        "unit_increment_gap_sign_flip": false,
+        "unit_increment_gap_sign_pattern": "all_negative",
+        "unit_increment_max_gap": -0.01897407202529236,
+        "unit_increment_max_gap_score_span": 1,
+        "unit_increment_min_gap": -0.05516367412568604,
+        "unit_increment_min_gap_score_span": 2,
+        "unit_increment_span_gaps": [
+          -0.02937664148575582,
+          -0.01897407202529236,
+          -0.05516367412568604,
+          -0.051125621365051666
+        ]
+      },
+      {
+        "contrast_delta": -0.17655939126793885,
+        "contrast_gain_percent": -67.72766188355342,
+        "fish": "5112020_f1_ok",
+        "horizon": "16",
+        "leave_one_out_all_negative": true,
+        "leave_one_out_all_positive": false,
+        "leave_one_out_delta": [
+          -0.19399463552861793,
+          -0.21273221086092434,
+          -0.14977788862289684,
+          -0.14973283005931606
+        ],
+        "leave_one_out_sign_flip": false,
+        "leave_one_out_sign_pattern": "all_negative",
+        "leave_one_out_sign_stable": true,
+        "unit_increment_all_span_gaps_negative": true,
+        "unit_increment_gap_sign_flip": false,
+        "unit_increment_gap_sign_pattern": "all_negative",
+        "unit_increment_max_gap": -0.06804093248898213,
+        "unit_increment_max_gap_score_span": 1,
+        "unit_increment_min_gap": -0.257039074893807,
+        "unit_increment_min_gap_score_span": 3,
+        "unit_increment_span_gaps": [
+          -0.12425365848590145,
+          -0.06804093248898213,
+          -0.25690389920306467,
+          -0.257039074893807
+        ]
+      },
+      {
+        "contrast_delta": -0.43081165565821133,
+        "contrast_gain_percent": -126.84777649041456,
+        "fish": "5112020_f1_ok",
+        "horizon": "55",
+        "leave_one_out_all_negative": true,
+        "leave_one_out_all_positive": false,
+        "leave_one_out_delta": [
+          -0.4107559713703961,
+          -0.5176542115814303,
+          -0.43680148721885814,
+          -0.3580349524621608
+        ],
+        "leave_one_out_sign_flip": false,
+        "leave_one_out_sign_pattern": "all_negative",
+        "leave_one_out_sign_stable": true,
+        "unit_increment_all_span_gaps_negative": true,
+        "unit_increment_gap_sign_flip": false,
+        "unit_increment_gap_sign_pattern": "all_negative",
+        "unit_increment_max_gap": -0.17028398788855426,
+        "unit_increment_max_gap_score_span": 1,
+        "unit_increment_min_gap": -0.649141765246363,
+        "unit_increment_min_gap_score_span": 3,
+        "unit_increment_span_gaps": [
+          -0.4909787085216571,
+          -0.17028398788855426,
+          -0.4128421609762709,
+          -0.649141765246363
+        ]
+      },
+      {
+        "contrast_delta": -1.519012025176274,
+        "contrast_gain_percent": -349.2517364700146,
+        "fish": "5112020_f1_ok",
+        "horizon": "180",
+        "leave_one_out_all_negative": true,
+        "leave_one_out_all_positive": false,
+        "leave_one_out_delta": [
+          -1.6255185837305988,
+          -1.8571146924153983,
+          -1.2362009915775747,
+          -1.3572138329815242
+        ],
+        "leave_one_out_sign_flip": false,
+        "leave_one_out_sign_pattern": "all_negative",
+        "leave_one_out_sign_stable": true,
+        "unit_increment_all_span_gaps_negative": true,
+        "unit_increment_gap_sign_flip": false,
+        "unit_increment_gap_sign_pattern": "all_negative",
+        "unit_increment_max_gap": -0.5047040234589004,
+        "unit_increment_max_gap_score_span": 1,
+        "unit_increment_min_gap": -2.367445125972372,
+        "unit_increment_min_gap_score_span": 2,
+        "unit_increment_span_gaps": [
+          -1.1994923495132994,
+          -0.5047040234589004,
+          -2.367445125972372,
+          -2.004406601760524
+        ]
+      }
+    ],
+    "summary": {
+      "cell_count": 10,
+      "unit_increment_all_leave_one_out_negative_cell_count": 10,
+      "unit_increment_all_leave_one_out_sign_stable_cell_count": 10,
+      "unit_increment_all_span_gaps_negative_cell_count": 10,
+      "unit_increment_gap_count": 40,
+      "unit_increment_gap_negative_count": 40,
+      "unit_increment_gap_sign_pattern_counts": {
+        "all_negative": 10
+      },
+      "unit_increment_leave_one_out_negative_count": 40,
+      "unit_increment_negative_delta_cell_count": 10
+    }
+  },
+  "gate": {
+    "cells": [
+      {
+        "all_positive_monotone_decay": true,
+        "clipped_min_ratio": 0.017325978082717013,
+        "fallback": false,
+        "fish": "5112020_f0_ok",
+        "gain_percent": 0.09813502756244438,
+        "gain_sign": "positive",
+        "horizon": "1",
+        "leave_out": [
+          0.00012573605002619281,
+          0.00013835793965587725,
+          0.00015792972245698422,
+          0.00013259450493542194
+        ],
+        "leave_out_all_negative": false,
+        "leave_out_all_positive": true,
+        "leave_out_sign_flip": false,
+        "leave_out_sign_pattern": "all_positive",
+        "min_leave_out": 0.00012573605002619281,
+        "min_ratio": 0.017325978082717013,
+        "positive_weight": true,
+        "positive_weight_negative_score_gain": false,
+        "ratio_all_positive": true,
+        "ratio_sign_flip": false,
+        "ratio_sign_pattern": "all_positive",
+        "ratio_strictly_decreasing": true,
+        "ratio_weakly_decreasing": true,
+        "ratios": [
+          0.17247901644987373,
+          0.06929355161134447,
+          0.017325978082717013
+        ],
+        "risk": 0.14115091117229284,
+        "transfer": "positive_gain_all_spans_positive",
+        "vs_unit": 0.0085633826023713,
+        "vs_unit_positive": true,
+        "weight": 0.017325978082717013,
+        "weight_equals_clipped_min": true,
+        "weight_min_abs_error": 0.0
+      },
+      {
+        "all_positive_monotone_decay": false,
+        "clipped_min_ratio": 0.0,
+        "fallback": true,
+        "fish": "5112020_f0_ok",
+        "gain_percent": 0.0,
+        "gain_sign": "zero",
+        "horizon": "4",
+        "leave_out": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leave_out_all_negative": false,
+        "leave_out_all_positive": false,
+        "leave_out_sign_flip": false,
+        "leave_out_sign_pattern": "all_zero",
+        "min_leave_out": 0.0,
+        "min_ratio": -0.2613915826932172,
+        "positive_weight": false,
+        "positive_weight_negative_score_gain": false,
+        "ratio_all_positive": false,
+        "ratio_sign_flip": true,
+        "ratio_sign_pattern": "mixed_sign",
+        "ratio_strictly_decreasing": false,
+        "ratio_weakly_decreasing": false,
+        "ratios": [
+          0.31378774594053843,
+          -0.2613915826932172,
+          -0.16135720309378376
+        ],
+        "risk": 0.22877317381558132,
+        "transfer": "fallback_no_transfer",
+        "vs_unit": 0.034467176397193044,
+        "vs_unit_positive": true,
+        "weight": 0.0,
+        "weight_equals_clipped_min": true,
+        "weight_min_abs_error": 0.0
+      },
+      {
+        "all_positive_monotone_decay": false,
+        "clipped_min_ratio": 0.0,
+        "fallback": true,
+        "fish": "5112020_f0_ok",
+        "gain_percent": 0.0,
+        "gain_sign": "zero",
+        "horizon": "16",
+        "leave_out": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leave_out_all_negative": false,
+        "leave_out_all_positive": false,
+        "leave_out_sign_flip": false,
+        "leave_out_sign_pattern": "all_zero",
+        "min_leave_out": 0.0,
+        "min_ratio": -0.40953269052382607,
+        "positive_weight": false,
+        "positive_weight_negative_score_gain": false,
+        "ratio_all_positive": false,
+        "ratio_sign_flip": true,
+        "ratio_sign_pattern": "mixed_sign",
+        "ratio_strictly_decreasing": false,
+        "ratio_weakly_decreasing": false,
+        "ratios": [
+          0.13591795441790813,
+          -0.40953269052382607,
+          -0.27083672204558046
+        ],
+        "risk": 0.41525592008316853,
+        "transfer": "fallback_no_transfer",
+        "vs_unit": 0.221998332052384,
+        "vs_unit_positive": true,
+        "weight": 0.0,
+        "weight_equals_clipped_min": true,
+        "weight_min_abs_error": 0.0
+      },
+      {
+        "all_positive_monotone_decay": false,
+        "clipped_min_ratio": 0.0,
+        "fallback": true,
+        "fish": "5112020_f0_ok",
+        "gain_percent": 0.0,
+        "gain_sign": "zero",
+        "horizon": "55",
+        "leave_out": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leave_out_all_negative": false,
+        "leave_out_all_positive": false,
+        "leave_out_sign_flip": false,
+        "leave_out_sign_pattern": "all_zero",
+        "min_leave_out": 0.0,
+        "min_ratio": -0.2554684981482722,
+        "positive_weight": false,
+        "positive_weight_negative_score_gain": false,
+        "ratio_all_positive": false,
+        "ratio_sign_flip": false,
+        "ratio_sign_pattern": "all_negative",
+        "ratio_strictly_decreasing": false,
+        "ratio_weakly_decreasing": false,
+        "ratios": [
+          -0.1422492423675447,
+          -0.2554684981482722,
+          -0.04609188862275879
+        ],
+        "risk": 0.5146383743748333,
+        "transfer": "fallback_no_transfer",
+        "vs_unit": 0.7257244800821923,
+        "vs_unit_positive": true,
+        "weight": 0.0,
+        "weight_equals_clipped_min": true,
+        "weight_min_abs_error": 0.0
+      },
+      {
+        "all_positive_monotone_decay": false,
+        "clipped_min_ratio": 0.0,
+        "fallback": true,
+        "fish": "5112020_f0_ok",
+        "gain_percent": 0.0,
+        "gain_sign": "zero",
+        "horizon": "180",
+        "leave_out": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leave_out_all_negative": false,
+        "leave_out_all_positive": false,
+        "leave_out_sign_flip": false,
+        "leave_out_sign_pattern": "all_zero",
+        "min_leave_out": 0.0,
+        "min_ratio": -0.31847448265939504,
+        "positive_weight": false,
+        "positive_weight_negative_score_gain": false,
+        "ratio_all_positive": false,
+        "ratio_sign_flip": false,
+        "ratio_sign_pattern": "all_negative",
+        "ratio_strictly_decreasing": false,
+        "ratio_weakly_decreasing": false,
+        "ratios": [
+          -0.31847448265939504,
+          -0.20374665616274942,
+          -0.07983130624690728
+        ],
+        "risk": 1.0248794306424245,
+        "transfer": "fallback_no_transfer",
+        "vs_unit": 0.7039222811716461,
+        "vs_unit_positive": true,
+        "weight": 0.0,
+        "weight_equals_clipped_min": true,
+        "weight_min_abs_error": 0.0
+      },
+      {
+        "all_positive_monotone_decay": false,
+        "clipped_min_ratio": 0.0,
+        "fallback": true,
+        "fish": "5112020_f1_ok",
+        "gain_percent": 0.0,
+        "gain_sign": "zero",
+        "horizon": "1",
+        "leave_out": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leave_out_all_negative": false,
+        "leave_out_all_positive": false,
+        "leave_out_sign_flip": false,
+        "leave_out_sign_pattern": "all_zero",
+        "min_leave_out": 0.0,
+        "min_ratio": -0.15145322035977601,
+        "positive_weight": false,
+        "positive_weight_negative_score_gain": false,
+        "ratio_all_positive": false,
+        "ratio_sign_flip": true,
+        "ratio_sign_pattern": "mixed_sign",
+        "ratio_strictly_decreasing": true,
+        "ratio_weakly_decreasing": true,
+        "ratios": [
+          0.12338308092098547,
+          0.008812784703757997,
+          -0.15145322035977601
+        ],
+        "risk": 0.09128645009061476,
+        "transfer": "fallback_no_transfer",
+        "vs_unit": 0.013285688158951536,
+        "vs_unit_positive": true,
+        "weight": 0.0,
+        "weight_equals_clipped_min": true,
+        "weight_min_abs_error": 0.0
+      },
+      {
+        "all_positive_monotone_decay": true,
+        "clipped_min_ratio": 0.027735454948892582,
+        "fallback": false,
+        "fish": "5112020_f1_ok",
+        "gain_percent": -0.19506060453110508,
+        "gain_sign": "negative",
+        "horizon": "4",
+        "leave_out": [
+          -0.00035149407675164057,
+          -0.00032875021590903403,
+          -0.0001806445380487104,
+          -0.00019800616930076378
+        ],
+        "leave_out_all_negative": true,
+        "leave_out_all_positive": false,
+        "leave_out_sign_flip": false,
+        "leave_out_sign_pattern": "all_negative",
+        "min_leave_out": -0.00035149407675164057,
+        "min_ratio": 0.027735454948892582,
+        "positive_weight": true,
+        "positive_weight_negative_score_gain": true,
+        "ratio_all_positive": true,
+        "ratio_sign_flip": false,
+        "ratio_sign_pattern": "all_positive",
+        "ratio_strictly_decreasing": true,
+        "ratio_weakly_decreasing": true,
+        "ratios": [
+          0.12711710296301876,
+          0.06777295704026662,
+          0.027735454948892582
+        ],
+        "risk": 0.13597831422045725,
+        "transfer": "negative_gain_all_spans_negative",
+        "vs_unit": 0.03839527850044394,
+        "vs_unit_positive": true,
+        "weight": 0.027735454948892582,
+        "weight_equals_clipped_min": true,
+        "weight_min_abs_error": 0.0
+      },
+      {
+        "all_positive_monotone_decay": false,
+        "clipped_min_ratio": 0.0,
+        "fallback": true,
+        "fish": "5112020_f1_ok",
+        "gain_percent": 0.0,
+        "gain_sign": "zero",
+        "horizon": "16",
+        "leave_out": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leave_out_all_negative": false,
+        "leave_out_all_positive": false,
+        "leave_out_sign_flip": false,
+        "leave_out_sign_pattern": "all_zero",
+        "min_leave_out": 0.0,
+        "min_ratio": -0.051513832194445774,
+        "positive_weight": false,
+        "positive_weight_negative_score_gain": false,
+        "ratio_all_positive": false,
+        "ratio_sign_flip": false,
+        "ratio_sign_pattern": "all_negative",
+        "ratio_strictly_decreasing": false,
+        "ratio_weakly_decreasing": false,
+        "ratios": [
+          -0.016744752393502912,
+          -0.051513832194445774,
+          -0.03703291244261639
+        ],
+        "risk": 0.26069022074245485,
+        "transfer": "fallback_no_transfer",
+        "vs_unit": 0.17655939126793885,
+        "vs_unit_positive": true,
+        "weight": 0.0,
+        "weight_equals_clipped_min": true,
+        "weight_min_abs_error": 0.0
+      },
+      {
+        "all_positive_monotone_decay": false,
+        "clipped_min_ratio": 0.0,
+        "fallback": true,
+        "fish": "5112020_f1_ok",
+        "gain_percent": 0.0,
+        "gain_sign": "zero",
+        "horizon": "55",
+        "leave_out": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leave_out_all_negative": false,
+        "leave_out_all_positive": false,
+        "leave_out_sign_flip": false,
+        "leave_out_sign_pattern": "all_zero",
+        "min_leave_out": 0.0,
+        "min_ratio": -0.02825637120507667,
+        "positive_weight": false,
+        "positive_weight_negative_score_gain": false,
+        "ratio_all_positive": false,
+        "ratio_sign_flip": true,
+        "ratio_sign_pattern": "mixed_sign",
+        "ratio_strictly_decreasing": true,
+        "ratio_weakly_decreasing": true,
+        "ratios": [
+          0.05697748179199643,
+          -0.0004656236863827583,
+          -0.02825637120507667
+        ],
+        "risk": 0.3396288587610885,
+        "transfer": "fallback_no_transfer",
+        "vs_unit": 0.43081165565821133,
+        "vs_unit_positive": true,
+        "weight": 0.0,
+        "weight_equals_clipped_min": true,
+        "weight_min_abs_error": 0.0
+      },
+      {
+        "all_positive_monotone_decay": false,
+        "clipped_min_ratio": 0.0,
+        "fallback": true,
+        "fish": "5112020_f1_ok",
+        "gain_percent": 0.0,
+        "gain_sign": "zero",
+        "horizon": "180",
+        "leave_out": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leave_out_all_negative": false,
+        "leave_out_all_positive": false,
+        "leave_out_sign_flip": false,
+        "leave_out_sign_pattern": "all_zero",
+        "min_leave_out": 0.0,
+        "min_ratio": -0.16146489010660842,
+        "positive_weight": false,
+        "positive_weight_negative_score_gain": false,
+        "ratio_all_positive": false,
+        "ratio_sign_flip": false,
+        "ratio_sign_pattern": "all_negative",
+        "ratio_strictly_decreasing": false,
+        "ratio_weakly_decreasing": false,
+        "ratios": [
+          -0.09924703632283312,
+          -0.16146489010660842,
+          -0.14528064403452426
+        ],
+        "risk": 0.43493327779250446,
+        "transfer": "fallback_no_transfer",
+        "vs_unit": 1.519012025176274,
+        "vs_unit_positive": true,
+        "weight": 0.0,
+        "weight_equals_clipped_min": true,
+        "weight_min_abs_error": 0.0
+      }
+    ],
+    "summary": {
+      "all_positive_monotone_decay_cells": [
+        "5112020_f0_ok/h1",
+        "5112020_f1_ok/h4"
+      ],
+      "all_positive_monotone_decay_count": 2,
+      "archived_fallback_count": 8,
+      "cell_count": 10,
+      "fallback_count": 8,
+      "fallback_count_consistent": true,
+      "fallback_denominator": 10,
+      "positive_weight_cells": [
+        "5112020_f0_ok/h1",
+        "5112020_f1_ok/h4"
+      ],
+      "positive_weight_count": 2,
+      "positive_weight_negative_score_gain_cells": [
+        "5112020_f1_ok/h4"
+      ],
+      "positive_weight_negative_score_gain_count": 1,
+      "positive_weight_positive_score_gain_count": 1,
+      "positive_weight_zero_score_gain_count": 0,
+      "primary_horizon": {
+        "archived_passed": false,
+        "cells": [
+          {
+            "fallback": true,
+            "fish": "5112020_f0_ok",
+            "gain_percent": 0.0,
+            "gain_sign": "zero",
+            "leave_out": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "leave_out_sign_pattern": "all_zero",
+            "min_leave_out": 0.0,
+            "passes_primary_rule": false,
+            "transfer": "fallback_no_transfer",
+            "vs_unit": 0.034467176397193044,
+            "vs_unit_positive": true,
+            "weight": 0.0
+          },
+          {
+            "fallback": false,
+            "fish": "5112020_f1_ok",
+            "gain_percent": -0.19506060453110508,
+            "gain_sign": "negative",
+            "leave_out": [
+              -0.00035149407675164057,
+              -0.00032875021590903403,
+              -0.0001806445380487104,
+              -0.00019800616930076378
+            ],
+            "leave_out_sign_pattern": "all_negative",
+            "min_leave_out": -0.00035149407675164057,
+            "passes_primary_rule": false,
+            "transfer": "negative_gain_all_spans_negative",
+            "vs_unit": 0.03839527850044394,
+            "vs_unit_positive": true,
+            "weight": 0.027735454948892582
+          }
+        ],
+        "consistent": true,
+        "horizon": "4",
+        "recomputed_passed": false,
+        "status": "failed"
+      },
+      "ratio_sign_flip_cells": [
+        "5112020_f0_ok/h4",
+        "5112020_f0_ok/h16",
+        "5112020_f1_ok/h1",
+        "5112020_f1_ok/h55"
+      ],
+      "ratio_sign_flip_count": 4
+    }
+  },
+  "generated_by": "experiments/magi_hg_round/pi2_segment_stability_audit.py",
+  "inputs": {
+    "fixed_y": {
+      "bytes": 91555,
+      "fish": [
+        "5112020_f0_ok",
+        "5112020_f1_ok"
+      ],
+      "horizons": [
+        "1",
+        "4",
+        "16",
+        "55",
+        "180"
+      ],
+      "path": "results/magi_hg/pi2_fixed_y_dev_v1_results.json",
+      "schema": "magi_hg.pi2_fixed_y.zebrafish_dev.result.v1",
+      "sha256": "e3930448cac0638c1f5ebab9bacf982107b544627a8b09ce5b67697f8334e815"
+    },
+    "gate": {
+      "bytes": 7303,
+      "fish": [
+        "5112020_f0_ok",
+        "5112020_f1_ok"
+      ],
+      "horizons": [
+        "1",
+        "4",
+        "16",
+        "55",
+        "180"
+      ],
+      "path": "results/magi_hg/pi2_gate_dev_v1_results.json",
+      "replay_exact": true,
+      "sha256": "9db4e3aea1a35255ca34a08f124e05e22c925e48e5996f4c3fd6eee4adfac08c"
+    }
+  },
+  "promotion": "none",
+  "schema": "magi_hg.pi2_correction_segment_stability.audit.v1",
+  "summary": {
+    "all_positive_monotone_decay_cells": [
+      "5112020_f0_ok/h1",
+      "5112020_f1_ok/h4"
+    ],
+    "all_positive_monotone_decay_count": 2,
+    "archived_fallback_count": 8,
+    "cells_total": 10,
+    "fallback_count": 8,
+    "fallback_count_consistent": true,
+    "fallback_denominator": 10,
+    "fish": [
+      "5112020_f0_ok",
+      "5112020_f1_ok"
+    ],
+    "horizons": [
+      "1",
+      "4",
+      "16",
+      "55",
+      "180"
+    ],
+    "positive_weight_count": 2,
+    "positive_weight_negative_score_gain_cells": [
+      "5112020_f1_ok/h4"
+    ],
+    "positive_weight_negative_score_gain_count": 1,
+    "positive_weight_positive_score_gain_count": 1,
+    "primary_horizon": {
+      "archived_passed": false,
+      "cells": [
+        {
+          "fallback": true,
+          "fish": "5112020_f0_ok",
+          "gain_percent": 0.0,
+          "gain_sign": "zero",
+          "leave_out": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "leave_out_sign_pattern": "all_zero",
+          "min_leave_out": 0.0,
+          "passes_primary_rule": false,
+          "transfer": "fallback_no_transfer",
+          "vs_unit": 0.034467176397193044,
+          "vs_unit_positive": true,
+          "weight": 0.0
+        },
+        {
+          "fallback": false,
+          "fish": "5112020_f1_ok",
+          "gain_percent": -0.19506060453110508,
+          "gain_sign": "negative",
+          "leave_out": [
+            -0.00035149407675164057,
+            -0.00032875021590903403,
+            -0.0001806445380487104,
+            -0.00019800616930076378
+          ],
+          "leave_out_sign_pattern": "all_negative",
+          "min_leave_out": -0.00035149407675164057,
+          "passes_primary_rule": false,
+          "transfer": "negative_gain_all_spans_negative",
+          "vs_unit": 0.03839527850044394,
+          "vs_unit_positive": true,
+          "weight": 0.027735454948892582
+        }
+      ],
+      "consistent": true,
+      "horizon": "4",
+      "recomputed_passed": false,
+      "status": "failed"
+    },
+    "ratio_sign_flip_cells": [
+      "5112020_f0_ok/h4",
+      "5112020_f0_ok/h16",
+      "5112020_f1_ok/h1",
+      "5112020_f1_ok/h55"
+    ],
+    "ratio_sign_flip_count": 4,
+    "unit_increment_all_leave_one_out_negative_cell_count": 10,
+    "unit_increment_all_span_gaps_negative_cell_count": 10,
+    "unit_increment_gap_denominator": 40,
+    "unit_increment_gap_negative_count": 40,
+    "unit_increment_leave_one_out_negative_count": 40
+  },
+  "uncertainty": [
+    "Only 2 fish x 5 horizons are archived; no broader cohort inference is possible.",
+    "The archive exposes 3 validation-block ratios and 4 score-span means, not per-origin or per-channel values; within-segment distributions cannot be audited.",
+    "Validation ratios and score spans are different partitions and are never aligned index-wise.",
+    "The fixed-Y unit increment and the gate correction use different fitted objects; sign agreement is evidence, not equality of magnitudes.",
+    "Blind-6 is untouched and no promotion claim is made."
+  ]
+}
