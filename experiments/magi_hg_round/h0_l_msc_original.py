@@ -125,7 +125,7 @@ def main():
     with (contract.ROOT / prov['result']).open('x', encoding='utf-8') as output:
         binding = snapshot.bind(inventory, blob_cache=cache)
         json.dump({**common, 'protocol': chronology.PROTOCOL, 'snapshot': binding}, output, indent=2, allow_nan=False)
-        output.write('\\n')
+        print(file=output)
     print(binding['status'], binding['counts'], binding['errors'][:3], flush=True)
     if not binding['verified_commit']:
         raise SystemExit('Cannot bind publisher revision')
@@ -140,7 +140,7 @@ def main():
                           error_code=getattr(exc, 'code', None))
         result['api_requests'] = transport.api_requests
         json.dump(result, output, indent=2, allow_nan=False)
-        output.write('\\n')
+        print(file=output)
     print(result['status'], result.get('crosswalk', {}).get('unchanged_across_releases'),
           result.get('calendar', {}).get('internally_coherent'))
 
