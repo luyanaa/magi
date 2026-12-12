@@ -1,9 +1,10 @@
 # MAGI-HG H0-L-R2-C｜固定空间表示下同人历史的增量预测价值（筛选实验设计，未封存）
 
-日期：2026-12-12
+日期：2026-12-12（同日下午修订：全部未决项关闭）
 分支：`exp/magi-v2-sync-objective`
-状态：**设计文档，未预注册，未执行。封存与否由用户决定。**
+状态：**设计文档，未决项已全部关闭；等待封存评审。**
 依赖证据：[H0-L-R 诊断](MAGI_HG_H0_L_R_REGISTRATION_STABILITY.zh-CN.md)、[机制解剖](MAGI_HG_H0_L_R_MECHANISM.zh-CN.md)、原始 [H0-L 设计](MAGI_HG_H0_L_MSC_DESIGN.zh-CN.md)（保持 HOLD，本实验不改写其任何声明）。
+日轴继承：**直接复用已冻结的 [`h0_l_msc_common_history_v1.json`](../results/magi_hg/h0_l_msc_common_history_v1.json)**——"在两个候选日历下都严格先于"的保守 estimand、固定初始化日 1–4、目标日与 K 历史清单逐字继承，不重新推导日序。MSC01 `ses-func10` 的 stage-0 拒绝是 causal-registration 准入判定，对本实验不适用；所有 20 个对象以执行期验证为准。
 
 ## 1. 定位与回顾性声明
 
@@ -97,7 +98,7 @@ fmriprep 逐 session 独立执行 HMC 与 boldref→T1w 配准，表面来自单
 
 1. 逐 scan 处理：下载 → 校验 SHA-256/字节 → **提取 100 区时间序列与必要充分统计量 → 立即删除 4D dtseries** → 再处理下一 scan；任何时候磁盘上不同时存在两个 scan 的 4D 数据。
 2. **不保留图像，不保留逐帧信号**。归档仅限：对象元数据/校验和/字节/回执、逐区聚合所需的**顺序无关充分统计量**（$S_{xx},S_{xy}$、残差方差、样本计数、末状态、逐区尺度）、冻结网格上的评分结果。
-3. **可审计性权衡声明（须用户在封存前知情接受）**：逐帧信号不保留意味着独立审计无法从归档逐位重算区域序列；审计重放需要重新下载同一对象（校验和验证后结果必然逐位一致）。这是"H0-L 先例（充分统计量归档）"与"H0-L-R 先例（可逐位重算）"之间的主动取舍，理由是区域时间序列属个体化生理衍生信号，保留它们的重识别风险高于重下载成本。若用户不接受此取舍，唯一替代是冻结更大归档面，需明确指示。
+3. **可审计性取舍（用户已于 2026-12-12 明确接受重新下载重放）**：逐帧信号不保留，独立审计无法从归档逐位重算区域序列；审计重放需要重新下载同一对象（字节与 SHA-256 验证后，确定性提取的结果必然逐位一致）。已据此关闭封存障碍，归档面维持充分统计量最小集。
 4. 传输审计要求与 H0-L-R 相同：每对象严格 HEAD→GET、单次 attempt、全回执归档；任何校验失败立即中止，不部分落账。
 5. 中止披露义务同 H0-L-R §6。
 
@@ -117,17 +118,17 @@ fmriprep 逐 session 独立执行 HMC 与 boldref→T1w 配准，表面来自单
 
 | 项 | 字节 |
 |---|---:|
-| fsLR dtseries × 20 | 3.00 GB |
-| confounds tsv × 20（non-steady-state 与 FD 敏感性所需） | ~0.09 GB |
-| Schaefer fsLR32k dlabel 图谱 × 1 | <0.01 GB |
-| **合计（单次执行）** | **~3.1 GB** |
+| fsLR dtseries × 20（每个恰 149,966,296 B，已逐一钉定） | 2,999,325,920 B |
+| confounds tsv × 20（non-steady-state 与 FD 敏感性所需，已逐一钉定） | 86,395,375 B |
+| Schaefer fsLR32k dlabel 图谱 × 1（`raw.githubusercontent.com/ThomasYeoLab/CBIG` 路径 `stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/HCP/fslr32k/cifti/Schaefer2018_100Parcels_7Networks_order.dlabel.nii`；已核验结构：LabelAxis × BrainModelAxis，64,984 顶点 = 双半球各 32,492，恰 100 个非零分区，SHA-256 取自实际下载字节） | 643,520 B，SHA-256 `8b25c527d3d507bdc2d74c6cca57ceca9edc2eb210cbc980a7238db42ed1cae6` |
+| **合计（单次执行，不含请求头开销）** | **3,086,364,815 B ≈ 3.09 GB** |
 
 一次性冻结后单次执行；任何分析决策迭代都要求重新下载（设计使然）。**执行需要用户新的明确授权**；本设计文档不构成授权。
 
-## 8. 未决项（封存前必须关闭）
+## 8. 未决项关闭记录（全部完成）
 
-1. dtseries 头信息核验流程写入驱动（时间点数、TR、grayordinate 顺序）。
-2. Schaefer fsLR32k dlabel 的确切 URL、字节数、SHA-256。
-3. non-steady-state 排除后的索引映射精确定义（§4.3）。
-4. 用户对 §5.3 可审计性取舍的知情接受。
-5. 冻结评审：本清单全部关闭后才生成 `h0_l_r2c_v1_protocol.json` 并封存哈希。
+1. **dtseries 头信息核验（冻结规则）**：执行驱动在解压后评分前必须核验 CIFTI 轴结构——轴 0 为 SeriesAxis、轴 1 为 BrainModelAxis 且 n grayordinates=91,282；时间点数恰为 818；任一项不符该对象记不可评分。TR 名义 2.2 秒仅用于分钟换算，不作否决项。
+2. **图谱钉定**：完整 URL/字节/SHA-256 见 §7，解析结构已验证。
+3. **non-steady-state 索引映射（冻结定义）**：读取 confounds 的 `non_steady_state_outlier` 列；计序列开头连续 NSS 帧数为 $n_{\mathrm{nss}}$。主分析将时间轴重编号 $t'=t-n_{\mathrm{nss}}$，冻结截止点 297 与适应窗 `[297-n,297)` 均按重编号轴解释。**若任何 NSS 标记出现在非开头位置，该对象记不可评分**（不允许中段重编号）。FD 敏感性：仅以 FD>0.5 mm 标记的帧做评分排除（不拟合、不平移时间轴），同一排除对所有模型一致。
+4. **§5.3 取舍**：用户已于 2026-12-12 明确接受重新下载重放。
+5. 封存评审：本修订完成后生成 `h0_l_r2c_v1_protocol.json` 并封存哈希；封存后任何改动即新协议。
