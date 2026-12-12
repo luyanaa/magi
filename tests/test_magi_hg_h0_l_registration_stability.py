@@ -246,7 +246,7 @@ def test_serializable_fit_is_json_native_and_preserves_all_seed_measurements():
     pose = sitk.Euler3DTransform()
     pose.SetCenter((0.0, 0.0, 0.0))
     pose.SetTranslation((1.0, 2.0, 3.0))
-    fit = {'best': 1, 'outcomes': []}
+    fit = {'best': 1, 'outcomes': [], 'mask': np.zeros((2, 2, 2), dtype=bool)}
     for index, name in enumerate(hlr.SEED_NAMES):
         info = {'coarse_gate_pass': bool(index), 'mask_dice': np.float64(0.5),
                 'supported_labels': np.int64(100), 'min_support_voxels': np.int64(10 + index),
@@ -256,6 +256,10 @@ def test_serializable_fit_is_json_native_and_preserves_all_seed_measurements():
     encoded = json.loads(json.dumps(hlr.serializable_fit(fit, 10), allow_nan=False))
     assert encoded['best_index'] == 1
     assert encoded['best_seed'] == hlr.SEED_NAMES[1]
+    encoded_mask = encoded['foreground_mask']
+    rawmask = np.unpackbits(np.frombuffer(__import__('zlib').decompress(__import__('base64').b64decode(encoded_mask['data'])), dtype=np.uint8),
+                            count=int(np.prod(encoded_mask['shape']))).reshape(encoded_mask['shape']).astype(bool)
+    np.testing.assert_array_equal(rawmask, fit['mask'])
     assert len(encoded['seeds']) == len(hlr.SEED_NAMES)
     assert encoded['seeds'][0]['atlas_integrity'] is True
     assert all(isinstance(x, float) for x in encoded['seeds'][0]['params'])

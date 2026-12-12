@@ -6,9 +6,11 @@ reads the signal suffix, never scores prediction, and cannot amend H0-L.
 from __future__ import annotations
 
 from hashlib import file_digest, sha256
+import base64
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import zlib
 
 import numpy as np
 import SimpleITK as sitk
@@ -197,6 +199,12 @@ def seed_consensus(fit, points, metric_gap, displacement_mm):
     return {'pass': not any(row['competing'] for row in competitors), 'competitors': competitors}
 
 
+def compressed_mask(mask):
+    packed = np.packbits(np.asarray(mask, dtype=np.uint8).ravel(order='C'))
+    return {'shape': [int(x) for x in mask.shape], 'encoding': 'packbits-corder-zlib-base64',
+            'data': base64.b64encode(zlib.compress(packed.tobytes(), level=9)).decode('ascii')}
+
+
 def serializable_fit(fit, minimum):
     rows = []
     for outcome in fit['outcomes']:
@@ -215,7 +223,8 @@ def serializable_fit(fit, minimum):
                                         'angle_max_abs_rad', 'translation_delta_from_centroid_mm', 'metric',
                                         'projection_fingerprint')},
                      'atlas_integrity': bool(atlas_integrity(info, minimum))})
-    return {'seeds': rows, 'best_index': int(fit['best']), 'best_seed': fit['outcomes'][fit['best']]['seed']}
+    return {'seeds': rows, 'best_index': int(fit['best']), 'best_seed': fit['outcomes'][fit['best']]['seed'],
+            'foreground_mask': compressed_mask(fit['mask'])}
 
 
 
@@ -315,6 +324,7 @@ def analyze_frames(frame_at, indices, shape, affine, standard, reg_cfg, out_cfg,
     summary = stability_summary(variants, affine, stability_cfg['material_displacement_mm'],
                                 stability_cfg['seed_metric_gap'], out_cfg['min_voxels_per_group'])
     summary['measurements'] = measurements
+    summary['affine'] = [[float(x) for x in row] for row in np.asarray(affine, dtype=np.float64)]
     return summary
 
 
