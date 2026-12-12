@@ -201,8 +201,13 @@ def serializable_fit(fit, minimum):
     rows = []
     for outcome in fit['outcomes']:
         info = outcome['info']
+        matrix, center, translation, offset = _pose_arrays(outcome['pose'])
         rows.append({'seed': outcome['seed'],
                      'params': [float(x) for x in outcome['params']],
+                     'pose': {'matrix': [[float(x) for x in row] for row in matrix],
+                              'center': [float(x) for x in center],
+                              'translation': [float(x) for x in translation],
+                              'offset': [float(x) for x in offset]},
                      'info': {k: (bool(info[k]) if k == 'coarse_gate_pass' else
                                   int(info[k]) if k in ('supported_labels', 'min_support_voxels') else
                                   float(info[k]) if k != 'projection_fingerprint' else str(info[k]))

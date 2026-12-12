@@ -149,7 +149,9 @@ def test_analyze_frames_end_to_end_is_causal_json_native_and_complete():
     encoded = json.loads(json.dumps(summary, allow_nan=False))
     assert len(encoded['measurements']) == 21
     assert sorted(encoded['measurements']['full']['seeds'], key=lambda x: x['seed'])[0]['params']
-    assert 'pose' not in json.dumps(encoded)
+    pose = encoded['measurements']['full']['seeds'][0]['pose']
+    assert sorted(pose) == ['center', 'matrix', 'offset', 'translation']
+    assert len(pose['matrix']) == 3 and all(len(row) == 3 for row in pose['matrix'])
     assert encoded['r0']['classification'] in ('stable_pass', 'stable_fail', 'unstable')
     assert encoded['r1']['classification'] in ('stable_pass', 'stable_fail', 'unstable')
     assert len(encoded['r1']['variants']) == 21
@@ -258,6 +260,12 @@ def test_serializable_fit_is_json_native_and_preserves_all_seed_measurements():
     assert encoded['seeds'][0]['atlas_integrity'] is True
     assert all(isinstance(x, float) for x in encoded['seeds'][0]['params'])
     assert encoded['seeds'][0]['info']['projection_fingerprint'] == 'f' * 64
+    archived = encoded['seeds'][0]['pose']
+    np.testing.assert_allclose(archived['matrix'], np.eye(3), atol=1e-15)
+    np.testing.assert_allclose(archived['center'], np.zeros(3), atol=1e-15)
+    np.testing.assert_allclose(archived['translation'], [1.0, 2.0, 3.0], atol=1e-15)
+    np.testing.assert_allclose(archived['offset'], [1.0, 2.0, 3.0], atol=1e-15)
+
 
 def test_integrity_and_seed_consensus_competing_minimum():
     minimum = 10
