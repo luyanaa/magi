@@ -121,7 +121,7 @@ fmriprep 逐 session 独立执行 HMC 与 boldref→T1w 配准，表面来自单
 | fsLR dtseries × 20（每个恰 149,966,296 B，已逐一钉定） | 2,999,325,920 B |
 | confounds tsv × 20（non-steady-state 与 FD 敏感性所需，已逐一钉定） | 86,395,375 B |
 | Schaefer fsLR32k dlabel 图谱 × 1（`raw.githubusercontent.com/ThomasYeoLab/CBIG` 路径 `stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/HCP/fslr32k/cifti/Schaefer2018_100Parcels_7Networks_order.dlabel.nii`；已核验结构：LabelAxis × BrainModelAxis，64,984 顶点 = 双半球各 32,492，恰 100 个非零分区，SHA-256 取自实际下载字节） | 643,520 B，SHA-256 `8b25c527d3d507bdc2d74c6cca57ceca9edc2eb210cbc980a7238db42ed1cae6` |
-| **合计（单次执行，不含请求头开销）** | **3,086,364,815 B ≈ 3.09 GB** |
+| **合计（单次执行，不含请求头开销；与封存协议 `total_bytes` + 图谱逐项一致）** | **3,086,364,815 B ≈ 3.09 GB** |
 
 一次性冻结后单次执行；任何分析决策迭代都要求重新下载（设计使然）。**执行需要用户新的明确授权**；本设计文档不构成授权。
 

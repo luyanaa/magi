@@ -1,0 +1,339 @@
+{
+ "schema": "magi_hg.h0_l_r2c.fixed_representation_screening.protocol.v1",
+ "parents": {
+  "design": {
+   "path": "docs/MAGI_HG_H0_L_R2_C_DESIGN.zh-CN.md",
+   "sha256": "84a9b89852317bf6a6771e746347da8afa15633dc4bd99fe76031283fd03ac3c"
+  },
+  "common_history": {
+   "path": "results/magi_hg/h0_l_msc_common_history_v1.json"
+  },
+  "registration_stability_results": {
+   "path": "results/magi_hg/h0_l_registration_stability_v1_results.json",
+   "sha256": "ceb405306c22fa690e617de1d41c4e2afdebaf189b26cd24823b775419f82550"
+  },
+  "mechanism_addendum": {
+   "path": "docs/MAGI_HG_H0_L_R_MECHANISM.zh-CN.md"
+  }
+ },
+ "scope": {
+  "subjects": [
+   "sub-MSC01",
+   "sub-MSC02"
+  ],
+  "sessions": [
+   "ses-func01",
+   "ses-func02",
+   "ses-func03",
+   "ses-func04",
+   "ses-func05",
+   "ses-func06",
+   "ses-func07",
+   "ses-func08",
+   "ses-func09",
+   "ses-func10"
+  ],
+  "run_count": 20,
+  "task": "rest",
+  "authorization": "Requires fresh explicit user approval before execution. Anonymous read-only access to openneuro-derivatives fmriprep/ds000224-fmriprep objects listed here plus the pinned atlas. No anatomy (anat/, ses-struct01), no other tasks, no other subjects, no image retention, no frame-wise signal retention, no scoring promotion.",
+  "retrospective": true,
+  "diagnostic_only": true,
+  "scored": false,
+  "promotion": "none",
+  "original_axis": "HOLD",
+  "stage0_amendment": false
+ },
+ "source": {
+  "bucket_host": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com",
+  "listing_prefix": "fmriprep/ds000224-fmriprep/",
+  "pipeline": {
+   "name": "fMRIPrep",
+   "version": "22.0.2"
+  },
+  "total_bytes": 3085721295,
+  "objects": [
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func01/func/sub-MSC01_ses-func01_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4570615,
+    "etag_md5": "3911131bf71c0c217910e566dcd720ca"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func01/func/sub-MSC01_ses-func01_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "4ed72538198b44c5dea0a6b754e39ad3"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func02/func/sub-MSC01_ses-func02_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4858964,
+    "etag_md5": "5f8ff962b39516b4a6e20ada13f1d92d"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func02/func/sub-MSC01_ses-func02_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "fb9bbbeb376f066a63a818413ce19d70"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func03/func/sub-MSC01_ses-func03_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4509018,
+    "etag_md5": "a8e0c73d912715a65c2591d2df69c766"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func03/func/sub-MSC01_ses-func03_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "28c5c7b6d6245a2e7a7c2e82c4c27d8a"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func04/func/sub-MSC01_ses-func04_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4424980,
+    "etag_md5": "85ac40ab2d10a8c826da481186d6d05d"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func04/func/sub-MSC01_ses-func04_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "992b26b64f618cbfa5d9808c4e01cb1d"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func05/func/sub-MSC01_ses-func05_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4564302,
+    "etag_md5": "280605975c254067d7f676b511a472c3"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func05/func/sub-MSC01_ses-func05_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "ce3d399813c5cbef08faf4c514bd0537"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func06/func/sub-MSC01_ses-func06_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 3061179,
+    "etag_md5": "f6ab03f5c0a58e5570a5bdf822c23cdd"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func06/func/sub-MSC01_ses-func06_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "b41e98f64883de5911bdc8f968680ce6"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func07/func/sub-MSC01_ses-func07_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4754289,
+    "etag_md5": "4f7503991102c5579ea729e406740e3d"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func07/func/sub-MSC01_ses-func07_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "10b21372338008cbe1c1036bb082e833"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func08/func/sub-MSC01_ses-func08_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4094439,
+    "etag_md5": "34c0a277694de4694350d5ec259e4c5d"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func08/func/sub-MSC01_ses-func08_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "75a7661b93642e8bb291daafc8c70be7"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func09/func/sub-MSC01_ses-func09_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 3079458,
+    "etag_md5": "f3b75102156305454ad480d041adc5b1"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func09/func/sub-MSC01_ses-func09_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "0bbb6a6a56d2df8050137c9d4aadd7f6"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func10/func/sub-MSC01_ses-func10_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4005366,
+    "etag_md5": "a495e76d3833f6eb77e2ae36bd628f3f"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func10/func/sub-MSC01_ses-func10_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "8d69ba2e15264fe9f0fb886f3ad6296c"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func01/func/sub-MSC02_ses-func01_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 3733663,
+    "etag_md5": "19eaeb01bd6c56282f3f0b78fcbe6241"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func01/func/sub-MSC02_ses-func01_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "68b9c2e89d0c9447af3c7d72d75c4a99"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func02/func/sub-MSC02_ses-func02_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4269522,
+    "etag_md5": "29262510bc62ded83126b85cb8115575"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func02/func/sub-MSC02_ses-func02_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "f4a35434205f77de99ea4297c58f2b8f"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func03/func/sub-MSC02_ses-func03_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4043366,
+    "etag_md5": "421772b0624d283bbc9f7235b0fbda73"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func03/func/sub-MSC02_ses-func03_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "eb9191210c3cfca8f00f4aad2c4eb107"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func04/func/sub-MSC02_ses-func04_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4128341,
+    "etag_md5": "8dfa7decee9fe8d88036cfe9c3702ef0"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func04/func/sub-MSC02_ses-func04_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "ac66ed50c993445a63d91bdba1b5d628"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func05/func/sub-MSC02_ses-func05_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4299801,
+    "etag_md5": "1b31bf18e93b9addea7e61510647e9c7"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func05/func/sub-MSC02_ses-func05_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "9f54a79eaba5ebae8f1e60a421a7a509"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func06/func/sub-MSC02_ses-func06_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4480015,
+    "etag_md5": "c3ba5f5d9637b86c149adea99e897687"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func06/func/sub-MSC02_ses-func06_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "99ee87bb6acb31fbfa198d079d6b7561"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func07/func/sub-MSC02_ses-func07_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 5146563,
+    "etag_md5": "66e739a2129dd9a9c74d1776cb220a47"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func07/func/sub-MSC02_ses-func07_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "d0a28113815131657d113246309af645"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func08/func/sub-MSC02_ses-func08_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4829255,
+    "etag_md5": "c3f6d6a0ff3da7e558d9e2eccc5711ac"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func08/func/sub-MSC02_ses-func08_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "47c490313fdc17de0c6b32f9bd3f40b3"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func09/func/sub-MSC02_ses-func09_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 4539178,
+    "etag_md5": "c59a4535bf3db23f27368b81eed9d282"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func09/func/sub-MSC02_ses-func09_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "553cc2264e290127d32a45ffa3aec2c2"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func10/func/sub-MSC02_ses-func10_task-rest_desc-confounds_timeseries.tsv",
+    "bytes": 5003061,
+    "etag_md5": "22b392a1a99452f3e1c2d800cfd49b06"
+   },
+   {
+    "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func10/func/sub-MSC02_ses-func10_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+    "bytes": 149966296,
+    "etag_md5": "76dd3639b92f205ec94b10a77ee8babd"
+   }
+  ],
+  "atlas": {
+   "url": "https://raw.githubusercontent.com/ThomasYeoLab/CBIG/master/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/HCP/fslr32k/cifti/Schaefer2018_100Parcels_7Networks_order.dlabel.nii",
+   "bytes": 643520,
+   "sha256": "8b25c527d3d507bdc2d74c6cca57ceca9edc2eb210cbc980a7238db42ed1cae6",
+   "parcels": 100,
+   "networks": 7,
+   "structure": "CIFTI LabelAxis x BrainModelAxis; 64984 cortical vertices (32492+32492); nonzero parcel ids 1..100"
+  }
+ },
+ "object_validation": {
+  "dtseries_axes": "axis0 must be SeriesAxis; axis1 BrainModelAxis with 91282 grayordinates",
+  "timepoints_required": 818,
+  "nss_rule": "count leading consecutive non_steady_state_outlier frames n_nss; renumber axis t_prime = t - n_nss; ANY non-steady-state flag at a non-leading position makes the object unscorable",
+  "failure_rule": "any failed validation marks the object unscorable; no substitution, no repair, no partial credit"
+ },
+ "extraction": {
+  "route": "fsLR_den-91k dtseries only; MNI volume route and T1w volume route forbidden; smoothAROMAnonaggr forbidden",
+  "aggregation": "per parcel: arithmetic mean over cortical rows whose dlabel value equals the parcel id; row membership determined by the pinned atlas BrainModelAxis applied to the dtseries cortical rows in file order; subcortical grayordinates never enter",
+  "detrend": "causal local level, half-life 60 s, per day independent, identical to H0-T local model",
+  "scale": "residual scale from same-day released segment only",
+  "confounds_use": "sample exclusion only: leading-NSS renumbering (primary) and FD>0.5mm scoring-exclusion (sensitivity); no regression, no filtering, no time-reversible feature engineering",
+  "temporal_filtering": "forbidden"
+ },
+ "models": {
+  "M1P": "persistence: forecast = last released value per region",
+  "M1LM": "local mean: forecast = causal local level estimate at freeze per region",
+  "M2": "same-day AR: rho from same-day adaptation window pairs, wK = 0, clip [0, 0.995]",
+  "M3": "history-frozen dynamics: rho = clip(rho_H, 0, 0.995); mean/scale/last-state from today released data only",
+  "M4": "shrinkage: rho = clip((Sxy_T + wK*rho_H)/(Sxx_T + wK), 0, 0.995); wK = min(273, Sxx_H); formulaic, no posterior selection",
+  "innovation": "innovation variance merged with the same effective weights as rho",
+  "donor_control": "equal-duration other-subject history scored only if source records provably predate the target day under the frozen estimand; otherwise unscorable; two subjects never constitute a population prior"
+ },
+ "evaluation": {
+  "day_axis": "inherited verbatim from h0_l_msc_common_history_v1.json: targets, initialization days 1-4, K histories, both-calendars-strictly-prior estimand",
+  "targets": "sub-MSC01/02 x ses-func05..10; K in {0,1,2,4}; scoring of a target completes before it may enter any later history; failed days do not advance",
+  "freeze_cutoff": 297,
+  "adaptation_windows_tr": {
+   "1min": 27,
+   "2min": 54,
+   "5min": 136,
+   "10min": 272
+  },
+  "adaptation_window_rule": "window [297-n, 297) on the renumbered axis; gap between window start and earlier data unused; no bonus warm-up",
+  "registration_budget": 0,
+  "primary_endpoint": "first 4 TR from frame 297, cumulative MSE over 100 parcels in original BOLD scale",
+  "secondary_horizons_tr": [
+   1,
+   2,
+   8,
+   16
+  ],
+  "normalization": "per-region std of last 27 released TR, floor 1e-6, common across all cells of the same target day, scoring-only",
+  "threshold": "r_d = min over {M1P, M1LM, M2} of R at T=272 for the same target day",
+  "savings": "T*_d(K,r_d) = min T with R_d(K,T) <= r_d; Delta positive only counts; unattained marked T*>10, upper bound only; no monotonicity assumption",
+  "sensitivity": "FD>0.5mm scoring-exclusion variant of the primary endpoint only; same exclusions for all models",
+  "out_of_scope": "autonomous generation (path_es), 80/20 assimilation, any task other than rest",
+  "reporting": "paired by day, per-subject median, leave-one-day-out sensitivity, equal weight per subject; n=2 humans; no population inference; no promotion"
+ },
+ "archiving": {
+  "per_scan_sequence": "download -> verify bytes+sha256 -> extract parcel statistics -> DELETE dtseries before next scan; never two 4D objects on disk simultaneously",
+  "no_image_retention": true,
+  "no_framewise_signal_retention": true,
+  "archived_sufficient_statistics": [
+   "Sxx",
+   "Sxy",
+   "innovation variance sums",
+   "sample counts",
+   "last released state per region per window",
+   "per-region scale",
+   "NSS counts",
+   "FD arrays as boolean exclusion masks only (thresholded, not raw FD)"
+  ],
+  "audit_replay": "frame-wise signals unavailable in archive BY USER-ACCEPTED DESIGN (2026-12-12); independent replay requires re-downloading the same byte-verified objects, after which deterministic extraction is bitwise reproducible",
+  "transport": "strict HEAD then GET per object, single attempt each, all receipts archived; any checksum failure aborts the entire run with no partial scoring",
+  "abort_disclosure": "any aborted execution disclosed in the final report with byte accounting"
+ },
+ "invariants": {
+  "no_stage0_rewrite": true,
+  "no_threshold_relaxation": true,
+  "no_posterior_shrinkage_selection": true,
+  "no_aroma_data": true,
+  "phrasing_constraint": "short-window savings are observation-budget savings, never claimed as wall-clock scan-time reduction"
+ }
+}
