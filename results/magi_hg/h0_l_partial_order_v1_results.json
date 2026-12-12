@@ -1,0 +1,4670 @@
+{
+  "protocol": {
+    "path": "results/magi_hg/h0_l_partial_order_v1_protocol.json",
+    "sha256": "3dfdae5bcc07b48a83c243702e48fc8ed32eb86eb0e12bda1779c4ac333f5584"
+  },
+  "scored": false,
+  "promotion": "none",
+  "original_axis": "HOLD",
+  "passed": false,
+  "runs": [
+    {
+      "subject": "sub-MSC01",
+      "session": "ses-func01",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func01/func/sub-MSC01_ses-func01_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 118794131,
+        "sha256": "a0f0a0f6a811306c171561b3d2be2d1d7b7e9c9590057e144ae778f0c94f967a",
+        "object_bytes": 118794131,
+        "etag": "\"189c28b6f216af59264df68c6e0e6092\"",
+        "version_id": "R235EwaXl59rvoMMRNNfGpI8jhLO2ZMg",
+        "attempt": 1,
+        "md5": "189c28b6f216af59264df68c6e0e6092"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28117,
+          "native_min_support": 2349,
+          "calibration_fingerprint": "4b77851f17f0ab12d7f32525733f19a8f84799cbe22bd135c4a2561bc1911c30",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8755757128291671,
+            "supported_labels": 100,
+            "min_support_voxels": 20,
+            "angle_max_abs_rad": 0.008591574999425427,
+            "translation_delta_from_centroid_mm": 1.6979442535245717,
+            "fingerprint": "50522cbef4eea5fd4bffa6c9cbe2b333da58e87fcc9e25253712f27a8c2ae50b"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28110,
+          "native_min_support": 2348,
+          "calibration_fingerprint": "df7abd93589198abbc8e58fcd34029909adbff235c6fa571df459adbe0be922c",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8750527500351667,
+            "supported_labels": 100,
+            "min_support_voxels": 19,
+            "angle_max_abs_rad": 0.021948394502463105,
+            "translation_delta_from_centroid_mm": 2.0691054795797204,
+            "fingerprint": "bd0c93fb8c3cc387d68560137b4f35c11ada0a87b2d0d7d90b0abe6ed98c5e53"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "session": "ses-func02",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func02/func/sub-MSC01_ses-func02_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 117513016,
+        "sha256": "a2e66cd2923a8fd03aac78d33ada25755b6515d014fbea4ae93d83e7b8d7916b",
+        "object_bytes": 117513016,
+        "etag": "\"88338b426a161d916abc62e4b0178dab\"",
+        "version_id": ".scjdKyUaC2f9IFZbgDpiY7xI.HdUvTW",
+        "attempt": 1,
+        "md5": "88338b426a161d916abc62e4b0178dab"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28010,
+          "native_min_support": 2371,
+          "calibration_fingerprint": "e164b7e2c62f1b4dbe273c2ae166382c5bd27fc4b83bba3ca68271b39d165bc0",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8406050843896632,
+            "supported_labels": 100,
+            "min_support_voxels": 11,
+            "angle_max_abs_rad": 0.014212591214966805,
+            "translation_delta_from_centroid_mm": 10.257835723283948,
+            "fingerprint": "b62705370ae8edc224e76d3672da9f1cebac1183aeea596297346831343907dd"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28006,
+          "native_min_support": 2371,
+          "calibration_fingerprint": "82533edacb4b90c3e1b1e55709cbb9591fe6f69fdc983004ef47659741946d33",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8631869475596549,
+            "supported_labels": 100,
+            "min_support_voxels": 14,
+            "angle_max_abs_rad": 0.01868986024266759,
+            "translation_delta_from_centroid_mm": 5.16542751499357,
+            "fingerprint": "37ffad21981f16216f2876fbeb33ddb9d463568e5068c89e3edcb63bc69cd5c8"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "session": "ses-func03",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func03/func/sub-MSC01_ses-func03_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 116657920,
+        "sha256": "8ac4667570ec6b1e999a571560522be469707a5de8cbaaa32e42c2ce16cec2ae",
+        "object_bytes": 116657920,
+        "etag": "\"c315fa76140c421d7bb146ca01fda879\"",
+        "version_id": "Pkb9Md7Ybl43rBX4sV_gchs0U3Odr_9O",
+        "attempt": 1,
+        "md5": "c315fa76140c421d7bb146ca01fda879"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 27996,
+          "native_min_support": 2328,
+          "calibration_fingerprint": "bba5305bc8455cfb648e1aedb50c6b1b1218f4a2ec1c7b68af69ecc624eb300d",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8642614690135424,
+            "supported_labels": 100,
+            "min_support_voxels": 25,
+            "angle_max_abs_rad": 0.014050116232033335,
+            "translation_delta_from_centroid_mm": 5.081786862215073,
+            "fingerprint": "a2097de109ed1d01c2ac65a113713e35f1aafab07730dbfaa2f97259bc03e338"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 27996,
+          "native_min_support": 2326,
+          "calibration_fingerprint": "0228a64a480c8382f48dfa9a66833b789d0321a9816db5cb4ca782750c360b87",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8715252217197742,
+            "supported_labels": 100,
+            "min_support_voxels": 25,
+            "angle_max_abs_rad": 0.026345763974909116,
+            "translation_delta_from_centroid_mm": 2.854150797021679,
+            "fingerprint": "43850cb8823d3cf541aa3e6b38064f7d77f03d631d12fb9b4902146ee58b2164"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "session": "ses-func04",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func04/func/sub-MSC01_ses-func04_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 117881071,
+        "sha256": "918e0cd610ec68e09aef6a958fec290bd763e4667990fda5cbf9fdbeb1cf2aff",
+        "object_bytes": 117881071,
+        "etag": "\"988ce26fc2b23e052a1b57f8a3f44b79\"",
+        "version_id": "O6LvRts8yAlg7bJyG6rItl1N6Fu0iifR",
+        "attempt": 1,
+        "md5": "988ce26fc2b23e052a1b57f8a3f44b79"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28126,
+          "native_min_support": 2338,
+          "calibration_fingerprint": "87791e8ca6690f793bdcbbfa13ef266403183ed06a730108fb61ff9826335eb7",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.864697981894612,
+            "supported_labels": 100,
+            "min_support_voxels": 31,
+            "angle_max_abs_rad": 0.02153981179304716,
+            "translation_delta_from_centroid_mm": 2.2356075820712165,
+            "fingerprint": "750c3dd0a881a54ff1ef5eb3050527dce551415c4bd0a46feee9a07faadd8d4d"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28114,
+          "native_min_support": 2338,
+          "calibration_fingerprint": "1e647e96ea6a6344714239a4fc8e2f4c999fc592ae3cb1b71f32f254df4d8e1e",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8659419657657343,
+            "supported_labels": 100,
+            "min_support_voxels": 28,
+            "angle_max_abs_rad": 0.01870688914513514,
+            "translation_delta_from_centroid_mm": 2.053141634177498,
+            "fingerprint": "684c359cddbfb4dd75af01dff3189b26051d29b1d44a289c6dfb45bd9b6b0e98"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "session": "ses-func05",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func05/func/sub-MSC01_ses-func05_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 118288004,
+        "sha256": "e7044b27417c61dbed04048ecb9356e6b8bb6d02ea5f0a6224117e4744007f36",
+        "object_bytes": 118288004,
+        "etag": "\"27b58a3aa39c56844db5fdd999aa5fe3\"",
+        "version_id": "knV3Drqxz92NBVDD3LU3d5GpmtNAoXSj",
+        "attempt": 1,
+        "md5": "27b58a3aa39c56844db5fdd999aa5fe3"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 27849,
+          "native_min_support": 2352,
+          "calibration_fingerprint": "b3f4780903a9acb0c1559aad947762d7bbe605dafb76b4bb2bc1fa9c4acb7a14",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8699510672255643,
+            "supported_labels": 100,
+            "min_support_voxels": 29,
+            "angle_max_abs_rad": 0.012522074090621777,
+            "translation_delta_from_centroid_mm": 2.8085595638326244,
+            "fingerprint": "2850fdca8cd536898858b6841778a6bdb7e3931a2e9603518638e7f4bcfc1b5a"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 27855,
+          "native_min_support": 2355,
+          "calibration_fingerprint": "82cdc90e0108aa0d97b461fba68a32cd7fff1673ff18f3d19cbcb8a4d0326227",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8709207919055886,
+            "supported_labels": 100,
+            "min_support_voxels": 28,
+            "angle_max_abs_rad": 0.02183121117426348,
+            "translation_delta_from_centroid_mm": 3.3834731320187825,
+            "fingerprint": "a60bf02ce37dcd085c173a4324530b271cdf4e784b633139ff28b3283a854e5f"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "session": "ses-func06",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func06/func/sub-MSC01_ses-func06_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 115450459,
+        "sha256": "20dbae3f0505d28ade1f8e257d1ff443d2f1fe7e47068c98ffb724097cde5ef9",
+        "object_bytes": 115450459,
+        "etag": "\"904330513df657d5307a7105315ae3e7\"",
+        "version_id": "lBUjtfNI9m8q028j9sPeY43sZGbuBewC",
+        "attempt": 1,
+        "md5": "904330513df657d5307a7105315ae3e7"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 27801,
+          "native_min_support": 2257,
+          "calibration_fingerprint": "497004cddfea352e6eab1f52e17ff4086b75cf8221991464f7d97b95ec595984",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8654521201909576,
+            "supported_labels": 100,
+            "min_support_voxels": 20,
+            "angle_max_abs_rad": 0.012733595114121839,
+            "translation_delta_from_centroid_mm": 4.5244636709425174,
+            "fingerprint": "7959300ac84aa2b9d179141c3da94004e6a968efea7a759fbf7fda11bcbf91ee"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 27804,
+          "native_min_support": 2257,
+          "calibration_fingerprint": "61aab1aab98c34fca77123aa309a3edc5f368767fece1cd55970f36119f00c2b",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8660184632665239,
+            "supported_labels": 100,
+            "min_support_voxels": 23,
+            "angle_max_abs_rad": 0.010665760885450163,
+            "translation_delta_from_centroid_mm": 3.5776711397039125,
+            "fingerprint": "5c05b671d1689f222417dce2cfeb8c1c6d82bc963ec91d7fde998b4d4226571e"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "session": "ses-func07",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func07/func/sub-MSC01_ses-func07_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 117813767,
+        "sha256": "f02a48d581c0e268350104057372337fa44fd81d17fd4c470c598073dae5acec",
+        "object_bytes": 117813767,
+        "etag": "\"96f9febbe5e384931621fd02eb54a502\"",
+        "version_id": "OkZ4jAe8Ry4sip4h0pDWLjEY3E7brCL0",
+        "attempt": 1,
+        "md5": "96f9febbe5e384931621fd02eb54a502"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28213,
+          "native_min_support": 2327,
+          "calibration_fingerprint": "42ed58cbfd004c75780d87d612f2964537b877cd1e90359fe9eb27cd551dc506",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8607559658596063,
+            "supported_labels": 100,
+            "min_support_voxels": 20,
+            "angle_max_abs_rad": 0.01704019765536568,
+            "translation_delta_from_centroid_mm": 5.353687380008231,
+            "fingerprint": "7e320ff25effc0e5b05f0d85bcd3c64221104d8b890f2af70e437ac89b24629f"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28214,
+          "native_min_support": 2328,
+          "calibration_fingerprint": "6353bd7cd6cb0724a7941d418193b9d7e69476a5d002261603eb1a72b2a44dfa",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8609802895517181,
+            "supported_labels": 100,
+            "min_support_voxels": 24,
+            "angle_max_abs_rad": 0.010751867918378961,
+            "translation_delta_from_centroid_mm": 5.692120880376012,
+            "fingerprint": "a0d7e9b4e80c5453be6860440cda2271df7e92b586a56f3ea8f528466acb819e"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "session": "ses-func08",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func08/func/sub-MSC01_ses-func08_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 118382283,
+        "sha256": "c4e1faee447cee9434c548d0d4fed26d14d60ce93f666eba50ccd3dfb70d4633",
+        "object_bytes": 118382283,
+        "etag": "\"20528c65e5d30ff5fe415eed037642ce\"",
+        "version_id": "X6PJAKWuhwCfRtmWz2gS9v8n8X1Bkx3C",
+        "attempt": 1,
+        "md5": "20528c65e5d30ff5fe415eed037642ce"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28324,
+          "native_min_support": 2272,
+          "calibration_fingerprint": "b71ce526520a6d25274699b16d01293d8b894ebc00726f5136e4c205d4f89bb1",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8659346807469054,
+            "supported_labels": 100,
+            "min_support_voxels": 36,
+            "angle_max_abs_rad": 0.032549064829395305,
+            "translation_delta_from_centroid_mm": 2.7565309456773592,
+            "fingerprint": "f755ab8113079aadc8698f7ba43b010d9e6f77756dfd539ba701b2c7820e1535"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28337,
+          "native_min_support": 2273,
+          "calibration_fingerprint": "01d4d913f50f97f48549bf59023fdc9ac6681e97f6f541ce25e8d0b77b8c9c1b",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8671260357610118,
+            "supported_labels": 100,
+            "min_support_voxels": 37,
+            "angle_max_abs_rad": 0.022964595179643346,
+            "translation_delta_from_centroid_mm": 0.8416160895118853,
+            "fingerprint": "2ab635ef509f85e184edef8509105ee877a33094f083b5c70ed0729fa5f0b5f4"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "session": "ses-func09",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func09/func/sub-MSC01_ses-func09_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 117919343,
+        "sha256": "18bf3e6d5dad1a6a3a7a1bcb37816be00a347eacf3930153d9ee2b5c323122b1",
+        "object_bytes": 117919343,
+        "etag": "\"44a901c40aac1a26529dcc2b7c6a6719\"",
+        "version_id": "sZd3MHyxrJ7w3hQbEk5deaIp8fffa6Do",
+        "attempt": 1,
+        "md5": "44a901c40aac1a26529dcc2b7c6a6719"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 27894,
+          "native_min_support": 2304,
+          "calibration_fingerprint": "e3b441f7f8ff5d1306f9cfc9c8de4f847a1ae0d173c8ef94defa6ed4eb86a167",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8701050453325851,
+            "supported_labels": 100,
+            "min_support_voxels": 30,
+            "angle_max_abs_rad": 0.01420278518510358,
+            "translation_delta_from_centroid_mm": 1.8456427980728027,
+            "fingerprint": "5665f057c95542fb01b3b00ccc2dadde7c34645e632fac1f16e79c1b051dcfa0"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 27897,
+          "native_min_support": 2304,
+          "calibration_fingerprint": "34725b8c3f31ec9bfc87e59459f2be3b311d198920c9eedfec8ec99bae6a98b3",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8688702723544464,
+            "supported_labels": 100,
+            "min_support_voxels": 32,
+            "angle_max_abs_rad": 0.005765982542833097,
+            "translation_delta_from_centroid_mm": 2.0443493301094384,
+            "fingerprint": "ec2dcddbe46fe886820903f6cfbf578ce7562547f020fc21c5403eae3314dc84"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "session": "ses-func10",
+      "status": "spatial_coverage_reject",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func10/func/sub-MSC01_ses-func10_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 119038227,
+        "sha256": "8d83c47425fbbd0d2f4f76d1b919dcca74e69e47d12d447c1f3e3e5514cb884f",
+        "object_bytes": 119038227,
+        "etag": "\"ba3eced59ba08ad3e48231ca1c96e9a0\"",
+        "version_id": "jkW0gyV97jJvsRs55xirMkAZ1s6gT21T",
+        "attempt": 1,
+        "md5": "ba3eced59ba08ad3e48231ca1c96e9a0"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28133,
+          "native_min_support": 2285,
+          "calibration_fingerprint": "34f7cabff235fdec694553fe09eb1fa55d23d82a0e9cc0840a301491b363145d",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8713549401589936,
+            "supported_labels": 100,
+            "min_support_voxels": 25,
+            "angle_max_abs_rad": 0.028157112395528778,
+            "translation_delta_from_centroid_mm": 3.2101024396518656,
+            "fingerprint": "6a7846caca1adca86c24e98534b401f73704c1755ff60e6cd43ca8d6d9d753fc"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28146,
+          "native_min_support": 2285,
+          "calibration_fingerprint": "86741c64d910e8c15441d1f4c4a920d6dab87ef72a535d591202d74c163db51b",
+          "atlas": {
+            "coarse_gate_pass": false,
+            "mask_dice": 0.8447919223083126,
+            "supported_labels": 99,
+            "min_support_voxels": 3,
+            "angle_max_abs_rad": 0.014417650267883756,
+            "translation_delta_from_centroid_mm": 10.759049553072701,
+            "fingerprint": "59c9f4a3a5fd36f1ab2362adaa5ca38cc270ea4159d2aa30db2939abc3d37643"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 0,
+        "coverage_pass": false,
+        "geometry_pass": false,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "session": "ses-func01",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func01/func/sub-MSC02_ses-func01_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 118474068,
+        "sha256": "13a11307e9413c65eb3226da2b4d70468e600495218ec82a907eb5d80939af22",
+        "object_bytes": 118474068,
+        "etag": "\"f26bb988abcff7491cc564928c863085\"",
+        "version_id": "vGJjUYVysP3BIxMY7bxg77VeIIDlHGxn",
+        "attempt": 1,
+        "md5": "f26bb988abcff7491cc564928c863085"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 29008,
+          "native_min_support": 2214,
+          "calibration_fingerprint": "d105ea834475a658a8255ca28d3cd5b1a58cf0576eef6826c36368e16f1584f2",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8480118276057694,
+            "supported_labels": 100,
+            "min_support_voxels": 22,
+            "angle_max_abs_rad": 0.030956564865606998,
+            "translation_delta_from_centroid_mm": 5.0694206321862865,
+            "fingerprint": "cbd614f6a4be4c4a8c22ac400c2da4dfaf3eec55d5461b8c4a00d26e54ed26cd"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 29024,
+          "native_min_support": 2214,
+          "calibration_fingerprint": "67358ac2fddf367ad2493a7f6b47ffd80c7fc19280fac3d64a121407e52a19b2",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8485265767006335,
+            "supported_labels": 100,
+            "min_support_voxels": 33,
+            "angle_max_abs_rad": 0.015291596328399696,
+            "translation_delta_from_centroid_mm": 1.0443026011110017,
+            "fingerprint": "2d6bc86fd8109586b1e17920a13c4a1198e0594d60bb04fc6259c0941d10c3a8"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "session": "ses-func02",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func02/func/sub-MSC02_ses-func02_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 117332395,
+        "sha256": "ce8e60c872e0fc482cf7918d21a9118ebf7546af83f785eab0e3c755e472eff4",
+        "object_bytes": 117332395,
+        "etag": "\"aee44046474dc3487148ee1d5728eb90\"",
+        "version_id": "A3ch0yoQEKhj8CiPvzCOuzY3I.hf6Zmc",
+        "attempt": 1,
+        "md5": "aee44046474dc3487148ee1d5728eb90"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28581,
+          "native_min_support": 2218,
+          "calibration_fingerprint": "03f4dbd11b4cacc94f2b1ee0c7eab58abeedb12d28a4afb8d92b6cbcb1a39a00",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8647670107399607,
+            "supported_labels": 100,
+            "min_support_voxels": 25,
+            "angle_max_abs_rad": 0.02144554933438713,
+            "translation_delta_from_centroid_mm": 2.403051917044093,
+            "fingerprint": "598a2a5e50ea8f692d86c1bd4c0847b7014aaac98d0b51c3974fdee608f12062"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28572,
+          "native_min_support": 2218,
+          "calibration_fingerprint": "733a8193d1df6b55f91c7c95dc64c1d056b09046ae969d68db2fa4dd23f5dc14",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8638752566913787,
+            "supported_labels": 100,
+            "min_support_voxels": 23,
+            "angle_max_abs_rad": 0.0164267717130009,
+            "translation_delta_from_centroid_mm": 2.7479898784799293,
+            "fingerprint": "a8dca2639a0d4b69f6c668bae050700af30eebdb256b68b01281b10399aca31a"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "session": "ses-func03",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func03/func/sub-MSC02_ses-func03_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 117896621,
+        "sha256": "bf785acc25650cf5063f9acfb55b65c7fbbffa5b3ea2fe5df47b0db94eab0120",
+        "object_bytes": 117896621,
+        "etag": "\"0a4428d50cd42637772d28c240340189\"",
+        "version_id": "Dp9wHWiay.jTz0o_GAMWTzM7MfInKosc",
+        "attempt": 1,
+        "md5": "0a4428d50cd42637772d28c240340189"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28493,
+          "native_min_support": 2182,
+          "calibration_fingerprint": "4c9d6b304e27899d2c986aba2cc7af4cef39c870a5fedc4ebd89679274b1085c",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8658898231169103,
+            "supported_labels": 100,
+            "min_support_voxels": 21,
+            "angle_max_abs_rad": 0.023608368793307122,
+            "translation_delta_from_centroid_mm": 3.133791496683421,
+            "fingerprint": "cb352b422f2db58016c2d369f97f60a0058d1129acffc76d5674eb13805091ff"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28503,
+          "native_min_support": 2182,
+          "calibration_fingerprint": "39621e4c70d38d5f9e4afd95a56c092dc9f55ac3b6daae91d2f0901adcab0fae",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8633820735809268,
+            "supported_labels": 100,
+            "min_support_voxels": 26,
+            "angle_max_abs_rad": 0.02714750094460406,
+            "translation_delta_from_centroid_mm": 3.36150734711569,
+            "fingerprint": "a709cbfd4ed24c7721f7e98c098e6bb6e1b53f3ebde30dbd0357385d978f73d6"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "session": "ses-func04",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func04/func/sub-MSC02_ses-func04_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 119837458,
+        "sha256": "f23af752ffa2828df20406bf80fc27d7700b49bd9b5b77828b7dcd5eaab88c66",
+        "object_bytes": 119837458,
+        "etag": "\"6c2897927edeef3a1dbcce29cf168986\"",
+        "version_id": "ESAUqk9yFE_EysPp.JZfD79somaNQ58n",
+        "attempt": 1,
+        "md5": "6c2897927edeef3a1dbcce29cf168986"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28678,
+          "native_min_support": 2194,
+          "calibration_fingerprint": "2ef96db5dbc6032df5b496c8ab9d23fdbb05f6bd589c5d6ac90547c57c7cfe84",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8607845177400895,
+            "supported_labels": 100,
+            "min_support_voxels": 25,
+            "angle_max_abs_rad": 0.029440171504594034,
+            "translation_delta_from_centroid_mm": 3.4899045631389614,
+            "fingerprint": "2d4b49faf41d68767129a94a9db9169450f510153f404f933c607f3927349048"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28684,
+          "native_min_support": 2194,
+          "calibration_fingerprint": "d8ffe40087165c2f03a3c759ea9ea5313ae963652162ae1cb10f2a1962adf818",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8603651987110634,
+            "supported_labels": 100,
+            "min_support_voxels": 20,
+            "angle_max_abs_rad": 0.03177726293211224,
+            "translation_delta_from_centroid_mm": 3.685504879492149,
+            "fingerprint": "a33fc6820834e38011485f8019e06a8012d87f7d17852edf2f2d210671e93457"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "session": "ses-func05",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func05/func/sub-MSC02_ses-func05_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 122156746,
+        "sha256": "2d145db7098ff29e60b7e860f93614f72ffda5845ac99de332423006944f0f4a",
+        "object_bytes": 122156746,
+        "etag": "\"c4604bf62dbb200d7c64895f60b3f456\"",
+        "version_id": "JHDwIiOUraDftf7YQ7NxfAapHTjGNmJ_",
+        "attempt": 1,
+        "md5": "c4604bf62dbb200d7c64895f60b3f456"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 29139,
+          "native_min_support": 2689,
+          "calibration_fingerprint": "af0a886e647864a8e2a7afd8ea1b5981edbe1e584e3ff171b36e2aed2d131d84",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8519948080338844,
+            "supported_labels": 100,
+            "min_support_voxels": 32,
+            "angle_max_abs_rad": 0.028464440869396104,
+            "translation_delta_from_centroid_mm": 4.258856623156762,
+            "fingerprint": "9569ef395c090e5e9925e001dbfab15075ff5b6622b86734d77488bb0d352bfd"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 29145,
+          "native_min_support": 2691,
+          "calibration_fingerprint": "b510df4cd81db9201813db2ef456fe4764d417409f6660ecf14e381d9e4e7daa",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8525508548395361,
+            "supported_labels": 100,
+            "min_support_voxels": 37,
+            "angle_max_abs_rad": 0.019187159725612486,
+            "translation_delta_from_centroid_mm": 4.484807102230419,
+            "fingerprint": "4435f03df3ace936fc528896aee2e4c935b2d3cecfe63ac201250540ebef16dc"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "session": "ses-func06",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func06/func/sub-MSC02_ses-func06_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 120169488,
+        "sha256": "c4a7b5a7b2b32bf97c363e0ae8180441ed9bc3a29dba2fe72e5eeb3671f0d74d",
+        "object_bytes": 120169488,
+        "etag": "\"73202c01ac41cd7bdf605bec155aba61\"",
+        "version_id": "wXi_sESUfex7CmbMdz4H6prw6SWXc525",
+        "attempt": 1,
+        "md5": "73202c01ac41cd7bdf605bec155aba61"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28633,
+          "native_min_support": 2244,
+          "calibration_fingerprint": "94009742d46d718e87cd81990abd3beffcb20fa0876145811b7cfe896c9c1b73",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8516506332618174,
+            "supported_labels": 100,
+            "min_support_voxels": 22,
+            "angle_max_abs_rad": 0.012161069730541124,
+            "translation_delta_from_centroid_mm": 5.473155019842172,
+            "fingerprint": "f0b04b99af7c0a7a389aaba6097ff8cf7d1be07974edf0ae0d90f772781ac33e"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28627,
+          "native_min_support": 2244,
+          "calibration_fingerprint": "c11420138fffc1ee59a88bb56bd63869ad4dbcea76f31a5043065ead19cbd978",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8570189739498422,
+            "supported_labels": 100,
+            "min_support_voxels": 24,
+            "angle_max_abs_rad": 0.02495598404783477,
+            "translation_delta_from_centroid_mm": 2.2319339753564935,
+            "fingerprint": "7226d31c963c6aa2454f638d0085d89531a1a3dde2223a8bd3214629888160a6"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "session": "ses-func07",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func07/func/sub-MSC02_ses-func07_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 117293687,
+        "sha256": "53e7666c8701e2a4ab59f35901a0938b042274b4544343de987fdfa5b88c79a0",
+        "object_bytes": 117293687,
+        "etag": "\"c0a1150f13d6100ad7d3e3deb0bc5e4a\"",
+        "version_id": "cq1lJNlCiNearEr61ODYA_JwYg.eSLqu",
+        "attempt": 1,
+        "md5": "c0a1150f13d6100ad7d3e3deb0bc5e4a"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28055,
+          "native_min_support": 1760,
+          "calibration_fingerprint": "6c4cbd1e8564e675358ed1d51f970e03c2985c81d32895f15f87e71db6a5594e",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.862763183567767,
+            "supported_labels": 100,
+            "min_support_voxels": 17,
+            "angle_max_abs_rad": 0.025568583182322805,
+            "translation_delta_from_centroid_mm": 4.296544193843713,
+            "fingerprint": "5a26165893d658f84c4e706187ecd8f03b0de9e0ae19f8711993deff2081e416"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28065,
+          "native_min_support": 1760,
+          "calibration_fingerprint": "625f91d55ad247383e91fcfeb781e95159726d048eb327dfea90febd570ebd82",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8621903128260446,
+            "supported_labels": 100,
+            "min_support_voxels": 21,
+            "angle_max_abs_rad": 0.02576427846364739,
+            "translation_delta_from_centroid_mm": 2.863005954293284,
+            "fingerprint": "3616686d2abeda5c837815ffbf00907dbdbb75232dc4340c82df75c46fec1460"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "session": "ses-func08",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func08/func/sub-MSC02_ses-func08_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 119182347,
+        "sha256": "29fe68078340b5c1ce9d5038733cb6ef564328873fbd60c04180eaaa5711801b",
+        "object_bytes": 119182347,
+        "etag": "\"005a6a2c9c438b8feeb73da30057fa50\"",
+        "version_id": "Dov7EFhvJNBXbzPQs3q4wm1Bf9Ii3P2M",
+        "attempt": 1,
+        "md5": "005a6a2c9c438b8feeb73da30057fa50"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28945,
+          "native_min_support": 2280,
+          "calibration_fingerprint": "62d0b6dbf616151852febab648c118387f79eaf7f6f803fa47c23c2d8a5f1ab3",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.858552745091273,
+            "supported_labels": 100,
+            "min_support_voxels": 15,
+            "angle_max_abs_rad": 0.015359922785398005,
+            "translation_delta_from_centroid_mm": 3.405147173657107,
+            "fingerprint": "45973af44e026e15c3650d4f0721951c85d319a3926ea3ed1ba7aed96ab82096"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28939,
+          "native_min_support": 2280,
+          "calibration_fingerprint": "3e1c863ab2a53986eced85744284097f2d4be5cd341a13e0ca8e29af5d4b5787",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8616682805367271,
+            "supported_labels": 100,
+            "min_support_voxels": 23,
+            "angle_max_abs_rad": 0.015180998060635949,
+            "translation_delta_from_centroid_mm": 2.7088129344321437,
+            "fingerprint": "651a0e97b089aac21c6777078701a810b851fca34f98fbcd54aa2fd25edef16b"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "session": "ses-func09",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func09/func/sub-MSC02_ses-func09_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 118964362,
+        "sha256": "9795b7a6f528700747cb273fbe51bc65cad509f63580bd54eb6e01dd0c56dd4e",
+        "object_bytes": 118964362,
+        "etag": "\"87ed3af23e5065198f07c49d352ab27c\"",
+        "version_id": "SiZM6UbmiZiSlbABfPEyI2o5TRtzyy4a",
+        "attempt": 1,
+        "md5": "87ed3af23e5065198f07c49d352ab27c"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 29150,
+          "native_min_support": 2215,
+          "calibration_fingerprint": "01bb19fe99afaba132ccf723bfa78456b9b5068313accad077e4b75880b244c6",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8577734098863774,
+            "supported_labels": 100,
+            "min_support_voxels": 13,
+            "angle_max_abs_rad": 0.026494684886970918,
+            "translation_delta_from_centroid_mm": 4.278351138982322,
+            "fingerprint": "b912a76fa890c541576474e299ebd8f72277eca5e2b2e42daa2b76acc0581be4"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 29148,
+          "native_min_support": 2215,
+          "calibration_fingerprint": "696c607e78d1e1a507f3c83a548c5bdcbe41a35cff9fd4b8cb134b54fc45b53a",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8575903614457832,
+            "supported_labels": 100,
+            "min_support_voxels": 21,
+            "angle_max_abs_rad": 0.012579878310230434,
+            "translation_delta_from_centroid_mm": 2.5037515051429073,
+            "fingerprint": "0fc221ded3bc777d5bc629fef16c0832230d55344e66af6ae77c8c2c19f45b8b"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "session": "ses-func10",
+      "status": "admitted",
+      "source": {
+        "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func10/func/sub-MSC02_ses-func10_task-rest_bold.nii.gz",
+        "mode": "GET",
+        "status": 200,
+        "received_bytes": 118643574,
+        "sha256": "790a2adc842db891ff85aff6202cff3eb6153c80c5d2beaf4d186c8591c11fcc",
+        "object_bytes": 118643574,
+        "etag": "\"38f968e05ad16662992c0fa7559b4315\"",
+        "version_id": "7s8WS1oHZ9Tnqa_jfwrrFEENooRiC1v8",
+        "attempt": 1,
+        "md5": "38f968e05ad16662992c0fa7559b4315"
+      },
+      "volume_clock": {
+        "shape": [
+          64,
+          64,
+          36,
+          818
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 2.200000047683716,
+        "frames": 818,
+        "frame_coverage_s": 1799.6000390052795,
+        "first_to_last_s": 1797.4000389575958
+      },
+      "prefix": {
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 48,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "fit_withheld": {
+          "fit_volumes_used": 19,
+          "mask_voxels": 28617,
+          "native_min_support": 2089,
+          "calibration_fingerprint": "38204b78cb602f7d5fe24cf5742c7cb1f12ff3eb6bbb691ab026940eae1061d6",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8657610588645072,
+            "supported_labels": 100,
+            "min_support_voxels": 16,
+            "angle_max_abs_rad": 0.0322997925338656,
+            "translation_delta_from_centroid_mm": 3.077724670750768,
+            "fingerprint": "e5a2bbe283c295393a06902348b3b6942d4eac5fd42178bb5eeba348c4b4d35b"
+          }
+        },
+        "fit_clean": {
+          "fit_volumes_used": 20,
+          "mask_voxels": 28611,
+          "native_min_support": 2089,
+          "calibration_fingerprint": "02bfb02afd993d066d56d0cc3dd2f4291464d8eb205c21548fb2d44e583f5299",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.8646945136071597,
+            "supported_labels": 100,
+            "min_support_voxels": 15,
+            "angle_max_abs_rad": 0.024601382634773312,
+            "translation_delta_from_centroid_mm": 3.1538432012251083,
+            "fingerprint": "0a91a33c2b355ffe46da4ddfa84ea864bfb535368a699e4416efbb5462c8f873"
+          }
+        },
+        "atlas_full_frames_withheld": 23,
+        "atlas_full_frames_clean": 24,
+        "coverage_pass": true,
+        "geometry_pass": true,
+        "prefix_pass": true
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "url": "https://raw.githubusercontent.com/templateflow/tpl-MNI152NLin2009cAsym/c8b011287c385f4d1dbb20869e30359957045746/tpl-MNI152NLin2009cAsym_res-02_T2w.nii.gz",
+      "mode": "whole_object",
+      "status": 200,
+      "received_bytes": 134,
+      "sha256": "a72e2c188d1e92a1711736b210a272c9e990f55751c2e2ddc324bd06e0fac2c9"
+    },
+    {
+      "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_T2w.nii.gz",
+      "mode": "whole_object",
+      "status": 200,
+      "received_bytes": 1717372,
+      "sha256": "2228a730b59f5a6443a55007c98c6fa00deefcbc264aefbc7fca7e3ddb6a9aa9",
+      "object_digest_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/templateflow/tpl-MNI152NLin2009cAsym/c8b011287c385f4d1dbb20869e30359957045746/tpl-MNI152NLin2009cAsym_res-02_desc-brain_mask.nii.gz",
+      "mode": "whole_object",
+      "status": 200,
+      "received_bytes": 130,
+      "sha256": "466e3add8dc91c70e2c6d51cc245ea1b136395f0137d9736aa598db7ccddfa30"
+    },
+    {
+      "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-brain_mask.nii.gz",
+      "mode": "whole_object",
+      "status": 200,
+      "received_bytes": 29576,
+      "sha256": "7a71e9ce99d2af7b68bb5c163908c8e25f4c7a198806fb0893a5c1759b480ecd",
+      "object_digest_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/templateflow/tpl-MNI152NLin2009cAsym/c8b011287c385f4d1dbb20869e30359957045746/tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-100Parcels7Networks_dseg.nii.gz",
+      "mode": "whole_object",
+      "status": 200,
+      "received_bytes": 130,
+      "sha256": "431c661a1be48067e9f125649f1d1045b8ce4f0d5c47243e08d5424054582814"
+    },
+    {
+      "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-100Parcels7Networks_dseg.nii.gz",
+      "mode": "whole_object",
+      "status": 200,
+      "received_bytes": 77904,
+      "sha256": "7221cee56943599833dc2b98aac56626584e9c0067f28c768b46f7b7ff7408ac",
+      "object_digest_verified": true
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func01/func/sub-MSC01_ses-func01_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 118794131,
+      "etag": "\"189c28b6f216af59264df68c6e0e6092\"",
+      "version_id": "R235EwaXl59rvoMMRNNfGpI8jhLO2ZMg"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func01/func/sub-MSC01_ses-func01_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 118794131,
+      "sha256": "a0f0a0f6a811306c171561b3d2be2d1d7b7e9c9590057e144ae778f0c94f967a",
+      "object_bytes": 118794131,
+      "etag": "\"189c28b6f216af59264df68c6e0e6092\"",
+      "version_id": "R235EwaXl59rvoMMRNNfGpI8jhLO2ZMg",
+      "attempt": 1,
+      "md5": "189c28b6f216af59264df68c6e0e6092"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func02/func/sub-MSC01_ses-func02_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 117513016,
+      "etag": "\"88338b426a161d916abc62e4b0178dab\"",
+      "version_id": ".scjdKyUaC2f9IFZbgDpiY7xI.HdUvTW"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func02/func/sub-MSC01_ses-func02_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 117513016,
+      "sha256": "a2e66cd2923a8fd03aac78d33ada25755b6515d014fbea4ae93d83e7b8d7916b",
+      "object_bytes": 117513016,
+      "etag": "\"88338b426a161d916abc62e4b0178dab\"",
+      "version_id": ".scjdKyUaC2f9IFZbgDpiY7xI.HdUvTW",
+      "attempt": 1,
+      "md5": "88338b426a161d916abc62e4b0178dab"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func03/func/sub-MSC01_ses-func03_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 116657920,
+      "etag": "\"c315fa76140c421d7bb146ca01fda879\"",
+      "version_id": "Pkb9Md7Ybl43rBX4sV_gchs0U3Odr_9O"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func03/func/sub-MSC01_ses-func03_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 116657920,
+      "sha256": "8ac4667570ec6b1e999a571560522be469707a5de8cbaaa32e42c2ce16cec2ae",
+      "object_bytes": 116657920,
+      "etag": "\"c315fa76140c421d7bb146ca01fda879\"",
+      "version_id": "Pkb9Md7Ybl43rBX4sV_gchs0U3Odr_9O",
+      "attempt": 1,
+      "md5": "c315fa76140c421d7bb146ca01fda879"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func04/func/sub-MSC01_ses-func04_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 117881071,
+      "etag": "\"988ce26fc2b23e052a1b57f8a3f44b79\"",
+      "version_id": "O6LvRts8yAlg7bJyG6rItl1N6Fu0iifR"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func04/func/sub-MSC01_ses-func04_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 117881071,
+      "sha256": "918e0cd610ec68e09aef6a958fec290bd763e4667990fda5cbf9fdbeb1cf2aff",
+      "object_bytes": 117881071,
+      "etag": "\"988ce26fc2b23e052a1b57f8a3f44b79\"",
+      "version_id": "O6LvRts8yAlg7bJyG6rItl1N6Fu0iifR",
+      "attempt": 1,
+      "md5": "988ce26fc2b23e052a1b57f8a3f44b79"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func05/func/sub-MSC01_ses-func05_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 118288004,
+      "etag": "\"27b58a3aa39c56844db5fdd999aa5fe3\"",
+      "version_id": "knV3Drqxz92NBVDD3LU3d5GpmtNAoXSj"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func05/func/sub-MSC01_ses-func05_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 118288004,
+      "sha256": "e7044b27417c61dbed04048ecb9356e6b8bb6d02ea5f0a6224117e4744007f36",
+      "object_bytes": 118288004,
+      "etag": "\"27b58a3aa39c56844db5fdd999aa5fe3\"",
+      "version_id": "knV3Drqxz92NBVDD3LU3d5GpmtNAoXSj",
+      "attempt": 1,
+      "md5": "27b58a3aa39c56844db5fdd999aa5fe3"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func06/func/sub-MSC01_ses-func06_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 115450459,
+      "etag": "\"904330513df657d5307a7105315ae3e7\"",
+      "version_id": "lBUjtfNI9m8q028j9sPeY43sZGbuBewC"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func06/func/sub-MSC01_ses-func06_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 115450459,
+      "sha256": "20dbae3f0505d28ade1f8e257d1ff443d2f1fe7e47068c98ffb724097cde5ef9",
+      "object_bytes": 115450459,
+      "etag": "\"904330513df657d5307a7105315ae3e7\"",
+      "version_id": "lBUjtfNI9m8q028j9sPeY43sZGbuBewC",
+      "attempt": 1,
+      "md5": "904330513df657d5307a7105315ae3e7"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func07/func/sub-MSC01_ses-func07_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 117813767,
+      "etag": "\"96f9febbe5e384931621fd02eb54a502\"",
+      "version_id": "OkZ4jAe8Ry4sip4h0pDWLjEY3E7brCL0"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func07/func/sub-MSC01_ses-func07_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 117813767,
+      "sha256": "f02a48d581c0e268350104057372337fa44fd81d17fd4c470c598073dae5acec",
+      "object_bytes": 117813767,
+      "etag": "\"96f9febbe5e384931621fd02eb54a502\"",
+      "version_id": "OkZ4jAe8Ry4sip4h0pDWLjEY3E7brCL0",
+      "attempt": 1,
+      "md5": "96f9febbe5e384931621fd02eb54a502"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func08/func/sub-MSC01_ses-func08_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 118382283,
+      "etag": "\"20528c65e5d30ff5fe415eed037642ce\"",
+      "version_id": "X6PJAKWuhwCfRtmWz2gS9v8n8X1Bkx3C"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func08/func/sub-MSC01_ses-func08_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 118382283,
+      "sha256": "c4e1faee447cee9434c548d0d4fed26d14d60ce93f666eba50ccd3dfb70d4633",
+      "object_bytes": 118382283,
+      "etag": "\"20528c65e5d30ff5fe415eed037642ce\"",
+      "version_id": "X6PJAKWuhwCfRtmWz2gS9v8n8X1Bkx3C",
+      "attempt": 1,
+      "md5": "20528c65e5d30ff5fe415eed037642ce"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func09/func/sub-MSC01_ses-func09_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 117919343,
+      "etag": "\"44a901c40aac1a26529dcc2b7c6a6719\"",
+      "version_id": "sZd3MHyxrJ7w3hQbEk5deaIp8fffa6Do"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func09/func/sub-MSC01_ses-func09_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 117919343,
+      "sha256": "18bf3e6d5dad1a6a3a7a1bcb37816be00a347eacf3930153d9ee2b5c323122b1",
+      "object_bytes": 117919343,
+      "etag": "\"44a901c40aac1a26529dcc2b7c6a6719\"",
+      "version_id": "sZd3MHyxrJ7w3hQbEk5deaIp8fffa6Do",
+      "attempt": 1,
+      "md5": "44a901c40aac1a26529dcc2b7c6a6719"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func10/func/sub-MSC01_ses-func10_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 119038227,
+      "etag": "\"ba3eced59ba08ad3e48231ca1c96e9a0\"",
+      "version_id": "jkW0gyV97jJvsRs55xirMkAZ1s6gT21T"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC01/ses-func10/func/sub-MSC01_ses-func10_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 119038227,
+      "sha256": "8d83c47425fbbd0d2f4f76d1b919dcca74e69e47d12d447c1f3e3e5514cb884f",
+      "object_bytes": 119038227,
+      "etag": "\"ba3eced59ba08ad3e48231ca1c96e9a0\"",
+      "version_id": "jkW0gyV97jJvsRs55xirMkAZ1s6gT21T",
+      "attempt": 1,
+      "md5": "ba3eced59ba08ad3e48231ca1c96e9a0"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func01/func/sub-MSC02_ses-func01_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 118474068,
+      "etag": "\"f26bb988abcff7491cc564928c863085\"",
+      "version_id": "vGJjUYVysP3BIxMY7bxg77VeIIDlHGxn"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func01/func/sub-MSC02_ses-func01_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 118474068,
+      "sha256": "13a11307e9413c65eb3226da2b4d70468e600495218ec82a907eb5d80939af22",
+      "object_bytes": 118474068,
+      "etag": "\"f26bb988abcff7491cc564928c863085\"",
+      "version_id": "vGJjUYVysP3BIxMY7bxg77VeIIDlHGxn",
+      "attempt": 1,
+      "md5": "f26bb988abcff7491cc564928c863085"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func02/func/sub-MSC02_ses-func02_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 117332395,
+      "etag": "\"aee44046474dc3487148ee1d5728eb90\"",
+      "version_id": "A3ch0yoQEKhj8CiPvzCOuzY3I.hf6Zmc"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func02/func/sub-MSC02_ses-func02_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 117332395,
+      "sha256": "ce8e60c872e0fc482cf7918d21a9118ebf7546af83f785eab0e3c755e472eff4",
+      "object_bytes": 117332395,
+      "etag": "\"aee44046474dc3487148ee1d5728eb90\"",
+      "version_id": "A3ch0yoQEKhj8CiPvzCOuzY3I.hf6Zmc",
+      "attempt": 1,
+      "md5": "aee44046474dc3487148ee1d5728eb90"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func03/func/sub-MSC02_ses-func03_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 117896621,
+      "etag": "\"0a4428d50cd42637772d28c240340189\"",
+      "version_id": "Dp9wHWiay.jTz0o_GAMWTzM7MfInKosc"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func03/func/sub-MSC02_ses-func03_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 117896621,
+      "sha256": "bf785acc25650cf5063f9acfb55b65c7fbbffa5b3ea2fe5df47b0db94eab0120",
+      "object_bytes": 117896621,
+      "etag": "\"0a4428d50cd42637772d28c240340189\"",
+      "version_id": "Dp9wHWiay.jTz0o_GAMWTzM7MfInKosc",
+      "attempt": 1,
+      "md5": "0a4428d50cd42637772d28c240340189"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func04/func/sub-MSC02_ses-func04_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 119837458,
+      "etag": "\"6c2897927edeef3a1dbcce29cf168986\"",
+      "version_id": "ESAUqk9yFE_EysPp.JZfD79somaNQ58n"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func04/func/sub-MSC02_ses-func04_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 119837458,
+      "sha256": "f23af752ffa2828df20406bf80fc27d7700b49bd9b5b77828b7dcd5eaab88c66",
+      "object_bytes": 119837458,
+      "etag": "\"6c2897927edeef3a1dbcce29cf168986\"",
+      "version_id": "ESAUqk9yFE_EysPp.JZfD79somaNQ58n",
+      "attempt": 1,
+      "md5": "6c2897927edeef3a1dbcce29cf168986"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func05/func/sub-MSC02_ses-func05_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 122156746,
+      "etag": "\"c4604bf62dbb200d7c64895f60b3f456\"",
+      "version_id": "JHDwIiOUraDftf7YQ7NxfAapHTjGNmJ_"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func05/func/sub-MSC02_ses-func05_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 122156746,
+      "sha256": "2d145db7098ff29e60b7e860f93614f72ffda5845ac99de332423006944f0f4a",
+      "object_bytes": 122156746,
+      "etag": "\"c4604bf62dbb200d7c64895f60b3f456\"",
+      "version_id": "JHDwIiOUraDftf7YQ7NxfAapHTjGNmJ_",
+      "attempt": 1,
+      "md5": "c4604bf62dbb200d7c64895f60b3f456"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func06/func/sub-MSC02_ses-func06_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 120169488,
+      "etag": "\"73202c01ac41cd7bdf605bec155aba61\"",
+      "version_id": "wXi_sESUfex7CmbMdz4H6prw6SWXc525"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func06/func/sub-MSC02_ses-func06_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 120169488,
+      "sha256": "c4a7b5a7b2b32bf97c363e0ae8180441ed9bc3a29dba2fe72e5eeb3671f0d74d",
+      "object_bytes": 120169488,
+      "etag": "\"73202c01ac41cd7bdf605bec155aba61\"",
+      "version_id": "wXi_sESUfex7CmbMdz4H6prw6SWXc525",
+      "attempt": 1,
+      "md5": "73202c01ac41cd7bdf605bec155aba61"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func07/func/sub-MSC02_ses-func07_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 117293687,
+      "etag": "\"c0a1150f13d6100ad7d3e3deb0bc5e4a\"",
+      "version_id": "cq1lJNlCiNearEr61ODYA_JwYg.eSLqu"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func07/func/sub-MSC02_ses-func07_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 117293687,
+      "sha256": "53e7666c8701e2a4ab59f35901a0938b042274b4544343de987fdfa5b88c79a0",
+      "object_bytes": 117293687,
+      "etag": "\"c0a1150f13d6100ad7d3e3deb0bc5e4a\"",
+      "version_id": "cq1lJNlCiNearEr61ODYA_JwYg.eSLqu",
+      "attempt": 1,
+      "md5": "c0a1150f13d6100ad7d3e3deb0bc5e4a"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func08/func/sub-MSC02_ses-func08_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 119182347,
+      "etag": "\"005a6a2c9c438b8feeb73da30057fa50\"",
+      "version_id": "Dov7EFhvJNBXbzPQs3q4wm1Bf9Ii3P2M"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func08/func/sub-MSC02_ses-func08_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 119182347,
+      "sha256": "29fe68078340b5c1ce9d5038733cb6ef564328873fbd60c04180eaaa5711801b",
+      "object_bytes": 119182347,
+      "etag": "\"005a6a2c9c438b8feeb73da30057fa50\"",
+      "version_id": "Dov7EFhvJNBXbzPQs3q4wm1Bf9Ii3P2M",
+      "attempt": 1,
+      "md5": "005a6a2c9c438b8feeb73da30057fa50"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func09/func/sub-MSC02_ses-func09_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 118964362,
+      "etag": "\"87ed3af23e5065198f07c49d352ab27c\"",
+      "version_id": "SiZM6UbmiZiSlbABfPEyI2o5TRtzyy4a"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func09/func/sub-MSC02_ses-func09_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 118964362,
+      "sha256": "9795b7a6f528700747cb273fbe51bc65cad509f63580bd54eb6e01dd0c56dd4e",
+      "object_bytes": 118964362,
+      "etag": "\"87ed3af23e5065198f07c49d352ab27c\"",
+      "version_id": "SiZM6UbmiZiSlbABfPEyI2o5TRtzyy4a",
+      "attempt": 1,
+      "md5": "87ed3af23e5065198f07c49d352ab27c"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func10/func/sub-MSC02_ses-func10_task-rest_bold.nii.gz",
+      "mode": "HEAD",
+      "status": 200,
+      "received_bytes": 0,
+      "sha256": null,
+      "object_bytes": 118643574,
+      "etag": "\"38f968e05ad16662992c0fa7559b4315\"",
+      "version_id": "7s8WS1oHZ9Tnqa_jfwrrFEENooRiC1v8"
+    },
+    {
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000224/sub-MSC02/ses-func10/func/sub-MSC02_ses-func10_task-rest_bold.nii.gz",
+      "mode": "GET",
+      "status": 200,
+      "received_bytes": 118643574,
+      "sha256": "790a2adc842db891ff85aff6202cff3eb6153c80c5d2beaf4d186c8591c11fcc",
+      "object_bytes": 118643574,
+      "etag": "\"38f968e05ad16662992c0fa7559b4315\"",
+      "version_id": "7s8WS1oHZ9Tnqa_jfwrrFEENooRiC1v8",
+      "attempt": 1,
+      "md5": "38f968e05ad16662992c0fa7559b4315"
+    }
+  ],
+  "source_sha256": {
+    "experiments.magi_hg_round.h0_t_msc_intake": "5b1a3f4bcf30c8ed4769e1766d4ceacea5e0b8a5604af9924ad0ea370d98622b",
+    "experiments.magi_hg_round.h0_hcptrt_raw_operator": "4e5845f49f28eecfea24b5ebbcd54ca717b215858ae4f995caf2dc52c343e4ae",
+    "experiments.magi_hg_round.h0_hcptrt_raw_audit": "e99e6a914964e0022670527d63ec9f21752f8fd3f41ac429dd55e5702aa30dd9",
+    "experiments.magi_hg_round.h0_hcptrt_projection": "0ec3e2f76cdb6c1fa9ae59b1abda6c48b44e4596ce692cf50dfcc2346c625a3e",
+    "experiments.magi_hg_round.h0_hcptrt_feasibility": "cc7db155b919d022780b2f1460c2cc24158b23e116f443266e2b62f72cfe2eb3",
+    "experiments.magi_hg_round.launch_contract": "5fb6c26d9eb41dbbb6668452336f5d3a944fcecb37a41d97ae75faa533b81243"
+  },
+  "driver_sha256": "2a647a0e2b87bb3196671cb603316352434350337e9954e2d320f665e07d2bd7",
+  "requests": 46,
+  "bytes": 2369514213
+}
