@@ -344,7 +344,7 @@
    "reason": "v1 extraction clause referenced a file row order that does not exist: dense dtseries excludes medial-wall vertices (left rows 29696/32492, right rows 29716/32492, strictly ascending vertex indices). Measured on the first pinned object before any extraction. v1 aborted in both execution attempts before any extraction or scoring; zero scoring impact; transport waste 154.7 MB (attempt 1, nibabel extension detection bug) plus 2.96 MB (attempt 2 partial, bandwidth collapse) plus 150.3 MB (oracle attempt, structural abort) disclosed in the results transport accounting.",
    "change": "aggregation row membership now mapped through the BrainModelAxis vertex index; verified lossless: all excluded vertices carry atlas label 0 exactly, all 100 parcels survive unchanged, minimum parcel 249 vertices. No model, statistic, estimand, threshold, scoring rule, scope or invariant changed.",
    "verification": "extraction cross-validated on real object sub-MSC01/ses-func01: driver aggregation bitwise identical (maxdiff 0.0) to independent per-parcel boolean gathers.",
-   "approval": "pending fresh user execution approval (scope clause requires it)",
+   "approval": "APPROVED 2026-12-12 by user: execute on oracle host (single attempt) plus independent replay audit",
    "driver_sha256_v1_1": "4cd9c972735715b20118651a822c28a3d2f5482ecb473ad30dcdf7226f7f1ddf"
   }
  ]
