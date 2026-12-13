@@ -1,0 +1,720 @@
+{
+  "schema": "magi_hg.z_pool_scaling.protocol.v1",
+  "lane": "z_pool_scaling_equal_donor_seconds",
+  "scope": "Preregistered descriptive scaling study on the frozen 22-fish Borealis v1.1 Z-Pool cohort. At exactly 600 total donor-seconds, compare cross-fish pooled direct-horizon forecasts that use 1x600, 2x300, 4x150 or 10x60 donor-seconds across nested balanced cyclic draws over the 21 donors, plus local-only, hierarchical B_pop+delta, equal-pair sensitivity and persistence. No new animals, network access, Palieri, ZAPBench, Blind-6, NL3, hardware, leaderboard or promotion. The transferred condition is only the archived [600,780) interval, not a verified stimulus. Failure is not evidence of absence.",
+  "blind_6": false,
+  "nl3": false,
+  "promotion": "none",
+  "scored": false,
+  "parents": {
+    "zmap_protocol": {
+      "path": "results/magi_hg/zmap_v1_protocol.json",
+      "sha256": "89715fed52d7c427163319f96a346728d9fb35514155c71147645997ad6963b6"
+    },
+    "zmap_results": {
+      "path": "results/magi_hg/zmap_v1_results.json",
+      "sha256": "e200f8ae256d84c156dcbd75dbfe5a75db4f2751c0056d435bcaf7896afef280"
+    }
+  },
+  "data": {
+    "dataset_doi": "10.5683/SP3/IIVGOB",
+    "version": "1.1",
+    "cache_name": "zmap-iivgob",
+    "cache_requirement": "The pinned local Borealis v1.1 cache must already exist. The runner never fetches or downloads; it only accepts a resolved --cache path.",
+    "pinned_files": "Parent zmap_intake.ingest rechecks every pinned atlas and subject file by exact byte length, MD5 and SHA-256 before regional signal use.",
+    "signal_access": "Local archived 16-bit fluorescence cache only. Atlas labels, subject metadata, ROI membership and the 57-region panel are inherited from the admitted zmap_v1 evidence; no external or unreleased source is read. The upstream per-ROI [0,180) normalization inside the frozen ingest is fixed for every arm; this lane never re-estimates it per budget.",
+    "access_rule": "No new animal, no new label, no stimulus or behavior covariate beyond the archived interval names, and no raw file outside the pinned 22 fish."
+  },
+  "fish": [
+    "fish1",
+    "fish2",
+    "fish3",
+    "fish4",
+    "fish5",
+    "fish6",
+    "fish7",
+    "fish8",
+    "fish9",
+    "fish10",
+    "fish11",
+    "fish12",
+    "fish13",
+    "fish14",
+    "fish15",
+    "fish16",
+    "fish17",
+    "fish18",
+    "fish19",
+    "fish20",
+    "fish21",
+    "fish22"
+  ],
+  "panel": {
+    "region_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      16,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      26,
+      27,
+      28,
+      29,
+      31,
+      33,
+      35,
+      36,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      45,
+      46,
+      47,
+      48,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      68
+    ],
+    "anchor_ids": [
+      0,
+      1,
+      3,
+      4,
+      6,
+      7,
+      9,
+      12,
+      13,
+      16,
+      18,
+      19,
+      21,
+      22,
+      24,
+      27,
+      28,
+      31,
+      33,
+      36,
+      39,
+      40,
+      42,
+      43,
+      45,
+      46,
+      48,
+      51,
+      52,
+      54,
+      55,
+      57,
+      58,
+      60,
+      61,
+      63,
+      64,
+      66
+    ],
+    "heldout_ids": [
+      2,
+      5,
+      8,
+      11,
+      14,
+      20,
+      23,
+      26,
+      29,
+      35,
+      38,
+      41,
+      47,
+      50,
+      53,
+      56,
+      62,
+      65,
+      68
+    ],
+    "region_count": 57,
+    "anchor_count": 38,
+    "heldout_count": 19,
+    "region_names_sha256": "226215da1c8d9fd08b22923a0ddeefe2c52161aa369dd31642ee2d99f8508f2c",
+    "region_acronyms_sha256": "7e604de79fff7c3395cfc72bcce154786a3cd2edca14a70958e8451e2fc11334",
+    "rule": "Exactly inherit the 57 common bilateral regions and the parent leave-one-region-modulo-three split: anchor ids are ids % 3 != 2 (38), heldout ids are ids % 3 == 2 (19). Context and probe ROIs stay disjoint. No region, fish or threshold may be selected after scoring."
+  },
+  "clock": {
+    "grid_hz": 1,
+    "scaling_prefix_s": [
+      0,
+      60
+    ],
+    "local_budgets_s": [
+      60,
+      120,
+      180
+    ],
+    "donor_spontaneous_s": [
+      0,
+      600
+    ],
+    "target_spontaneous_s": [
+      420,
+      600
+    ],
+    "target_transferred_s": [
+      600,
+      780
+    ],
+    "horizons_s": [
+      5,
+      10,
+      15
+    ],
+    "origin_stride_s": 5,
+    "pair_rule": "For a prefix [0,T) and horizon h, usable training pairs are origins t in [0,T-h) with t+h < T. No pair may cross the prefix boundary.",
+    "target_rule": "Test origins and targets must lie in the same declared half-open condition interval. Spontaneous uses [420,600) and transferred uses [600,780), both at the frozen 5 s origin stride; no interpolation or padding.",
+    "conditions_note": "Transferred is the archived half-open interval label only. It is not a per-fish photodiode, verified stimulus, behavior label or causal condition.",
+    "rule": "Use the parent causal 1 Hz grid. Every scored origin set is identical across arms within a fish, condition and horizon."
+  },
+  "budget": {
+    "total_donor_seconds": 600,
+    "allocations": [
+      {
+        "label": "d1",
+        "arm": "pooled_d1",
+        "donors": 1,
+        "prefix_s": 600
+      },
+      {
+        "label": "d2",
+        "arm": "pooled_d2",
+        "donors": 2,
+        "prefix_s": 300
+      },
+      {
+        "label": "d4",
+        "arm": "pooled_d4",
+        "donors": 4,
+        "prefix_s": 150
+      },
+      {
+        "label": "d10",
+        "arm": "pooled_d10",
+        "donors": 10,
+        "prefix_s": 60
+      }
+    ],
+    "draws": 21,
+    "draw_rule": "For each target fish, form the global donor order by sorting the 22 frozen fish names on the SHA-256 digest of the UTF-8 text '<draw_seed>:<fish_name>' in ascending byte order, then remove the target. The relative order of the remaining 21 donors is identical for every target. For an allocation with k donors, draw r in 0..20 selects positions (r+j) mod 21 for j=0..k-1. Each donor is used exactly k times across the 21 draws and each donor appears once in each cyclic position. Windows are nested across donor counts for the same r: S(r,1) subset S(r,2) subset S(r,4) subset S(r,10). No draw is selected or discarded after scoring.",
+    "balance_rule": "All draws receive exactly 600 donor-seconds: k donors x 600/k seconds. Every donor has equal exposure within an allocation and equal usage across draws. Because each donor appears once in each cyclic position across the 21 draws, every donor contributes exactly 600 seconds at every allocation.",
+    "draw_seed": 20261216
+  },
+  "equal_pair_sensitivity": {
+    "enabled": true,
+    "horizon_s": 15,
+    "total_pairs_per_draw": 450,
+    "allocations": [
+      {
+        "label": "eq450_d1",
+        "arm": "pooled_eq450_d1",
+        "donors": 1,
+        "pairs_per_donor": [
+          450
+        ],
+        "prefix_s_per_donor": [
+          465
+        ],
+        "total_pairs": 450
+      },
+      {
+        "label": "eq450_d2",
+        "arm": "pooled_eq450_d2",
+        "donors": 2,
+        "pairs_per_donor": [
+          225,
+          225
+        ],
+        "prefix_s_per_donor": [
+          240,
+          240
+        ],
+        "total_pairs": 450
+      },
+      {
+        "label": "eq450_d4",
+        "arm": "pooled_eq450_d4",
+        "donors": 4,
+        "pairs_per_donor": [
+          113,
+          113,
+          112,
+          112
+        ],
+        "prefix_s_per_donor": [
+          128,
+          128,
+          127,
+          127
+        ],
+        "total_pairs": 450
+      },
+      {
+        "label": "eq450_d10",
+        "arm": "pooled_eq450_d10",
+        "donors": 10,
+        "pairs_per_donor": [
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45
+        ],
+        "prefix_s_per_donor": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "total_pairs": 450
+      }
+    ],
+    "pair_allocation_rule": "For k donors, the first 450 mod k donors in cyclic draw order receive ceil(450/k) pairs and the remaining donors receive floor(450/k) pairs; each prefix length is pairs + 15 seconds. This gives 112/113 pair splits for four donors and is balanced as possible. Across the 21 draws every donor appears once in each cyclic position, so every donor contributes exactly 450 pairs. The ten-donor allocation is unchanged from the main 10x60 budget at h=15.",
+    "rule": "This sensitivity equalizes actual usable pairs at h=15 without adding any donor or test data. It is descriptive and does not replace the primary allocation comparison."
+  },
+  "model": {
+    "standardization": "For every fish and region, subtract the mean and divide by the population SD of the fixed raw [0,60) prefix, separately for the context and probe role. A prefix SD below 1e-9 is a hard error; no floor or silent substitution is used. No sample at or beyond 60 s enters scaling, including for the 120 s and 180 s local arms. All errors are therefore in one fixed z-unit across local budgets.",
+    "state": "38 anchor region context means in frozen panel order, standardized on the fixed [0,60) prefix.",
+    "target": "19 heldout region probe means in frozen panel order, standardized on the fixed [0,60) prefix.",
+    "family": "h-specific direct ridge regression from the anchor context vector at t to the heldout probe mean at t+h; the intercept is absorbed by per-block centering.",
+    "ridge": 0.01,
+    "ridge_rule": "Penalty ridge * n_pairs on non-intercept coefficients in fixed-z units, where n_pairs is the number of stacked training pairs.",
+    "block_centering": "Each training block is centered independently on its own feature and target pair means. No donor mean, condition mean or test mean is transferred.",
+    "prediction_centering": "Pooled and equal-pair arms use target-fish pair centers from [0,180) seconds. Each local60/120/180 arm uses its own [0,60), [0,120) or [0,180) target pair centers. Each hierarchical arm uses its own local budget b for target pair centers. A center is the mean over context[t] and probe[t+h] for complete pairs with t+h inside the declared prefix. No donor mean, test-period mean or sample beyond the prefix is used. Scaling remains fixed at [0,60) for every arm, so all errors share one fixed z unit across local budgets.",
+    "hierarchical": {
+      "base": "pooled_d{k} coefficients fitted on the same donor draw.",
+      "delta_penalty": 0.01,
+      "target_prefix": "The same target-only local budget b in {60,120,180} s used by the corresponding local arm; only pairs with t+h < b enter the delta fit.",
+      "objective": "Delta minimizes sum over target prefix pairs ||(y-mean_y) - (x-mean_x)(B_pop+Delta)||_F^2 + delta_penalty * n_local * ||Delta||_F^2.",
+      "closed_form": "Delta = (Xc^T Xc + delta_penalty*n_local I)^-1 (Xc^T Yc - Xc^T Xc B_pop); B = B_pop + Delta.",
+      "rule": "The penalty is fixed before any Z-Pool scaling signal read. No coefficient, target budget or penalty is tuned after scoring. The target fish is never a donor."
+    },
+    "arms": {
+      "local60": "Target-fish only: fit and pair centers from [0,60) s; fixed [0,60) scaling.",
+      "local120": "Target-fish only: fit and pair centers from [0,120) s; fixed [0,60) scaling.",
+      "local180": "Target-fish only: fit and pair centers from [0,180) s; the primary local-only arm; fixed [0,60) scaling.",
+      "pooled_d1": "1 donor x 600 s spontaneous prefix, nested cyclic draw; target excluded; target pair centers from [0,180) s.",
+      "pooled_d2": "2 donors x 300 s spontaneous prefix, nested cyclic draw; target excluded; target pair centers from [0,180) s.",
+      "pooled_d4": "4 donors x 150 s spontaneous prefix, nested cyclic draw; target excluded; target pair centers from [0,180) s.",
+      "pooled_d10": "10 donors x 60 s spontaneous prefix, nested cyclic draw; target excluded; target pair centers from [0,180) s.",
+      "hier_d{k}_local{b}": "B_pop from pooled_d{k} plus a target-prefix delta fitted on local budget b with the fixed delta penalty; pair centers also use [0,b) s.",
+      "pooled_eq450_d{k}": "Equal-pair sensitivity arm at h=15 only; 450 usable donor pairs split as evenly as possible across k donors; target pair centers from [0,180) s.",
+      "persistence": "Target heldout probe mean at the origin predicts t+h; no fitted coefficient."
+    },
+    "loss_aggregation": "Within a fish, arm, condition and horizon, compute RMSE separately in every draw over all scored origin-region entries, then take the equal-weight arithmetic mean of those draw RMSEs. Never average predictions across draws.",
+    "draw_uncertainty": "Report per fish the mean, population SD, minimum and maximum of the per-draw RMSEs, plus the number of draws.",
+    "no_imputation": true,
+    "no_imputation_rule": "If a fish view, block, draw or arm is unsupported, record it unavailable and exclude it from that paired summary. Never substitute local values, donor means, synthetic folds, interpolation or re-randomized draws.",
+    "pooled_centering_prefix_s": [
+      0,
+      180
+    ],
+    "upstream_representation": "The frozen zmap_intake.ingest regional view normalizes each ROI by its parent [0,180) target-prefix mean and SD before averaging ROIs into a regional mean series. That fixed representation is inherited unchanged for every arm and is not re-estimated per local budget or per draw. It uses no target-period sample and transfers no donor statistic. Our added fish-region scaling, all fits and all prediction centers read only their declared prefixes; local60 does not receive regional time samples after 60 s, local120 after 120 s or local180 after 180 s."
+  },
+  "evaluation": {
+    "primary_horizon_s": 15,
+    "primary_condition": "spontaneous",
+    "primary_local_budget_s": 180,
+    "metrics": [
+      "rmse"
+    ],
+    "pairing": "Same target fish, condition, horizon, origin set and heldout truth. Positive relative gain means the candidate has lower RMSE: (reference - candidate) / reference.",
+    "summary_unit": "Fish is the summary unit with equal fish weight. Draws and origins within a fish are not treated as independent replicates.",
+    "conditions": {
+      "spontaneous": [
+        420,
+        600
+      ],
+      "transferred": [
+        600,
+        780
+      ]
+    },
+    "reporting": "Report all horizons and both conditions. The transferred result is descriptive. The equal-pair sensitivity is reported at h=15.",
+    "no_p_values": true,
+    "no_significance_claim": true,
+    "no_promotion": true,
+    "primary": {
+      "condition": "spontaneous",
+      "horizon_s": 15,
+      "comparisons": [
+        {
+          "id": "pooled_d10_vs_pooled_d1",
+          "candidate": "pooled_d10",
+          "reference": "pooled_d1",
+          "question": "At 600 donor-seconds and h=15, do 10 donors x 60 s beat 1 donor x 600 s?"
+        },
+        {
+          "id": "hier_d10_local180_vs_pooled_d10",
+          "candidate": "hier_d10_local180",
+          "reference": "pooled_d10",
+          "question": "Does target-prefix adaptation improve on its own pooled base?"
+        },
+        {
+          "id": "hier_d10_local180_vs_local180",
+          "candidate": "hier_d10_local180",
+          "reference": "local180",
+          "question": "Does adaptation improve on the target-only 180 s local arm?"
+        }
+      ],
+      "equal_pair_comparison": [
+        "pooled_eq450_d10",
+        "pooled_eq450_d1"
+      ],
+      "rule": "Equal-fish median relative gain and win count only. No p-value, threshold gate, promotion or causal claim."
+    },
+    "pair_families": [
+      {
+        "id": "pooled_budget",
+        "rule": "All unordered main pooled budget pairs; candidate has more donors and shorter donor prefixes at the same 600 donor-seconds.",
+        "pairs": [
+          [
+            "pooled_d2",
+            "pooled_d1"
+          ],
+          [
+            "pooled_d4",
+            "pooled_d1"
+          ],
+          [
+            "pooled_d4",
+            "pooled_d2"
+          ],
+          [
+            "pooled_d10",
+            "pooled_d1"
+          ],
+          [
+            "pooled_d10",
+            "pooled_d2"
+          ],
+          [
+            "pooled_d10",
+            "pooled_d4"
+          ]
+        ]
+      },
+      {
+        "id": "hier_vs_pooled",
+        "rule": "Every hierarchical arm versus its own pooled base arm at the same allocation.",
+        "pairs": [
+          [
+            "hier_d1_local60",
+            "pooled_d1"
+          ],
+          [
+            "hier_d1_local120",
+            "pooled_d1"
+          ],
+          [
+            "hier_d1_local180",
+            "pooled_d1"
+          ],
+          [
+            "hier_d2_local60",
+            "pooled_d2"
+          ],
+          [
+            "hier_d2_local120",
+            "pooled_d2"
+          ],
+          [
+            "hier_d2_local180",
+            "pooled_d2"
+          ],
+          [
+            "hier_d4_local60",
+            "pooled_d4"
+          ],
+          [
+            "hier_d4_local120",
+            "pooled_d4"
+          ],
+          [
+            "hier_d4_local180",
+            "pooled_d4"
+          ],
+          [
+            "hier_d10_local60",
+            "pooled_d10"
+          ],
+          [
+            "hier_d10_local120",
+            "pooled_d10"
+          ],
+          [
+            "hier_d10_local180",
+            "pooled_d10"
+          ]
+        ]
+      },
+      {
+        "id": "hier_vs_local",
+        "rule": "Every hierarchical arm versus the local-only arm with the same target prefix budget.",
+        "pairs": [
+          [
+            "hier_d1_local60",
+            "local60"
+          ],
+          [
+            "hier_d1_local120",
+            "local120"
+          ],
+          [
+            "hier_d1_local180",
+            "local180"
+          ],
+          [
+            "hier_d2_local60",
+            "local60"
+          ],
+          [
+            "hier_d2_local120",
+            "local120"
+          ],
+          [
+            "hier_d2_local180",
+            "local180"
+          ],
+          [
+            "hier_d4_local60",
+            "local60"
+          ],
+          [
+            "hier_d4_local120",
+            "local120"
+          ],
+          [
+            "hier_d4_local180",
+            "local180"
+          ],
+          [
+            "hier_d10_local60",
+            "local60"
+          ],
+          [
+            "hier_d10_local120",
+            "local120"
+          ],
+          [
+            "hier_d10_local180",
+            "local180"
+          ]
+        ]
+      },
+      {
+        "id": "pooled_vs_local180",
+        "rule": "Every main pooled arm versus the primary local-only arm (target [0,180) s).",
+        "pairs": [
+          [
+            "pooled_d1",
+            "local180"
+          ],
+          [
+            "pooled_d2",
+            "local180"
+          ],
+          [
+            "pooled_d4",
+            "local180"
+          ],
+          [
+            "pooled_d10",
+            "local180"
+          ]
+        ]
+      },
+      {
+        "id": "local_vs_persistence",
+        "rule": "Each local-only arm versus persistence.",
+        "pairs": [
+          [
+            "local60",
+            "persistence"
+          ],
+          [
+            "local120",
+            "persistence"
+          ],
+          [
+            "local180",
+            "persistence"
+          ]
+        ]
+      },
+      {
+        "id": "local_budget",
+        "rule": "Local-only accuracy as the target prefix grows; the candidate uses the longer target budget.",
+        "pairs": [
+          [
+            "local120",
+            "local60"
+          ],
+          [
+            "local180",
+            "local120"
+          ],
+          [
+            "local180",
+            "local60"
+          ]
+        ]
+      },
+      {
+        "id": "pooled_vs_persistence",
+        "rule": "All four main pooled budget arms versus persistence.",
+        "pairs": [
+          [
+            "pooled_d1",
+            "persistence"
+          ],
+          [
+            "pooled_d2",
+            "persistence"
+          ],
+          [
+            "pooled_d4",
+            "persistence"
+          ],
+          [
+            "pooled_d10",
+            "persistence"
+          ]
+        ]
+      },
+      {
+        "id": "equal_pair_budget",
+        "rule": "Pooled budget pairs after trimming every allocation to exactly 450 usable pairs at h=15.",
+        "pairs": [
+          [
+            "pooled_eq450_d2",
+            "pooled_eq450_d1"
+          ],
+          [
+            "pooled_eq450_d4",
+            "pooled_eq450_d1"
+          ],
+          [
+            "pooled_eq450_d4",
+            "pooled_eq450_d2"
+          ],
+          [
+            "pooled_eq450_d10",
+            "pooled_eq450_d1"
+          ],
+          [
+            "pooled_eq450_d10",
+            "pooled_eq450_d2"
+          ],
+          [
+            "pooled_eq450_d10",
+            "pooled_eq450_d4"
+          ]
+        ]
+      }
+    ],
+    "descriptive_scope": "All pair families are preregistered descriptive contrasts. No family is selected after seeing scores; no fish, region, horizon, budget or draw is dropped."
+  },
+  "acceptance": {
+    "required_fish": 22,
+    "required_donors": 21,
+    "required_draws": 21,
+    "required_origins_per_horizon": true,
+    "required_local_budgets_s": [
+      60,
+      120,
+      180
+    ],
+    "required_allocations": [
+      "d1",
+      "d2",
+      "d4",
+      "d10"
+    ],
+    "rule": "Integrity only: all 22 fish scored, 21 donors per pooled fold, 21 draws per donor-dependent arm, identical origins across arms, no imputation, fixed panel and prefix containment. This lane has no substantive pass/fail gate.",
+    "no_imputation": true
+  },
+  "validation": {
+    "deterministic": true,
+    "checks": [
+      "nested cyclic donor windows are balanced and never contain the target",
+      "equal-pair sensitivity spends exactly 450 pairs and splits four donors as 112/113",
+      "pair rows obey the half-open prefix and t+h boundary",
+      "fixed scaling and each arm's prediction centers never read past the declared prefix",
+      "the frozen upstream ROI normalization is fixed for every arm and is not re-estimated per budget",
+      "longer local fits use only their own allowed prefix",
+      "the target fish is never a donor and a target prefix moves only the hierarchical delta",
+      "hierarchical adaptation has zero delta when the target obeys the pooled map",
+      "draw losses are averaged instead of predictions",
+      "frozen panel is a 38/19 disjoint cover and a fresh mismatch is rejected",
+      "every main allocation spends exactly 600 donor-seconds"
+    ],
+    "raw_signal": false
+  },
+  "artifacts": {
+    "results": "results/magi_hg/z_pool_scaling_v1_results.json"
+  },
+  "runtime": {
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 uv run --offline --no-project --python 3.12.16 --with numpy==2.4.6 --with scipy==1.17.1 --with h5py==3.16.0 python -m experiments.magi_hg_round.z_pool_scaling run --cache \"$HOME/Library/Caches/magi-hg/zmap-iivgob\""
+  }
+}
