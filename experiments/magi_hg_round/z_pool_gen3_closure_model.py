@@ -1,6 +1,7 @@
 """Sealed Z-Pool-Gen3-Closure model: Gen2-Bound + AR(5) full 4D + Gen3-B colored-residual S1 + R0/R3/handoff."""
 from __future__ import annotations
 
+import time
 from typing import Sequence
 
 import numpy as np
@@ -153,6 +154,37 @@ def lyapunov_moment_obj_and_grad_ext(
     return float(obj), float(data_loss), 0.5 * (grad + grad.T)
 
 
+def _spg_diag(
+    q_mat: np.ndarray,
+    obj_init: float,
+    data_init: float,
+    obj_val: float,
+    data_val: float,
+    grad_val: np.ndarray,
+    min_eig: float,
+    tol: float,
+    n_iter: int,
+    stop_reason: str,
+) -> dict:
+    kkt_res = float(
+        np.linalg.norm(zgcm.project_psd(q_mat - grad_val, min_eig=min_eig) - q_mat, ord="fro")
+        / (np.linalg.norm(q_mat, ord="fro") + 1e-12)
+    )
+    converged = bool(kkt_res <= tol)
+    reason = "kkt_converged" if (converged and stop_reason == "maxiter") else stop_reason
+    return {
+        "obj_init": float(obj_init),
+        "obj_opt": float(obj_val),
+        "data_loss_init": float(data_init),
+        "data_loss_opt": float(data_val),
+        "obj_rel_drop": float((obj_init - obj_val) / (abs(obj_init) + 1e-12)),
+        "kkt_res": float(kkt_res),
+        "n_iter": int(n_iter),
+        "converged": converged,
+        "stop_reason": reason,
+    }
+
+
 def solve_lyapunov_moment_q_strict(
     a: np.ndarray,
     gammas: dict[int, np.ndarray],
@@ -164,21 +196,42 @@ def solve_lyapunov_moment_q_strict(
     tol: float = 1e-6,
     scales: dict[int, float] | None = None,
     target_shift: dict[int, np.ndarray] | None = None,
+    snapshot_iter: int | None = None,
 ) -> tuple[np.ndarray, dict]:
-    """Strict Barzilai-Borwein SPG for convex PSD Lyapunov moment matching (converged <=> kkt_res <= tol)."""
+    """Strict linear-Lyapunov BB SPG (2 lyap solves/iter, zero backtracking solves; converged <=> kkt_res <= tol)."""
     m_mats = _scaled_powers(a, weights.keys(), scales=scales)
-    p0_target = gammas[0] if target_shift is None else (gammas[0] - target_shift[0])
+    targets = {
+        k: (gammas[k] if target_shift is None else (gammas[k] - target_shift[k]))
+        for k in weights
+    }
+    p0_target = targets[0]
     q_curr = zgcm.project_psd(p0_target - a @ p0_target @ a.T, min_eig=min_eig)
-    obj_curr, data_curr, grad_curr = lyapunov_moment_obj_and_grad_ext(
-        q_curr, a, m_mats, gammas, weights, q0, lam, target_shift=target_shift
-    )
+
+    def _eval_state(q_sym: np.ndarray) -> tuple[np.ndarray, dict[int, np.ndarray], float, float, np.ndarray]:
+        p = solve_discrete_lyapunov(a, q_sym)
+        p = 0.5 * (p + p.T)
+        errs = {k: m_mats[k] @ p - targets[k] for k in weights}
+        data_l = sum(float(wk) * float(np.sum(np.square(errs[k]))) for k, wk in weights.items())
+        obj_l = data_l + (float(lam) * float(np.sum(np.square(q_sym - q0))) if lam > 0.0 else 0.0)
+        m_p = np.zeros_like(p)
+        for k, wk in weights.items():
+            term = m_mats[k].T @ errs[k]
+            m_p += float(wk) * (term + term.T)
+        lam_adj = solve_discrete_lyapunov(a.T, m_p)
+        g = 0.5 * (lam_adj + lam_adj.T)
+        if lam > 0.0:
+            g = g + 2.0 * float(lam) * (q_sym - q0)
+        return p, errs, float(obj_l), float(data_l), 0.5 * (g + g.T)
+
+    p_curr, errs_curr, obj_curr, data_curr, grad_curr = _eval_state(q_curr)
     obj_init = obj_curr
     data_init = data_curr
+    a_t = a.T
 
     alpha = 1.0
     n_iter = 0
     stop_reason = "maxiter"
-    kkt_res = float("inf")
+    snap_out: tuple[np.ndarray, dict] | None = None
 
     for it in range(1, int(maxiter) + 1):
         n_iter = it
@@ -189,30 +242,31 @@ def solve_lyapunov_moment_q_strict(
             break
 
         q_trial = zgcm.project_psd(q_curr - alpha * grad_curr, min_eig=min_eig)
-        d = q_trial - q_curr
+        d = 0.5 * ((q_trial - q_curr) + (q_trial - q_curr).T)
         g_dot_d = float(np.sum(grad_curr * d))
         if g_dot_d >= -1e-18:
-            # Reset BB step once to unit projected gradient before concluding non-descent
             alpha = 1.0
             q_trial = q_kkt
-            d = q_trial - q_curr
+            d = 0.5 * ((q_trial - q_curr) + (q_trial - q_curr).T)
             g_dot_d = float(np.sum(grad_curr * d))
             if g_dot_d >= -1e-18:
                 stop_reason = "non_descent_dir"
                 break
 
+        # Solve forward Lyapunov ONCE along search direction d; closed-form quadratic Armijo line search!
+        p_d = solve_discrete_lyapunov(a, d)
+        p_d = 0.5 * (p_d + p_d.T)
+        md = {k: m_mats[k] @ p_d for k in weights}
+        b_data = sum(float(wk) * float(np.sum(errs_curr[k] * md[k])) for k, wk in weights.items())
+        a_data = sum(float(wk) * float(np.sum(np.square(md[k]))) for k, wk in weights.items())
+        b_tot = b_data + (float(lam) * float(np.sum((q_curr - q0) * d)) if lam > 0.0 else 0.0)
+        a_tot = a_data + (float(lam) * float(np.sum(np.square(d))) if lam > 0.0 else 0.0)
+
         tau = 1.0
         accepted = False
-        q_next = q_curr
-        obj_next = obj_curr
-        data_next = data_curr
         for _ in range(16):
-            cand = q_curr + tau * d
-            o_cand, d_cand, _ = lyapunov_moment_obj_and_grad_ext(
-                cand, a, m_mats, gammas, weights, q0, lam, target_shift=target_shift
-            )
+            o_cand = obj_curr + 2.0 * tau * b_tot + (tau * tau) * a_tot
             if o_cand <= obj_curr + 1e-4 * tau * g_dot_d:
-                q_next, obj_next, data_next = cand, o_cand, d_cand
                 accepted = True
                 break
             tau *= 0.5
@@ -221,42 +275,44 @@ def solve_lyapunov_moment_q_strict(
             stop_reason = "line_search_fail"
             break
 
-        q_next = 0.5 * (q_next + q_next.T)
-        _, _, grad_next = lyapunov_moment_obj_and_grad_ext(
-            q_next, a, m_mats, gammas, weights, q0, lam, target_shift=target_shift
-        )
+        q_next = 0.5 * ((q_curr + tau * d) + (q_curr + tau * d).T)
+        p_next = 0.5 * ((p_curr + tau * p_d) + (p_curr + tau * p_d).T)
+        errs_next = {k: errs_curr[k] + tau * md[k] for k in weights}
+        data_next = float(data_curr + 2.0 * tau * b_data + (tau * tau) * a_data)
+        obj_next = float(obj_curr + 2.0 * tau * b_tot + (tau * tau) * a_tot)
+
+        m_p = np.zeros_like(p_next)
+        for k, wk in weights.items():
+            term = m_mats[k].T @ errs_next[k]
+            m_p += float(wk) * (term + term.T)
+        lam_adj = solve_discrete_lyapunov(a_t, m_p)
+        grad_next = 0.5 * (lam_adj + lam_adj.T)
+        if lam > 0.0:
+            grad_next = grad_next + 2.0 * float(lam) * (q_next - q0)
+        grad_next = 0.5 * (grad_next + grad_next.T)
+
         s = q_next - q_curr
         y = grad_next - grad_curr
         sy = float(np.sum(s * y))
-        if sy > 1e-16:
-            alpha = float(np.clip(np.sum(s * s) / sy, 1e-4, 1e3))
-        else:
-            alpha = 1.0
+        alpha = float(np.clip(np.sum(s * s) / sy, 1e-4, 1e3)) if sy > 1e-16 else 1.0
 
-        q_curr, obj_curr, data_curr, grad_curr = q_next, obj_next, data_next, grad_next
+        q_curr, p_curr, errs_curr, obj_curr, data_curr, grad_curr = (
+            q_next, p_next, errs_next, obj_next, data_next, grad_next
+        )
+        if snapshot_iter is not None and it == int(snapshot_iter):
+            q_s = zgcm.project_psd(q_curr, min_eig=min_eig)
+            _, _, os_f, ds_f, gs_f = _eval_state(q_s)
+            snap_out = (q_s, _spg_diag(q_s, obj_init, data_init, os_f, ds_f, gs_f, min_eig, tol, it, "maxiter"))
 
     q_final = zgcm.project_psd(q_curr, min_eig=min_eig)
-    obj_final, data_final, grad_final = lyapunov_moment_obj_and_grad_ext(
-        q_final, a, m_mats, gammas, weights, q0, lam, target_shift=target_shift
-    )
-    kkt_res = float(
-        np.linalg.norm(zgcm.project_psd(q_final - grad_final, min_eig=min_eig) - q_final, ord="fro")
-        / (np.linalg.norm(q_final, ord="fro") + 1e-12)
-    )
-    converged = bool(kkt_res <= tol)
-    if converged and stop_reason == "maxiter":
-        stop_reason = "kkt_converged"
-    return q_final, {
-        "obj_init": float(obj_init),
-        "obj_opt": float(obj_final),
-        "data_loss_init": float(data_init),
-        "data_loss_opt": float(data_final),
-        "obj_rel_drop": float((obj_init - obj_final) / (abs(obj_init) + 1e-12)),
-        "kkt_res": float(kkt_res),
-        "n_iter": int(n_iter),
-        "converged": converged,
-        "stop_reason": stop_reason,
-    }
+    _, _, obj_final, data_final, grad_final = _eval_state(q_final)
+    diag_final = _spg_diag(q_final, obj_init, data_init, obj_final, data_final, grad_final, min_eig, tol, n_iter, stop_reason)
+    if snapshot_iter is not None:
+        if snap_out is None:
+            snap_out = (q_final.copy(), dict(diag_final))
+        diag_final["snapshot"] = snap_out[1]
+        diag_final["snapshot_q"] = snap_out[0]
+    return q_final, diag_final
 
 
 # ---------------------------------------------------------------------------
@@ -756,15 +812,13 @@ def handoff_exact_decomposition(
     n_h = c_h.shape[0]
     p_inf = solve_discrete_lyapunov(a_g, 0.5 * (q_g + q_g.T))
     p_inf = 0.5 * (p_inf + p_inf.T)
-    v_inf = float(np.trace(c_h @ p_inf @ c_h.T + r_h) / float(n_h)) + 1e-12
+    v_inf_base = float(np.trace(c_h @ p_inf @ c_h.T + r_h) / float(n_h))
+    v_inf = v_inf_base + 1e-12
 
     if ca_blocks is None:
-        a_pows, ca_blocks_use = zrhm.path_cov_components(a_g, c_h, path_horizon)
+        _, ca_blocks_use = zrhm.path_cov_components(a_g, c_h, path_horizon)
     else:
         ca_blocks_use = ca_blocks
-        a_pows = [np.eye(a_g.shape[0], dtype=float)]
-        for _ in range(path_horizon):
-            a_pows.append(a_pows[-1] @ a_g)
 
     if sig_q is None:
         sig_q_use = zrhm.path_cov_q_block(ca_blocks_use, q_g, path_horizon)
@@ -773,28 +827,21 @@ def handoff_exact_decomposition(
 
     cov_ratios, mean_shares, tot_ratios = [], [], []
     h5s, h10s, h15s, nlls, ess, covs90 = [], [], [], [], [], []
-    ch_t = c_h.T
 
     for o_t, m0, pf in zip(origin_idx, m_init_list, p_init_list):
         dp = 0.5 * ((pf - p_inf) + (pf - p_inf).T)
-        m_curr = m0.copy()
-        a_t = a_g.T
         v_cov_sum = 0.0
         e_mean_sum = 0.0
         preds_h = []
         for h in range(path_horizon):
-            # Track exact decomposition for h = 0..H-1 (starting at filter-init rollout t=o_t)
-            ah = a_pows[h]
-            p_h = p_inf + ah @ dp @ ah.T
-            p_h = 0.5 * (p_h + p_h.T)
-            v_cov_h = float(np.trace(c_h @ p_h @ ch_t + r_h) / float(n_h))
-            ym_h = c_h @ (ah @ m0)
+            # Exact low-rank projection: trace(C A^h dp (C A^h)^T) / n_h without forming full P_h
+            cah = ca_blocks_use[h]
+            v_cov_h = v_inf_base + float(np.sum((cah @ dp) * cah)) / float(n_h)
+            ym_h = cah @ m0
             e_mean_h = float(np.mean(np.square(ym_h)))
             v_cov_sum += v_cov_h
             e_mean_sum += e_mean_h
-
-            m_curr = m_curr @ a_t
-            preds_h.append(mu_h + c_h @ m_curr)
+            preds_h.append(mu_h + ca_blocks_use[h + 1] @ m0)
 
         v_cov_avg = v_cov_sum / float(path_horizon)
         e_mean_avg = e_mean_sum / float(path_horizon)
@@ -1021,8 +1068,11 @@ def _gen2_bound_bundle(
         it80 = int(g2b_cfg["spg_maxiter_ref"])
         it400 = int(g2b_cfg["spg_maxiter_tight"])
 
-        q_80, d_80 = solve_lyapunov_moment_q_strict(a_s1, gammas_raw, weights, q0_s1, lam, min_eig, it80, tol)
-        q_400, d_400 = solve_lyapunov_moment_q_strict(a_s1, gammas_raw, weights, q0_s1, lam, min_eig, it400, tol)
+        q_400, d_400 = solve_lyapunov_moment_q_strict(
+            a_s1, gammas_raw, weights, q0_s1, lam, min_eig, it400, tol, snapshot_iter=it80
+        )
+        d_80 = d_400.pop("snapshot")
+        q_80 = d_400.pop("snapshot_q")
         _, d_400_lam0 = solve_lyapunov_moment_q_strict(a_s1, gammas_raw, weights, q0_s1, 0.0, min_eig, it400, tol)
         q_400_fw, d_400_fw = solve_lyapunov_moment_q_strict(a_s1, gammas_raw, weights, q0_s1, lam, min_eig, it400, tol, scales=scales_fw)
 
@@ -1149,6 +1199,7 @@ def run_analysis(records: dict, panel: dict, protocol: dict, admission: dict | N
     all_rho_ok = True
 
     for f_idx, name in enumerate(fish):
+        t_fish = time.time()
         donors = [d for d in fish if d != name]
         st = full_states[name]
         donor_blks = [donor_centered[d] for d in donors]
@@ -1517,6 +1568,7 @@ def run_analysis(records: dict, panel: dict, protocol: dict, admission: dict | N
                     "lyap_converged": 1.0 if d_col_lyap["converged"] else 0.0,
                     "lyap_kkt_res": float(d_col_lyap["kkt_res"]),
                 }
+        print(f"[Z-Pool-Gen3-Closure] fish {f_idx + 1}/{len(fish)} ({name}) done in {time.time() - t_fish:.1f}s", flush=True)
 
     # --- Summarize across all 22 fish ---
     summary_gen2_bound: dict[str, dict] = {}

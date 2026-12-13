@@ -33,12 +33,20 @@ def test_gen2_bound_inequality_strict_kkt_and_finite_window() -> None:
     a_bad = zsm.stabilize(a_true + 0.30 * rng.normal(size=(dim, dim)), cap=0.92)
     q0 = np.eye(dim)
     lb = zg3m.unconstrained_multilag_lower_bound(a_bad, gammas, weights)
-    _, d80 = zg3m.solve_lyapunov_moment_q_strict(a_bad, gammas, weights, q0, lam=0.0, min_eig=1e-5, maxiter=80, tol=1e-9)
-    _, d400 = zg3m.solve_lyapunov_moment_q_strict(a_bad, gammas, weights, q0, lam=0.0, min_eig=1e-5, maxiter=400, tol=1e-9)
+    q_400, d400 = zg3m.solve_lyapunov_moment_q_strict(a_bad, gammas, weights, q0, lam=0.0, min_eig=1e-5, maxiter=400, tol=1e-9, snapshot_iter=80)
+    d80_snap = d400["snapshot"]
+    q80_snap = d400["snapshot_q"]
+    q80_standalone, d80_standalone = zg3m.solve_lyapunov_moment_q_strict(a_bad, gammas, weights, q0, lam=0.0, min_eig=1e-5, maxiter=80, tol=1e-9)
+    q_ref, d_ref = zgcm.solve_lyapunov_moment_q(a_bad, gammas, weights, q0, lam=1e-3, min_eig=1e-5, maxiter=400, tol=1e-9)
+    q_fast, d_fast = zg3m.solve_lyapunov_moment_q_strict(a_bad, gammas, weights, q0, lam=1e-3, min_eig=1e-5, maxiter=400, tol=1e-9)
     _, d2 = zg3m.solve_lyapunov_moment_q_strict(a_bad, gammas, weights, q0, lam=1e-3, min_eig=1e-5, maxiter=2, tol=1e-12)
 
+    assert float(np.max(np.abs(q80_snap - q80_standalone))) <= 1e-12
+    assert abs(d80_snap["obj_opt"] - d80_standalone["obj_opt"]) <= 1e-12
+    assert abs(d_fast["obj_opt"] - d_ref["obj_opt"]) <= 1e-10
+    assert float(np.max(np.abs(q_fast - q_ref))) <= 1e-7
     assert lb["loss_unc"] <= d400["data_loss_opt"] + 1e-10
-    assert d400["data_loss_opt"] <= d80["data_loss_opt"] + 1e-10
+    assert d400["data_loss_opt"] <= d80_standalone["data_loss_opt"] + 1e-10
     assert d2["converged"] is False  # strict KKT check, never falsely converged at maxiter=2
 
     # Finite-window exact attenuation verification
