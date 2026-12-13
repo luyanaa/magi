@@ -111,22 +111,20 @@
     "stage3_opt": {
       "q_eps": 0.0001,
       "r_bounds": [0.00001, 2.0],
-      "r_iso_reg_grid": [0.0, 0.001, 0.01, 0.1],
+      "r_iso_reg_grid": [0.0, 0.01, 0.1],
       "r_diag_shrink_grid": [0.05, 0.5, 5.0],
       "path_horizons_s": [1, 5, 10, 15],
       "prefix_blackout_len_s": 15,
       "inner_cv_folds": 2,
       "pareto_grid_3a_path": [
-        {"lam_p": 0.05, "lam_a": 0.0},
-        {"lam_p": 0.25, "lam_a": 0.0},
-        {"lam_p": 1.0, "lam_a": 0.0},
-        {"lam_p": 4.0, "lam_a": 0.0}
+        {"lam_p": 0.1, "lam_a": 0.0},
+        {"lam_p": 0.5, "lam_a": 0.0},
+        {"lam_p": 2.5, "lam_a": 0.0}
       ],
       "pareto_grid_joint": [
         {"lam_p": 0.25, "lam_a": 0.25},
-        {"lam_p": 1.0, "lam_a": 0.5},
-        {"lam_p": 1.0, "lam_a": 2.0},
-        {"lam_p": 2.0, "lam_a": 4.0}
+        {"lam_p": 1.0, "lam_a": 1.0},
+        {"lam_p": 2.5, "lam_a": 3.0}
       ],
       "lam_g": 1.0,
       "lam_r": 0.001,
@@ -135,9 +133,12 @@
         "prob_norm_cap": 0.5,
         "assim_norm_cap": 0.5
       },
-      "adam_steps": 60,
-      "lr": 0.04,
-      "riccati_steps": 30,
+      "adam_steps_cv": 25,
+      "adam_steps_final": 50,
+      "lr_q": 0.04,
+      "lr_r": 0.15,
+      "riccati_steps": 15,
+      "rec_riccati_steps": 6,
       "burnin_steps": 10
     },
     "stage3c_gate": {
