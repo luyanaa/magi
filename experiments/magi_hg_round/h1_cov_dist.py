@@ -555,7 +555,7 @@ def execute_once(lock_sha: str) -> None:
                     ts_path.unlink(missing_ok=True)
                     cf_path.unlink(missing_ok=True)
                 _require(bool(ext["scorable"]), f"unscorable scan {subj} {ses}: {ext.get('reason')}")
-                m_key = f"{subj}/{ses}"
+                m_key = f"{subj}_{ses}"
                 _require(ext["digest"] == pinned_matrices[m_key], f"matrix sha256 mismatch on {m_key}")
                 matrices_audit[m_key] = {"digest": ext["digest"], "L": ext["L"], "n_nss": ext["n_nss"]}
                 c_b, t_b = cov_r._extract_baseline_blocks(ext["matrix"])
@@ -584,7 +584,7 @@ def execute_once(lock_sha: str) -> None:
                     ts_path.unlink(missing_ok=True)
                     cf_path.unlink(missing_ok=True)
                 _require(bool(ext["scorable"]), f"unscorable scan {subj} {ses}: {ext.get('reason')}")
-                m_key = f"{subj}/{ses}"
+                m_key = f"{subj}_{ses}"
                 _require(ext["digest"] == pinned_matrices[m_key], f"matrix sha256 mismatch on {m_key}")
                 matrices_audit[m_key] = {"digest": ext["digest"], "L": ext["L"], "n_nss": ext["n_nss"]}
                 row = score_target_day_dist(
