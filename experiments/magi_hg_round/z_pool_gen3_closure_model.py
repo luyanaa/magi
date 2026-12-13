@@ -552,7 +552,7 @@ def _fit_target_colored_block(
     if cand == "inf":
         f_mat = f_pop.copy()
     else:
-        f_mat = zsm.stabilize(zsm.fit_var1_col([(v_loc[:-1], v_loc[1:])], float(cand), prior=f_pop), f_cap)
+        f_mat = zsm.stabilize(zsm.adapt_var1_col(f_pop, v_loc[:-1], v_loc[1:], float(cand)), f_cap)
     q_xi_loc = zsm.reg_cov(v_loc[1:] - v_loc[:-1] @ f_mat.T, q_shrink, q_ridge)
     q_xi_mix = 0.5 * (q_xi_loc + q_xi_pop)
     eps_loc = res_target - v_loc @ b_load.T

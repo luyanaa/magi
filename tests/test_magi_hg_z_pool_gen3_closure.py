@@ -4,6 +4,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.linalg import solve_discrete_lyapunov
 
+from experiments.magi_hg_round import s2_companion_audit_model as scam
 from experiments.magi_hg_round import z_pool_gen3_closure, z_pool_gen3_closure_model as zg3m
 from experiments.magi_hg_round import z_pool_gen_closure_model as zgcm
 from experiments.magi_hg_round import z_pool_realization_hybrid_model as zrhm
@@ -180,6 +181,35 @@ def test_handoff_exact_decomposition_identity() -> None:
         assert float(np.max(np.abs(p_ana - p_rec))) <= 1e-11
         p_rec = a @ p_rec @ a.T + q
         ap = ap @ a
+
+
+def test_cv_selectors_end_to_end_synthetic() -> None:
+    rng = np.random.default_rng(3005)
+    dim, n_anc, m_dim = 8, 5, 3
+    donor_blks = [rng.normal(size=(100, dim)) for _ in range(3)]
+    a_s1_pop = zsm.stabilize(0.2 * rng.normal(size=(dim, dim)), cap=0.85)
+    pop_c = zg3m.fit_colored_s1_population(donor_blks, a_s1_pop, m_dim, q_shrink=0.5, q_ridge=1e-4, f_pop_ridge=5.0, f_cap=0.95)
+    st_pre = rng.normal(size=(60, dim))
+    cand_f, f_mat, q_xi_loc, q_xi_mix, q_eps_loc, q_eps_mix = zg3m.select_colored_f_filtering_cv(
+        st_pre, a_s1_pop, pop_c, n_anc, eval_horizons=[2, 4], f_candidates=["inf", 10.0, 1.0], f_cap=0.95, n_folds=3,
+        q_shrink=0.5, q_ridge=1e-4, obs_noise=1e-3,
+    )
+    assert cand_f in ("inf", 10.0, 1.0)
+    assert f_mat.shape == (m_dim, m_dim)
+    assert q_eps_mix.shape == (dim, dim) and q_xi_mix.shape == (m_dim, m_dim)
+    assert float(np.min(np.linalg.eigvalsh(q_eps_mix))) > 0.0
+
+    w_raw, _, x_pop, y_pop = scam.build_raw_arp(donor_blks, p=3, ridge=1.0)
+    w_pop, _, _, _, _ = scam.stabilize_companion(w_raw, p=3, cap=0.95)
+    q_top_pop = zsm.reg_cov(y_pop - x_pop @ w_pop.T, shrink=0.5, ridge=1e-4)
+    cand_ar, a_ar, q_loc_ar, q_mix_ar, diag_ar = zg3m.select_arp_filtering_cv(
+        st_pre, w_pop, q_top_pop, p=3, n_anc=n_anc, eval_horizons=[2, 4], candidates=["inf", 5.0], cap=0.95, n_folds=3,
+        q_shrink=0.5, q_ridge=1e-4, obs_noise=1e-3,
+    )
+    assert cand_ar in ("inf", 5.0)
+    assert a_ar.shape == (dim * 3, dim * 3)
+    assert float(diag_ar["rho_fixed"]) <= 0.95 + 1e-9
+    assert q_loc_ar.shape == (dim, dim) and q_mix_ar.shape == (dim, dim)
 
 
 def test_selftest_cli() -> None:
