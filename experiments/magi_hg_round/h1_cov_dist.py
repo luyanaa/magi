@@ -9,6 +9,7 @@ import platform
 from statistics import fmean, median
 from tempfile import TemporaryDirectory
 
+import nibabel as nib
 import numpy as np
 import scipy
 from scipy.optimize import minimize
@@ -531,7 +532,10 @@ def execute_once(lock_sha: str) -> None:
         tmp_dir = Path(tmp_dir_str)
         atlas_path = tmp_dir / "atlas.dlabel.nii"
         atlas_receipt = cov_r._fetch_atlas(protocol["source"]["atlas"], atlas_path)
-        labels = extraction.verify_atlas(atlas_path)
+        labels = np.asarray(nib.load(atlas_path).get_fdata()[0], dtype=np.int32)
+        _require(labels.shape == (64984,), f"atlas shape {labels.shape} unexpected")
+        counts = np.bincount(labels, minlength=101)
+        _require(bool(counts[0] > 0 and (counts[1:] > 0).all() and len(np.unique(labels)) == 101), "atlas parcel coverage invalid")
 
         own_pairs_map: dict[str, tuple[np.ndarray, np.ndarray]] = {}
         calibrations: dict[str, dict] = {}
