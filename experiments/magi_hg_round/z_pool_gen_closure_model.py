@@ -6,6 +6,7 @@ from typing import Sequence
 import numpy as np
 from scipy.linalg import solve_discrete_lyapunov
 
+from . import s2_companion_audit_model as scam
 from . import z_pool_filtercv_hybrid_model as zfhm
 from . import z_pool_realization_hybrid_model as zrhm
 from . import z_pool_realization_model as zrm
