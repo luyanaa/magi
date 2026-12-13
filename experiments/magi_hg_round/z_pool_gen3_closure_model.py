@@ -11,6 +11,7 @@ from . import z_pool_adapt_model as zpa
 from . import z_pool_filtercv_hybrid_model as zfhm
 from . import z_pool_gen_closure_model as zgcm
 from . import z_pool_realization_hybrid_model as zrhm
+from . import z_pool_realization_model as zrm
 from . import z_pool_scaling_model as zps
 from . import z_pool_ssm_model as zsm
 
