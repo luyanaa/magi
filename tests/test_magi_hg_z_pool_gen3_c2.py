@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 from scipy.linalg import solve_discrete_lyapunov
 import torch
 
@@ -267,3 +268,111 @@ def test_selftest_cli() -> None:
     assert syn["risk_coord_invar_err"] < 1e-10
     assert syn["s3a_finite"] is True
     assert syn["s3b_finite"] is True
+
+
+def test_evaluate_c2_arm_matches_c1_parity_and_rejects_asymmetric_q() -> None:
+    torch.set_num_threads(1)
+    rng = np.random.default_rng(2026)
+    n_anc, n_held, m_dim = 4, 2, 2
+    dim_z = n_anc + n_held
+    tot = dim_z + m_dim
+    st = rng.normal(size=(80, dim_z)) * 0.4
+    mu_h = np.zeros(n_held)
+    obs_anc = st[:, :n_anc]
+    spon_iv, tran_iv, gap_iv, eval_iv = (20, 40), (40, 55), (55, 60), (60, 75)
+    real_spon_held = st[spon_iv[0] : spon_iv[1], n_anc:]
+    real_c = real_spon_held - real_spon_held.mean(axis=0)
+    p_real_held = (real_c.T @ real_c) / float(real_spon_held.shape[0])
+
+    # Clearly asymmetric transition matrices
+    a_57 = zsm.stabilize(0.25 * rng.normal(size=(dim_z, dim_z)), cap=0.82)
+    assert not np.allclose(a_57, a_57.T, atol=1e-2)
+    qf_f = 0.15 * rng.normal(size=(dim_z, dim_z))
+    q_f = 0.5 * (qf_f @ qf_f.T) + 0.03 * np.eye(dim_z)
+    qg_f = 0.15 * rng.normal(size=(dim_z, dim_z))
+    q_g = 0.5 * (qg_f @ qg_f.T) + 0.05 * np.eye(dim_z)
+
+    c_obs = np.eye(n_anc, dim_z)
+    c_held = np.zeros((n_held, dim_z))
+    c_held[:, n_anc:] = np.eye(n_held)
+    r_obs = 1e-4 * np.eye(n_anc)
+    r_held = 1e-4 * np.eye(n_held)
+    h_list = [5, 10]
+    ph = 10
+    stride = 2
+    spon_orig = range(spon_iv[0], spon_iv[1] - ph + 1, stride)
+    tran_orig = range(tran_iv[0], tran_iv[1] - ph + 1, stride)
+    prob_normals = {
+        o: rng.standard_normal((2, 8, ph * n_held))
+        for o in sorted(set(spon_orig) | set(tran_orig))
+    }
+    z0_gen = rng.standard_normal((6, dim_z))
+    eq_gen = rng.standard_normal((6, 20, dim_z))
+    er_gen = rng.standard_normal((6, 20, n_held))
+    gammas = zgcm.empirical_autocov([st[:40]], (0, 1))
+
+    # C0_unif parity vs C1 _evaluate_dense_unified_arm
+    c1_unif, _ = c1m._evaluate_dense_unified_arm(
+        st, mu_h, real_spon_held, p_real_held, a_57, q_g, a_57, q_g, a_57, q_g,
+        c_obs, c_held, r_obs, r_held, obs_anc, spon_iv, tran_iv, gap_iv, eval_iv,
+        h_list, ph, stride, 5, prob_normals, z0_gen, eq_gen, er_gen, gammas, dim_z=dim_z
+    )
+    c2_unif = c2m._evaluate_c2_arm(
+        st, mu_h, real_spon_held, p_real_held, a_57, q_g, q_g, q_g,
+        c_obs, c_held, r_obs, r_held, obs_anc, spon_iv, tran_iv, gap_iv, eval_iv,
+        h_list, ph, stride, 5, prob_normals, z0_gen, eq_gen, er_gen, gammas, dim_z=dim_z
+    )
+    for k, v in c1_unif.items():
+        if k == "gram_h15_probe_obs_trace":
+            assert abs(float(c2_unif[k]) - float(n_held) * float(v)) < 1e-10
+        elif k != "gram_h15_near_unobs":
+            assert abs(float(c2_unif[k]) - float(v)) < 1e-12, f"C0_unif mismatch on {k}"
+
+    # C0_emp parity vs C1 _evaluate_dense_unified_arm (q_f == q_p != q_g)
+    c1_emp, _ = c1m._evaluate_dense_unified_arm(
+        st, mu_h, real_spon_held, p_real_held, a_57, q_f, a_57, q_f, a_57, q_g,
+        c_obs, c_held, r_obs, r_held, obs_anc, spon_iv, tran_iv, gap_iv, eval_iv,
+        h_list, ph, stride, 5, prob_normals, z0_gen, eq_gen, er_gen, gammas, dim_z=dim_z
+    )
+    c2_emp = c2m._evaluate_c2_arm(
+        st, mu_h, real_spon_held, p_real_held, a_57, q_f, q_f, q_g,
+        c_obs, c_held, r_obs, r_held, obs_anc, spon_iv, tran_iv, gap_iv, eval_iv,
+        h_list, ph, stride, 5, prob_normals, z0_gen, eq_gen, er_gen, gammas, dim_z=dim_z
+    )
+    for k, v in c1_emp.items():
+        if k == "gram_h15_probe_obs_trace":
+            assert abs(float(c2_emp[k]) - float(n_held) * float(v)) < 1e-10
+        elif k != "gram_h15_near_unobs":
+            assert abs(float(c2_emp[k]) - float(v)) < 1e-12, f"C0_emp mismatch on {k}"
+
+    # Reject asymmetric transition matrix accidentally passed as q_pred
+    with pytest.raises(ValueError, match="symmetric"):
+        c2m._evaluate_c2_arm(
+            st, mu_h, real_spon_held, p_real_held, a_57, q_g, a_57, q_g,
+            c_obs, c_held, r_obs, r_held, obs_anc, spon_iv, tran_iv, gap_iv, eval_iv,
+            h_list, ph, stride, 5, prob_normals, z0_gen, eq_gen, er_gen, gammas, dim_z=dim_z
+        )
+
+    # Exact s_rel_strength and q_xi_trace_ratio parity with C1 formula
+    m_aug = np.zeros((tot, tot))
+    m_aug[:dim_z, :dim_z] = a_57
+    m_aug[:dim_z, dim_z:] = 0.1 * rng.normal(size=(dim_z, m_dim))
+    m_aug[dim_z:, dim_z:] = zsm.stabilize(0.2 * rng.normal(size=(m_dim, m_dim)), cap=0.7)
+    q_fac = 0.1 * rng.normal(size=(tot, tot))
+    q_aug = 0.5 * (q_fac @ q_fac.T) + 0.04 * np.eye(tot)
+    q_ref = 0.08 * np.eye(tot)
+    c_obs_a = np.eye(n_anc, tot)
+    c_held_a = np.zeros((n_held, tot))
+    c_held_a[:, n_anc:dim_z] = np.eye(n_held)
+    w_mom = zgcm._build_lag_weights((0, 1), w0=0.5)
+    q_out, _, opt_diag = c2m.fit_unified_interface_torch(
+        m_aug, st[:30], gammas, w_mom, q_aug, q_ref, c_obs_a, c_held_a,
+        opt_q=False, r_mode="fixed", lam_g=1.0, lam_p=0.0, lam_a=0.0, lam_r=0.0, r_reg_w=0.0, adam_steps=0
+    )
+    s_exp = float(
+        np.linalg.norm(q_out[:dim_z, dim_z:], ord="fro")
+        / np.sqrt(max(float(np.linalg.norm(q_out[:dim_z, :dim_z], ord="fro") * np.linalg.norm(q_out[dim_z:, dim_z:], ord="fro")), 1e-12))
+    )
+    xi_exp = float(np.trace(q_out[dim_z:, dim_z:]) / (float(np.trace(q_ref[dim_z:, dim_z:])) + 1e-12))
+    assert abs(opt_diag["s_rel_strength"] - s_exp) < 1e-12
+    assert abs(opt_diag["q_xi_trace_ratio"] - xi_exp) < 1e-12

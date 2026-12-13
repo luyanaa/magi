@@ -496,10 +496,18 @@ def fit_unified_interface_torch(
     best_q = 0.5 * (best_q + best_q.T)
     best_r = 0.5 * (best_r + best_r.T)
     r_diag = np.diag(best_r)
-    q_eps_tr = float(np.trace(best_q[:dim_z, :dim_z]))
-    q_xi_tr = float(np.trace(best_q[dim_z:, dim_z:]))
-    q_s = best_q[:dim_z, dim_z:]
-    s_rel = float(np.linalg.norm(q_s, ord="fro") / (np.sqrt(max(q_eps_tr * q_xi_tr, 1e-18)) + 1e-12)) if tot_dim > dim_z else 0.0
+    if tot_dim > dim_z:
+        q_eps_f = best_q[:dim_z, :dim_z]
+        s_mat = best_q[:dim_z, dim_z:]
+        q_xi_f = best_q[dim_z:, dim_z:]
+        s_rel = float(
+            np.linalg.norm(s_mat, ord="fro")
+            / np.sqrt(max(float(np.linalg.norm(q_eps_f, ord="fro") * np.linalg.norm(q_xi_f, ord="fro")), 1e-12))
+        )
+        q_xi_tr_ratio = float(np.trace(q_xi_f) / (float(np.trace(q_ref_np[dim_z:, dim_z:])) + 1e-12))
+    else:
+        s_rel = 0.0
+        q_xi_tr_ratio = 0.0
 
     diag = {
         **best_parts,
@@ -509,7 +517,7 @@ def fit_unified_interface_torch(
         "r_max": float(np.max(r_diag)),
         "r_cv": float(np.std(r_diag) / max(float(np.mean(r_diag)), 1e-12)),
         "s_rel_strength": s_rel,
-        "q_xi_trace_ratio": float(q_xi_tr / max(q_eps_tr + q_xi_tr, 1e-12)) if tot_dim > dim_z else 0.0,
+        "q_xi_trace_ratio": q_xi_tr_ratio,
     }
     return best_q, best_r, diag
 
@@ -1036,6 +1044,9 @@ def _evaluate_c2_arm(
     dim_z: int = 57,
 ) -> dict[str, float | None]:
     """Evaluate unified 4D metrics + matrix-R Gramian + coordinate-invariant task posterior risk."""
+    for q_name, q_mat in (("q_filter", q_filter), ("q_pred", q_pred), ("q_gen", q_gen)):
+        if not np.allclose(q_mat, q_mat.T, atol=1e-6, rtol=1e-5):
+            raise ValueError(f"{q_name} must be symmetric PSD, got asymmetric matrix")
     m_cont, p_cont = zsm.kalman_filter(obs_anc_all, a_m, q_filter, c_obs, r_obs, blackout_mask=None)
     bmask = np.zeros(eval_iv[1] - gap_iv[0], dtype=bool)
     bmask[: gap_iv[1] - gap_iv[0]] = True
@@ -1303,28 +1314,20 @@ def run_analysis(records: dict, panel: dict, protocol: dict, admission: dict | N
                     a_s1, gamma_mix_mom, w_mom, q_s1_mix, lam=opt_lam, min_eig=1e-5, maxiter=spg_maxiter, tol=spg_tol
                 )
                 c0_emp_m = _evaluate_c2_arm(
-                    st, mu_h, real_spon_held, p_real_held, a_s1, q_s1_mix, a_s1, q_s1_mix,
+                    st, mu_h, real_spon_held, p_real_held, a_s1, q_s1_mix, q_s1_mix, q_g4_mix,
                     c_obs_57, c_held_57, r_obs_0, r_held_0, obs_anc_all, spon_iv, tran_iv, gap_iv, eval_iv,
                     h_list, ph, stride, int(gen_cfg["acf_max_lag"]), prob_normals, z0_57, eq_57, er_19, gamma_mix_mom,
                     task_horizons=task_h, dim_z=n_tot
                 )
-                # Keep C0_emp / C0_unif generation on q_g4_mix identically to C1
-                c0_emp_m_c1, _ = c1m._evaluate_dense_unified_arm(
-                    st, mu_h, real_spon_held, p_real_held, a_s1, q_s1_mix, a_s1, q_s1_mix, a_s1, q_g4_mix,
-                    c_obs_57, c_held_57, r_obs_0, r_held_0, obs_anc_all, spon_iv, tran_iv, gap_iv, eval_iv,
-                    h_list, ph, stride, int(gen_cfg["acf_max_lag"]), prob_normals, z0_57, eq_57, er_19, gamma_mix_mom
-                )
-                c0_emp_m_c1.update(
+                c0_emp_m.update(
                     {
-                        **{k: c0_emp_m[k] for k in c0_emp_m if k.startswith("task_risk_")},
-                        "obs_cov_fit_err": None,
                         "data_loss_opt": d_g4["data_loss_opt"],
                         "r_mean": obs_noise, "r_min": obs_noise, "r_max": obs_noise, "r_cv": 0.0,
                         "s_rel_strength": 0.0, "q_xi_trace_ratio": 0.0,
                     }
                 )
                 c0_unif_m = _evaluate_c2_arm(
-                    st, mu_h, real_spon_held, p_real_held, a_s1, q_g4_mix, a_s1, q_g4_mix,
+                    st, mu_h, real_spon_held, p_real_held, a_s1, q_g4_mix, q_g4_mix, q_g4_mix,
                     c_obs_57, c_held_57, r_obs_0, r_held_0, obs_anc_all, spon_iv, tran_iv, gap_iv, eval_iv,
                     h_list, ph, stride, int(gen_cfg["acf_max_lag"]), prob_normals, z0_57, eq_57, er_19, gamma_mix_mom,
                     task_horizons=task_h, dim_z=n_tot
@@ -1340,7 +1343,7 @@ def run_analysis(records: dict, panel: dict, protocol: dict, admission: dict | N
                     "st_pre": st_pre, "mu_h": mu_h, "zc_pre": zc_pre, "obs_anc_all": obs_anc_all,
                     "a_s1": a_s1, "oof_folds": oof_folds, "gamma_mix_mom": gamma_mix_mom,
                     "z0_57": z0_57, "eq_57": eq_57, "er_19": er_19,
-                    "c0_emp": c0_emp_m_c1, "c0_unif": c0_unif_m,
+                    "c0_emp": c0_emp_m, "c0_unif": c0_unif_m,
                 }
 
             pc = prefix_cache[b]
