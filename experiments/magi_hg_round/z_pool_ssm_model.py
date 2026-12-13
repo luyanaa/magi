@@ -414,15 +414,22 @@ def _pair_rel(rows: dict, cand: str, ref: str, section: str, key: str, lower_bet
     )
     vals_c = np.asarray([_arm_val(rows[n], cand, section, key) for n in names])
     vals_r = np.asarray([_arm_val(rows[n], ref, section, key) for n in names])
-    rel = (vals_r - vals_c) / vals_r if lower_better else (vals_c - vals_r) / np.abs(vals_r)
+    rel_valid = bool(np.all(vals_r > 1e-12)) and ("joint_nll" not in key)
+    if rel_valid:
+        rel = (vals_r - vals_c) / vals_r if lower_better else (vals_c - vals_r) / np.abs(vals_r)
+        med_rel = float(np.median(rel))
+        mean_rel = float(np.mean(rel))
+    else:
+        med_rel = None
+        mean_rel = None
     diff = vals_r - vals_c if lower_better else vals_c - vals_r
     return {
         "candidate": cand,
         "reference": ref,
         "n": len(names),
         "wins": int(np.count_nonzero(diff > 0)),
-        "median_relative_gain": float(np.median(rel)),
-        "mean_relative_gain": float(np.mean(rel)),
+        "median_relative_gain": med_rel,
+        "mean_relative_gain": mean_rel,
         "median_diff": float(np.median(diff)),
         "mean_diff": float(np.mean(diff)),
     }
@@ -547,9 +554,6 @@ def run_analysis(records: dict, panel: dict, protocol: dict, adapt_archive: dict
 
             # 16-D latent arms
             u_pre = zc_pre @ h_pop_16
-            sel_lat_dyn, a_adapt_16 = _select_ssm_cv("adapt", u_pre, a_pop_16, 0 if False else lat_dim // 2, h_list, cands, cap, n_folds)
-            # Fit latent dynamics directly via full latent state rollout (adjust _select_latent):
-            # Re-solve latent A_16 via adapt_var1_col using same CV rule on full 16-D projection reconstructed to heldout!
             sel_lat_ro, h_adapt_16 = _select_readout_cv(h_pop_16, st_pre, n_anc, lat_cands, n_folds)
             # Fit A_16 cleanly via purged CV on latent dynamics predicting z_held through H_pop
             folds_16 = zpa.purged_cv_folds(len(st_pre) - max(h_list), max(h_list), n_folds=n_folds)
