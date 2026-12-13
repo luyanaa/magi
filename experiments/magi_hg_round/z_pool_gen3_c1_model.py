@@ -762,13 +762,9 @@ def _evaluate_dense_unified_arm(
         m_gap_slice = zg3m._dense_filter_slice(
             obs_anc_all[gap_iv[0] : eval_iv[1]], a_f, q_f, c_obs, r_obs, m_cont[gap_iv[0] - 1], p_cont[gap_iv[0] - 1], bmask
         )
-        nis_scal, _ = c0m.kalman_nis_and_blackout_curve(
-            obs_anc_all, st[:, n_anc:], mu_h, a_f, q_f[:dim_z, :dim_z] if a_f.shape[0] == dim_z else q_f,
-            r_obs, dim_z, n_anc, nis_iv=spon_iv, gap_iv=gap_iv, eval_iv=eval_iv, is_arp=False
+        nis_scal = _dense_aug_nis_metrics(
+            obs_anc_all, st[:, n_anc:], mu_h, a_f, q_f, c_obs, c_held, r_obs, spon_iv, gap_iv, eval_iv, m_cont, m_gap_slice
         )
-        # Note: if a_f has dim > dim_z, run dense NIS over full q_f directly cleanly via helper below
-        if a_f.shape[0] > dim_z:
-            nis_scal = _dense_aug_nis_metrics(obs_anc_all, st[:, n_anc:], mu_h, a_f, q_f, c_obs, c_held, r_obs, spon_iv, gap_iv, eval_iv, m_cont, m_gap_slice)
         fc_pack = (m_cont, p_cont, m_gap_slice, nis_scal)
     else:
         m_cont, p_cont, m_gap_slice, nis_scal = filter_cache

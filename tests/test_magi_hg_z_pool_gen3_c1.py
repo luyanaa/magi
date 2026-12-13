@@ -134,6 +134,26 @@ def test_warm_started_gll_spg_guarantees_c2_le_c1_and_c4_le_c3_and_kernels() -> 
     assert float(np.min(np.linalg.eigvalsh(q_c4))) >= 1e-4 - 1e-12
     assert d_c4["data_loss_opt"] < 1e-3
 
+    # End-to-end smoke check of _evaluate_dense_unified_arm on augmented (6+2)-D bidirectional twin
+    n_anc, n_held = 4, 2
+    st = rng.normal(size=(780, dim))
+    c_obs_aug = np.zeros((n_anc, dim + m_dim))
+    c_obs_aug[:, :n_anc] = np.eye(n_anc)
+    c_held_aug = np.zeros((n_held, dim + m_dim))
+    c_held_aug[:, n_anc:dim] = np.eye(n_held)
+    prob_normals = {o: rng.standard_normal((2, 8, 5 * n_held)) for o in range(420, 780, 5)}
+    res_eval, _ = c1m._evaluate_dense_unified_arm(
+        st, np.zeros(n_held), st[420:600, n_anc:], np.eye(n_held),
+        m_bid, q_c4, m_bid, q_c4, m_bid, q_c4,
+        c_obs_aug, c_held_aug, 1e-3 * np.eye(n_anc), 1e-3 * np.eye(n_held), st[:, :n_anc],
+        (420, 600), (600, 780), (450, 480), (480, 510), [2, 5], 5, 5, 10,
+        prob_normals, rng.standard_normal((4, dim + m_dim)), rng.standard_normal((4, 180, dim + m_dim)),
+        rng.standard_normal((4, 180, n_held)), gammas, dim_z=dim
+    )
+    assert np.isfinite(res_eval["spon_joint_nll"])
+    assert np.isfinite(res_eval["mean_nis"]) and res_eval["mean_nis"] > 0.0
+    assert res_eval["rho_m"] <= 0.95 + 1e-9
+
 
 def test_selftest_cli() -> None:
     res = z_pool_gen3_c1.selftest()
