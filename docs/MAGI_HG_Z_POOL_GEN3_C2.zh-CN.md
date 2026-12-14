@@ -56,6 +56,12 @@
 
 *(注：因 C2 中的 `observability_gramian_matrix_r` 将 `gram_h15_probe_obs_trace` 定义为特征值之和 $\operatorname{tr}(C_{\mathrm{held}} W_o C_{\mathrm{held}}^\top)$，而 C0/C1 该字段为均值 $\operatorname{tr}/19$，两者严格差探针维数倍 $19$；其余全部物理评价指标差异均 $< 10^{-14}$。)*
 
+### 2.4 源码审计与口径限定说明
+1. **正则化超参数口径勘误**：[z_pool_gen3_c2_v1_protocol.json](file:///Users/yanlu/Google%20Drive/%E3%83%9E%E3%82%A4%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96/brain_moe_pinn/results/magi_hg/z_pool_gen3_c2_v1_protocol.json#L130) 中过程噪声先验正则权重实际为 `lam_r = 0.001`（原表 3.1 表头误写为 `0.05`，现已修正）。
+2. **内层 CV 可行通过率与无 `no-update` 回退**：复算归档 `selected_feasible` 字段可知，全部 `22 fish × 6 arms × 3 slices = 396` 次选型中仅 **2/396（0.51%）** 真正同时满足全部内部约束（`primary_b180_m16`: 1/132、`sensitivity_b180_m24`: 1/132、`sensitivity_b120_m16`: 0/132），其余 `394/396` 次使用最小约束违规选型并照常重拟合完整前缀，尚未实现显式 `no-update` 拒绝回退。
+3. **内层 CV 生成诊断与探针校准口径**：`score_inner_val_window` 中的 `val_gen_mom` 使用训练集-群体混合矩 `gammas_tr_mix`，属于训练目标保持诊断而非独立验证窗口生成评价；`_dense_aug_nis_metrics` 中的 `probe_mse_over_post_var` 分母为潜状态后验方差 $\operatorname{tr}(H_p P H_p^\top)/n_p$（未含观测误差项 $R_p$），而联合 NLL 与 90% 覆盖率已包含 $R_p$。
+4. **Pareto 边界解释边界**：本轮证实的是在固定单向 $M$、指定权重网格、50 步 Adam 与当前适配预算下没有实验臂同时闭合两项 70% 缺口，而非针对该固定 $M$ 在任意合法 $(Q, R)$ 下全局 Pareto 不可达的数学证明。
+
 ---
 
 ## 3. 实验臂设计与结果汇总
@@ -63,7 +69,7 @@
 ### 3.1 实验臂定义
 全部实验臂共享各鱼 57D S1 动力学及（对增广模型）对应 Stage-2 单向记忆结构 $M$，仅以下两点不同：
 
-| 实验臂 | $Q_{\mathrm{aug}}$ 优化 | $R_{\mathrm{eff}}$ 参数化 | 训练目标（固定 $\lambda_g = 1.0, \lambda_r = 0.05$） |
+| 实验臂 | $Q_{\mathrm{aug}}$ 优化 | $R_{\mathrm{eff}}$ 参数化 | 训练目标（固定 $\lambda_g = 1.0, \lambda_r = 0.001$） |
 |---|---|---|---|
 | `C0_emp` / `C0_unif` | C0 57D 经验双-$Q$ / 统一单-$Q$ | 固定 $10^{-4} I$ | Stage-1/2 基线对照 |
 | `C2_base` | 仅多时滞生成矩匹配（SPG） | 固定 $10^{-4} I$ | Stage-2 统一律基线 |
