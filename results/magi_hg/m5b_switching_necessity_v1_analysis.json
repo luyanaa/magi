@@ -1,0 +1,115 @@
+{
+ "schema": "magi-hg/m5b-analysis@1",
+ "scored": false,
+ "promotion": "none",
+ "created_utc": "2026-12-15T21:21:33.457783+00:00",
+ "protocol_sha256": "0c0aecc27d32167e149627ca6978fb1d655af8bf776f8bca8f024be671d412d4",
+ "m5a_results_sha256": "c0255beea75d2af4828a17bfdd5078205c38d1e2b5b3d20af5bc9e20426b209d",
+ "decision": "HB_close",
+ "surviving_components": [],
+ "K2_primary": {
+  "delta_mean": {
+   "n_valid_animals": 5,
+   "valid_animals": [
+    "CSH_ZAD_029",
+    "UCLA034",
+    "ZFM-02373",
+    "ZM_2240",
+    "ZM_2241"
+   ],
+   "per_animal_gain": {
+    "CSH_ZAD_029": -0.015178,
+    "UCLA034": -0.021648,
+    "ZFM-02373": -0.044785,
+    "ZM_2240": -0.066483,
+    "ZM_2241": -0.090212
+   },
+   "mean_gain": -0.04766111481758788,
+   "uninformative_void": false,
+   "survives": false,
+   "wilcoxon_stat": 0.0,
+   "wilcoxon_p_one_sided": 1.0
+  },
+  "delta_cov": {
+   "n_valid_animals": 1,
+   "valid_animals": [
+    "UCLA034"
+   ],
+   "per_animal_gain": {
+    "UCLA034": -0.041177
+   },
+   "mean_gain": -0.04117665514742955,
+   "uninformative_void": true,
+   "survives": false,
+   "wilcoxon_stat": NaN,
+   "wilcoxon_p_one_sided": NaN
+  },
+  "delta_full": {
+   "n_valid_animals": 5,
+   "valid_animals": [
+    "CSH_ZAD_029",
+    "UCLA034",
+    "ZFM-02373",
+    "ZM_2240",
+    "ZM_2241"
+   ],
+   "per_animal_gain": {
+    "CSH_ZAD_029": -0.05806,
+    "UCLA034": 0.044529,
+    "ZFM-02373": -0.103872,
+    "ZM_2240": -0.057361,
+    "ZM_2241": -0.432351
+   },
+   "mean_gain": -0.12142299175772386,
+   "uninformative_void": false,
+   "survives": false,
+   "wilcoxon_stat": 1.0,
+   "wilcoxon_p_one_sided": 0.96875
+  }
+ },
+ "K3_sensitivity": {
+  "delta_mean": {
+   "n_valid_animals": 2,
+   "valid_animals": [
+    "ZFM-02373",
+    "ZM_2240"
+   ],
+   "per_animal_gain": {
+    "ZFM-02373": -0.018976,
+    "ZM_2240": 0.001543
+   },
+   "mean_gain": -0.008716101155989944,
+   "uninformative_void": true,
+   "survives": false,
+   "wilcoxon_stat": 1.0,
+   "wilcoxon_p_one_sided": 0.75
+  },
+  "delta_cov": {
+   "n_valid_animals": 0,
+   "valid_animals": [],
+   "per_animal_gain": {},
+   "mean_gain": NaN,
+   "uninformative_void": true,
+   "survives": false,
+   "wilcoxon_stat": NaN,
+   "wilcoxon_p_one_sided": NaN
+  },
+  "delta_full": {
+   "n_valid_animals": 2,
+   "valid_animals": [
+    "ZFM-02373",
+    "ZM_2240"
+   ],
+   "per_animal_gain": {
+    "ZFM-02373": -0.164451,
+    "ZM_2240": -0.079811
+   },
+   "mean_gain": -0.12213087798348254,
+   "uninformative_void": true,
+   "survives": false,
+   "wilcoxon_stat": 0.0,
+   "wilcoxon_p_one_sided": 1.0
+  }
+ },
+ "closure_rule": "HB_close iff no K2 comparison survives (mean gain >= 1% with >= 4 valid animals); uninformative-void counts toward closure"
+}
