@@ -119,6 +119,9 @@ def build_protocol(created_utc: str | None = None) -> dict:
                 "Regional mean rates (spikes/s/unit, 20-unit pooling) z-scored with fit-phase mean/std; "
                 "fixed-chart observed-state formulation, no continuous latent-state posterior (NL1 warning "
                 "carried verbatim)."
+                " Mean pooling is a positive linear scaling of the M3-sum interface, therefore the"
+                " z-scored chart state is invariant to the pooling choice; the spikes-per-second division"
+                " rescales across resolutions which the per-resolution z-scoring absorbs exactly."
             ),
             "phases": {
                 "fit_s_half_open_within_window": [0, FIT_END_S],
@@ -135,7 +138,7 @@ def build_protocol(created_utc: str | None = None) -> dict:
                 "switching_nonlinear": (
                     "frozen-seed Monte Carlo mean propagation per NL1 rollout mechanism: 32 fixed-seed draws "
                     "per origin, regime paths and state noise sampled under the predictive regime posterior; "
-                    "seed derivation np.random.default_rng([20261602, animal_idx, window_idx, resolution_ms, arm_idx]); "
+                    "seed derivation np.random.default_rng([20261602, animal_idx, window_idx, resolution_ms, arm_idx, K]); "
                     "MC error is part of attribution, 32 draws inherited frozen from NL1"
                 ),
             },
@@ -164,7 +167,7 @@ def build_protocol(created_utc: str | None = None) -> dict:
             },
             "C2": {
                 "family": "smooth_nonlinear",
-                "equation": "low-rank smooth nonlinear residual dynamics per NL1 frozen form",
+                "equation": "x_{t+1} = A x_t + b + U tanh(V x_t) + eps, eps ~ N(0,Q), rank 2 with U 2x2 and V 2x2 (d=2 mouse chart caps rank at 2, coinciding with the NL1 frozen rank)",
                 "estimation": "NL1 frozen hyperparameters ported verbatim",
             },
             "excluded": "rSLDS and full SLDS belong to M5-B; count-explicit observation models are out of scope; no behavioral/stimulus conditioning",
@@ -178,10 +181,15 @@ def build_protocol(created_utc: str | None = None) -> dict:
             "noise_matched_control": {
                 "arm": "C0_noise_matched",
                 "rule": (
-                    "additive Gaussian noise injected into fine-resolution observations so regional-rate "
-                    "variance matches the coarse-resolution control level; seed derivation "
-                    "np.random.default_rng([20261601, animal_idx, window_idx, rep]); shares the true trajectory "
-                    "with the main evaluation (CRN pairing)"
+                    "coarse observations are degraded toward the finest-resolution noise level (the "
+                    "physically possible direction: coarse binning has strictly lower noise): independent "
+                    "Gaussian noise injected per (bin, region) into regional mean rates of resolutions "
+                    "250/500/1000 ms before z-scoring, with injected variance v_inj(D) = lam/(20*0.1) - "
+                    "lam/(20*D), lam = fit-phase regional mean rate (spikes/s/unit), D in seconds; targets "
+                    "remain the native uninjected trace for all arms; the 100 ms reference receives no "
+                    "injection; seed derivation np.random.default_rng([20261601, animal_idx, window_idx, "
+                    "resolution_ms]); interpretation rule: if the fine-resolution C0 gain vanishes after "
+                    "noise equalization, the gain is attributed to noise scaling rather than temporal detail"
                 ),
             },
             "hypotheses": {
@@ -205,8 +213,9 @@ def build_protocol(created_utc: str | None = None) -> dict:
         },
         "device_selfcheck": {
             "count_conservation": (
-                "bitwise per-unit count conservation: coarse-resolution counts equal the exact block sum of "
-                "the finest-resolution counts for every unit and every window"
+                "bitwise per-unit count conservation: every resolution grid equals the exact block sum of "
+                "a shared 50 ms reference grid (50 divides 100/250/500/1000 exactly; the resolution grids "
+                "are NOT mutually nested since 250 does not divide 100) for every unit and every window"
             ),
             "nonfinite_zero_tolerance": (
                 "any nonfinite fit or EM nonconvergence voids only that arm/window, quarantine isolation, "
