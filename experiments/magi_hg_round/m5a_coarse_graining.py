@@ -314,12 +314,11 @@ def run(workers: int) -> None:
              "A frozen M5-A artifact cannot be overwritten")
     started = datetime.now(timezone.utc).isoformat()
     n = len(protocol["data"]["animals"])
-    rows = {}
     with ProcessPoolExecutor(max_workers=workers) as pool:
         futures = {i: pool.submit(process_animal, i, protocol, parents) for i in range(n)}
-        for i in range(n):
-            rows[protocol["data"]["animals"][i]["subject"]] = futures[i].result()
-            print(f"[M5-A] {protocol['data']['animals'][i]['subject']} complete", flush=True)
+        rows = [futures[i].result() for i in range(n)]
+        for animal in rows:
+            print(f"[M5-A] {animal['subject']} complete", flush=True)
     archive = {
         "schema": "magi_hg.m5a_coarse_graining.results.v1",
         "scored": False,
