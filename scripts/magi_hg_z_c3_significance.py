@@ -57,12 +57,12 @@ CONTRASTS = (
 )
 
 
-def _sign_test_p(wins: int, n: int) -> float:
-    """Exact two-sided sign test p-value (binomial, p=0.5), ties excluded upstream."""
-    if n == 0:
-        return 1.0
-    k = min(wins, n - wins)
-    cdf = sum(math.comb(n, i) for i in range(0, k + 1)) / (2.0 ** n)
+def _sign_test_p(wins: int, n_nz: int) -> float:
+    """Exact two-sided sign test p-value (binomial, p=0.5) on non-zero diffs only."""
+    if n_nz == 0:
+        return float("nan")
+    k = min(wins, n_nz - wins)
+    cdf = sum(math.comb(n_nz, i) for i in range(0, k + 1)) / (2.0 ** n_nz)
     return float(min(1.0, 2.0 * cdf))
 
 
@@ -101,6 +101,7 @@ def _contrast(rows: dict, cand: str, ref: str, skey: str, k: int, metric: str, l
     diffs: list[float] = []
     wins = 0
     n = 0
+    n_nz = 0
     for fname, row in rows.items():
         try:
             vc = float(row["slices"][skey]["arms"][cand][str(k)][metric])
@@ -112,6 +113,8 @@ def _contrast(rows: dict, cand: str, ref: str, skey: str, k: int, metric: str, l
         d = (vr - vc) if direction == "lower" else (vc - vr)  # positive = cand better
         diffs.append(d)
         n += 1
+        if d != 0.0:
+            n_nz += 1
         if d > 0.0:
             wins += 1
     if n == 0:
@@ -144,7 +147,9 @@ def _contrast(rows: dict, cand: str, ref: str, skey: str, k: int, metric: str, l
         "median_diff": float(med),
         "var_diff": float(var_d),
         "cohen_dz": float(cohen),
-        "p_sign": _sign_test_p(wins, n),
+        "n_nz": n_nz,
+        "n_ties": n - n_nz,
+        "p_sign": _sign_test_p(wins, n_nz) if n_nz > 0 else float("nan"),
         "p_wilcoxon": _wilcoxon_p(diffs),
         "p_t": p_t,
     }
@@ -198,7 +203,8 @@ def main() -> None:
         "n_fish": len(fish),
         "diff_convention": "positive = cand better (lower for error metrics, higher for coverage)",
         "correction": "holm_within_hypothesis_family_and_slice",
-        "note": "online/gap rows at k=38 dropped (order-independent degenerate ties); "
+        "note": "sign test and Wilcoxon computed on non-zero diffs only (n_nz); ties reported as n_ties; "
+        "all-tie rows yield p_sign=p_wilcoxon=null. online/gap rows at k=38 dropped (order-independent degenerate ties); "
         "guardrails only at k in {24,38}; generation only at k=38; k38 NLL/coverage retained "
         "(probabilistic law differs across arms even at full set)",
         "contrasts": contrasts,

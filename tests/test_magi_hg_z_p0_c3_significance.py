@@ -22,7 +22,10 @@ def test_artifact_schema_and_provenance():
     # no degenerate online rows at k=38
     assert not any(t["k"] == 38 and t["metric"] in ("online_r_real", "gap30_r_real") for t in d["contrasts"])
     for t in d["contrasts"]:
-        assert 0.0 <= t["p_sign"] <= 1.0
+        # sign test computed on non-zero diffs; NaN when every fish ties
+        assert math.isnan(t["p_sign"]) or 0.0 <= t["p_sign"] <= 1.0
+        assert t["n_nz"] + t["n_ties"] == t["n"]
+        assert math.isnan(t["p_sign"]) or t["n_nz"] > 0
         assert math.isnan(t["p_wilcoxon"]) or 0.0 <= t["p_wilcoxon"] <= 1.0
         assert math.isnan(t["p_wilcoxon_holm"]) or 0.0 <= t["p_wilcoxon_holm"] <= 1.0
         if not (math.isnan(t["p_wilcoxon"]) or math.isnan(t["p_wilcoxon_holm"])):
@@ -45,3 +48,23 @@ def test_pre_registered_contrast_families_present():
     # coverage rows count wins in the correct direction field
     cov = [t for t in h1 if t["metric"].startswith("spon_cov")]
     assert cov and all(t["direction"] == "higher" for t in cov)
+
+
+def test_interaction_artifact_independent_recompute():
+    ia = json.loads((ROOT / "results" / "magi_hg" / "z_p0_c3_interaction_v1.json").read_text())
+    assert ia["schema"] == "magi_hg_z_p0_c3_interaction/v1"
+    assert ia["source_results_sha256"] == hashlib.sha256(SRC.read_bytes()).hexdigest()
+    assert ia["n_fish"] == 22
+    rows = json.loads(SRC.read_text())["analysis"]["rows"]
+    # independent per-fish recompute of the k24 joint-NLL interaction on the main slice
+    vals = []
+    for row in rows.values():
+        arms = row["slices"]["primary_b180_m16"]["arms"]
+        v = lambda a: float(arms[a]["24"]["spon_joint_nll"])
+        vals.append(v("C3-3") - v("C3-1") - v("C3-2") + v("C3-0"))
+    ref = next(
+        e for e in ia["entries"]
+        if e["slice"] == "primary_b180_m16" and e["metric"] == "spon_joint_nll" and e["k"] == 24
+    )
+    assert abs(sum(vals) / len(vals) - ref["mean_interaction_raw"]) < 1e-12
+    assert ref["frac_adverse"] > 0.5  # adverse interference direction dominates on joint NLL
