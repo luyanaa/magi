@@ -88,10 +88,21 @@ def _ingest_pinned(cache: Path, protocol: dict) -> tuple[dict, dict, dict, dict,
     return records, panel, admission, parent, c3_results, obs_results, c1_results
 
 
-def execute(cache: Path, max_fish: int | None = None, dry_run: bool = False, workers: int = 2) -> None:
+def execute(
+    cache: Path,
+    max_fish: int | None = None,
+    dry_run: bool = False,
+    workers: int = 2,
+    store_dir: Path | None = None,
+    params_from: Path | None = None,
+    results_out: Path | None = None,
+) -> None:
     protocol = read_protocol()
-    output = ROOT / protocol["artifacts"]["results"]
-    if not dry_run and (output.exists() or output.is_symlink()):
+    if params_from is not None and store_dir is not None:
+        raise ValueError("--params-store and --params-from are mutually exclusive")
+    output = Path(results_out) if results_out is not None else (ROOT / protocol["artifacts"]["results"])
+    write_archive = results_out is not None or (store_dir is None and params_from is None)
+    if write_archive and not dry_run and (output.exists() or output.is_symlink()):
         raise FileExistsError(f"Archive already exists: {output.name}")
     started = datetime.now(timezone.utc).isoformat()
     records, panel, admission, parent_protocol, c3_results, obs_results, c1_results = _ingest_pinned(cache, protocol)
@@ -99,7 +110,39 @@ def execute(cache: Path, max_fish: int | None = None, dry_run: bool = False, wor
     analysis = z_p0_c2_mismatch_selection_model.run_analysis(
         records, panel, protocol, parent_protocol, c3_results, obs_results, c1_results,
         cache.resolve(strict=True), admission=admission, max_fish=max_fish, max_workers=max_workers,
+        store_dir=None if store_dir is None else Path(store_dir),
+        params_from=None if params_from is None else Path(params_from),
     )
+    if store_dir is not None:
+        from . import z_param_store as zstore
+
+        fish_names = list(protocol["fish"] if max_fish is None else protocol["fish"][: int(max_fish)])
+        n_written = len(fish_names)
+        bundles = {}
+        for f_idx in range(n_written):
+            bundles[str(f_idx)] = {
+                "file": f"bundle_f{f_idx:02d}.npz",
+                "sha256": zstore.bundle_sha256(store_dir, f_idx),
+            }
+        runner_sha = {
+            str(Path(p).resolve().relative_to(ROOT)): sha256(Path(p).read_bytes()).hexdigest()
+            for p in (__file__, z_p0_c2_mismatch_selection_model.__file__)
+        }
+        zstore.write_manifest(
+            store_dir,
+            {
+                "experiment": "z_p0_c2_mismatch_selection",
+                "protocol_path": PROTOCOL_PATH,
+                "protocol_sha256": PROTOCOL_SHA256,
+                "pinned_parents": dict(PINNED_PARENTS),
+                "runner_sha256": runner_sha,
+                "n_fish": n_written,
+                "fish": fish_names,
+                "bundles": bundles,
+                "created_utc": started,
+            },
+        )
+        print(f"[Z-P0-C2] param store written: {store_dir} (fish={n_written})", flush=True)
     finished = datetime.now(timezone.utc).isoformat()
     result = {
         "schema": "magi_hg.z_p0_c2_mismatch_selection.results.v1",
@@ -147,12 +190,19 @@ def execute(cache: Path, max_fish: int | None = None, dry_run: bool = False, wor
             flush=True,
         )
         return
-    with output.open("x", encoding="utf-8") as stream:
-        stream.write(encoded)
-    print(
-        f"[Z-P0-C2] fish={analysis['invariants']['scored_fish']}; complete={analysis['invariants']['complete']}; archived {output.name}",
-        flush=True,
-    )
+    if write_archive:
+        with output.open("x", encoding="utf-8") as stream:
+            stream.write(encoded)
+        print(
+            f"[Z-P0-C2] fish={analysis['invariants']['scored_fish']}; complete={analysis['invariants']['complete']}; archived {output.name}",
+            flush=True,
+        )
+    else:
+        print(
+            f"[Z-P0-C2] fish={analysis['invariants']['scored_fish']}; complete={analysis['invariants']['complete']}; "
+            "results JSON skipped (no --results-out)",
+            flush=True,
+        )
 
 
 def main() -> None:
@@ -164,11 +214,22 @@ def main() -> None:
     run.add_argument("--max-fish", type=int, default=None)
     run.add_argument("--dry-run", action="store_true")
     run.add_argument("--workers", type=int, default=2)
+    run.add_argument("--params-store", type=Path, default=None, help="extraction mode: write frozen param store here")
+    run.add_argument("--params-from", type=Path, default=None, help="replay mode: load frozen params instead of fitting")
+    run.add_argument("--results-out", type=Path, default=None, help="override results JSON output path (also enables archive write in store/replay modes)")
     args = parser.parse_args()
     if args.command == "selftest":
         print(json.dumps(selftest(), ensure_ascii=False, allow_nan=False, indent=2))
     else:
-        execute(args.cache.resolve(), max_fish=args.max_fish, dry_run=bool(args.dry_run), workers=int(args.workers))
+        execute(
+            args.cache.resolve(),
+            max_fish=args.max_fish,
+            dry_run=bool(args.dry_run),
+            workers=int(args.workers),
+            store_dir=None if args.params_store is None else args.params_store.resolve(),
+            params_from=None if args.params_from is None else args.params_from.resolve(),
+            results_out=None if args.results_out is None else args.results_out.resolve(),
+        )
 
 
 if __name__ == "__main__":

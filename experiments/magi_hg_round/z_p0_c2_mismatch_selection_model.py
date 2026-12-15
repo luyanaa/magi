@@ -15,6 +15,7 @@ from scipy.linalg import solve_discrete_lyapunov, solve_triangular
 from . import s2_companion_audit_model as scam
 from . import z_observation_scaling_model as zosm
 from . import z_p0_c1_mismatch_attr_model as c1attr
+from . import z_param_store as zstore
 from . import z_pool_gen3_c1_model as c1m
 from . import z_pool_gen_closure_model as zgcm
 from . import z_pool_realization_hybrid_model as zrhm
@@ -721,11 +722,8 @@ def _fit_stage_a_fish(payload: dict) -> dict:
 
     clock = protocol["clock"]
     model = protocol["model"]
-    prob_cfg = model["probabilistic"]
     spon_iv = tuple(int(v) for v in clock["target_spontaneous_s"])
     h_list = [int(h) for h in clock["horizons_s"]]
-    ph = int(prob_cfg["path_horizon_s"])
-    stride = int(clock["origin_stride_s"])
 
     cap = float(model["spectral_radius_cap"])
     f_cap = float(model["f_cap"])
@@ -758,13 +756,6 @@ def _fit_stage_a_fish(payload: dict) -> dict:
     pop_res_stats = c1m._precompute_pop_res_stats(res_donors, q_shrink, q_ridge)
 
     st_spon = st[: int(spon_iv[1]) + 1]
-    spon_orig_p = zps.origins(spon_iv, int(spon_iv[1]), ph, stride)
-    prob_normals = {
-        int(o_t): np.random.default_rng([int(prob_cfg["crn_seed"]), f_idx, int(o_t)]).standard_normal(
-            (4, int(prob_cfg["energy_draws"]), ph * n_held)
-        )
-        for o_t in spon_orig_p
-    }
 
     fitted_slices: dict[str, dict] = {}
     for skey in ("primary_b180_m16", "sensitivity_b120_m16"):
@@ -821,7 +812,6 @@ def _fit_stage_a_fish(payload: dict) -> dict:
             "r_d1": r_d1,
             "r_a3": a3_cal["r_mat"],
             "task_order": task_order,
-            "p02_task": obs_fish["slices"][skey]["task_riccati_probe"],
             "c1_slice_ref": None if c1_fish_ref is None else c1_fish_ref["slices"][skey]["arms"],
         }
 
@@ -830,8 +820,8 @@ def _fit_stage_a_fish(payload: dict) -> dict:
         "name": name,
         "fit_elapsed_s": float(time.time() - t0),
         "st_held": st_spon[:, n_anc:],
-        "prob_normals": prob_normals,
         "protocol": protocol,
+        "n_held": n_held,
         "n_anc": n_anc,
         "fitted_slices": fitted_slices,
     }
@@ -1007,13 +997,157 @@ def _evaluate_schedule_metrics(
     return out
 
 
+def compute_derived_inputs(fitted: dict) -> dict:
+    """Compute slice- and backbone-level derived policy inputs from the fitted bundle.
+
+    Pure function of (fitted params, deterministic data transforms, protocol); in a
+    fixed execution context its outputs are bit-deterministic. Extraction mode
+    serializes these alongside the fitted bundle so replay skips ALL fitting-like
+    computation (Lyapunov solves, Kalman filtering, SPG calibration)."""
+    protocol = fitted["protocol"]
+    clock = protocol["clock"]
+    n_anc = int(fitted["n_anc"])
+    sel = protocol["model"]["selection"]
+    backbones = list(sel["backbones"])
+    w_dict = sel["task_risk_weights"]
+    lam_grid = [float(v) for v in sel["lambda_m_cv_grid"]]
+    ph = int(protocol["model"]["probabilistic"]["path_horizon_s"])
+    gap_iv = tuple(int(v) for v in clock["blackout_gap_s"])
+    g1 = int(gap_iv[1])
+
+    derived: dict[str, dict] = {}
+    for skey in ("primary_b180_m16", "sensitivity_b120_m16"):
+        fs = fitted["fitted_slices"][skey]
+        b = int(fs["b"])
+        st_pre = fs["st_pre"]
+        a_c2 = fs["a_c2"]
+        q_c2_opt = fs["q_c2_opt"]
+        c_all_anc = fs["c_all_anc"]
+        c_held_aug = fs["c_held_aug"]
+        r_d1 = float(fs["r_d1"])
+        r_eye = r_d1 * np.eye(n_anc, dtype=np.float64)
+        r_a3 = fs["r_a3"]
+
+        w_task = zosm.build_task_risk_weight_matrix(a_c2, c_held_aug, w_dict)
+        _, ca_blocks_sl = zrhm.path_cov_components(a_c2, c_held_aug, ph)
+        c_stack_sl = np.vstack(ca_blocks_sl[1 : ph + 1])
+        r_held_sl = r_d1 * np.eye(c_held_aug.shape[0], dtype=np.float64)
+        sig_q_sl = zrhm.path_cov_q_block(ca_blocks_sl, q_c2_opt, ph)
+        sig_qr_sl = 0.5 * (
+            (sig_q_sl + np.kron(np.eye(ph, dtype=np.float64), r_held_sl))
+            + (sig_q_sl + np.kron(np.eye(ph, dtype=np.float64), r_held_sl)).T
+        )
+
+        obs_pre = fs["obs_anc_spon"][:b]
+        tr_end = max(20, b // 2)
+        mu_tr = st_pre[:tr_end].mean(axis=0)
+        obs_tr_cent = st_pre[:, :n_anc] - mu_tr[:n_anc]
+        st_held_pre = st_pre[:, n_anc:]
+
+        sl_out: dict[str, object] = {
+            "w_task": w_task,
+            "c_stack": c_stack_sl,
+            "sig_qr": sig_qr_sl,
+        }
+        for bb in backbones:
+            r_full = r_eye if bb == "B0_d1_frozen_r" else r_a3
+            om_diag_pos, om_psd = estimate_causal_prefix_omega(obs_pre, a_c2, q_c2_opt, c_all_anc, r_full, warmup=10)
+            c0_cov = _compute_post_gap_c0(a_c2, q_c2_opt, c_all_anc, r_full, gap_len=g1 - int(gap_iv[0]))
+            best_lam, cv_meta = _select_lambda_m_prefix_cv(
+                obs_tr_cent, st_held_pre, mu_tr, n_anc, a_c2, q_c2_opt, c_all_anc, r_full, c_held_aug, w_task, lam_grid
+            )
+            sl_out[bb] = {
+                "om_diag_pos": om_diag_pos,
+                "om_psd": om_psd,
+                "c0_cov": c0_cov,
+                "best_lam": float(best_lam),
+                "cv_meta": cv_meta,
+            }
+        derived[skey] = sl_out
+    return derived
+
+
+_FIT_ARRAY_FIELDS = ("a_c2", "q_c2_opt", "c_all_anc", "c_held_aug", "r_a3", "st_pre", "mu_h", "obs_anc_spon", "task_order")
+_FIT_SCALAR_FIELDS = ("b", "r_d1")
+_SLICE_KEYS = ("primary_b180_m16", "sensitivity_b120_m16")
+_BACKBONE_KEYS = ("B0_d1_frozen_r", "B1_a3_prefix_diag_r")
+
+
+def bundle_to_store(fitted: dict, derived: dict) -> tuple[dict[str, np.ndarray], dict]:
+    """Convert (fitted, derived) into store arrays + JSON meta, following the zstore key grammar."""
+    arrays: dict[str, np.ndarray] = {}
+    arrays["data__fish__st_held"] = fitted["st_held"]
+    arrays["scalar__fish__n_anc"] = np.array(int(fitted["n_anc"]), dtype=np.int64)
+    arrays["scalar__fish__n_held"] = np.array(int(fitted["n_held"]), dtype=np.int64)
+    meta_slices: dict[str, dict] = {}
+    for skey in _SLICE_KEYS:
+        fs = fitted["fitted_slices"][skey]
+        for fld in _FIT_ARRAY_FIELDS:
+            arrays[f"fit__{skey}__{fld}"] = np.asarray(fs[fld])
+        for fld in _FIT_SCALAR_FIELDS:
+            arrays[f"scalar__{skey}__{fld}"] = np.array(float(fs[fld]), dtype=np.float64)
+        dv = derived[skey]
+        arrays[f"derived__{skey}__w_task"] = dv["w_task"]
+        arrays[f"derived__{skey}__c_stack"] = dv["c_stack"]
+        arrays[f"derived__{skey}__sig_qr"] = dv["sig_qr"]
+        bb_meta: dict[str, dict] = {}
+        for bb in _BACKBONE_KEYS:
+            bd = dv[bb]
+            for fld in ("om_diag_pos", "om_psd", "c0_cov"):
+                arrays[f"derived__{skey}__{bb}__{fld}"] = np.asarray(bd[fld])
+            arrays[f"derived__{skey}__{bb}__best_lam"] = np.array(float(bd["best_lam"]), dtype=np.float64)
+            bb_meta[bb] = {"cv_meta": bd["cv_meta"]}
+        meta_slices[skey] = {"c1_slice_ref": fs["c1_slice_ref"], "backbones": bb_meta}
+    meta = {
+        "name": str(fitted["name"]),
+        "f_idx": int(fitted["f_idx"]),
+        "slices": meta_slices,
+    }
+    return arrays, meta
+
+
+def store_to_bundle(arrays: dict[str, np.ndarray], meta: dict) -> tuple[dict, dict]:
+    """Rebuild (fitted, derived) from store arrays + meta. Protocol is injected by the caller."""
+    fitted_slices: dict[str, dict] = {}
+    derived: dict[str, dict] = {}
+    for skey in _SLICE_KEYS:
+        fs = {fld: arrays[f"fit__{skey}__{fld}"] for fld in _FIT_ARRAY_FIELDS}
+        fs["b"] = int(round(float(arrays[f"scalar__{skey}__b"])))
+        fs["r_d1"] = float(arrays[f"scalar__{skey}__r_d1"])
+        fs["task_order"] = [int(v) for v in arrays[f"fit__{skey}__task_order"]]
+        fs["c1_slice_ref"] = meta["slices"][skey]["c1_slice_ref"]
+        fitted_slices[skey] = fs
+        dv: dict[str, object] = {
+            "w_task": arrays[f"derived__{skey}__w_task"],
+            "c_stack": arrays[f"derived__{skey}__c_stack"],
+            "sig_qr": arrays[f"derived__{skey}__sig_qr"],
+        }
+        for bb in _BACKBONE_KEYS:
+            dv[bb] = {
+                "om_diag_pos": arrays[f"derived__{skey}__{bb}__om_diag_pos"],
+                "om_psd": arrays[f"derived__{skey}__{bb}__om_psd"],
+                "c0_cov": arrays[f"derived__{skey}__{bb}__c0_cov"],
+                "best_lam": float(arrays[f"derived__{skey}__{bb}__best_lam"]),
+                "cv_meta": meta["slices"][skey]["backbones"][bb]["cv_meta"],
+            }
+        derived[skey] = dv
+    fitted = {
+        "f_idx": int(meta["f_idx"]),
+        "name": str(meta["name"]),
+        "st_held": arrays["data__fish__st_held"],
+        "n_anc": int(arrays["scalar__fish__n_anc"]),
+        "n_held": int(arrays["scalar__fish__n_held"]),
+        "fitted_slices": fitted_slices,
+    }
+    return fitted, derived
+
+
 def _eval_stage_b_fish(fitted: dict) -> dict:
     """Evaluate all backbones x policies x k_grid (+ k_auto, dropout, guardrails, parity) on one fish."""
     t_eval = time.time()
     f_idx = int(fitted["f_idx"])
     name = str(fitted["name"])
     st_held = fitted["st_held"]
-    prob_normals = fitted["prob_normals"]
     protocol = fitted["protocol"]
     n_anc = int(fitted["n_anc"])
 
@@ -1036,10 +1170,8 @@ def _eval_stage_b_fish(fitted: dict) -> dict:
     rot_period = int(sel["rot_period_s"])
     dare_max = int(sel["dare_max_iter"])
     dare_tol = float(sel["dare_tol"])
-    w_dict = sel["task_risk_weights"]
     alpha_js = float(sel["joint_est_sync_alpha"])
     lam_m_def = float(sel["lambda_m_default"])
-    lam_grid = [float(v) for v in sel["lambda_m_cv_grid"]]
     lam_f = float(sel["lambda_f_drop"])
     lam_s = float(sel["lambda_s_switch"])
     auto_min_k = int(sel["auto_min_k"])
@@ -1060,7 +1192,6 @@ def _eval_stage_b_fish(fitted: dict) -> dict:
     for skey in ("primary_b180_m16", "sensitivity_b120_m16"):
         fs = fitted["fitted_slices"][skey]
         b = int(fs["b"])
-        st_pre = fs["st_pre"]
         mu_h = fs["mu_h"]
         obs_anc_spon = fs["obs_anc_spon"]
         a_c2 = fs["a_c2"]
@@ -1073,29 +1204,21 @@ def _eval_stage_b_fish(fitted: dict) -> dict:
         task_order = fs["task_order"]
         c1_ref = fs["c1_slice_ref"]
 
-        w_task = zosm.build_task_risk_weight_matrix(a_c2, c_held_aug, w_dict)
-        _, ca_blocks_sl = zrhm.path_cov_components(a_c2, c_held_aug, ph)
-        c_stack_sl = np.vstack(ca_blocks_sl[1 : ph + 1])
-        r_held_sl = r_d1 * np.eye(c_held_aug.shape[0], dtype=np.float64)
-        sig_q_sl = zrhm.path_cov_q_block(ca_blocks_sl, q_c2_opt, ph)
-        sig_qr_sl = 0.5 * (
-            (sig_q_sl + np.kron(np.eye(ph, dtype=np.float64), r_held_sl))
-            + (sig_q_sl + np.kron(np.eye(ph, dtype=np.float64), r_held_sl)).T
-        )
+        dv = fitted["derived"][skey]
+        w_task = dv["w_task"]
+        c_stack_sl = dv["c_stack"]
+        sig_qr_sl = dv["sig_qr"]
         guard_precomp = (c_stack_sl, sig_qr_sl, zps.origins(spon_iv, s1, ph, stride))
-        _ = prob_normals
-
-        obs_pre = obs_anc_spon[:b]
-        tr_end = max(20, b // 2)
-        mu_tr = st_pre[:tr_end].mean(axis=0)
-        obs_tr_cent = st_pre[:, :n_anc] - mu_tr[:n_anc]
-        st_held_pre = st_pre[:, n_anc:]
 
         slice_bb: dict[str, dict] = {}
         for bb in backbones:
             r_full = r_eye if bb == "B0_d1_frozen_r" else r_a3
-            om_diag_pos, om_psd = estimate_causal_prefix_omega(obs_pre, a_c2, q_c2_opt, c_all_anc, r_full, warmup=10)
-            c0_cov = _compute_post_gap_c0(a_c2, q_c2_opt, c_all_anc, r_full, gap_len=g1 - int(gap_iv[0]))
+            bd = dv[bb]
+            om_diag_pos = bd["om_diag_pos"]
+            om_psd = bd["om_psd"]
+            c0_cov = bd["c0_cov"]
+            best_lam = float(bd["best_lam"])
+            cv_meta = bd["cv_meta"]
 
             # 1. All nested orders (strictly causal)
             res_std = greedy_mismatch_nested_order(
@@ -1118,15 +1241,13 @@ def _eval_stage_b_fish(fitted: dict) -> dict:
             res_full = greedy_mismatch_nested_order(
                 a_c2, q_c2_opt, c_all_anc, r_full, w_task, omega_psd=om_psd, mode="mis_full", lambda_m=lam_m_def, lambda_f=0.0, auto_min_k=auto_min_k, dare_max_iter=dare_max, dare_tol=dare_tol
             )
-            best_lam, cv_meta = _select_lambda_m_prefix_cv(
-                obs_tr_cent, st_held_pre, mu_tr, n_anc, a_c2, q_c2_opt, c_all_anc, r_full, c_held_aug, w_task, lam_grid
-            )
             res_cv = greedy_mismatch_nested_order(
                 a_c2, q_c2_opt, c_all_anc, r_full, w_task, omega_psd=om_psd, mode="mis_full", lambda_m=best_lam, lambda_f=0.0, dare_max_iter=dare_max, dare_tol=dare_tol
             )
             res_drop = greedy_mismatch_nested_order(
                 a_c2, q_c2_opt, c_all_anc, r_full, w_task, omega_psd=om_psd, mode="mis_full", lambda_m=lam_m_def, lambda_f=lam_f, dare_max_iter=dare_max, dare_tol=dare_tol
             )
+
 
             # Random seed orders
             rand_orders = [
@@ -1315,9 +1436,34 @@ def _eval_stage_b_fish(fitted: dict) -> dict:
 
 
 def _run_fish_full(payload: dict) -> dict:
-    """Execute Stage-A D1+A3 fit and Stage-B selection evaluation for a single fish."""
-    fd = _fit_stage_a_fish(payload)
-    return _eval_stage_b_fish(fd)
+    """Execute Stage-A D1+A3 fit and Stage-B selection evaluation for a single fish.
+
+    Modes:
+    - normal (default): fit -> derive -> evaluate.
+    - extraction: payload["store_dir"] set and no payload["params_from"]: fit ->
+      derive -> evaluate -> write the (fitted, derived) bundle to the store.
+    - replay: payload["params_from"] set: load (fitted, derived) from the store,
+      skip ALL fitting-like computation, evaluate only.
+    Bit-exactness contract: extraction and replay, executed in the same execution
+    context (sequential in-process loop), must produce bitwise-identical rows."""
+    params_from = payload.get("params_from")
+    if params_from is not None:
+        loaded = zstore.load_fish_bundle(params_from, int(payload["f_idx"]))
+        fd, derived = store_to_bundle(loaded["arrays"], loaded["meta"])
+        fd["protocol"] = payload["protocol"]
+        if str(fd["name"]) != str(payload["name"]):
+            raise ValueError(f"store fish name mismatch: {fd['name']!r} != {payload['name']!r}")
+        fd["fit_elapsed_s"] = 0.0
+    else:
+        fd = _fit_stage_a_fish(payload)
+        derived = compute_derived_inputs(fd)
+    fd["derived"] = derived
+    out = _eval_stage_b_fish(fd)
+    store_dir = payload.get("store_dir")
+    if store_dir is not None and params_from is None:
+        arrays, meta = bundle_to_store(fd, derived)
+        zstore.write_fish_bundle(store_dir, int(payload["f_idx"]), arrays, meta)
+    return out
 
 
 def run_analysis(
@@ -1332,8 +1478,16 @@ def run_analysis(
     admission: dict,
     max_fish: int | None = None,
     max_workers: int = 2,
+    store_dir: Path | None = None,
+    params_from: Path | None = None,
 ) -> dict:
-    """Run full Wave-3B Z-P0-C2 mismatch-aware active sensor selection on Borealis v1.1."""
+    """Run full Wave-3B Z-P0-C2 mismatch-aware active sensor selection on Borealis v1.1.
+
+    store_dir: extraction mode - each fish worker writes its frozen (fitted, derived)
+    bundle into the param store; a manifest with per-bundle sha256 is written at the end.
+    params_from: replay mode - per-fish bundles are loaded from the store instead of
+    fitting; evaluation rows must reproduce the extraction run bitwise in the same
+    execution context."""
     fish_all = list(protocol["fish"])
     fish = fish_all[: int(max_fish)] if max_fish is not None else fish_all
     clock = protocol["clock"]
@@ -1360,6 +1514,8 @@ def run_analysis(
             "donor_pairs": [donor_pairs[d] for d in fish_all if d != name],
             "c3_fish": c3_rows[name], "obs_fish": obs_rows[name], "c1_fish_ref": c1_rows[name],
             "protocol": protocol, "n_anc": n_anc, "n_held": n_held,
+            "store_dir": None if store_dir is None else str(store_dir),
+            "params_from": None if params_from is None else str(params_from),
         }
         for f_idx, name in enumerate(fish)
     ]
