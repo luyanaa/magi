@@ -161,10 +161,18 @@ def fit_families(z_fit: np.ndarray) -> dict:
     fitted = {"C0": {"family": "linear", "linear": linear}}
     for family, key in (("switch_mean", "C1_mean"), ("switch_cov", "C1_cov")):
         for k in (2, 3):
-            fitted[f"{key}_K{k}"] = {"family": family, "K": k,
-                                     "model": arms.fit_switching(family, z_fit, k, linear, EM_CFG)}
-    fitted["C2"] = {"family": "smooth_nonlinear",
-                    "model": arms.fit_smooth_nonlinear(z_fit, linear, rank=2, ridge=0.001, qfloor=1e-6)}
+            try:
+                model = arms.fit_switching(family, z_fit, k, linear, EM_CFG)
+                fitted[f"{key}_K{k}"] = {"family": family, "K": k, "model": model}
+            except Exception as exc:
+                fitted[f"{key}_K{k}"] = {"family": family, "K": k, "void": True,
+                                         "void_reason": f"fit failure: {type(exc).__name__}"}
+    try:
+        model = arms.fit_smooth_nonlinear(z_fit, linear, rank=2, ridge=0.001, qfloor=1e-6)
+        fitted["C2"] = {"family": "smooth_nonlinear", "model": model}
+    except Exception as exc:
+        fitted["C2"] = {"family": "smooth_nonlinear", "void": True,
+                        "void_reason": f"fit failure: {type(exc).__name__}"}
     return fitted
 
 
@@ -209,10 +217,16 @@ def evaluate_window(counts_by_res: dict, animal_idx: int, window_idx: int) -> di
         origins = np.asarray([int(round(o * 1000 / res)) for o in EVAL_ORIGINS_S], dtype=np.int64)
         _require(int(origins[-1]) + steps < len(z), "Evaluation origins exceed the trace")
         fitted = fit_families(z[:fit_bins])
-        rows = {"z_center": center.tolist(), "z_scale": scale.tolist(), "steps": steps, "arms": {}}
+        rows = {"z_center": center.tolist(), "z_scale": scale.tolist(), "steps": steps, "arms": {},
+                "linear_fit": {"spectral_norm_before_cap": float(fitted["C0"]["linear"]["spectral_norm_before_cap"]),
+                               "spectral_capped": bool(fitted["C0"]["linear"]["spectral_capped"])}}
 
-        mse_c0 = mse_linear(fitted["C0"]["linear"], z, origins, steps)
-        rows["arms"]["C0"] = {"mse_per_origin": mse_c0.tolist(), "mse_mean": float(mse_c0.mean())}
+        try:
+            mse_c0 = mse_linear(fitted["C0"]["linear"], z, origins, steps)
+            _require(bool(np.isfinite(mse_c0).all()), "nonfinite mse")
+            rows["arms"]["C0"] = {"mse_per_origin": mse_c0.tolist(), "mse_mean": float(mse_c0.mean())}
+        except Exception as exc:
+            rows["arms"]["C0"] = {"void": True, "void_reason": f"evaluation failure: {type(exc).__name__}"}
 
         # noise-matched control: inject noise into coarse observations to match
         # the finest-resolution Poisson level; targets remain native.
@@ -225,19 +239,38 @@ def evaluate_window(counts_by_res: dict, animal_idx: int, window_idx: int) -> di
             noise = rng.standard_normal(rates.shape) * np.sqrt(v_inj)
             z_nm, _, _ = zscore(rates + noise, fit_bins)
             lin_nm = arms.fit_linear(z_nm[:fit_bins], ridge=0.001, qfloor=1e-6)
-            mse_nm = mse_linear(lin_nm, z_nm, origins, steps)
-            rows["arms"]["C0_noise_matched"] = {"mse_per_origin": mse_nm.tolist(),
-                                                "mse_mean": float(mse_nm.mean())}
+            try:
+                mse_nm = mse_linear(lin_nm, z_nm, origins, steps)
+                _require(bool(np.isfinite(mse_nm).all()), "nonfinite mse")
+                rows["arms"]["C0_noise_matched"] = {"mse_per_origin": mse_nm.tolist(),
+                                                    "mse_mean": float(mse_nm.mean())}
+            except Exception as exc:
+                rows["arms"]["C0_noise_matched"] = {"void": True,
+                                                    "void_reason": f"evaluation failure: {type(exc).__name__}"}
 
         for key, entry in fitted.items():
             if entry["family"] == "linear":
                 continue
+            if entry.get("void"):
+                rows["arms"][key] = {"void": True, "void_reason": entry["void_reason"], "K": entry.get("K")}
+                continue
+            if "model" in entry and not entry["model"].converged:
+                rows["arms"][key] = {"void": True,
+                                     "void_reason": f"EM/fit nonconvergence after {entry['model'].iterations} iterations",
+                                     "K": entry.get("K")}
+                continue
             arm_idx = {"C1_mean": 1, "C1_cov": 2, "C2": 3}[key.rsplit("_K", 1)[0] if "_K" in key else key]
             k = entry.get("K", 1)
             seed_seq = [SEED_MC_BASE, animal_idx, window_idx, res, arm_idx, k]
-            mse = mse_mc(entry["model"], z, origins, steps, seed_seq)
-            rows["arms"][key] = {"mse_per_origin": mse.tolist(), "mse_mean": float(mse.mean()),
-                                 "K": entry.get("K")}
+            try:
+                mse = mse_mc(entry["model"], z, origins, steps, seed_seq)
+                _require(bool(np.isfinite(mse).all()), "nonfinite mse")
+                rows["arms"][key] = {"mse_per_origin": mse.tolist(), "mse_mean": float(mse.mean()),
+                                     "K": entry.get("K"), "em_iterations": int(entry["model"].iterations),
+                                     "em_loglik": float(entry["model"].loglik)}
+            except Exception as exc:
+                rows["arms"][key] = {"void": True,
+                                     "void_reason": f"evaluation failure: {type(exc).__name__}", "K": entry.get("K")}
         out["resolutions"][str(res)] = rows
     return out
 
@@ -267,7 +300,8 @@ def pilot(animal_idx: int) -> None:
     protocol = _load_pinned_protocol()
     parents = verify_parents(protocol)
     result = process_animal(animal_idx, protocol, parents)
-    summary = {"-".join(str(s) for s in w["span"]): {r: {a: v["mse_mean"] for a, v in res["arms"].items()}
+    summary = {"-".join(str(s) for s in w["span"]): {r: {a: (v.get("mse_mean") if not v.get("void") else f"VOID: {v['void_reason']}")
+                                                         for a, v in res["arms"].items()}
                                                      for r, res in w["resolutions"].items()} for w in result["windows"][:1]}
     print(json.dumps({"subject": result["subject"], "first_window": summary}, indent=1))
 
