@@ -98,7 +98,9 @@ def load_phases(row: dict, cfg: dict, base: dict, cache: Path) -> tuple[list[dic
                                {**base["budget"], "max_http_gets": caps.get("max_http_gets_per_target", 64),
                                 "max_total_bytes": target["projected_bytes"] + (1 << 20),
                                 "http_timeout_s": cfg.get("runtime", {}).get("socket_timeout_s", 30)})
-    files = replay._sidecar_files(row, client)
+    offline = src.PublicSources(cache, base["sources"]["bucket"],
+                                {"max_http_gets": 0, "max_total_bytes": 0, "http_timeout_s": 1})
+    files = replay._sidecar_files(row, offline)
     fs = m0._sample_rate(files["ap_meta"].read_text(encoding="utf-8"))
     knots = np.load(files["sync"], allow_pickle=False)
     asset = src.Asset(**row["asset"])
