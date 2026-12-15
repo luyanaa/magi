@@ -43,7 +43,7 @@ from . import nl1_models as arms
 
 PROTOCOL_PATH = "results/magi_hg/m5a_coarse_graining_v1_protocol.json"
 RESULTS_PATH = "results/magi_hg/m5a_coarse_graining_v1_results.json"
-PROTOCOL_SHA256 = "__PENDING_FREEZE__"
+PROTOCOL_SHA256 = "deaf20fae8ffd4b0a1392b11ce69710c795ef7f17d3d667e6b5f575c035d74ae"
 
 RESOLUTIONS_MS = (100, 250, 500, 1000)
 FINEST_MS = 100
