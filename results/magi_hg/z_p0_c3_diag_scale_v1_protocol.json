@@ -1,0 +1,624 @@
+{
+ "schema": "magi_hg.z_p0_c3_diag_scale.protocol.v1",
+ "lane": "z_p0_c3_diag_scale",
+ "scope": "Preregistered Wave-4 mechanism-diagnostic counterfactual ablation on 22 Borealis v1.1 fish: T5 global-scale coupling fixed (g=1) vs decoupled (g scales Q only, R/lambda unscaled) against CD-0 (original) under raw r_d1 and frozen r_a3 observation calibrations, 2 slices x k grid, zero-refit, scored=false.",
+ "blind_6": false,
+ "nl3": false,
+ "promotion": "none",
+ "scored": false,
+ "retrospective": true,
+ "prospective_specificity": null,
+ "parents": {
+  "z_p0_c3_unified_prob_protocol": {
+   "path": "results/magi_hg/z_p0_c3_unified_prob_v1_protocol.json",
+   "sha256": "9ce730f6de5e6ab1c73ae6a1696ef2ef121f10d36938a48a61e1d58e0c9d336c"
+  },
+  "z_p0_c3_unified_prob_results": {
+   "path": "results/magi_hg/z_p0_c3_unified_prob_v1_results.json",
+   "sha256": "65ce3891a81a97126255b324d889fb5eb90517aa118ef2b9b7d6b0e1875f0134"
+  },
+  "z_p0_c3_diag_prereg": {
+   "path": "docs/MAGI_HG_Z_P0_C3_DIAGNOSTIC.zh-CN.md",
+   "sha256": "fea38f7bae536f4efa2d75659a69872152e56cfd692cdbd9552c6bdb29057ce2"
+  },
+  "c3_param_store_manifest": {
+   "path": "results/magi_hg/z_p0_c2_param_store_v1/manifest.json",
+   "sha256": "9d96a1fa06c086c4fddfda22d48b63a718cc40ab7f4a4d9afa204f0ac228f77e"
+  }
+ },
+ "data": {
+  "dataset_doi": "10.5683/SP3/IIVGOB",
+  "version": "1.1",
+  "cache_name": "zmap-iivgob",
+  "cache_requirement": "The pinned local Borealis v1.1 cache must already exist; zero downloads."
+ },
+ "fish": [
+  "fish1",
+  "fish2",
+  "fish3",
+  "fish4",
+  "fish5",
+  "fish6",
+  "fish7",
+  "fish8",
+  "fish9",
+  "fish10",
+  "fish11",
+  "fish12",
+  "fish13",
+  "fish14",
+  "fish15",
+  "fish16",
+  "fish17",
+  "fish18",
+  "fish19",
+  "fish20",
+  "fish21",
+  "fish22"
+ ],
+ "panel": {
+  "region_ids": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14,
+   16,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   26,
+   27,
+   28,
+   29,
+   31,
+   33,
+   35,
+   36,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   45,
+   46,
+   47,
+   48,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   68
+  ],
+  "anchor_ids": [
+   0,
+   1,
+   3,
+   4,
+   6,
+   7,
+   9,
+   12,
+   13,
+   16,
+   18,
+   19,
+   21,
+   22,
+   24,
+   27,
+   28,
+   31,
+   33,
+   36,
+   39,
+   40,
+   42,
+   43,
+   45,
+   46,
+   48,
+   51,
+   52,
+   54,
+   55,
+   57,
+   58,
+   60,
+   61,
+   63,
+   64,
+   66
+  ],
+  "heldout_ids": [
+   2,
+   5,
+   8,
+   11,
+   14,
+   20,
+   23,
+   26,
+   29,
+   35,
+   38,
+   41,
+   47,
+   50,
+   53,
+   56,
+   62,
+   65,
+   68
+  ],
+  "region_count": 57,
+  "anchor_count": 38,
+  "heldout_count": 19,
+  "region_names_sha256": "226215da1c8d9fd08b22923a0ddeefe2c52161aa369dd31642ee2d99f8508f2c",
+  "region_acronyms_sha256": "7e604de79fff7c3395cfc72bcce154786a3cd2edca14a70958e8451e2fc11334"
+ },
+ "clock": {
+  "grid_hz": 1,
+  "scaling_prefix_s": [
+   0,
+   60
+  ],
+  "donor_spontaneous_s": [
+   0,
+   600
+  ],
+  "target_spontaneous_s": [
+   420,
+   600
+  ],
+  "horizons_s": [
+   5,
+   10,
+   15
+  ],
+  "origin_stride_s": 5,
+  "blackout_gap_s": [
+   450,
+   480
+  ],
+  "blackout_eval_s": [
+   480,
+   510
+  ]
+ },
+ "slices": {
+  "primary_b180_m16": {
+   "budget_s": 180,
+   "memory_dim": 16
+  },
+  "sensitivity_b120_m16": {
+   "budget_s": 120,
+   "memory_dim": 16
+  }
+ },
+ "columns": {
+  "raw": {
+   "r_source": "raw_r_d1",
+   "r_matrix": "r_d1 * I (C3-2 observation calibration)",
+   "c3_anchor_arm": "C3-2"
+  },
+  "r_a3": {
+   "r_source": "a3_frozen",
+   "r_matrix": "frozen r_a3 from param store (C3-3 observation calibration)",
+   "c3_anchor_arm": "C3-3"
+  }
+ },
+ "column_order": [
+  "raw",
+  "r_a3"
+ ],
+ "arms": {
+  "CD-0": {
+   "scale_mode": "coupled",
+   "description": "original T5-VB shared scale g scaling both Q and R; must bit-reproduce C3-2 (raw column) and C3-3 (r_a3 column)"
+  },
+  "CD-1": {
+   "scale_mode": "fixed",
+   "description": "fixed global scale g=1 pinned: every s_hat usage in path scoring/predictive distribution replaced by 1.0"
+  },
+  "CD-2": {
+   "scale_mode": "decoupled",
+   "description": "decoupled scale: g scales only latent (posterior-state + process-noise) covariance; probe observation R/lambda unscaled"
+  }
+ },
+ "arm_order": [
+  "CD-0",
+  "CD-1",
+  "CD-2"
+ ],
+ "model": {
+  "k_grid": [
+   4,
+   8,
+   16,
+   24,
+   32,
+   38
+  ],
+  "eval_guardrails_k": [
+   24,
+   38
+  ],
+  "robust_params": {
+   "s3_c": 1.0,
+   "vb_max_iter": 15,
+   "vb_tol": 1e-06
+  },
+  "generation": {
+   "n_rollouts": 16,
+   "length_s": 180,
+   "acf_max_lag": 30,
+   "crn_seed": 20261233
+  },
+  "probabilistic": {
+   "path_horizon_s": 15,
+   "energy_draws": 64,
+   "crn_seed": 20261234,
+   "path_mc_seed_t5": 20261262,
+   "path_mc_draws_k38": 64,
+   "path_mc_draws_sub": 16
+  },
+  "t5": {
+   "hyperparam_source": "pinned per-fish per-slice from z_robust_t5_v1_results.json cv.T5 (identical values C1 used for A2; zero re-CV)",
+   "t5_a0_grid": [
+    5.0,
+    50.0
+   ],
+   "t5_nu_obs_grid": [
+    3.0,
+    5.0,
+    10.0,
+    20.0
+   ],
+   "vb_max_iter": 15,
+   "vb_tol": 1e-06,
+   "rbpf_particles": 64,
+   "rbpf_ess_threshold_ratio": 0.5,
+   "rbpf_seed": 20261261,
+   "rbpf_seed_derivation": "seed_cont = rbpf_seed + 1000*f_idx + b_budget; seed_gap = seed_cont + 99; gap filter warm-started from continuous particle state at gap_start-1"
+  },
+  "s3_c": 1.0
+ },
+ "identifiability": {
+  "scale_layers": [
+   "global_inv_gamma_scale_g",
+   "relative_heteroscedastic_D_frozen",
+   "local_instantaneous_lambda_t"
+  ],
+  "scale_mode_definitions": {
+   "coupled": "C_path = s_hat * (C_state + C_Q + diag(R/lam))",
+   "fixed": "C_path = C_state + C_Q + diag(R/lam)",
+   "decoupled": "C_path = s_hat * (C_state + C_Q) + diag(R/lam)"
+  },
+  "filter_semantics": "CD-0 (coupled) and CD-2 (decoupled) share one frozen C3 T5-VB filter path (m, P_bar, lambda) per fish/slice/column/k; CD-1 (fixed) runs an independent InvGamma-frozen filter (a_curr=b_curr=a0, tau_s=1, VB iterates lambda only) and therefore has its own m/P/lambda sequence; scoring uses s_hat=1 for CD-1"
+ },
+ "pinned_inputs": {
+  "param_store": {
+   "path": "results/magi_hg/z_p0_c2_param_store_v1/",
+   "manifest_sha256": "9d96a1fa06c086c4fddfda22d48b63a718cc40ab7f4a4d9afa204f0ac228f77e",
+   "c2_protocol_sha256": "4b8b50958849dbd8c6d8c617e9c0fa981e0ceebc60abd2a6140f21a685a000d5",
+   "bitvalidation_verdict": "results/magi_hg/z_p0_c2_param_store_v1_bitvalidation.json",
+   "per_fish_bundle_sha256": {
+    "fish1": "47478164f58b9600c5b8d1be15b6808078171d79d35545e73ff173a83c58073f",
+    "fish2": "963d84751e0dbe4cb1937051cee20e57f795e2c65a7df1025ec3d8dbdf0819a5",
+    "fish3": "c18ec75169a4840dc01ea6ec2ec76dcb0e9941a32f10d857077ebe7d7f0faaff",
+    "fish4": "3234237568b018df71c0a871ba920c691f0b4af7ba4aeed7983d5eb9fdef9571",
+    "fish5": "c3bc3a1facc5e3689e001aeae53234c6cfe5d1e86b1e7b88f1df1cb0a569f13d",
+    "fish6": "27e92ae9c32f1199e159de378bc3504ac4750f94ee28ea183d7299082fb1dbf7",
+    "fish7": "8db11224bc82f935d1e6dd4aa83d00382770499b3fd939fd105d405ce03e8ef8",
+    "fish8": "0dfd7f246ea9b8273336ad44e716f92ef940583ea782e783616e0bad8cb2d879",
+    "fish9": "16dd57c0347b4c91b78a980071e9650232110f3665d9997fb128a9b070624969",
+    "fish10": "59a282eebebd5852745a8a00b9143f0dbd532df1aef8fa052f15065d55cfb5a4",
+    "fish11": "5987c2087a769ae0992f8ae7350321295f93b60d6314667f32f96983260ed512",
+    "fish12": "cbbe47098c949e5743d04b14e71f630612f6e4703cb205cf036f096a7ce9266f",
+    "fish13": "39709c7a23f4b4209dab1107d08722c1a87733638aafa9953e0f000c9d687279",
+    "fish14": "29273866a740f759b50d63b3e85f146fc24869fa53169bc9b08558f9bff8dd66",
+    "fish15": "8e7d5ed2347f33350ddf8a0816f9e95b7f9ba641fe1debc093903680b2605c49",
+    "fish16": "42c147106195e332cf2a287d2d105b5d0a8c0859530c731e33744053c1f1e400",
+    "fish17": "c3e5569bbbfb512a86cd05c3cdf3807bca06da7e322892e6f7787a94f1614859",
+    "fish18": "a17f5cb48a823dd32529de3a1a7017d49f09dfffcf1ddd3b2c4f36812b74615b",
+    "fish19": "be0c80d38357a0868ccbc52ed399d44a6962ebe9853d9ef7eb59341f07c2475e",
+    "fish20": "ff47ece7bc6643b93a696bf9d86b3257464a325d86b09421fab20931e9fdc185",
+    "fish21": "b241131b882f4c1d2837d9d4c296c84cb45d8f0ca8051322a0d384f247f91ef1",
+    "fish22": "99b228ad2ff7415813d7bf016694767aa378540692d4ec3cd59b18fc5a1ea678"
+   }
+  },
+  "c1_results": {
+   "path": "results/magi_hg/z_p0_c1_mismatch_attr_v1_results.json",
+   "sha256": "bf9890bf10e22d6a03edf9ec649de70344cc00cec95f2e726ad8e9ba4e8063c4"
+  },
+  "t5_results": {
+   "path": "results/magi_hg/z_robust_t5_v1_results.json",
+   "sha256": "a62dd1fcbf49e7fd93e38c43e50ebd12155f4abd2b6b418296b75aa3a1610da5"
+  },
+  "c3_protocol": {
+   "path": "results/magi_hg/z_p0_c3_unified_prob_v1_protocol.json",
+   "sha256": "9ce730f6de5e6ab1c73ae6a1696ef2ef121f10d36938a48a61e1d58e0c9d336c"
+  },
+  "c3_results": {
+   "path": "results/magi_hg/z_p0_c3_unified_prob_v1_results.json",
+   "sha256": "65ce3891a81a97126255b324d889fb5eb90517aa118ef2b9b7d6b0e1875f0134"
+  },
+  "prereg_doc": {
+   "path": "docs/MAGI_HG_Z_P0_C3_DIAGNOSTIC.zh-CN.md",
+   "sha256": "fea38f7bae536f4efa2d75659a69872152e56cfd692cdbd9552c6bdb29057ce2"
+  },
+  "t5_params_pinned": {
+   "fish1": {
+    "primary_b180_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 5.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish10": {
+    "primary_b180_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish11": {
+    "primary_b180_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 5.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish12": {
+    "primary_b180_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 5.0
+    }
+   },
+   "fish13": {
+    "primary_b180_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish14": {
+    "primary_b180_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish15": {
+    "primary_b180_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish16": {
+    "primary_b180_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish17": {
+    "primary_b180_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish18": {
+    "primary_b180_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 5.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish19": {
+    "primary_b180_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish2": {
+    "primary_b180_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish20": {
+    "primary_b180_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 5.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish21": {
+    "primary_b180_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish22": {
+    "primary_b180_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 5.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish3": {
+    "primary_b180_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish4": {
+    "primary_b180_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish5": {
+    "primary_b180_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 5.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 10.0
+    }
+   },
+   "fish6": {
+    "primary_b180_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish7": {
+    "primary_b180_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 5.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish8": {
+    "primary_b180_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    }
+   },
+   "fish9": {
+    "primary_b180_m16": {
+     "a0_t5": 50.0,
+     "nu_t5": 3.0
+    },
+    "sensitivity_b120_m16": {
+     "a0_t5": 5.0,
+     "nu_t5": 3.0
+    }
+   }
+  }
+ },
+ "evaluation": {
+  "no_p_values": false,
+  "no_promotion": true,
+  "execution_context": "process_pool_or_single_process",
+  "h0_invariant": "CD-0 raw column must bit-reproduce C3-2 archive and CD-0 r_a3 column must bit-reproduce C3-3 archive per fish/slice/k/metric (max_abs_err==0.0); deviation blocks downstream contrasts",
+  "generation_metrics_k": 38,
+  "path_scoring_clock": "identical to C3: guardrail k in eval_guardrails_k; origins from target_spontaneous_s with path_horizon_s and origin_stride_s",
+  "crn_seed_derivation": "path_mc_seed_t5 + 1000*f_idx + b_budget + 600; per-origin np.random.default_rng([mc_seed, o_i, 5]); each scale mode redraws identical gamma_mc, gamma_es, chi0, chi1 from a fresh generator",
+  "four_way_decomposition": {
+   "components": [
+    "spon_nll_decomp_pred_mean_bias",
+    "spon_nll_decomp_post_state_cov",
+    "spon_nll_decomp_process_noise",
+    "spon_nll_decomp_probe_obs_noise"
+   ],
+   "accounting": "responsibility-weighted exact split of T5 mixture log-likelihood; residual term -> pred_mean_bias; covariance log-volume split across state/process/obs via trace shares tr(C_s C_ref^-1) normalized to 1; mixture entropy/normalisation offset (H(pi)-log B) split equally; total NLL unchanged",
+   "conservation": "sum of four components equals spon_nll_decomp_total == spon_joint_nll within floating tolerance"
+  }
+ },
+ "artifacts": {
+  "protocol": "results/magi_hg/z_p0_c3_diag_scale_v1_protocol.json",
+  "results": "results/magi_hg/z_p0_c3_diag_scale_v1_results.json"
+ },
+ "created_utc": "2026-12-15T17:51:41.128085+00:00"
+}
