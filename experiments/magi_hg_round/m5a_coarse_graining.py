@@ -77,14 +77,14 @@ def _load_pinned_protocol() -> dict:
     return json.loads(raw)
 
 
-def _pinned_json(rel: str, sha: str) -> dict:
+def _pinned_parent(rel: str, sha: str):
     raw = (contract.ROOT / rel).read_bytes()
     _require(hashlib.sha256(raw).hexdigest() == sha, f"Pinned parent {rel} SHA mismatch")
-    return json.loads(raw)
+    return json.loads(raw) if rel.endswith(".json") else {"path": rel, "sha256_verified": True}
 
 
 def verify_parents(protocol: dict) -> dict:
-    return {key: _pinned_json(entry["path"], entry["sha256"])
+    return {key: _pinned_parent(entry["path"], entry["sha256"])
             for key, entry in protocol["parents"].items()}
 
 
@@ -267,8 +267,8 @@ def pilot(animal_idx: int) -> None:
     protocol = _load_pinned_protocol()
     parents = verify_parents(protocol)
     result = process_animal(animal_idx, protocol, parents)
-    summary = {w["span"]: {r: {a: v["mse_mean"] for a, v in res["arms"].items()}
-                           for r, res in w["resolutions"].items()} for w in result["windows"][:1]}
+    summary = {"-".join(str(s) for s in w["span"]): {r: {a: v["mse_mean"] for a, v in res["arms"].items()}
+                                                     for r, res in w["resolutions"].items()} for w in result["windows"][:1]}
     print(json.dumps({"subject": result["subject"], "first_window": summary}, indent=1))
 
 
