@@ -25,7 +25,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-PROTOCOL_SHA256 = "__PENDING_FREEZE__"
+PROTOCOL_SHA256 = "e50b0db753cd8ab28bbc0a8a1fdee782241baaddc4028c3e7276d450af8a2a35"
 PROTOCOL_PATH = ROOT / "results/magi_hg/z_p0_d1_scaling_v1_protocol.json"
 RESULTS_PATH = ROOT / "results/magi_hg/z_p0_d1_scaling_v1_results.json"
 STORE_DIR = ROOT / "results/magi_hg/z_p0_c2_param_store_v1"
