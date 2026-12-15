@@ -126,7 +126,7 @@ $$\mathcal I_{ij} = R(M{+}i{+}j) - R(M{+}i) - R(M{+}j) + R(M)$$
 | 概率退化归因为双重放大 | §4.1 尺度诊断：`post_scale` 实为**收缩**（1.06 → 0.81），证伪双重放大；改采全局尺度-过程噪声共缩放候选机制，标注待 C3-Diagnostic 反事实消融 | ✅ 已修订 |
 | H4 的 PSD 差异归因为粒子退化 | 降级为候选：缺 M 扫描的直接粒子数消融证据；备选 resampling 长程相关破坏 | ✅ 已修订 |
 | H3 被称为负交互 | 正式 factorial 量化归档 `z_p0_c3_interaction_v1.json`（38 项：两切片 × 指标 × k），见 §4 H3 与 §6 | ✅ 已归档 |
-| 位验证 JSON 中 n_fish=2 | 补齐 22 鱼完整提取-重放位级验收（scratch 隔离副本执行，保护生产钉入字节） | ⏳ 进行中，完成后写入验收记录 |
+| 位验证 JSON 中 n_fish=2 | 已补齐 22 鱼完整提取-重放位级验收：**PASS**（pass1 全新进程顺序提取 + pass2 重放，分析载荷逐位一致，fish=22 / primary policies=12；scratch 隔离副本执行，生产钉入字节核验未变：manifest sha 与 22/22 per-fish bundle pin 全部一致）。记录见 `z_p0_c2_param_store_v1_bitvalidation.json` | ✅ 已补齐（PASS） |
 | 显著性检验排除 ties 的描述 | 实现修正：sign test 与 Wilcoxon 均仅在非零差值上计算（`n_nz`），`n_ties` 单列；80 行部分 ties 的 `p_sign` 数值修正，6 行全 ties 记 null；**全部假说裁决方向不变**（Wilcoxon 本就正确处理 ties，裁决所依赖的 Holm 校正列未受影响） | ✅ 已修正并重生成 |
 
 ## 9. 归档清单
