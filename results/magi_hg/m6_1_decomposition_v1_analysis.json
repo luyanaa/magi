@@ -1,0 +1,330 @@
+{
+ "schema": "magi_hg.m6_1.analysis.v1",
+ "n_cohort": 7,
+ "subjects": [
+  "CSH_ZAD_025",
+  "PL050",
+  "KS043",
+  "UCLA048",
+  "DY_016",
+  "PL033",
+  "DY_009"
+ ],
+ "inputs": {
+  "results": {
+   "path": "results/magi_hg/m6_1_decomposition_v1_results.json",
+   "sha256": "cca3f2da20067810768395116e7088556b6e603df501f2865c83f56656af6592"
+  },
+  "protocol": {
+   "path": "results/magi_hg/m6_1_decomposition_v1_protocol.json",
+   "sha256": "dd6807291918e565f0836edfe0432598ac8d7c78ed692a5f44f0bebcfe0fa6a4"
+  }
+ },
+ "endpoints": {
+  "SL_P_minus_H0": {
+   "deltas": [
+    0.02766531774226244,
+    0.09684295708852386,
+    -0.013076758733902016,
+    0.14013899941174413,
+    -0.0213457685082864,
+    -0.006714897052861102,
+    -0.014426627204879194
+   ],
+   "wilcoxon_negative": {
+    "n": 7,
+    "p_exact": 0.765625,
+    "mean": 0.029869031820371674,
+    "median": -0.006714897052861102,
+    "min": -0.0213457685082864,
+    "max": 0.14013899941174413
+   },
+   "wilcoxon_positive": {
+    "n": 7,
+    "p_exact": 0.2890625,
+    "mean": 0.029869031820371674,
+    "median": -0.006714897052861102,
+    "min": -0.0213457685082864,
+    "max": 0.14013899941174413
+   },
+   "negative_count": 4,
+   "positive_count": 3,
+   "negative_share": 0.5714285714285714,
+   "positive_share": 0.42857142857142855,
+   "share_threshold_count": 6,
+   "direction": "two-sided-report",
+   "verdict": "descriptive-only (E1 preregistered two-sided)"
+  },
+  "P_minus_FH_P": {
+   "deltas": [
+    -0.005060891007947932,
+    -0.13197601577000873,
+    -0.002352092516134552,
+    -0.09594915994647102,
+    -0.01897525631368857,
+    -0.0051374209873836785,
+    -0.0023660103332216464
+   ],
+   "wilcoxon_negative": {
+    "n": 7,
+    "p_exact": 0.0078125,
+    "mean": -0.03740240669640802,
+    "median": -0.0051374209873836785,
+    "min": -0.13197601577000873,
+    "max": -0.002352092516134552
+   },
+   "wilcoxon_positive": {
+    "n": 7,
+    "p_exact": 1.0,
+    "mean": -0.03740240669640802,
+    "median": -0.0051374209873836785,
+    "min": -0.13197601577000873,
+    "max": -0.002352092516134552
+   },
+   "negative_count": 7,
+   "positive_count": 0,
+   "negative_share": 1.0,
+   "positive_share": 0.0,
+   "share_threshold_count": 6,
+   "direction": "negative-support",
+   "verdict": "supported-negative"
+  },
+  "P_minus_PI_P": {
+   "deltas": [
+    0.006666479078158316,
+    -0.0235956256703016,
+    -0.012009697213812065,
+    0.02162446772811588,
+    -0.0509813789860144,
+    -0.024845590294569675,
+    -0.05209088702939124
+   ],
+   "wilcoxon_negative": {
+    "n": 7,
+    "p_exact": 0.0546875,
+    "mean": -0.019318890341116397,
+    "median": -0.0235956256703016,
+    "min": -0.05209088702939124,
+    "max": 0.02162446772811588
+   },
+   "wilcoxon_positive": {
+    "n": 7,
+    "p_exact": 0.9609375,
+    "mean": -0.019318890341116397,
+    "median": -0.0235956256703016,
+    "min": -0.05209088702939124,
+    "max": 0.02162446772811588
+   },
+   "negative_count": 5,
+   "positive_count": 2,
+   "negative_share": 0.7142857142857143,
+   "positive_share": 0.2857142857142857,
+   "share_threshold_count": 6,
+   "direction": "negative-support",
+   "verdict": "not-supported"
+  },
+  "SL_NB_minus_H0": {
+   "deltas": [
+    0.011648974730925188,
+    0.13870255033146528,
+    -0.012511962436385193,
+    0.050579411347506764,
+    -0.056603474177550406,
+    -0.004552299047146269,
+    -0.005084086946110511
+   ],
+   "wilcoxon_negative": {
+    "n": 7,
+    "p_exact": 0.59375,
+    "mean": 0.017454159114672123,
+    "median": -0.004552299047146269,
+    "min": -0.056603474177550406,
+    "max": 0.13870255033146528
+   },
+   "wilcoxon_positive": {
+    "n": 7,
+    "p_exact": 0.46875,
+    "mean": 0.017454159114672123,
+    "median": -0.004552299047146269,
+    "min": -0.056603474177550406,
+    "max": 0.13870255033146528
+   },
+   "negative_count": 4,
+   "positive_count": 3,
+   "negative_share": 0.5714285714285714,
+   "positive_share": 0.42857142857142855,
+   "share_threshold_count": 6,
+   "direction": "two-sided-report",
+   "verdict": "descriptive-only (E1 preregistered two-sided)"
+  },
+  "NB_minus_FH_NB": {
+   "deltas": [
+    -0.023649370984277995,
+    -0.13887122417488063,
+    -0.00461895363583692,
+    -0.023729963052245173,
+    -0.0073411581849099905,
+    -0.008363838008060398,
+    -0.015849575751976264
+   ],
+   "wilcoxon_negative": {
+    "n": 7,
+    "p_exact": 0.0078125,
+    "mean": -0.031774869113169624,
+    "median": -0.015849575751976264,
+    "min": -0.13887122417488063,
+    "max": -0.00461895363583692
+   },
+   "wilcoxon_positive": {
+    "n": 7,
+    "p_exact": 1.0,
+    "mean": -0.031774869113169624,
+    "median": -0.015849575751976264,
+    "min": -0.13887122417488063,
+    "max": -0.00461895363583692
+   },
+   "negative_count": 7,
+   "positive_count": 0,
+   "negative_share": 1.0,
+   "positive_share": 0.0,
+   "share_threshold_count": 6,
+   "direction": "negative-support",
+   "verdict": "supported-negative"
+  },
+  "NB_minus_PI_NB": {
+   "deltas": [
+    -0.013869032068941856,
+    -0.020159365192747192,
+    -0.004139240115591025,
+    0.023140182626860017,
+    -0.013211046602509935,
+    -0.021295263083145333,
+    -0.026591684501643842
+   ],
+   "wilcoxon_negative": {
+    "n": 7,
+    "p_exact": 0.109375,
+    "mean": -0.01087506413395988,
+    "median": -0.013869032068941856,
+    "min": -0.026591684501643842,
+    "max": 0.023140182626860017
+   },
+   "wilcoxon_positive": {
+    "n": 7,
+    "p_exact": 0.921875,
+    "mean": -0.01087506413395988,
+    "median": -0.013869032068941856,
+    "min": -0.026591684501643842,
+    "max": 0.023140182626860017
+   },
+   "negative_count": 6,
+   "positive_count": 1,
+   "negative_share": 0.8571428571428571,
+   "positive_share": 0.14285714285714285,
+   "share_threshold_count": 6,
+   "direction": "negative-support",
+   "verdict": "not-supported"
+  },
+  "P_minus_G": {
+   "deltas": [
+    -0.5102635279384585,
+    -0.24963138337385915,
+    -0.3919632554890129,
+    -1.0793982303669258,
+    -0.5726378537595005,
+    -0.20607356794416887,
+    -0.6500625357435035
+   ],
+   "wilcoxon_negative": {
+    "n": 7,
+    "p_exact": 0.0078125,
+    "mean": -0.5228614792307756,
+    "median": -0.5102635279384585,
+    "min": -1.0793982303669258,
+    "max": -0.20607356794416887
+   },
+   "wilcoxon_positive": {
+    "n": 7,
+    "p_exact": 1.0,
+    "mean": -0.5228614792307756,
+    "median": -0.5102635279384585,
+    "min": -1.0793982303669258,
+    "max": -0.20607356794416887
+   },
+   "negative_count": 7,
+   "positive_count": 0,
+   "negative_share": 1.0,
+   "positive_share": 0.0,
+   "share_threshold_count": 6,
+   "direction": "negative-support",
+   "verdict": "supported-negative"
+  },
+  "NB_minus_P": {
+   "deltas": [
+    -0.033491040555694296,
+    -0.002258114590664384,
+    -0.0015708164332663421,
+    -0.003724322926542678,
+    -0.02242955313148809,
+    -0.0036153442497157684,
+    -0.003013369567016977
+   ],
+   "wilcoxon_negative": {
+    "n": 7,
+    "p_exact": 0.0078125,
+    "mean": -0.010014651636341219,
+    "median": -0.0036153442497157684,
+    "min": -0.033491040555694296,
+    "max": -0.0015708164332663421
+   },
+   "wilcoxon_positive": {
+    "n": 7,
+    "p_exact": 1.0,
+    "mean": -0.010014651636341219,
+    "median": -0.0036153442497157684,
+    "min": -0.033491040555694296,
+    "max": -0.0015708164332663421
+   },
+   "negative_count": 7,
+   "positive_count": 0,
+   "verdict": "descriptive-only"
+  },
+  "P_minus_H0": {
+   "deltas": [
+    0.02001646643118571,
+    -0.02364910689971267,
+    -0.014974186640013376,
+    0.03098224286688711,
+    -0.04245788842314979,
+    -0.011324950267943779,
+    -0.019389338581274784
+   ],
+   "wilcoxon_negative": {
+    "n": 7,
+    "p_exact": 0.2890625,
+    "mean": -0.008685251644860226,
+    "median": -0.014974186640013376,
+    "min": -0.04245788842314979,
+    "max": 0.03098224286688711
+   },
+   "wilcoxon_positive": {
+    "n": 7,
+    "p_exact": 0.765625,
+    "mean": -0.008685251644860226,
+    "median": -0.014974186640013376,
+    "min": -0.04245788842314979,
+    "max": 0.03098224286688711
+   },
+   "negative_count": 5,
+   "positive_count": 2,
+   "negative_share": 0.7142857142857143,
+   "positive_share": 0.2857142857142857,
+   "share_threshold_count": 6,
+   "direction": "negative-support",
+   "verdict": "not-supported"
+  }
+ },
+ "minimum_exact_p": 0.0078125,
+ "promotion": "no_promotion",
+ "scored": false
+}

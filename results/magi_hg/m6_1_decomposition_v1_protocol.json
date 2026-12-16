@@ -1,0 +1,433 @@
+{
+ "acceptance_tests": {
+  "B1_sl_exact": "for the stationary-stable fitted A (verified), the SL covariance solves the Lyapunov equation to machine precision AND the SL pmf is identical across all origins and horizon bins (time-invariance check)",
+  "B2_fh_limit": "as origin O approaches the fit-window end (110 s) the FH predictive state approaches the P-arm state at the earliest origin modulo eval-window filtering \u2014 declared NOT bit-exact by construction; instead FH reduces to the M6-0 v2 defective-scoring state semantics ONLY in the degenerate zero-eval-history limit, which never occurs at frozen origins (120 s >= embargo end + 10 s)",
+  "B3_pi_correctness": "the PI rollout with (I,0) leaves the latent Gaussian unchanged across horizon bins: mean and covariance at horizon bin h identical for all h, verified numerically",
+  "B4_conservation": "every new-arm pmf row sums to 1 within 1e-9 at every origin/bin/unit (sampled exhaustively at 2 animals x all origins)",
+  "B5_index_inheritance": "A1/A2 acceptance of v3 is re-verified inside this runner before scoring (cache vs literal refilter, future perturbation)",
+  "B6_fit_reuse": "carried-forward animals load v2 fit bytes SHA-verified; any mismatch aborts before scoring"
+ },
+ "antecedent": {
+  "key_constraints": [
+   "v2's P-H0 +0.043 nats claim is WITHDRAWN (audit); latent-dynamics value is resolution-dependent and unresolved",
+   "NB is consistently weakly superior to P (all resolutions, 4/4 animals)",
+   "n=4 cohort cannot reach any Wilcoxon p <= 0.05 by construction",
+   "the audit's recommended static-latent control arm is implemented here as the FIRST design input"
+  ],
+  "m6_0_v3_audit": "docs/MAGI_HG_M6_0_V3_AUDIT_CORRECTION.zh-CN.md",
+  "m6_0_v3_results": "results/magi_hg/m6_count_lds_v3_results.json"
+ },
+ "arms": {
+  "inherited": {
+   "G": "Gaussian LDS, identical to M6-0 v3 corrected scoring (control, carried forward)",
+   "H0": "homogeneous Poisson baseline, identical to M6-0",
+   "NB": "Negative-binomial LDS, same construction \u2014 identical to M6-0 v3",
+   "P": "Poisson LDS, online filtered to origin O (state consumes rows strictly before O), rolled out with fitted (A,Q) \u2014 identical to M6-0 v3"
+  },
+  "new": {
+   "FH": {
+    "construction": "filter consumes ONLY the fit window [0, 110)s exactly as in M6-0 fitting; the terminal filtered state is propagated open-loop with the TRUE fitted (A,Q) from 110 s to each origin O and through the 1 s horizon. No eval-window observation is ever consumed. Scientific content: everything the model offers WITHOUT online history \u2014 stationary dynamics plus stale initial conditions.",
+    "family": "both families",
+    "name": "fit-history (stale-history dynamic)"
+   },
+   "PI": {
+    "construction": "the SAME online-filtered origin state as arm P/NB (rows strictly before O), but the horizon rollout replaces (A,Q) with (I,0): the latent state is frozen at its origin posterior. Scientific content: isolates the transition operator's contribution given identical information \u2014 the comparison P-PI.",
+    "family": "both families",
+    "name": "persistence (frozen-state rollout)"
+   },
+   "SL": {
+    "construction": "latent predictive distribution frozen at the stationary marginal of the fitted LDS: z ~ N(0, Sigma_bar) where Sigma_bar solves the discrete Lyapunov equation Sigma = A Sigma A^T + Q. The same mixture-pmf machinery (same C, b, dt, arm, MC integration) produces one origin-independent, horizon-independent pmf per unit. NO history of any kind is consumed. Scientific content: value of the marginal latent probability structure alone (overdispersion + cross-unit mixing), isolated from dynamics and history.",
+    "family": "both P and NB families (suffix -SL-P / -SL-NB)",
+    "name": "static latent",
+    "stationary_mean_note": "stationary mean of the fitted deviation-coordinate LDS is 0 whenever (I - A) is invertible, which holds for all fitted animals (spectral radius < 1 verified pre-freeze: max 0.994)"
+   }
+  },
+  "sham_note": "PI is a sham-control arm in the same sense as M5-B: it deliberately degrades one model component while holding information constant. No arm is re-fit; ALL arms share the M6-0 fitted parameters byte-identically for the four original animals and the M6-1 fits for new animals."
+ },
+ "cohort": {
+  "carried_forward": {
+   "animals": [
+    "CSH_ZAD_025",
+    "PL050",
+    "KS043",
+    "UCLA048"
+   ],
+   "count_panels": "byte-identical reuse of v2 sealed artifacts (SHA-verified)",
+   "fits": "byte-identical reuse of M6-0 v2 fit artifacts (fit bytes are scorer-independent; SHA-verified)"
+  },
+  "extension": {
+   "fit_budget_note": "fits for new animals use the same EM configuration as M6-0 (n_inits, iteration cap, tolerances); the same non-convergence recording rule applies (no reruns)",
+   "frozen_candidate_order": [
+    {
+     "eid": "5339812f-8b91-40ba-9d8f-a559563cc46b",
+     "gross_units": [
+      15,
+      104
+     ],
+     "pid": "95fd67e6-cbff-4356-80c7-5a03b1bf6b8a",
+     "probe_name": "probe00",
+     "rank": 45,
+     "subject": "DY_016"
+    },
+    {
+     "eid": "62902992-8432-46fb-af12-6392012e58c7",
+     "gross_units": [
+      21,
+      15
+     ],
+     "pid": "edc82c06-83fd-44be-a41e-52fdeea728b4",
+     "probe_name": "probe00",
+     "rank": 46,
+     "subject": "PL033"
+    },
+    {
+     "eid": "9a629642-3a9c-42ed-b70a-532db0e86199",
+     "gross_units": [
+      13,
+      114
+     ],
+     "pid": "9f78a787-c6d5-4e51-b4fb-1552e81eccd5",
+     "probe_name": "probe00",
+     "rank": 47,
+     "subject": "DY_013"
+    },
+    {
+     "eid": "1b715600-0cbc-442c-bd00-5b0ac2865de1",
+     "gross_units": [
+      12,
+      56
+     ],
+     "pid": "bbe6ebc1-d32f-42dd-a89c-211226737deb",
+     "probe_name": "probe01",
+     "rank": 48,
+     "subject": "KS084"
+    },
+    {
+     "eid": "a8a8af78-16de-4841-ab07-fde4b5281a03",
+     "gross_units": [
+      10,
+      37
+     ],
+     "pid": "1e176f17-d00f-49bb-87ff-26d237b525f1",
+     "probe_name": "probe00",
+     "rank": 49,
+     "subject": "NYU-12"
+    },
+    {
+     "eid": "2d5f6d81-38c4-4bdc-ac3c-302ea4d5f46e",
+     "gross_units": [
+      25,
+      10
+     ],
+     "pid": "dec6ad00-01c8-4bfd-bcdc-b37c5e0cdb0e",
+     "probe_name": "probe00",
+     "rank": 50,
+     "subject": "CSHL047"
+    },
+    {
+     "eid": "0841d188-8ef2-4f20-9828-76a94d5343a4",
+     "gross_units": [
+      10,
+      29
+     ],
+     "pid": "dd75e810-a399-4364-9d4a-517312cf3010",
+     "probe_name": "probe01",
+     "rank": 51,
+     "subject": "UCLA049"
+    },
+    {
+     "eid": "db4df448-e449-4a6f-a0e7-288711e7a75a",
+     "gross_units": [
+      10,
+      62
+     ],
+     "pid": "febb430e-2d50-4f83-87a0-b5ffbb9a4943",
+     "probe_name": "probe00",
+     "rank": 52,
+     "subject": "DY_009"
+    },
+    {
+     "eid": "09b2c4d1-058d-4c84-9fd4-97530f85baf6",
+     "gross_units": [
+      51,
+      10
+     ],
+     "pid": "b78b3c42-eee5-47c6-9717-743b78c0b721",
+     "probe_name": "probe00",
+     "rank": 53,
+     "subject": "ZFM-01577"
+    },
+    {
+     "eid": "73918ae1-e4fd-4c18-b132-00cb555b1ad2",
+     "gross_units": [
+      9,
+      22
+     ],
+     "pid": "0851db85-2889-4070-ac18-a40e8ebd96ba",
+     "probe_name": "probe01",
+     "rank": 54,
+     "subject": "ibl_witten_27"
+    },
+    {
+     "eid": "69a0e953-a643-4f0e-bb26-dc65af3ea7d7",
+     "gross_units": [
+      8,
+      29
+     ],
+     "pid": "5a5a2320-3b0d-485d-aba2-dc96357e00d8",
+     "probe_name": "probe00",
+     "rank": 55,
+     "subject": "ibl_witten_29"
+    },
+    {
+     "eid": "56956777-dca5-468c-87cb-78150432cc57",
+     "gross_units": [
+      7,
+      74
+     ],
+     "pid": "6be21156-33b0-4f70-9a0f-65b3e3cd6d4a",
+     "probe_name": "probe00",
+     "rank": 56,
+     "subject": "NYU-11"
+    },
+    {
+     "eid": "66d98e6e-bcd9-4e78-8fbb-636f7e808b29",
+     "gross_units": [
+      7,
+      52
+     ],
+     "pid": "4f10fbb7-57be-427b-bb1d-a19bd31dc27b",
+     "probe_name": "probe00",
+     "rank": 57,
+     "subject": "SWC_042"
+    },
+    {
+     "eid": "51e53aff-1d5d-4182-a684-aba783d50ae5",
+     "gross_units": [
+      6,
+      94
+     ],
+     "pid": "1a60a6e1-da99-4d4e-a734-39b1d4544fad",
+     "probe_name": "probe00",
+     "rank": 58,
+     "subject": "NYU-45"
+    },
+    {
+     "eid": "c23b4118-db40-4333-af1d-933154b533c6",
+     "gross_units": [
+      6,
+      41
+     ],
+     "pid": "32e30a72-5f18-4aff-81c3-4553531b2d75",
+     "probe_name": "probe00",
+     "rank": 59,
+     "subject": "PL031"
+    },
+    {
+     "eid": "6ed57216-498d-48a6-b48b-a243a34710ea",
+     "gross_units": [
+      5,
+      62
+     ],
+     "pid": "e45a00b1-14a0-4f5e-9ea5-9f76d042b11c",
+     "probe_name": "probe00",
+     "rank": 60,
+     "subject": "NYU-39"
+    },
+    {
+     "eid": "7cb81727-2097-4b52-b480-c89867b5b34c",
+     "gross_units": [
+      5,
+      32
+     ],
+     "pid": "4b93a168-0f3b-4124-88fa-a57046ca70e1",
+     "probe_name": "probe01",
+     "rank": 61,
+     "subject": "SWC_052"
+    },
+    {
+     "eid": "caa5dddc-9290-4e27-9f5e-575ba3598614",
+     "gross_units": [
+      5,
+      7
+     ],
+     "pid": "d0046384-16ea-4f69-bae9-165e8d0aeacf",
+     "probe_name": "probe01",
+     "rank": 62,
+     "subject": "NR_0031"
+    }
+   ],
+   "rank_continuity": "extension candidates are registry ranks 45-62, continuing the M6-0 frozen order without gaps or reordering; the 36 excluded subjects are unchanged",
+   "screening_rule": "screen extension candidates in ascending frozen rank order, metadata-only, zero signal events, under engineering gates IDENTICAL to M6-0 v2 (AP RMS proxy, bpod clock gate, anchor coverage with the 25 ms half-bin slack, identity sidecars, projected-bytes cap, wheel-optional). Continue until EITHER the cohort reaches 8 total animals OR 12 extension candidates have been fully screened OR the extension list is exhausted \u2014 whichever first. The custodian applies the same fit-support gate (>= 10 qualified units per region with >= 10 spikes in the fit span). Zero replacement, zero re-picking."
+  }
+ },
+ "created_utc": "2026-12-16T00:00:00Z",
+ "decision": {
+  "negative_results": "archived equally; no_promotion regardless of outcome",
+  "rule": "for each primary endpoint: supported-in-direction iff one-sided exact Wilcoxon signed-rank p <= 0.05 in the preregistered direction AND at least ceil(5/6 * n) of n cohort animals show the directional sign; E1 is two-sided-report (no directional verdict). Verdict reachability is declared at freeze: n=5 minimum p=1/32=0.03125 (reachable), n=6 minimum 1/64=0.015625, n=7 minimum 1/128, n=8 minimum 1/256. If the final cohort n < 5, ALL verdicts are indecisive-by-construction and results are archived descriptively (the M6-0 outcome). Mirror directions reported but not promoted."
+ },
+ "endpoints": {
+  "primary": [
+   {
+    "delta": "SL_minus_H0",
+    "family": "P",
+    "id": "E1_structure",
+    "meaning": "value of static latent marginal structure vs homogeneous Poisson; sign unconstrained a priori",
+    "sign": "free"
+   },
+   {
+    "delta": "P_minus_FH",
+    "family": "P",
+    "id": "E2_history",
+    "meaning": "value of online neural-history freshness; negative means online filtering helps",
+    "sign": "negative-support"
+   },
+   {
+    "delta": "P_minus_PI",
+    "family": "P",
+    "id": "E3_transition",
+    "meaning": "value of the transition operator given identical online-filtered state",
+    "sign": "negative-support"
+   }
+  ],
+  "scoring_unit": "per-unit marginal NLL mean over origins x units x horizon bins; NOT joint-trajectory NLL (carried from v3)",
+  "secondary": [
+   "same three endpoints in the NB family",
+   "P_minus_G and NB_minus_P carried forward from M6-0 v3 for the extended cohort",
+   "P_minus_H0 carried forward (resolution dependence re-examined on the larger cohort)"
+  ],
+  "sensitivities": [
+   "bin250 exact block sums (k4, all arms refit)",
+   "k2 latent dimensionality (50 ms, all arms refit)"
+  ],
+  "tail_semantics": "unified final-bin-as-tail-event for all arms (carried from v3); cap hits counted and reported"
+ },
+ "enrollment": {
+  "ap_amplitude_rms_proxy_min": 3.0,
+  "fit_min_spikes_per_unit": 10,
+  "min_complete_trials_per_phase": 20,
+  "regions": [
+   "Isocortex",
+   "TH"
+  ],
+  "registry_distinct_mouse_rank_limit": 139,
+  "required_targets": 6,
+  "reserve_targets": 2,
+  "units_per_region": 10,
+  "units_per_region_min": 10,
+  "window_note": "units_per_region=10 is the M6-0 relaxed support gate (design doc declared relaxation from the multiscale 20). ALL qualified units passing fit-support are used per region; no fixed truncation, so unit counts vary per animal."
+ },
+ "estimation": {
+  "em_max_iterations": 50,
+  "em_rel_tol": 1e-05,
+  "init_rule": "two deterministic initializations (moment initialization plus frozen-seed jitter), select higher fit-window log-likelihood; identical across animals within an arm.",
+  "jitter_seed_base": 20261216,
+  "n_inits": 2
+ },
+ "excluded_subjects": [
+  "CSHL049",
+  "CSHL052",
+  "CSHL055",
+  "CSHL058",
+  "CSHL059",
+  "CSH_ZAD_019",
+  "CSH_ZAD_029",
+  "DY_008",
+  "DY_010",
+  "DY_011",
+  "DY_014",
+  "DY_018",
+  "DY_020",
+  "KS023",
+  "KS044",
+  "KS051",
+  "KS094",
+  "KS096",
+  "MFD_07",
+  "MFD_09",
+  "NYU-48",
+  "SWC_054",
+  "UCLA006",
+  "UCLA015",
+  "UCLA034",
+  "UCLA036",
+  "UCLA037",
+  "ZFM-01576",
+  "ZFM-01935",
+  "ZFM-01936",
+  "ZFM-02368",
+  "ZFM-02373",
+  "ZM_2240",
+  "ZM_2241",
+  "ibl_witten_13",
+  "ibl_witten_18"
+ ],
+ "execution_revisions": [
+  "none at freeze; any execution-time repair MUST be appended here with evidence before the affected stage runs"
+ ],
+ "inputs": {
+  "base": {
+   "path": "results/magi_hg/m0_ibl_v1_protocol.json",
+   "sha256": "afbe22e4e8534c23ec0eac3f863922a53a55eaeff02d4bc48ea843658a685a82"
+  },
+  "design_doc": {
+   "path": "docs/MAGI_HG_M6_0_COUNT_LDS_DESIGN.zh-CN.md",
+   "sha256": "912916ea0d7d87feda2f496c6f382a6107104f42b0da4473e2648e202d1b5a36"
+  },
+  "direction_freeze": {
+   "path": "docs/MAGI_HG_DIRECTION_FREEZE_M6_INTERFACE.zh-CN.md",
+   "sha256": "41ef148661112682103be6955e9f350c1a49fc9b2515e71aab95cff95410e17b"
+  },
+  "fit_first_protocol": {
+   "path": "results/magi_hg/m4_ibl_fit_first_v1_protocol.json",
+   "sha256": "87ecfe5b419d9e9285b6df50c978ea952c37c34a5939ef4fdc9234504470da61"
+  },
+  "multiscale_protocol": {
+   "path": "results/magi_hg/m4_ibl_multiscale_v1_protocol.json",
+   "sha256": "9d6e3d952d317650876135d4ad680d0b2ee231afefde883037bf006d8040e122"
+  },
+  "plds_module_sha256_prefreeze": "4abd6c4b03a28db178958662c916ca035ca04e241fdef1ad96b96b02f7b6cb4e",
+  "runner_sha256_prefreeze": "317ee9e017c9ac331e5a742ad0fbdadc12cdf877bb29a39f1f54e5466f9f33b7"
+ },
+ "isolation": {
+  "custodial_architecture": "The custodian stage is the only pipeline stage touching raw IBL bytes. It decodes the planned byte ranges once per animal, applies exact half-open binning, verifies per-unit count conservation, emits the sealed fit/eval artifacts, and registers SHA-256 of both before any fit. The analysis (fit) stage reads only the fit artifact. The eval artifact SHA is frozen as a seal at emission; scoring opens it only after every fit artifact is written. This is process-level custodial isolation: strictly stronger than the process-internal masking used in the scored multiscale experiments, honestly weaker than byte-physical isolation, which is structurally impossible for passingSpikes.table at any window choice (M4 blocker root cause).",
+  "general": "Do not read, hash, rerun, or modify Blind-6, salt, taxis, human imagery/metadata, Kondo signals, stimulation files, or historical experiments. No full sorted file, no new insertion or frozen subject substitution, no observed score during intake, no credentials, no write access to the public bucket.",
+  "no_signal_before_freeze": "zero spike events of any M6-0 candidate were opened before this protocol freeze; the screen stage is metadata-only (manifest listings, footer probe, row-group time statistics, quality sidecars)."
+ },
+ "model": {
+  "arms": {
+   "G": "Gaussian observation y = C z + b + eps, eps ~ N(0, diag(R)), on raw counts; exact Kalman-smoother EM; predictive count distribution = exact Gaussian predictive marginal per unit discretized onto the non-negative integer lattice by integrating over [n-0.5, n+0.5) with n=0 integrated from -inf. This is the frozen proper-scoring interface.",
+   "H0": "homogeneous-Poisson baseline: constant per-unit rate = mean fit-window count rate; no latent state. Endpoints P/NB minus H0 measure latent dynamical value.",
+   "NB": "Negative-binomial observation with mean dt*exp(c_i^T z + b_i) and per-unit overdispersion; same Laplace-EM machinery as P.",
+   "P": "Poisson observation N_i | z ~ Poisson(dt * exp(c_i^T z + b_i)); Laplace-EM in experiments/magi_hg_round/m6_plds.py; predictive count pmf by Monte-Carlo mixture over the Laplace-filtered latent, 256 draws, frozen per-origin seeds."
+  },
+  "latent_dynamics": "z_{t+1} = A z_t + w_t, w_t ~ N(0, Q), z_0 ~ N(mu0, V0)",
+  "latent_k": 4
+ },
+ "not_done": [
+  "no nonlinear or switching dynamics: M6-1 is a decomposition of the LINEAR model's value, not a model-class extension",
+  "no re-fitting of carried-forward animals",
+  "no joint-trajectory scoring",
+  "no promotion claims regardless of outcome"
+ ],
+ "promotion": "no_promotion",
+ "question": "Within the M6-0 count-LDS framework, decompose the predictive value of the latent variable into three mechanistically distinct components using control arms that share identical fitted parameters and differ only in which information and which model component the open-loop predictor uses: (M) static latent marginal structure \u2014 marginal overdispersion and cross-unit mixing with NO temporal conditioning (arm SL); (T) the transition operator A,Q \u2014 proper open-loop rollout vs frozen-state persistence, given the SAME online-filtered origin state (endpoint P-PI); (H) online neural history freshness \u2014 filtering through the eval window up to each origin vs filtering only the fit window (endpoint P-FH).",
+ "schema": "magi_hg.m6_1_latent_decomposition.protocol.v1",
+ "scored": false,
+ "simulation_gate": {
+  "inherited": "the M6-0 v2 simulation gate is immutable and NOT rerun; new-arm constructions are scoring-time transformations of fitted parameters validated by acceptance tests instead"
+ },
+ "status": "frozen-pre-execution",
+ "title": "M6-1 latent-value decomposition: static-latent structure vs transition operator vs online history",
+ "transport": {
+  "cache_dir_name": "ibl-m6-count-lds-v1",
+  "max_footer_bytes": 8388608,
+  "max_projected_bytes_per_target": 67108864,
+  "max_sort_logical_object_bytes": 536870912,
+  "note": "extension screen budget identical per-candidate to M6-0",
+  "rule": "Anonymous read-only official bucket; per-candidate byte-range projection only (times/samples/clusters columns of the row groups covering [0,180)s, typically row group 0, ~14 MB per animal). One transient pre-response retry inherited; no post-response fallback; no AP/LFP payload beyond the quality sidecars required by the engineering gates.",
+  "screen_max_http_gets": 400,
+  "screen_max_total_bytes": 268435456,
+  "socket_timeout_s": 22
+ }
+}
