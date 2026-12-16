@@ -178,8 +178,9 @@ def score_pair(fit_i2: dict, fit_i3: dict, counts: np.ndarray, U_z: np.ndarray,
             nll2 += -np.log(np.maximum(pmf2[b][idx, capped], 1e-300))
             nll3 += -np.log(np.maximum(pmf3[b][idx, capped], 1e-300))
             nobs += 1
-    r2 = float(nll2.sum() / (nobs))
-    r3 = float(nll3.sum() / (nobs))
+    denom = max(1, nobs) * n_units  # per-unit-per-bin normalization, matching M7-0 score_e_input
+    r2 = float(nll2.sum() / denom)
+    r3 = float(nll3.sum() / denom)
     return {"R_I2": r2, "R_I3": r3, "E_input_given_F": r3 - r2,
             "per_unit_nll_i2": (nll2 / nobs).tolist(), "per_unit_nll_i3": (nll3 / nobs).tolist()}
 
@@ -454,10 +455,10 @@ def score_i23(counts: np.ndarray, U_z: np.ndarray, params_i2: dict, params_i3: d
             nll2_hist[oi] += v2
             nll3_hist[oi] += v3
             nobs += 1
-    denom = nobs
+    denom = nobs * n_units  # per-unit-per-bin normalization, matching M7-0 score_e_input
     return {"R_I2": float(nll2.sum() / denom), "R_I3": float(nll3.sum() / denom),
-            "nll2_per_origin": (nll2_hist / HORIZON_BINS).mean(axis=1).tolist(),
-            "nll3_per_origin": (nll3_hist / HORIZON_BINS).mean(axis=1).tolist(),
+            "nll2_per_origin": (nll2_hist / (HORIZON_BINS * n_units)).tolist(),
+            "nll3_per_origin": (nll3_hist / (HORIZON_BINS * n_units)).tolist(),
             "cap_hits": cap_hits, "n_scored_bins": int(nobs)}
 
 
@@ -702,11 +703,11 @@ def action_report() -> dict:
            "cap_hits": {r["subject"]: r["cap_hits_i23"] for r in rows},
            "animals": out_animals,
            "scored": False, "promotion": "none"}
-    REPORT_OUT.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    REPORT_OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
     print("report: E_hist_given_U mean", round(res["primary_endpoint"]["mean"], 5),
           "neg", res["primary_endpoint"]["negative_count"], "/7",
           "p(neg) =", round(res["primary_endpoint"]["wilcoxon_exact_negative_p"], 4))
-    return out
+    return res
 
 
 def main():
