@@ -1,5 +1,7 @@
 # MAGI-HG M6-1 潜变量价值分解报告：静态结构 / 转移算子 / 在线历史
 
+> **勘误（2026-12-16）**：本文 §6 统计学表述（"仅 7/7 可达 p≤0.05"）错误、"结案"表述已降调，另新增精确 telescoping 分解表与科学边界清单。见 `MAGI_HG_M6_1_ERRATUM.zh-CN.md`。所有实验数值不变。
+
 | 项目 | 值 |
 |---|---|
 | 协议 | `results/magi_hg/m6_1_decomposition_v1_protocol.json` SHA-256 `dd6807291918e565f0836edfe0432598ac8d7c78ed692a5f44f0bebcfe0fa6a4`（执行前冻结） |
