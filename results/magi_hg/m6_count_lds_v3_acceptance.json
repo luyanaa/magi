@@ -1,0 +1,222 @@
+{
+ "all_pass": true,
+ "schema": "magi_hg.m6_count_lds.v3_acceptance.v1",
+ "tests": {
+  "A1_cache_vs_refilter_50ms": [
+   {
+    "bin_ms": 50,
+    "checks": [
+     {
+      "arm": "P",
+      "max_abs_cov_diff": 0.0,
+      "max_abs_mean_diff": 0.0,
+      "origin_s": 120,
+      "pass": true,
+      "state_idx": 2399
+     },
+     {
+      "arm": "P",
+      "max_abs_cov_diff": 0.0,
+      "max_abs_mean_diff": 0.0,
+      "origin_s": 167,
+      "pass": true,
+      "state_idx": 3339
+     },
+     {
+      "arm": "NB",
+      "max_abs_cov_diff": 0.0,
+      "max_abs_mean_diff": 0.0,
+      "origin_s": 120,
+      "pass": true,
+      "state_idx": 2399
+     },
+     {
+      "arm": "NB",
+      "max_abs_cov_diff": 0.0,
+      "max_abs_mean_diff": 0.0,
+      "origin_s": 167,
+      "pass": true,
+      "state_idx": 3339
+     }
+    ],
+    "pass": true,
+    "subject": "CSH_ZAD_025"
+   },
+   {
+    "bin_ms": 50,
+    "checks": [
+     {
+      "arm": "P",
+      "max_abs_cov_diff": 0.0,
+      "max_abs_mean_diff": 0.0,
+      "origin_s": 120,
+      "pass": true,
+      "state_idx": 2399
+     },
+     {
+      "arm": "P",
+      "max_abs_cov_diff": 0.0,
+      "max_abs_mean_diff": 0.0,
+      "origin_s": 167,
+      "pass": true,
+      "state_idx": 3339
+     },
+     {
+      "arm": "NB",
+      "max_abs_cov_diff": 0.0,
+      "max_abs_mean_diff": 0.0,
+      "origin_s": 120,
+      "pass": true,
+      "state_idx": 2399
+     },
+     {
+      "arm": "NB",
+      "max_abs_cov_diff": 0.0,
+      "max_abs_mean_diff": 0.0,
+      "origin_s": 167,
+      "pass": true,
+      "state_idx": 3339
+     }
+    ],
+    "pass": true,
+    "subject": "PL050"
+   }
+  ],
+  "A2_future_invariance": [
+   {
+    "max_abs_cov_diff": 0.0,
+    "max_abs_mean_diff": 0.0,
+    "origin_s": 120,
+    "pass": true,
+    "perturbation": "eval rows >= r0 scaled x7 + 3",
+    "subject": "CSH_ZAD_025"
+   },
+   {
+    "max_abs_cov_diff": 0.0,
+    "max_abs_mean_diff": 0.0,
+    "origin_s": 120,
+    "pass": true,
+    "perturbation": "eval rows >= r0 scaled x7 + 3",
+    "subject": "PL050"
+   }
+  ],
+  "A3_cross_arm_alignment": [
+   {
+    "origins_checked": 48,
+    "pass": true,
+    "subject": "CSH_ZAD_025"
+   }
+  ],
+  "A4_index_only_regression": [
+   {
+    "arms": {
+     "G": {
+      "diff": 0.0,
+      "v2": 1.240263874940051,
+      "v3": 1.240263874940051
+     },
+     "H0": {
+      "diff": 0.0,
+      "v2": 0.7099838805704067,
+      "v3": 0.7099838805704067
+     }
+    },
+    "cap_hits_eval": 0,
+    "pass": true,
+    "subject": "CSH_ZAD_025"
+   },
+   {
+    "arms": {
+     "G": {
+      "diff": 0.0,
+      "v2": 0.9989320512424102,
+      "v3": 0.9989320512424102
+     },
+     "H0": {
+      "diff": 0.0,
+      "v2": 0.7729497747682638,
+      "v3": 0.7729497747682638
+     }
+    },
+    "cap_hits_eval": 0,
+    "pass": true,
+    "subject": "PL050"
+   },
+   {
+    "arms": {
+     "G": {
+      "diff": 0.0,
+      "v2": 0.8913183413439585,
+      "v3": 0.8913183413439585
+     },
+     "H0": {
+      "diff": 0.0,
+      "v2": 0.514329272494959,
+      "v3": 0.514329272494959
+     }
+    },
+    "cap_hits_eval": 0,
+    "pass": true,
+    "subject": "KS043"
+   },
+   {
+    "arms": {
+     "G": {
+      "diff": 0.0,
+      "v2": 1.6773943890060643,
+      "v3": 1.6773943890060643
+     },
+     "H0": {
+      "diff": 0.0,
+      "v2": 0.5670139157722515,
+      "v3": 0.5670139157722515
+     }
+    },
+    "cap_hits_eval": 0,
+    "pass": true,
+    "subject": "UCLA048"
+   }
+  ],
+  "A5_cache_vs_refilter_250ms": [
+   {
+    "bin_ms": 250,
+    "checks": [
+     {
+      "arm": "P",
+      "max_abs_cov_diff": 0.0,
+      "max_abs_mean_diff": 0.0,
+      "origin_s": 120,
+      "pass": true,
+      "state_idx": 479
+     },
+     {
+      "arm": "P",
+      "max_abs_cov_diff": 0.0,
+      "max_abs_mean_diff": 0.0,
+      "origin_s": 167,
+      "pass": true,
+      "state_idx": 667
+     },
+     {
+      "arm": "NB",
+      "max_abs_cov_diff": 0.0,
+      "max_abs_mean_diff": 0.0,
+      "origin_s": 120,
+      "pass": true,
+      "state_idx": 479
+     },
+     {
+      "arm": "NB",
+      "max_abs_cov_diff": 0.0,
+      "max_abs_mean_diff": 0.0,
+      "origin_s": 167,
+      "pass": true,
+      "state_idx": 667
+     }
+    ],
+    "pass": true,
+    "subject": "CSH_ZAD_025"
+   }
+  ]
+ }
+}
