@@ -1,0 +1,39 @@
+{
+ "E_input_summary": {
+  "deltas": [
+   0.004613494151811892,
+   0.0020692910163204736,
+   0.005976612526422342,
+   0.0008808023881382576,
+   0.020668381396321434,
+   0.006741430286654748,
+   0.013274107674833169
+  ],
+  "interpretation": "descriptive baseline only; negative supports input-driven predictive value",
+  "mean": 0.0077463027772146165,
+  "negative_count": 0,
+  "wilcoxon_exact_negative_p": 1.0,
+  "wilcoxon_exact_positive_p": 0.0078125
+ },
+ "accepted_at_utc": "2026-12-16T18:12:33.935219+00:00",
+ "i3_refit_decision": {
+  "E_input_negative_count": 0,
+  "i3_refit_authorized": false,
+  "rule": "I3 refit on v2 inputs only if E_input < 0 in all 7 animals (sign-consistency rule)",
+  "sign_consistent_negative": false
+ },
+ "input_set_asymmetry_caveat": "I1 uses 13 encoder features, I3 uses the 7-channel u vector; the comparison R(I3)-R(I1) is therefore NOT a strict nested conditioning on identical exogenous information. This v2 corrects the encoding defect but does not resolve the asymmetry; the M7-1 mechanistic interpretation remains withdrawn until an information-matched arm pair is constructed (future work)",
+ "m7_0_v2_exit_gate_pass": true,
+ "promotion": "none",
+ "protocol_sha256": "167504c84038b957eb1a2713bb5f31fc485460f915fcb6a7da9a37937e0be8bb",
+ "schema": "magi_hg.m7.acceptance.v2",
+ "scored": false,
+ "tests": {
+  "A3_feature_causality": true,
+  "A6_placebo": true,
+  "A7_data_semantics": true,
+  "E_input_reported": true,
+  "artifact_bitwise": true,
+  "custodian_complete": true
+ }
+}

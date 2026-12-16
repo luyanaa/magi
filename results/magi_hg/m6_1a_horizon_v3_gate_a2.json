@@ -1,0 +1,144 @@
+{
+ "schema": "magi_hg.m6_1a.gate_a2.v3",
+ "protocol_sha256": "17729a89e50fea64da3525f46687ae2b88ad95d7e01fcb0dce6fee6f332071ed",
+ "created_utc": "2026-12-16T18:19:21Z",
+ "n_seeds": 3,
+ "verdicts_v3_fresh": {
+  "plds": {
+   "criterion": "median_seeds(H3-H1) <= +CEILING AND median_seeds(H3-H4) <= +CEILING (negative = H3 better; true latent arm must not be worse than cheap arms)",
+   "H3_minus_H1_median": -0.004940225561867462,
+   "H3_minus_H4_median": -0.0045555114251631945,
+   "ceiling": 0.0002,
+   "pass": true,
+   "per_seed_endpoints": {
+    "101": {
+     "H3_minus_H1": -0.004940225561867462,
+     "H3_minus_H4": -0.0045555114251631945,
+     "H4_minus_H1": -0.00038471413670426724,
+     "H5N_minus_H3": 0.0034936791205821827
+    },
+    "202": {
+     "H3_minus_H1": -0.006056426639709733,
+     "H3_minus_H4": -0.005209764996229049,
+     "H4_minus_H1": -0.000846661643480684,
+     "H5N_minus_H3": 0.003102323149351882
+    },
+    "303": {
+     "H3_minus_H1": -0.0028508142059219255,
+     "H3_minus_H4": -0.0031919772103831123,
+     "H4_minus_H1": 0.00034116300446118686,
+     "H5N_minus_H3": 0.0031536531876540375
+    }
+   }
+  },
+  "glm": {
+   "criterion": "median_seeds(H3-H4) >= -CEILING (negative = H3 better; misspecified latent must not beat true history)",
+   "H3_minus_H4_median": -0.022810183262952366,
+   "ceiling": 0.0002,
+   "pass": false,
+   "per_seed_endpoints": {
+    "101": {
+     "H3_minus_H1": -0.024741528167865123,
+     "H3_minus_H4": -0.022810183262952366,
+     "H4_minus_H1": -0.0019313449049127573,
+     "H5N_minus_H3": 0.002850630996112713
+    },
+    "202": {
+     "H3_minus_H1": -0.03518270031970827,
+     "H3_minus_H4": -0.03520595237425228,
+     "H4_minus_H1": 2.325205454400958e-05,
+     "H5N_minus_H3": 0.0016584204042104922
+    },
+    "303": {
+     "H3_minus_H1": -0.014483822088112719,
+     "H3_minus_H4": -0.013706212874222468,
+     "H4_minus_H1": -0.0007776092138902513,
+     "H5N_minus_H3": 0.0020049995906603613
+    }
+   }
+  }
+ },
+ "crosscheck_archived_v2": {
+  "plds": {
+   "criterion": "median_seeds(H3-H1) <= +CEILING AND median_seeds(H3-H4) <= +CEILING (negative = H3 better; true latent arm must not be worse than cheap arms)",
+   "H3_minus_H1_median": -0.004940225561867462,
+   "H3_minus_H4_median": -0.0045555114251631945,
+   "ceiling": 0.0002,
+   "pass": true,
+   "per_seed_endpoints": {
+    "101": {
+     "H3_minus_H1": -0.004940225561867462,
+     "H3_minus_H4": -0.0045555114251631945,
+     "H4_minus_H1": -0.00038471413670426724,
+     "H5_minus_H3": 0.003988934111684661
+    },
+    "202": {
+     "H3_minus_H1": -0.006056426639709733,
+     "H3_minus_H4": -0.005209764996229049,
+     "H4_minus_H1": -0.000846661643480684,
+     "H5_minus_H3": 0.00461059965415378
+    },
+    "303": {
+     "H3_minus_H1": -0.0028508142059219255,
+     "H3_minus_H4": -0.0031919772103831123,
+     "H4_minus_H1": 0.00034116300446118686,
+     "H5_minus_H3": 0.0035160301094370183
+    }
+   }
+  },
+  "glm": {
+   "criterion": "median_seeds(H3-H4) >= -CEILING (negative = H3 better; misspecified latent must not beat true history)",
+   "H3_minus_H4_median": -0.022810183262952366,
+   "ceiling": 0.0002,
+   "pass": false,
+   "per_seed_endpoints": {
+    "101": {
+     "H3_minus_H1": -0.024741528167865123,
+     "H3_minus_H4": -0.022810183262952366,
+     "H4_minus_H1": -0.0019313449049127573,
+     "H5_minus_H3": 0.025132159577211155
+    },
+    "202": {
+     "H3_minus_H1": -0.03518270031970827,
+     "H3_minus_H4": -0.03520595237425228,
+     "H4_minus_H1": 2.325205454400958e-05,
+     "H5_minus_H3": 0.03865177046290902
+    },
+    "303": {
+     "H3_minus_H1": -0.014483822088112719,
+     "H3_minus_H4": -0.013706212874222468,
+     "H4_minus_H1": -0.0007776092138902513,
+     "H5_minus_H3": 0.014951139899435306
+    }
+   }
+  }
+ },
+ "fresh_vs_archived_crosscheck": {
+  "plds": {
+   "fresh_minus_archived": {
+    "101_H3_minus_H1": 0.0,
+    "101_H3_minus_H4": 0.0,
+    "202_H3_minus_H1": 0.0,
+    "202_H3_minus_H4": 0.0,
+    "303_H3_minus_H1": 0.0,
+    "303_H3_minus_H4": 0.0
+   },
+   "max_abs_diff": 0.0
+  },
+  "glm": {
+   "fresh_minus_archived": {
+    "101_H3_minus_H1": 0.0,
+    "101_H3_minus_H4": 0.0,
+    "202_H3_minus_H1": 0.0,
+    "202_H3_minus_H4": 0.0,
+    "303_H3_minus_H1": 0.0,
+    "303_H3_minus_H4": 0.0
+   },
+   "max_abs_diff": 0.0
+  }
+ },
+ "gate_pass": false,
+ "crosscheck_gate_pass": false,
+ "crosscheck_verdicts_agree": true,
+ "note": "Corrected sign directions: risks are NLL (lower better). PLDS-truth passes when H3 (true latent) is not worse than cheap arms H1/H4 (H3-cheap <= +ceiling). GLM-truth passes when misspecified H3 does not beat true history H4 (H3-H4 >= -ceiling). Archived v2 cells were computed with the same simulation design but v2 machinery (legacy H5, no H5N); the shared endpoints H3-H1 and H3-H4 are re-aggregated here with corrected signs as an exact cross-check; fresh v3 cells re-run all arms under v3 machinery."
+}
