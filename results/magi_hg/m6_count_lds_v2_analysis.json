@@ -1,0 +1,96 @@
+{
+ "endpoints": {
+  "NB_minus_P": {
+   "negative_share": 0.75,
+   "per_animal": {
+    "CSH_ZAD_025": 0.040207513316304455,
+    "KS043": -0.0027189592823508857,
+    "PL050": -0.0003770194425234408,
+    "UCLA048": -0.018353647951298457
+   },
+   "wilcoxon_negative": {
+    "mean": 0.004689471660032918,
+    "median": -0.0015479893624371632,
+    "n": 4,
+    "p": 0.4375,
+    "p_exact": 0.4375
+   },
+   "wilcoxon_positive": {
+    "mean": 0.004689471660032918,
+    "median": -0.0015479893624371632,
+    "n": 4,
+    "p": 0.6875,
+    "p_exact": 0.6875
+   }
+  },
+  "P_minus_G": {
+   "negative_share": 1.0,
+   "per_animal": {
+    "CSH_ZAD_025": -0.505891762539436,
+    "KS043": -0.3838342235793587,
+    "PL050": -0.12490793898823893,
+    "UCLA048": -1.0553624883118795
+   },
+   "wilcoxon_negative": {
+    "mean": -0.5174991033547283,
+    "median": -0.44486299305939736,
+    "n": 4,
+    "p": 0.0625,
+    "p_exact": 0.0625
+   },
+   "wilcoxon_positive": {
+    "mean": -0.5174991033547283,
+    "median": -0.44486299305939736,
+    "n": 4,
+    "p": 1.0,
+    "p_exact": 1.0
+   }
+  },
+  "P_minus_H0": {
+   "negative_share": 0.25,
+   "per_animal": {
+    "CSH_ZAD_025": 0.024388231830208218,
+    "KS043": -0.006845154730359182,
+    "PL050": 0.10107433748590755,
+    "UCLA048": 0.05501798492193344
+   },
+   "wilcoxon_negative": {
+    "mean": 0.043408849876922506,
+    "median": 0.03970310837607083,
+    "n": 4,
+    "p": 0.9375,
+    "p_exact": 0.9375
+   },
+   "wilcoxon_positive": {
+    "mean": 0.043408849876922506,
+    "median": 0.03970310837607083,
+    "n": 4,
+    "p": 0.125,
+    "p_exact": 0.125
+   }
+  }
+ },
+ "inputs": {
+  "protocol": {
+   "path": "results/magi_hg/m6_count_lds_v2_protocol.json",
+   "sha256": "0e1e97131e475a9f4d222e487256127b7b15d2e0a6feb76c2d9eceb8743fc940"
+  },
+  "results": {
+   "path": "results/magi_hg/m6_count_lds_v2_results.json",
+   "sha256": "1d3970e3a755a951630da8cb391da5fcec9ba16fc1691455db98b53b72d19b3b"
+  }
+ },
+ "n_animals": 4,
+ "primary": {
+  "endpoint": "P_minus_G",
+  "negative_animals": 4,
+  "positive_animals": 0,
+  "rule_source": "protocol decision.rule (frozen verbatim)",
+  "verdict": "indecisive",
+  "wilcoxon_negative_p": 0.0625,
+  "wilcoxon_positive_p": 1.0
+ },
+ "promotion": "none",
+ "schema": "magi_hg.m6_count_lds.analysis.v2",
+ "scored": false
+}

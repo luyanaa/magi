@@ -71,17 +71,21 @@ def run_sensitivity(name: str, bin_ms: int, k: int, cfg: dict) -> dict:
     factor = bin_ms // m6.BIN_MS
     prepare_artifacts(subjects, sens_dir, factor)
 
-    # patch module constants inside this process only
+    # patch module constants inside this process only — must land BEFORE any
+    # call chain that re-reads the globals (score/fit read them at call time).
+    saved = {kk: getattr(m6, kk) for kk in ("BIN_MS", "LATENT_K", "BINS_PER_S", "ARTIFACT_DIR")}
     m6.BIN_MS = bin_ms
     m6.LATENT_K = k
     m6.BINS_PER_S = int(round(1000 / bin_ms))
     m6.ARTIFACT_DIR = str(Path(SENS_DIR) / name)
-    origins = list(m6.ORIGINS_S)
-    # horizon stays 1.0 s; horizon_bins = HORIZON_S/dt recomputed inside score paths
-    animals_out = []
-    for subj in subjects:
-        fit_entry = m6.fit_one(subj, cfg)
-        animals_out.append(m6.score_animal(subj, fit_entry, cfg))
+    try:
+        animals_out = []
+        for subj in subjects:
+            fit_entry = m6.fit_one(subj, cfg)
+            animals_out.append(m6.score_animal(subj, fit_entry, cfg))
+    finally:
+        for kk, vv in saved.items():
+            setattr(m6, kk, vv)
     endpoints = {}
     for key in ("P_minus_G", "NB_minus_P", "P_minus_H0"):
         endpoints[key] = {"per_animal": {a["subject"]: a["delta_nll"][key] for a in animals_out},
