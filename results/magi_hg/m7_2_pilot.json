@@ -1,0 +1,255 @@
+{
+ "calibration_annex": {
+  "oracle_ceiling_scoring": {
+   "conclusion": "the oracle benefit ceiling at the STRONGEST stable magnitude is ~-0.001, within 2x of the phantom scatter floor (~+/-0.0005); the measurement geometry saturates",
+   "norm0.03_rho0.85": -0.00031,
+   "norm0.06_rho0.80": -0.00104,
+   "norm0.08_rho0.75": -0.00079,
+   "note": "TRUE generative parameters inserted into the identical scoring machine; measures the maximum benefit any estimation could ever deliver"
+  },
+  "oracle_noise_ablation": {
+   "conclusion": "recovery degrades when input drive dominates the latent state (regressor collinearity u*z vs z); process noise partially de-collapses the regression. Structural identifiability limit, not an implementation defect. Ridge 1e-6..1e-1 has zero effect (Gram scale >> ridge).",
+   "full_noise_relerr": [
+    0.26,
+    0.4
+   ],
+   "half_input_relerr": [
+    0.41,
+    0.59
+   ],
+   "noiseless_dynamics_relerr": [
+    1.73,
+    1.15
+   ],
+   "quarter_noise_relerr": [
+    0.26,
+    0.4
+   ]
+  },
+  "regime_choice": {
+   "frozen": "A0 spectral radius 0.80, Am spectral norm 0.06/channel",
+   "justification": "strongest stable modulation: worst-case spectral radius of true A(u) over fit support 0.91-0.99 across 10 probe seeds (max 0.993 at 53701); weaker magnitudes have oracle ceilings inside the phantom scatter and are unmeasurable by construction",
+   "norm_per_channel": 0.06,
+   "rho0": 0.8
+  },
+  "round1_exploratory_norm0.03": {
+   "note": "first calibration round at spectral-norm 0.03/channel, rho0 0.85; archived as regime evidence, NOT used for thresholds",
+   "oracle_mstep_true_latents": {
+    "additive_truth_phantom_maxabs": [
+     0.00976,
+     0.01941
+    ],
+    "conclusion": "oracle regression noise floor ~ 0.01-0.02 vs true element magnitude ~0.02: norm-0.03 modulation is at the identifiability edge even with perfect latents",
+    "note": "M-step fed exact true latents at T=2200; isolates regression-level identifiability from EM inference",
+    "seed51700_Am_relerr": [
+     0.435,
+     0.352
+    ],
+    "seed51701_Am_relerr": [
+     0.642,
+     0.734
+    ],
+    "true_Am_element_maxabs": 0.02
+   },
+   "power_51700_E_AofU": 0.00123,
+   "power_51701_E_AofU": -0.0001,
+   "spec_52700_E_AofU": -0.00053,
+   "spec_52701_E_AofU": 0.00059
+  },
+  "train_loglik_oracle": {
+   "I4_true_minus_I3_true_nats": 86.2,
+   "note": "EM-captured dLL ~47 nats at round-1: EM harvests noise beyond oracle signal scale in-sample while recovering no out-of-sample benefit"
+  }
+ },
+ "cells": {
+  "power_55700": {
+   "E_AofU": -0.0005813503867240241,
+   "R_I3": 0.6593587550012173,
+   "R_I4": 0.6587774046144933,
+   "am_fit_maxabs": 0.0717791207709943,
+   "am_rel_fro_err": [
+    0.7028343245712536,
+    0.9086009320514502
+   ],
+   "i3_fit": {
+    "converged": true,
+    "em_iterations": 31,
+    "loglik": -84344.58157628927
+   },
+   "i4_fit": {
+    "converged": true,
+    "em_iterations": 35,
+    "loglik": -84246.85955199998,
+    "shrink_events": 0
+   },
+   "interaction": true,
+   "schema": "magi_hg.m7_2.cell.v1",
+   "seed": 55700,
+   "subspace_abs_corr": [
+    0.9290136782376864,
+    0.9569254917109095,
+    0.9684441930662014,
+    0.9110239317229621
+   ],
+   "support_worst_spectral": 0.9311553936358836
+  },
+  "power_55701": {
+   "E_AofU": -0.0006322464713918584,
+   "R_I3": 0.6365563415351897,
+   "R_I4": 0.6359240950637979,
+   "am_fit_maxabs": 0.0726585043042022,
+   "am_rel_fro_err": [
+    1.0901208632758392,
+    0.9334018118051852
+   ],
+   "i3_fit": {
+    "converged": true,
+    "em_iterations": 41,
+    "loglik": -83067.27820762518
+   },
+   "i4_fit": {
+    "converged": true,
+    "em_iterations": 44,
+    "loglik": -83015.27694156043,
+    "shrink_events": 0
+   },
+   "interaction": true,
+   "schema": "magi_hg.m7_2.cell.v1",
+   "seed": 55701,
+   "subspace_abs_corr": [
+    0.9038839864981949,
+    0.9163300588417357,
+    0.9497906075367617,
+    0.9459475626223489
+   ],
+   "support_worst_spectral": 0.9054952930310907
+  },
+  "spec_55702": {
+   "E_AofU": 0.000319336612563398,
+   "R_I3": 0.7473704522864583,
+   "R_I4": 0.7476897888990216,
+   "am_fit_maxabs": 0.03136040688046283,
+   "am_rel_fro_err": [
+    56428852092.17801,
+    51281249109.77824
+   ],
+   "i3_fit": {
+    "converged": true,
+    "em_iterations": 40,
+    "loglik": -98170.97816058197
+   },
+   "i4_fit": {
+    "converged": true,
+    "em_iterations": 43,
+    "loglik": -98163.05032459178,
+    "shrink_events": 0
+   },
+   "interaction": false,
+   "schema": "magi_hg.m7_2.cell.v1",
+   "seed": 55702,
+   "subspace_abs_corr": [
+    0.9544364424498454,
+    0.957599165890416,
+    0.9249250059293902,
+    0.8646060770319874
+   ],
+   "support_worst_spectral": 0.837276757255892
+  },
+  "spec_55703": {
+   "E_AofU": 0.00016357649314411698,
+   "R_I3": 0.7266073228236793,
+   "R_I4": 0.7267708993168234,
+   "am_fit_maxabs": 0.10134089516716585,
+   "am_rel_fro_err": [
+    131707972280.50783,
+    132651902898.05476
+   ],
+   "i3_fit": {
+    "converged": true,
+    "em_iterations": 36,
+    "loglik": -92685.95224360989
+   },
+   "i4_fit": {
+    "converged": true,
+    "em_iterations": 36,
+    "loglik": -92677.91386820261,
+    "shrink_events": 0
+   },
+   "interaction": false,
+   "schema": "magi_hg.m7_2.cell.v1",
+   "seed": 55703,
+   "subspace_abs_corr": [
+    0.900090256056889,
+    0.9552810770817086,
+    0.9319537500234705,
+    0.9459274240758357
+   ],
+   "support_worst_spectral": 0.8728279802207968
+  },
+  "spec_55704": {
+   "E_AofU": 0.0009271436095665801,
+   "R_I3": 0.607140807712998,
+   "R_I4": 0.6080679513225646,
+   "am_fit_maxabs": 0.03355183678066308,
+   "am_rel_fro_err": [
+    60970885651.954796,
+    50460192982.17689
+   ],
+   "i3_fit": {
+    "converged": true,
+    "em_iterations": 39,
+    "loglik": -79048.17512720946
+   },
+   "i4_fit": {
+    "converged": true,
+    "em_iterations": 43,
+    "loglik": -79034.82296060618,
+    "shrink_events": 0
+   },
+   "interaction": false,
+   "schema": "magi_hg.m7_2.cell.v1",
+   "seed": 55704,
+   "subspace_abs_corr": [
+    0.8989485295038154,
+    0.9472768224702507,
+    0.9251988344297599,
+    0.9581880796019031
+   ],
+   "support_worst_spectral": 0.8458441924212537
+  },
+  "spec_55705": {
+   "E_AofU": 0.0014288454671116647,
+   "R_I3": 0.6881467278757947,
+   "R_I4": 0.6895755733429063,
+   "am_fit_maxabs": 0.1316098621418381,
+   "am_rel_fro_err": [
+    157965365258.13004,
+    168888005918.8685
+   ],
+   "i3_fit": {
+    "converged": true,
+    "em_iterations": 35,
+    "loglik": -86492.35971992007
+   },
+   "i4_fit": {
+    "converged": true,
+    "em_iterations": 35,
+    "loglik": -86479.64770365978,
+    "shrink_events": 0
+   },
+   "interaction": false,
+   "schema": "magi_hg.m7_2.cell.v1",
+   "seed": 55705,
+   "subspace_abs_corr": [
+    0.9359646995839859,
+    0.9097109798392393,
+    0.9503109619687682,
+    0.9083391797071287
+   ],
+   "support_worst_spectral": 0.9114063010207862
+  }
+ },
+ "generated_at_utc": "2026-12-16T15:51:06.868716+00:00",
+ "note": "pre-freeze calibration; thresholds chosen from this evidence before freeze",
+ "schema": "magi_hg.m7_2.pilot.v1"
+}
