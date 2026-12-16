@@ -1,0 +1,123 @@
+{
+ "schema": "magi_hg.m6_3_alpha_free.timing.v1",
+ "protocol_sha256": "190cf03499c19708b18b2bd0b0bd4ec68df18883d7003d1151962696bbafdab9",
+ "timing_cell": {
+  "seed": 101,
+  "truth": "linear",
+  "ridge": 10.0
+ },
+ "timings_seconds": {
+  "panel": 0.01376199722290039,
+  "linfit": 9.525141716003418,
+  "numba_first_call_compile_included": 0.21336984634399414,
+  "numba_steady_call": 0.022428035736083984,
+  "oracle_tier": 3.6577630043029785,
+  "laplace_full_fit": 2.7293059825897217,
+  "laplace_restricted_fit": 2.043401002883911,
+  "laplace_starts": [
+   {
+    "x0": [
+     0.9947354472033022,
+     0.0
+    ],
+    "x": [
+     0.8888823722784148,
+     0.12380279401142967
+    ],
+    "negobjective_opt": 6892.632647354882,
+    "nfev": 54,
+    "nit": 11,
+    "converged": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "start_seconds": 0.9239542484283447
+   },
+   {
+    "x0": [
+     0.95,
+     0.0
+    ],
+    "x": [
+     0.8889094327949983,
+     0.12376539886773914
+    ],
+    "negobjective_opt": 6892.632647792847,
+    "nfev": 51,
+    "nit": 11,
+    "converged": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "start_seconds": 1.1601040363311768
+   }
+  ],
+  "grid_full_fit": 0.6636970043182373,
+  "grid_restricted_fit": 0.18433499336242676,
+  "grid_starts": [
+   {
+    "x0": [
+     0.9947354472033022,
+     0.0
+    ],
+    "x": [
+     0.872972611616819,
+     0.16948522055660437
+    ],
+    "negobjective_opt": 4104.62669955673,
+    "nfev": 54,
+    "nit": 6,
+    "converged": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "start_seconds": 0.35056018829345703
+   },
+   {
+    "x0": [
+     0.95,
+     0.0
+    ],
+    "x": [
+     0.8729716332999841,
+     0.16948653144121126
+    ],
+    "negobjective_opt": 4104.626699584167,
+    "nfev": 51,
+    "nit": 11,
+    "converged": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "start_seconds": 0.31312012672424316
+   }
+  ],
+  "norm_check": 0.06957197189331055,
+  "scoring_both_inferences": 5.734375,
+  "per_ridge_seconds": 11.424685955047607,
+  "whole_timing_script_seconds": 24.85890769958496
+ },
+ "cardinality": {
+  "cells": 10,
+  "ridges_full": 3,
+  "cell_ridges_full": 30
+ },
+ "extrapolated_full_cpu_seconds": 474.7072458267212,
+ "extrapolated_full_cpu_minutes": 7.9117874304453535,
+ "threshold_cpuminutes": 90.0,
+ "load_shed_triggered": false,
+ "plan_A_extrapolated_cpu_seconds": null,
+ "plan_AB_extrapolated_cpu_seconds": null,
+ "decision": "none",
+ "decision_rule": "plan A ridge=(1,10); if A still > 90 min stack plan B seeds=[101,202,303]",
+ "scoring_quick_values": {
+  "laplace": {
+   "seconds": 3.3061649799346924,
+   "delta_grid_exact": 0.015131870820599136,
+   "delta_mc_reference": 0.016805576362652674
+  },
+  "grid": {
+   "seconds": 2.4282100200653076,
+   "delta_grid_exact": -0.009769318468031696,
+   "delta_mc_reference": -0.006620403095803806
+  }
+ },
+ "norm_check_pass": true,
+ "norm_check_max_errors": {
+  "grid_full": 4.440892098500626e-16,
+  "grid_restricted": 4.440892098500626e-16
+ },
+ "gate_b_pass": true
+}

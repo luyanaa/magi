@@ -430,6 +430,7 @@ def run_cell_af(seed, nonlinear, outdir, ridges=RIDGES, do_mc=True):
            'protocol_sha256': PROTOCOL_SHA256,
            'protocol_file_sha256': hashlib.sha256(PROTOCOL_PATH.read_bytes()).hexdigest(),
            'truth_params': truth_params_dict(truep),
+           'linfit': linfit_dict(linp),
            'panel_sha256': {'yfit': gate_b['yfit_sha256'], 'yev': gate_b['yev_sha256'],
                             'yfit_shape': gate_b['yfit_shape'], 'yev_shape': gate_b['yev_shape'],
                             'yfit_dtype': gate_b['yfit_dtype'], 'yev_dtype': gate_b['yev_dtype']},
