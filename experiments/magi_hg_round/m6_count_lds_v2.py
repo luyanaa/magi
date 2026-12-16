@@ -168,8 +168,20 @@ def admit_one(row: dict, release: dict, units: dict, cfg: dict, base: dict,
     """
     enroll, transport = cfg["enrollment"], cfg["transport"]
     prefix = m0._prefix(release)
-    logical = dict(base["budget"], max_passing_spikes_bytes=transport["max_sort_logical_object_bytes"])
+    logical = dict(base["budget"], max_passing_spikes_bytes=transport["max_sort_logical_object_bytes"],
+                   # v2 repair: wheel arrays are never fetched in M6-0; discover them uncapped
+                   # so the irrelevant inherited size cap cannot block admission. Oversized or
+                   # absent wheels are dropped immediately below, before any fetch.
+                   max_wheel_array_bytes=1 << 62)
     assets = src.session_assets(release, prefix, client.manifest(prefix), base["sources"], logical)
+    wheel_drop = None
+    if "wheel_t" in assets or "wheel_x" in assets:
+        if not ("wheel_t" in assets and "wheel_x" in assets
+                and assets["wheel_t"].size <= base["budget"]["max_wheel_array_bytes"]
+                and assets["wheel_x"].size <= base["budget"]["max_wheel_array_bytes"]):
+            wheel_drop = {slot: assets.pop(slot).size for slot in ("wheel_t", "wheel_x") if slot in assets}
+    if wheel_drop:
+        row["wheel_sidecar_dropped"] = wheel_drop
 
     qualified, ap = v3screen._ap_gate(client.asset(assets["rms"]), units,
                                       enroll["ap_amplitude_rms_proxy_min"],
@@ -321,15 +333,16 @@ def clock_recheck_m6(row: dict, cfg: dict, base: dict, files: dict) -> dict:
     """M6-0 deterministic clock recheck: clocks and anchors re-verified bitwise,
     behavior coverage recorded but NOT gated (frozen execution revision)."""
     enroll, selected = cfg["enrollment"], row["selected"]
-    windows = selected["windows_s_half_open"]
-    bpod, cover, anchors = _clock_screen_m6(files, base["clock_gate"], [windows],
+    pairs = selected["windows_s_half_open"]
+    flat = [w for pair in pairs for w in pair]
+    bpod, cover, anchors = _clock_screen_m6(files, base["clock_gate"], pairs,
                                             enroll["min_complete_trials_per_phase"])
-    audited = [cover[tuple(w)] for w in windows]
+    audited = [cover[tuple(w)] for w in flat]
     if (bpod != row["bpod"] or anchors != row["ap_anchor_span_s"]
             or audited != selected["behavior_coverage"]):
         raise src.IntakeError("The reopened clock/behavior receipt differs from the admission")
     if (not bpod["bpod_pass"] or not selected["ap_anchors_cover"]
-            or not (anchors[0] <= windows[0][0] + ANCHOR_SLACK_S and windows[-1][1] <= anchors[-1])):
+            or not (anchors[0] <= flat[0][0] + ANCHOR_SLACK_S and flat[-1][1] <= anchors[-1])):
         raise src.IntakeError("The admission clock or anchor gate no longer passes")
     return bpod
 
@@ -364,8 +377,14 @@ def custodian_one(row: dict, cfg: dict, base: dict, cache: Path) -> dict:
     target, meta = row["selected"], row["footer"]
     groups = target["row_groups_per_window"]
     flat = sorted({g for plan in groups for g in plan})
+    # session prefix derived offline from the pinned passingSpikes asset key
+    # (first six key components), since admission rows carry no date/session_number.
+    asset_key = row["asset"]["key"]
+    prefix = "/".join(asset_key.split("/")[:6]) + "/"
+    _require(asset_key.startswith(prefix + "alf/"), "Asset key does not share the derived session prefix")
     client = ingress.IBLClient(cache, base, limits,
-                               len(target["planned_ranges"]) + 10, target["projected_bytes"] + (1 << 21))
+                               len(target["planned_ranges"]) + 10, target["projected_bytes"] + (1 << 21),
+                               prefixes=(prefix,))
     files = replay._sidecar_files(row, src.PublicSources(cache, client.bucket,
                                                          {"max_http_gets": 0, "max_total_bytes": 0,
                                                           "http_timeout_s": 1}))

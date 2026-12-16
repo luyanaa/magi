@@ -1,0 +1,2448 @@
+{
+ "event_rows_opened": 0,
+ "excluded_subjects": [
+  "CSHL049",
+  "CSHL052",
+  "CSHL055",
+  "CSHL058",
+  "CSHL059",
+  "CSH_ZAD_019",
+  "CSH_ZAD_029",
+  "DY_008",
+  "DY_010",
+  "DY_011",
+  "DY_014",
+  "DY_018",
+  "DY_020",
+  "KS023",
+  "KS044",
+  "KS051",
+  "KS094",
+  "KS096",
+  "MFD_07",
+  "MFD_09",
+  "NYU-48",
+  "SWC_054",
+  "UCLA006",
+  "UCLA015",
+  "UCLA034",
+  "UCLA036",
+  "UCLA037",
+  "ZFM-01576",
+  "ZFM-01935",
+  "ZFM-01936",
+  "ZFM-02368",
+  "ZFM-02373",
+  "ZM_2240",
+  "ZM_2241",
+  "ibl_witten_13",
+  "ibl_witten_18"
+ ],
+ "protocol": {
+  "path": "results/magi_hg/m6_count_lds_v2_protocol.json",
+  "sha256": "0e1e97131e475a9f4d222e487256127b7b15d2e0a6feb76c2d9eceb8743fc940"
+ },
+ "registry": {
+  "GETs": 0,
+  "inventory": {
+   "eids": 459,
+   "mice": 139,
+   "published_cluster_rows": 621733,
+   "published_good_unit_rows": 75708,
+   "resolved_insertions": 699,
+   "single_insertion_coverage_before_snr": {
+    "10": {
+     "distinct_mice": 53,
+     "resolved_insertions": 67
+    },
+    "20": {
+     "distinct_mice": 36,
+     "resolved_insertions": 41
+    },
+    "5": {
+     "distinct_mice": 62,
+     "resolved_insertions": 86
+    }
+   }
+  },
+  "objects": [
+   {
+    "bytes": 82913,
+    "cached": true,
+    "listed_etag": null,
+    "sha256": "db9edfc6f5d92a4df81d488bfb1068f43526a13717bb8fc7da2aecdd28876ac4",
+    "url": "https://raw.githubusercontent.com/int-brain-lab/paper-brain-wide-map/118fc36cb3602934466ad2c6087c2b3b441f9f1f/brainwidemap/fixtures/2023_12_bwm_release.csv"
+   },
+   {
+    "bytes": 223034,
+    "cached": true,
+    "listed_etag": null,
+    "sha256": "63654b8d35c7c1b5665636b645da774776ee8263658192f5dca1e815095e9147",
+    "url": "https://raw.githubusercontent.com/int-brain-lab/iblatlas/b6e23a17a4e5b4740a64f75d698a83dd73cc6f7b/iblatlas/allen_structure_tree.csv"
+   },
+   {
+    "bytes": 112325731,
+    "cached": true,
+    "listed_etag": null,
+    "sha256": "b4e50f8ba09e29e67aa8e5196cb430a99d61ff3a38fe2159f54725f888d7c418",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/2026_Q2_IBL_et_al_BWM/clusters.pqt"
+   }
+  ]
+ },
+ "runner_sha256": {
+  "experiments/magi_hg_round/m6_count_lds_v2.py": "ffbc1ddb96533e3e4f33e2e5a38169f6f58612441e6bca8b4a9a6b1137d413dc"
+ },
+ "schema": "magi_hg.m6_count_lds.admission.v2",
+ "screened": [
+  {
+   "ap": {
+    "Isocortex": {
+     "ratio_median": 9.767648540602138,
+     "ratio_qualified": 19,
+     "ratio_unchecked": 0,
+     "release_units": 19
+    },
+    "TH": {
+     "ratio_median": 9.432644479001667,
+     "ratio_qualified": 30,
+     "ratio_unchecked": 0,
+     "release_units": 30
+    }
+   },
+   "ap_anchor_span_s": [
+    0.0,
+    1.0
+   ],
+   "ap_anchors_cover_fixed_window": false,
+   "bpod": {
+    "bpod_p95_s": 7.415710306304394e-05,
+    "bpod_pass": true,
+    "bpod_rate": 1.0000083438010252,
+    "bpod_rows": 589
+   },
+   "disposition": "anchor_coverage_fail_fixed_window",
+   "eid": "034e726f-b35f-41e0-8d6c-a22cc32391fb",
+   "lab": "churchlandlab",
+   "phase_receipts": [
+    {
+     "complete_trials": 37,
+     "session_s_half_open": [
+      0,
+      180
+     ],
+     "task_coverage_pass": false,
+     "wheel_coverage_pass": false
+    }
+   ],
+   "pid": "8fbfa285-d721-4a1a-8c18-f36652c17909",
+   "probe_name": "probe00",
+   "rank": 37,
+   "selected": null,
+   "sidecars": {
+    "ap_meta": {
+     "bytes": 16753,
+     "cached": true,
+     "listed_etag": "\"834bf3a0e58267c86c758a502b38fe8d\"",
+     "sha256": "c99a7a907b09c199b2b43b2a6a897ca01400529f38bd1ddf982b3450df9b6320",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.ap.aa4e6f13-e3ae-4fc5-8ddf-702e93881109.meta"
+    },
+    "bpod": {
+     "bytes": 9552,
+     "cached": true,
+     "listed_etag": "\"2ea4506b7c5a3d4b0fb0519f16e5d119\"",
+     "sha256": "2bb5d53ca6fdace3819303ffe292f75787f935829987e6320c9870258091e03e",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/alf/_ibl_trials.intervals_bpod.e8b0fa4e-7664-48f6-b5b2-10715cc6bc01.npy"
+    },
+    "sync": {
+     "bytes": 160,
+     "cached": true,
+     "listed_etag": "\"c3b23c3bdf579cd33ff956860686b41a\"",
+     "sha256": "2aae2303f59bf102af3c8e56b271d6c78c7130d5238c8a139f55f5e1a878c09c",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.sync.ac06e4c3-cedc-4cf3-9817-0bb2604cb62b.npy"
+    },
+    "trial": {
+     "bytes": 49238,
+     "cached": true,
+     "listed_etag": "\"d0cf90e4fa6edd898e1727f03f453775\"",
+     "sha256": "64e66e58c79e9149d5b50a37fa4f011139b4a4c2120370fc1205899515195efa",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/alf/%232025-03-03%23/_ibl_trials.table.02acb6cf-a27a-483d-b718-a002ae96d1a3.pqt"
+    },
+    "wheel_t": {
+     "bytes": 4726488,
+     "cached": true,
+     "listed_etag": "\"53b08c061f368b000e9112fe48eae2f7\"",
+     "sha256": "ef234ccc5574f475bce55b1ed4d1399f48cda3927c94668609bbf74150464415",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/alf/_ibl_wheel.timestamps.16cc7a31-2830-4a15-98db-e80df5a1d33f.npy"
+    },
+    "wheel_x": {
+     "bytes": 4726488,
+     "cached": true,
+     "listed_etag": "\"c65da16561f2654d3cf66dcc69d9bbb0\"",
+     "sha256": "7c4cf0d52577e72e308d690ce541326702b557cd0f5e1bfd8df79853b6098160",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/alf/_ibl_wheel.position.06eb7328-df4b-4530-af12-d2e8840b9f5f.npy"
+    }
+   },
+   "subject": "CSHL045"
+  },
+  {
+   "ap": {
+    "Isocortex": {
+     "ratio_median": 9.259451297868658,
+     "ratio_qualified": 19,
+     "ratio_unchecked": 0,
+     "release_units": 19
+    },
+    "TH": {
+     "ratio_median": 9.975909706158555,
+     "ratio_qualified": 95,
+     "ratio_unchecked": 0,
+     "release_units": 95
+    }
+   },
+   "ap_anchor_span_s": [
+    0.0,
+    1.0
+   ],
+   "ap_anchors_cover_fixed_window": false,
+   "bpod": {
+    "bpod_p95_s": 7.464036752935498e-05,
+    "bpod_pass": true,
+    "bpod_rate": 1.0000097960303413,
+    "bpod_rows": 413
+   },
+   "disposition": "anchor_coverage_fail_fixed_window",
+   "eid": "dd4da095-4a99-4bf3-9727-f735077dba66",
+   "lab": "mainenlab",
+   "phase_receipts": [
+    {
+     "complete_trials": 46,
+     "session_s_half_open": [
+      0,
+      180
+     ],
+     "task_coverage_pass": true,
+     "wheel_coverage_pass": false
+    }
+   ],
+   "pid": "8f2e16c4-893b-4f8f-bfb2-94fa452710ec",
+   "probe_name": "probe00",
+   "rank": 38,
+   "selected": null,
+   "sidecars": {
+    "ap_meta": {
+     "bytes": 16755,
+     "cached": true,
+     "listed_etag": "\"ab3f408ba8625e91d3092c4527866af0\"",
+     "sha256": "59f0b94b0b8da781005bf59b4ef41cd79d48a02cdb7ea77bbc29a19c6f2f9423",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.ap.f9daae7b-ff40-4091-a107-eac1b23f94a1.meta"
+    },
+    "bpod": {
+     "bytes": 6736,
+     "cached": true,
+     "listed_etag": "\"53ba05e25a370fea800a2d4b578ed9e5\"",
+     "sha256": "54a4ce43ccb7a906ccca8e4d6b995aa7e3aa2699b6ff8ee3bb29058dbd4f4123",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/alf/_ibl_trials.intervals_bpod.2798aec8-64aa-4690-bae2-664556ec2cee.npy"
+    },
+    "sync": {
+     "bytes": 160,
+     "cached": true,
+     "listed_etag": "\"c3b23c3bdf579cd33ff956860686b41a\"",
+     "sha256": "2aae2303f59bf102af3c8e56b271d6c78c7130d5238c8a139f55f5e1a878c09c",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.sync.ea043132-4685-49aa-ba8b-e11019ea1bda.npy"
+    },
+    "trial": {
+     "bytes": 37104,
+     "cached": true,
+     "listed_etag": "\"2d9026342f97f1c2d6ef20184419ec3c\"",
+     "sha256": "0dafad9b1ba71b075eb4d378d250496c338e29e6b9f64947fa87840d5aa6d31c",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/alf/%232025-03-03%23/_ibl_trials.table.9e7adfbf-0515-4464-8be5-8137b0681418.pqt"
+    },
+    "wheel_t": {
+     "bytes": 3158776,
+     "cached": true,
+     "listed_etag": "\"da071596770e19a87964dbf672460b27\"",
+     "sha256": "745f8cf78e90387c8b004d8e7371a327bf5e4163bfe8d7465c8aa3f8a43f3df0",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/alf/_ibl_wheel.timestamps.db9dbd38-b463-4c6a-a73d-d23e61a699dd.npy"
+    },
+    "wheel_x": {
+     "bytes": 3158776,
+     "cached": true,
+     "listed_etag": "\"945fe5f7c0ffb9c49a0324abb4a0b912\"",
+     "sha256": "478a0226f3dac60d410df99005047effe50d51ce6325dea7c12c22c5a3ac6df1",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/alf/_ibl_wheel.position.ed8d3725-a472-4f67-94b6-a754d91f779a.npy"
+    }
+   },
+   "subject": "ZM_1897"
+  },
+  {
+   "ap": {
+    "Isocortex": {
+     "ratio_median": 7.956717579520541,
+     "ratio_qualified": 66,
+     "ratio_unchecked": 0,
+     "release_units": 67
+    },
+    "TH": {
+     "ratio_median": 6.15039658610098,
+     "ratio_qualified": 17,
+     "ratio_unchecked": 0,
+     "release_units": 18
+    }
+   },
+   "ap_anchor_span_s": [
+    -5.3369281934713473e-05,
+    5779.951924943342
+   ],
+   "ap_anchors_cover_fixed_window": true,
+   "asset": {
+    "etag": "\"4a57e3ed95648e817b1b848d3eed8a6d-17\"",
+    "key": "data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/probe00/pykilosort/#2024-05-06#/passingSpikes.table.8928984d-cf11-4ad6-b1bc-29bdeb7af431.pqt",
+    "size": 136497435
+   },
+   "bpod": {
+    "bpod_p95_s": 0.00014760757876501883,
+    "bpod_pass": true,
+    "bpod_rate": 1.000002480988084,
+    "bpod_rows": 1053
+   },
+   "disposition": "eligible",
+   "eid": "c557324b-b95d-414c-888f-6ee1329a2329",
+   "footer": {
+    "metadata_bytes": 6806,
+    "sha256": "56ead6777dbd14ec983ea58dd5c5c8c446892bd960eed8ba27982028a8b10eb1",
+    "upper_bytes": 77065004
+   },
+   "lab": "zadorlab",
+   "phase_receipts": [
+    {
+     "complete_trials": 42,
+     "session_s_half_open": [
+      0,
+      180
+     ],
+     "task_coverage_pass": false,
+     "wheel_coverage_pass": false
+    }
+   ],
+   "pid": "d8dae4d0-e11d-4b4d-8bd9-103c13491eb7",
+   "probe_name": "probe00",
+   "qualified_units": {
+    "Isocortex": [
+     584,
+     585,
+     589,
+     590,
+     636,
+     640,
+     642,
+     646,
+     656,
+     658,
+     659,
+     662,
+     663,
+     673,
+     677,
+     681,
+     683,
+     684,
+     690,
+     693,
+     694,
+     702,
+     709,
+     715,
+     716,
+     717,
+     718,
+     728,
+     735,
+     737,
+     738,
+     739,
+     740,
+     744,
+     749,
+     756,
+     757,
+     760,
+     764,
+     766,
+     770,
+     771,
+     773,
+     774,
+     776,
+     778,
+     780,
+     781,
+     783,
+     785,
+     790,
+     792,
+     797,
+     803,
+     804,
+     805,
+     815,
+     816,
+     835,
+     836,
+     943,
+     964,
+     980,
+     982,
+     995,
+     1011
+    ],
+    "TH": [
+     12,
+     33,
+     188,
+     197,
+     207,
+     216,
+     219,
+     235,
+     256,
+     269,
+     271,
+     273,
+     279,
+     282,
+     290,
+     295,
+     889
+    ]
+   },
+   "rank": 39,
+   "selected": {
+    "ap_anchors_cover": true,
+    "behavior_coverage": [
+     {
+      "complete_trials": 42,
+      "task_coverage_pass": false,
+      "wheel_coverage_pass": false
+     }
+    ],
+    "planned_ranges": [
+     {
+      "byte_range_half_open": [
+       16017608,
+       24675829
+      ],
+      "purpose": "times",
+      "row_group": 0
+     },
+     {
+      "byte_range_half_open": [
+       10529335,
+       15097280
+      ],
+      "purpose": "samples",
+      "row_group": 0
+     },
+     {
+      "byte_range_half_open": [
+       4814991,
+       5735136
+      ],
+      "purpose": "clusters",
+      "row_group": 0
+     }
+    ],
+    "projected_bytes": 14153117,
+    "row_groups_per_window": [
+     [
+      0
+     ]
+    ],
+    "windows_s_half_open": [
+     [
+      [
+       0,
+       180
+      ]
+     ]
+    ]
+   },
+   "sidecars": {
+    "ap_meta": {
+     "bytes": 17763,
+     "cached": true,
+     "listed_etag": "\"029ebb278e80ad3e3551447b0a9de94b\"",
+     "sha256": "baaaf07cb467464c9851576db66391c175b1542fac2cf479de8b53316c962824",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.95bc07fe-0ac0-414a-9781-936317819d32.meta"
+    },
+    "bpod": {
+     "bytes": 16976,
+     "cached": true,
+     "listed_etag": "\"62bf8c516ca6ed66710ba70e92f4c67a\"",
+     "sha256": "77a8fe98566af188f281d56428c6e48bf97e52cc7292fb9dd2ab2561b9c18ab4",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/_ibl_trials.intervals_bpod.8151fe82-6d79-4610-9994-359fe72dca4e.npy"
+    },
+    "sync": {
+     "bytes": 4768,
+     "cached": true,
+     "listed_etag": "\"f119fab42032ed289aab99dc82d46546\"",
+     "sha256": "ff1867614c3bf54dd055dc2e1c7ffa9ec33b114f987bf73cd4f6efa315e1ed2b",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.sync.52273b75-f9e2-4c60-91e8-1e67504c069f.npy"
+    },
+    "trial": {
+     "bytes": 80871,
+     "cached": true,
+     "listed_etag": "\"45cac7db700b8e5b908b252abfc7777a\"",
+     "sha256": "edf78d2773673772df9f0bbbe074a2339d4d2c65ec71bc1b94e3be0047dbdb5b",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/%232025-03-03%23/_ibl_trials.table.e6d52e31-fe02-43df-a439-fd2f06f2b924.pqt"
+    },
+    "wheel_t": {
+     "bytes": 5607024,
+     "cached": true,
+     "listed_etag": "\"caf75fd92f70ac2c7763c932af14c788\"",
+     "sha256": "1d1d99de111a3bb6623e9843cfc6272a5b6e2c25a29072898071e9b4ad1d0432",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/_ibl_wheel.timestamps.4f37491b-7980-4e59-8aa9-5572a7c776a9.npy"
+    },
+    "wheel_x": {
+     "bytes": 5607024,
+     "cached": true,
+     "listed_etag": "\"7daf2508ce0f197b70f5aa25d23fcefb\"",
+     "sha256": "ef9b6d3556fea52fe277ec87eb76885093ded1b3452d11d967378af134bd4106",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/_ibl_wheel.position.c846e170-ec07-4300-8837-592c8d58087b.npy"
+    }
+   },
+   "subject": "CSH_ZAD_025"
+  },
+  {
+   "ap": {
+    "Isocortex": {
+     "ratio_median": 8.237883666448909,
+     "ratio_qualified": 18,
+     "ratio_unchecked": 0,
+     "release_units": 18
+    },
+    "TH": {
+     "ratio_median": 7.325310568280349,
+     "ratio_qualified": 130,
+     "ratio_unchecked": 0,
+     "release_units": 133
+    }
+   },
+   "ap_anchor_span_s": [
+    -5.399046983741857e-05,
+    6179.949166107793
+   ],
+   "ap_anchors_cover_fixed_window": true,
+   "asset": {
+    "etag": "\"5d6584eec507c7ba137242d3cb4562f7-29\"",
+    "key": "data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/probe00/pykilosort/#2024-05-06#/passingSpikes.table.4a608c8f-4e66-4153-aad4-c2ea34005141.pqt",
+    "size": 236067397
+   },
+   "bpod": {
+    "bpod_p95_s": 0.00020387027051356197,
+    "bpod_pass": true,
+    "bpod_rate": 1.000002215037102,
+    "bpod_rows": 894
+   },
+   "disposition": "eligible",
+   "eid": "15763234-d21e-491f-a01b-1238eb96d389",
+   "footer": {
+    "metadata_bytes": 9365,
+    "sha256": "a5aecc7f769e5be7ac461c3d675e9be3d70cf0d720d7dadd3d644562c70d4a4b",
+    "upper_bytes": 131671310
+   },
+   "lab": "zadorlab",
+   "phase_receipts": [
+    {
+     "complete_trials": 35,
+     "session_s_half_open": [
+      0,
+      180
+     ],
+     "task_coverage_pass": false,
+     "wheel_coverage_pass": false
+    }
+   ],
+   "pid": "8ca1a850-26ef-42be-8b28-c2e2d12f06d6",
+   "probe_name": "probe00",
+   "qualified_units": {
+    "Isocortex": [
+     725,
+     728,
+     740,
+     744,
+     746,
+     747,
+     755,
+     760,
+     761,
+     763,
+     767,
+     773,
+     778,
+     779,
+     785,
+     880,
+     887,
+     888
+    ],
+    "TH": [
+     0,
+     18,
+     25,
+     26,
+     27,
+     33,
+     34,
+     37,
+     38,
+     42,
+     46,
+     48,
+     51,
+     57,
+     65,
+     67,
+     69,
+     72,
+     73,
+     78,
+     79,
+     83,
+     93,
+     94,
+     122,
+     126,
+     129,
+     135,
+     141,
+     142,
+     146,
+     151,
+     154,
+     156,
+     158,
+     161,
+     168,
+     170,
+     171,
+     174,
+     175,
+     182,
+     183,
+     195,
+     196,
+     220,
+     232,
+     236,
+     244,
+     245,
+     252,
+     266,
+     267,
+     269,
+     275,
+     280,
+     284,
+     285,
+     287,
+     293,
+     294,
+     298,
+     302,
+     303,
+     307,
+     310,
+     312,
+     321,
+     327,
+     328,
+     329,
+     330,
+     333,
+     334,
+     342,
+     345,
+     352,
+     353,
+     354,
+     364,
+     368,
+     374,
+     379,
+     381,
+     385,
+     392,
+     393,
+     396,
+     398,
+     403,
+     410,
+     412,
+     417,
+     418,
+     420,
+     423,
+     426,
+     427,
+     428,
+     431,
+     435,
+     437,
+     443,
+     444,
+     445,
+     453,
+     454,
+     456,
+     458,
+     460,
+     461,
+     466,
+     467,
+     472,
+     473,
+     476,
+     481,
+     483,
+     488,
+     489,
+     492,
+     493,
+     499,
+     834,
+     839,
+     843,
+     844,
+     851,
+     860,
+     895
+    ]
+   },
+   "rank": 40,
+   "selected": {
+    "ap_anchors_cover": true,
+    "behavior_coverage": [
+     {
+      "complete_trials": 35,
+      "task_coverage_pass": false,
+      "wheel_coverage_pass": false
+     }
+    ],
+    "planned_ranges": [
+     {
+      "byte_range_half_open": [
+       16205466,
+       24856174
+      ],
+      "purpose": "times",
+      "row_group": 0
+     },
+     {
+      "byte_range_half_open": [
+       10681755,
+       15153775
+      ],
+      "purpose": "samples",
+      "row_group": 0
+     },
+     {
+      "byte_range_half_open": [
+       4817040,
+       5868546
+      ],
+      "purpose": "clusters",
+      "row_group": 0
+     }
+    ],
+    "projected_bytes": 14183599,
+    "row_groups_per_window": [
+     [
+      0
+     ]
+    ],
+    "windows_s_half_open": [
+     [
+      [
+       0,
+       180
+      ]
+     ]
+    ]
+   },
+   "sidecars": {
+    "ap_meta": {
+     "bytes": 17763,
+     "cached": true,
+     "listed_etag": "\"b7c3579f18c4b29af2b74ab909866222\"",
+     "sha256": "472ee7509eb0bcb8d0c35ca92c94fa9078b36c4009f29daaf1cda83049af5627",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.dd6291a0-151e-40ae-8848-46170e44edcf.meta"
+    },
+    "bpod": {
+     "bytes": 14432,
+     "cached": true,
+     "listed_etag": "\"3011f57f3fd077c8506dcc4d9c8f3bad\"",
+     "sha256": "205fca68551ba7cf5d3faf9629203d873afd81a116e9fb5095f80b7d8cb36e62",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/_ibl_trials.intervals_bpod.09384be6-863c-4a8c-adb3-fd1de82aa16b.npy"
+    },
+    "sync": {
+     "bytes": 5088,
+     "cached": true,
+     "listed_etag": "\"5d5135635333ebc06b3102576a354a48\"",
+     "sha256": "05b6d244a91e0f1e213fcd46d5404588af03eee10612d7fc659f7e8e4234de44",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.sync.6c33499e-d01c-4913-b0ee-4291dbfd0e26.npy"
+    },
+    "trial": {
+     "bytes": 69374,
+     "cached": true,
+     "listed_etag": "\"962232e58964e06fe550c5fd74057178\"",
+     "sha256": "710c7d8508acdb008f13c0ab60a2f2038bfd1b8ba086c2a55063a24e7b1b1265",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/%232025-03-03%23/_ibl_trials.table.4f0c1084-2cd1-4c1b-8cb8-dbf24b056346.pqt"
+    },
+    "wheel_t": {
+     "bytes": 7787944,
+     "cached": true,
+     "listed_etag": "\"c69723fa074885d47bab6f51b41eb36e\"",
+     "sha256": "0416f9a4c193651b70222ce6a8fa6dfe76772d012bd60712af00fc7b10722795",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/_ibl_wheel.timestamps.5213b227-6012-4994-bcc3-64d019ddbda3.npy"
+    },
+    "wheel_x": {
+     "bytes": 7787944,
+     "cached": true,
+     "listed_etag": "\"0fbd35995950f677549d25a05498f5a9\"",
+     "sha256": "fdaa03cd6164d5d089267babd838dee45ee950a99da12ecd6833693dceb71a45",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/_ibl_wheel.position.29f093cb-a411-4570-9aef-8a00aae52931.npy"
+    }
+   },
+   "subject": "CSH_ZAD_026"
+  },
+  {
+   "ap": {
+    "Isocortex": {
+     "ratio_median": 6.928237599471517,
+     "ratio_qualified": 34,
+     "ratio_unchecked": 0,
+     "release_units": 34
+    },
+    "TH": {
+     "ratio_median": 6.717022247550611,
+     "ratio_qualified": 17,
+     "ratio_unchecked": 0,
+     "release_units": 17
+    }
+   },
+   "ap_anchor_span_s": [
+    0.0,
+    1.0
+   ],
+   "ap_anchors_cover_fixed_window": false,
+   "bpod": {
+    "bpod_p95_s": 0.00026887054191320197,
+    "bpod_pass": true,
+    "bpod_rate": 1.0000090120444716,
+    "bpod_rows": 675
+   },
+   "disposition": "anchor_coverage_fail_fixed_window",
+   "eid": "0deb75fb-9088-42d9-b744-012fb8fc4afb",
+   "lab": "churchlandlab",
+   "phase_receipts": [
+    {
+     "complete_trials": null,
+     "session_s_half_open": [
+      0,
+      180
+     ],
+     "task_coverage_pass": null,
+     "wheel_coverage_pass": null,
+     "wheel_sidecar": "absent_or_oversized_not_required"
+    }
+   ],
+   "pid": "188fe7d5-fd1c-494f-88bc-672d77b9779e",
+   "probe_name": "probe00",
+   "rank": 41,
+   "selected": null,
+   "sidecars": {
+    "ap_meta": {
+     "bytes": 16756,
+     "cached": false,
+     "listed_etag": "\"ad86af0f55a0d3f4b48c5f73e41ec6b6\"",
+     "sha256": "b494f80ea951215c268f00ec78c59f6eb8497803efa12d94191ef336cfc3591e",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.ap.a8730a84-6244-4418-92c0-9583fca9b98e.meta"
+    },
+    "bpod": {
+     "bytes": 10928,
+     "cached": false,
+     "listed_etag": "\"15206096bd20e7cc5903d6955dcc7b14\"",
+     "sha256": "431f3b7ce1830cc9a1be97d7494402ddd5706837361f64eda592e8dfa5f6f5d4",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/alf/_ibl_trials.intervals_bpod.3d16bdde-4ceb-421f-9517-47df729cc199.npy"
+    },
+    "sync": {
+     "bytes": 160,
+     "cached": false,
+     "listed_etag": "\"c3b23c3bdf579cd33ff956860686b41a\"",
+     "sha256": "2aae2303f59bf102af3c8e56b271d6c78c7130d5238c8a139f55f5e1a878c09c",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.sync.7320984a-8ba4-4af1-b2f2-863585f1406f.npy"
+    },
+    "trial": {
+     "bytes": 53753,
+     "cached": false,
+     "listed_etag": "\"ea85f2739d8cfe463c989868f3575f72\"",
+     "sha256": "49787cf1f69f3f6cab70f4358ed616cf8e52e9fc79e47746d1ee87fa4371c2f6",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/alf/%232025-03-03%23/_ibl_trials.table.e468c782-aa51-4d40-989a-d2b1fd6128bb.pqt"
+    }
+   },
+   "subject": "CSHL053",
+   "wheel_sidecar_dropped": {
+    "wheel_t": 18480840,
+    "wheel_x": 18480840
+   }
+  },
+  {
+   "ap": {
+    "Isocortex": {
+     "ratio_median": 8.41309419427369,
+     "ratio_qualified": 24,
+     "ratio_unchecked": 0,
+     "release_units": 24
+    },
+    "TH": {
+     "ratio_median": 7.009473089580593,
+     "ratio_qualified": 17,
+     "ratio_unchecked": 0,
+     "release_units": 17
+    }
+   },
+   "ap_anchor_span_s": [
+    -6.632422424545932e-05,
+    4099.961389152679
+   ],
+   "ap_anchors_cover_fixed_window": true,
+   "asset": {
+    "etag": "\"2ccaaa99abfad597f531c69a4839b797-9\"",
+    "key": "data/hausserlab/Subjects/PL050/2023-06-07/001/alf/probe00/pykilosort/#2024-05-06#/passingSpikes.table.16ca54bf-7468-4908-bbc6-3c4e3e7c206c.pqt",
+    "size": 71855687
+   },
+   "bpod": {
+    "bpod_p95_s": 2.7975714820627212e-05,
+    "bpod_pass": true,
+    "bpod_rate": 0.9999986008887223,
+    "bpod_rows": 702
+   },
+   "disposition": "eligible",
+   "eid": "0cf6d255-8f2f-463e-84fb-c54bacb79f51",
+   "footer": {
+    "metadata_bytes": 4975,
+    "sha256": "94f37984dea95949236fb78b78d160844b2ed0bbf5977d4508aa4fc992b9558e",
+    "upper_bytes": 41126174
+   },
+   "lab": "hausserlab",
+   "phase_receipts": [
+    {
+     "complete_trials": 33,
+     "session_s_half_open": [
+      0,
+      180
+     ],
+     "task_coverage_pass": false,
+     "wheel_coverage_pass": false
+    }
+   ],
+   "pid": "c5b9e063-f640-4936-b851-f7602cb6659b",
+   "probe_name": "probe00",
+   "qualified_units": {
+    "Isocortex": [
+     535,
+     538,
+     543,
+     548,
+     559,
+     564,
+     568,
+     575,
+     576,
+     579,
+     581,
+     585,
+     603,
+     624,
+     632,
+     636,
+     659,
+     661,
+     662,
+     665,
+     672,
+     673,
+     675,
+     735
+    ],
+    "TH": [
+     35,
+     40,
+     43,
+     49,
+     51,
+     77,
+     83,
+     88,
+     89,
+     97,
+     102,
+     110,
+     129,
+     139,
+     147,
+     151,
+     686
+    ]
+   },
+   "rank": 42,
+   "selected": {
+    "ap_anchors_cover": true,
+    "behavior_coverage": [
+     {
+      "complete_trials": 33,
+      "task_coverage_pass": false,
+      "wheel_coverage_pass": false
+     }
+    ],
+    "planned_ranges": [
+     {
+      "byte_range_half_open": [
+       16090407,
+       24766253
+      ],
+      "purpose": "times",
+      "row_group": 0
+     },
+     {
+      "byte_range_half_open": [
+       10533660,
+       15170079
+      ],
+      "purpose": "samples",
+      "row_group": 0
+     },
+     {
+      "byte_range_half_open": [
+       4816260,
+       5736405
+      ],
+      "purpose": "clusters",
+      "row_group": 0
+     }
+    ],
+    "projected_bytes": 14237385,
+    "row_groups_per_window": [
+     [
+      0
+     ]
+    ],
+    "windows_s_half_open": [
+     [
+      [
+       0,
+       180
+      ]
+     ]
+    ]
+   },
+   "sidecars": {
+    "ap_meta": {
+     "bytes": 17799,
+     "cached": true,
+     "listed_etag": "\"f71c0ec9f9b6c03618b732a6cc717d52\"",
+     "sha256": "ed80c53f014dfbb517a88d34c9d560fc5d7b47ad248cb3d2a74fb48489249d31",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.2d8eb327-b90d-4e17-b1af-cb5d34be6cae.meta"
+    },
+    "bpod": {
+     "bytes": 11360,
+     "cached": true,
+     "listed_etag": "\"76926219091b26a950663e4787fab2db\"",
+     "sha256": "ae68b22d2af1fd201e5abc5e5098cf7bef3c0dc63b18b98008dbd68f37f0b963",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/_ibl_trials.intervals_bpod.ff9a6930-d58e-4476-923c-ae095c109e7e.npy"
+    },
+    "sync": {
+     "bytes": 3424,
+     "cached": true,
+     "listed_etag": "\"bd59fa103a71eee14639df514ced8dbb\"",
+     "sha256": "87e181d43066d099d3d4cddf5879a4a9705883d68dab3c6bc6aed482cfba3677",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.sync.4cb90d52-331c-470f-9c77-41bc9c7ac1d3.npy"
+    },
+    "trial": {
+     "bytes": 55412,
+     "cached": true,
+     "listed_etag": "\"10cfc75e0b2b32a937f94fe02c2d7507\"",
+     "sha256": "6cbe834b0e7d8a67f36069cfca0a79103266a9c4c6eadee51a127bfed14dbc96",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/%232025-03-03%23/_ibl_trials.table.f7141d34-71d7-4899-a35c-995a6c491994.pqt"
+    },
+    "wheel_t": {
+     "bytes": 6444288,
+     "cached": true,
+     "listed_etag": "\"b90f93350e85a2b5d593fde12e83d149\"",
+     "sha256": "cccbafdfef4563d0695494f4ed22f2367f87e956b8bd2e6b68b34e4def7acc43",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/_ibl_wheel.timestamps.73cf0f87-f2b3-494e-97ba-67c15d9ca2f9.npy"
+    },
+    "wheel_x": {
+     "bytes": 6444288,
+     "cached": true,
+     "listed_etag": "\"5adaeb2134965b90e9592f6e403072c7\"",
+     "sha256": "b96d946f427103b4cbe9912b630e79fc1954cd0be443fd55c41b7bca7ccfc13b",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/_ibl_wheel.position.cb17521e-964f-4e14-ad83-07d92ec0c85c.npy"
+    }
+   },
+   "subject": "PL050"
+  },
+  {
+   "ap": {
+    "Isocortex": {
+     "ratio_median": 8.051623605528428,
+     "ratio_qualified": 40,
+     "ratio_unchecked": 0,
+     "release_units": 40
+    },
+    "TH": {
+     "ratio_median": 8.697860025132513,
+     "ratio_qualified": 16,
+     "ratio_unchecked": 0,
+     "release_units": 16
+    }
+   },
+   "ap_anchor_span_s": [
+    2.50828633240738e-06,
+    4759.993660202277
+   ],
+   "ap_anchors_cover_fixed_window": true,
+   "asset": {
+    "etag": "\"4f891d057f579a3c22c05b54b75978d4-5\"",
+    "key": "data/cortexlab/Subjects/KS043/2020-12-06/001/alf/probe01/pykilosort/#2024-05-06#/passingSpikes.table.ef5ca152-cdbd-4c0d-8cbf-b428dd373c7c.pqt",
+    "size": 40971247
+   },
+   "bpod": {
+    "bpod_p95_s": 1.829608913226366e-05,
+    "bpod_pass": true,
+    "bpod_rate": 1.0000096402779126,
+    "bpod_rows": 514
+   },
+   "disposition": "eligible",
+   "eid": "9468fa93-21ae-4984-955c-e8402e280c83",
+   "footer": {
+    "metadata_bytes": 4365,
+    "sha256": "a863f355c30cdc5799edad911b3813d488233863d283a16c4d196ddfead5879d",
+    "upper_bytes": 23472668
+   },
+   "lab": "cortexlab",
+   "phase_receipts": [
+    {
+     "complete_trials": 15,
+     "session_s_half_open": [
+      0,
+      180
+     ],
+     "task_coverage_pass": false,
+     "wheel_coverage_pass": false
+    }
+   ],
+   "pid": "0c42a3d2-beb7-4b7b-a9b5-1eea6c51e1f4",
+   "probe_name": "probe01",
+   "qualified_units": {
+    "Isocortex": [
+     203,
+     211,
+     216,
+     220,
+     239,
+     249,
+     255,
+     263,
+     266,
+     267,
+     278,
+     284,
+     286,
+     287,
+     288,
+     304,
+     308,
+     316,
+     327,
+     343,
+     351,
+     355,
+     359,
+     361,
+     364,
+     370,
+     372,
+     374,
+     386,
+     387,
+     397,
+     400,
+     410,
+     411,
+     413,
+     416,
+     417,
+     489,
+     499,
+     501
+    ],
+    "TH": [
+     7,
+     15,
+     24,
+     26,
+     34,
+     35,
+     38,
+     39,
+     44,
+     440,
+     444,
+     445,
+     456,
+     457,
+     508,
+     517
+    ]
+   },
+   "rank": 43,
+   "selected": {
+    "ap_anchors_cover": true,
+    "behavior_coverage": [
+     {
+      "complete_trials": 15,
+      "task_coverage_pass": false,
+      "wheel_coverage_pass": false
+     }
+    ],
+    "planned_ranges": [
+     {
+      "byte_range_half_open": [
+       16261980,
+       24937420
+      ],
+      "purpose": "times",
+      "row_group": 0
+     },
+     {
+      "byte_range_half_open": [
+       10520445,
+       15341792
+      ],
+      "purpose": "samples",
+      "row_group": 0
+     },
+     {
+      "byte_range_half_open": [
+       4816520,
+       5736525
+      ],
+      "purpose": "clusters",
+      "row_group": 0
+     }
+    ],
+    "projected_bytes": 14421157,
+    "row_groups_per_window": [
+     [
+      0
+     ]
+    ],
+    "windows_s_half_open": [
+     [
+      [
+       0,
+       180
+      ]
+     ]
+    ]
+   },
+   "sidecars": {
+    "ap_meta": {
+     "bytes": 17790,
+     "cached": true,
+     "listed_etag": "\"f4a76e1fb2bd1e339661356089aa0675\"",
+     "sha256": "24e865216884aba87bc0868923a39925417ee167286b5804cdd3a3e4c27484d9",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.ap.da8f15cb-e6cc-4afc-b21b-faf9103ec251.meta"
+    },
+    "bpod": {
+     "bytes": 8352,
+     "cached": true,
+     "listed_etag": "\"3b950055ec97505883c06f08cbccda73\"",
+     "sha256": "26a4d8ddefe128d54bd0d57093b264d1f97630750202eaef6439604be85152c4",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/_ibl_trials.intervals_bpod.5d819da7-6f5a-43ec-8f40-4e775eb768cf.npy"
+    },
+    "sync": {
+     "bytes": 3952,
+     "cached": true,
+     "listed_etag": "\"81953de80433d59a22e8a7203ebe04e0\"",
+     "sha256": "5f173992c08c7f2d8dea1d8624391079afa033e03aac5fa2784b6f92e0a1fe12",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.sync.ce2c70e1-2a2d-46e8-8850-be5f7f094847.npy"
+    },
+    "trial": {
+     "bytes": 44225,
+     "cached": true,
+     "listed_etag": "\"44032e11d2a1561fd5531deac71091ca\"",
+     "sha256": "8a121e7fb9147278640cd42764b2fec548e742d9dd99629b2f4f953a1122a2fb",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/%232025-03-03%23/_ibl_trials.table.85877fba-ecfc-4e86-8a08-a3c5fb45be1f.pqt"
+    },
+    "wheel_t": {
+     "bytes": 7962832,
+     "cached": true,
+     "listed_etag": "\"a5af1cfb8a07e54df1ea8e5e5a27c865\"",
+     "sha256": "c771b51302764df46997a10f80d5894240bd439acd03961a9018b26cacfa0acd",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/_ibl_wheel.timestamps.be289f3a-9a2c-402b-9cf6-a0180e512e49.npy"
+    },
+    "wheel_x": {
+     "bytes": 7962832,
+     "cached": true,
+     "listed_etag": "\"ad62b5dc8019dacbb5450dab50198e11\"",
+     "sha256": "7a34dcca43c9e4e54ff5d76d232911dd8703b6bf59d3f4e5c08320d17dd69272",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/_ibl_wheel.position.e0f4c281-2370-4090-b94c-bb253898e421.npy"
+    }
+   },
+   "subject": "KS043"
+  },
+  {
+   "ap": {
+    "Isocortex": {
+     "ratio_median": 9.137525414266722,
+     "ratio_qualified": 33,
+     "ratio_unchecked": 0,
+     "release_units": 33
+    },
+    "TH": {
+     "ratio_median": 9.193553709876333,
+     "ratio_qualified": 15,
+     "ratio_unchecked": 0,
+     "release_units": 15
+    }
+   },
+   "ap_anchor_span_s": [
+    -2.6929883788258206e-05,
+    3940.002374840949
+   ],
+   "ap_anchors_cover_fixed_window": true,
+   "asset": {
+    "etag": "\"b5b09c5f5e14ff648fc2c53d52a46c3e-13\"",
+    "key": "data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/probe00/pykilosort/#2024-05-06#/passingSpikes.table.a7e06ce3-31db-4e98-91f9-3a91b9708dbf.pqt",
+    "size": 104249345
+   },
+   "bpod": {
+    "bpod_p95_s": 2.334568559945182e-05,
+    "bpod_pass": true,
+    "bpod_rate": 1.0000162932306806,
+    "bpod_rows": 458
+   },
+   "disposition": "eligible",
+   "eid": "dc962048-89bb-4e6a-96a9-b062a2be1426",
+   "footer": {
+    "metadata_bytes": 6181,
+    "sha256": "9c4a91a45386df85f87eeefa0db5be12393a44087ddd43d9406169e71f463158",
+    "upper_bytes": 59019419
+   },
+   "lab": "churchlandlab_ucla",
+   "phase_receipts": [
+    {
+     "complete_trials": 35,
+     "session_s_half_open": [
+      0,
+      180
+     ],
+     "task_coverage_pass": false,
+     "wheel_coverage_pass": false
+    }
+   ],
+   "pid": "ee3345e6-540d-4cea-9e4a-7f1b2fb9a4e4",
+   "probe_name": "probe00",
+   "qualified_units": {
+    "Isocortex": [
+     486,
+     493,
+     495,
+     497,
+     499,
+     501,
+     506,
+     507,
+     508,
+     511,
+     512,
+     514,
+     515,
+     516,
+     526,
+     527,
+     528,
+     529,
+     531,
+     534,
+     537,
+     539,
+     540,
+     543,
+     544,
+     546,
+     554,
+     620,
+     625,
+     626,
+     631,
+     632,
+     657
+    ],
+    "TH": [
+     270,
+     280,
+     285,
+     286,
+     290,
+     294,
+     298,
+     301,
+     303,
+     304,
+     305,
+     307,
+     308,
+     583,
+     585
+    ]
+   },
+   "rank": 44,
+   "selected": {
+    "ap_anchors_cover": true,
+    "behavior_coverage": [
+     {
+      "complete_trials": 35,
+      "task_coverage_pass": false,
+      "wheel_coverage_pass": false
+     }
+    ],
+    "planned_ranges": [
+     {
+      "byte_range_half_open": [
+       16012436,
+       24673534
+      ],
+      "purpose": "times",
+      "row_group": 0
+     },
+     {
+      "byte_range_half_open": [
+       10544054,
+       15092160
+      ],
+      "purpose": "samples",
+      "row_group": 0
+     },
+     {
+      "byte_range_half_open": [
+       4816754,
+       5736847
+      ],
+      "purpose": "clusters",
+      "row_group": 0
+     }
+    ],
+    "projected_bytes": 14135478,
+    "row_groups_per_window": [
+     [
+      0
+     ]
+    ],
+    "windows_s_half_open": [
+     [
+      [
+       0,
+       180
+      ]
+     ]
+    ]
+   },
+   "sidecars": {
+    "ap_meta": {
+     "bytes": 17828,
+     "cached": true,
+     "listed_etag": "\"f62fd73cde55b1f168889c130965f2b6\"",
+     "sha256": "01ab5740b9caa89964756687aff4e34f6598ba09483cbd02d3cf62f27f1ba0c1",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.e3515688-9edf-4481-a49c-f5841fd06c1f.meta"
+    },
+    "bpod": {
+     "bytes": 7456,
+     "cached": true,
+     "listed_etag": "\"4b96a4eed9daaa772bb02d9ef6c225fc\"",
+     "sha256": "f9c990e37d50539622d4776dc00058077668239b00c1b912d392f883704bceaf",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/_ibl_trials.intervals_bpod.525de04f-c3d4-4978-ba35-4b804066860f.npy"
+    },
+    "sync": {
+     "bytes": 3296,
+     "cached": true,
+     "listed_etag": "\"aa4c7253156e4eb1b8449095999eb67c\"",
+     "sha256": "18de685c95dc38c7a5157471f399a922da581b907a3bd2a5307efe03b84ddbc4",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.sync.6f586119-58b2-4008-8de8-119fddd416c1.npy"
+    },
+    "trial": {
+     "bytes": 40105,
+     "cached": true,
+     "listed_etag": "\"cf89b5802e8772e47cc16a5b864869bc\"",
+     "sha256": "9c1bb4345bffa4bf3f96186d0852905ece3a0e38f3ca066b09084a003aa03860",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/%232025-03-03%23/_ibl_trials.table.ee894866-35f8-4cd2-b51b-ba503128b8d2.pqt"
+    },
+    "wheel_t": {
+     "bytes": 8069864,
+     "cached": true,
+     "listed_etag": "\"885a0348f022f5ae0bbf6c97e130fef0\"",
+     "sha256": "3ff4552357cab4ef99fb35a0bda5eaea51463b6de75b3ffb2068ffa98828154f",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/_ibl_wheel.timestamps.8e409a42-79ae-45ab-ab03-ce556baa2f4b.npy"
+    },
+    "wheel_x": {
+     "bytes": 8069864,
+     "cached": true,
+     "listed_etag": "\"9a1083e6be7caf40cb0f26f1a08051f7\"",
+     "sha256": "58b7cd8add886c972ea974d27d7870a01d6a2b54ad24095d466c9f20e3f68eef",
+     "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/_ibl_wheel.position.d3ffd152-798d-47b3-8157-5cc296fdcb7d.npy"
+    }
+   },
+   "subject": "UCLA048"
+  }
+ ],
+ "started_at_utc": "2026-12-16T03:52:12.919384+00:00",
+ "transport": {
+  "GETs": 28,
+  "bytes": 685961,
+  "objects": [
+   {
+    "bytes": 81346,
+    "key_count": 233,
+    "sha256": "ee0098277256cd6ed3e4a6051eeb6eb5f4edd6d823d7d68f1c08112eb6fbcc6f",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fchurchlandlab%2FSubjects%2FCSHL045%2F2020-02-24%2F001%2F&max-keys=500"
+   },
+   {
+    "bytes": 6272,
+    "cached": true,
+    "listed_etag": "\"bcb3e5d8b1addf3b44560ea05b84dc07\"",
+    "sha256": "b4bd11a2f12ab83e9bf8a007ed3043939c96544c1c4944b9426a51e3373c746b",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/raw_ephys_data/probe00/_iblqc_ephysChannels.apRMS.5fa01ba7-aebd-4b56-8274-bae144325160.npy"
+   },
+   {
+    "bytes": 16753,
+    "cached": true,
+    "listed_etag": "\"834bf3a0e58267c86c758a502b38fe8d\"",
+    "sha256": "c99a7a907b09c199b2b43b2a6a897ca01400529f38bd1ddf982b3450df9b6320",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.ap.aa4e6f13-e3ae-4fc5-8ddf-702e93881109.meta"
+   },
+   {
+    "bytes": 160,
+    "cached": true,
+    "listed_etag": "\"c3b23c3bdf579cd33ff956860686b41a\"",
+    "sha256": "2aae2303f59bf102af3c8e56b271d6c78c7130d5238c8a139f55f5e1a878c09c",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.sync.ac06e4c3-cedc-4cf3-9817-0bb2604cb62b.npy"
+   },
+   {
+    "bytes": 49238,
+    "cached": true,
+    "listed_etag": "\"d0cf90e4fa6edd898e1727f03f453775\"",
+    "sha256": "64e66e58c79e9149d5b50a37fa4f011139b4a4c2120370fc1205899515195efa",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/alf/%232025-03-03%23/_ibl_trials.table.02acb6cf-a27a-483d-b718-a002ae96d1a3.pqt"
+   },
+   {
+    "bytes": 9552,
+    "cached": true,
+    "listed_etag": "\"2ea4506b7c5a3d4b0fb0519f16e5d119\"",
+    "sha256": "2bb5d53ca6fdace3819303ffe292f75787f935829987e6320c9870258091e03e",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/alf/_ibl_trials.intervals_bpod.e8b0fa4e-7664-48f6-b5b2-10715cc6bc01.npy"
+   },
+   {
+    "bytes": 4726488,
+    "cached": true,
+    "listed_etag": "\"53b08c061f368b000e9112fe48eae2f7\"",
+    "sha256": "ef234ccc5574f475bce55b1ed4d1399f48cda3927c94668609bbf74150464415",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/alf/_ibl_wheel.timestamps.16cc7a31-2830-4a15-98db-e80df5a1d33f.npy"
+   },
+   {
+    "bytes": 4726488,
+    "cached": true,
+    "listed_etag": "\"c65da16561f2654d3cf66dcc69d9bbb0\"",
+    "sha256": "7c4cf0d52577e72e308d690ce541326702b557cd0f5e1bfd8df79853b6098160",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL045/2020-02-24/001/alf/_ibl_wheel.position.06eb7328-df4b-4530-af12-d2e8840b9f5f.npy"
+   },
+   {
+    "bytes": 67082,
+    "key_count": 196,
+    "sha256": "c45522ed769e5374b1188b7a02f5a1281b6191ba0994694699fc5ef636ac1e6a",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fmainenlab%2FSubjects%2FZM_1897%2F2019-12-02%2F001%2F&max-keys=500"
+   },
+   {
+    "bytes": 6272,
+    "cached": true,
+    "listed_etag": "\"f064752bee1a3dc444d8e2364c66d901\"",
+    "sha256": "907e2aaadac677f4fc8ed52f31c73aff39f2082be316b00eaecd443c070fbcfa",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/raw_ephys_data/probe00/_iblqc_ephysChannels.apRMS.56f6ded6-21a2-436c-9cb2-3a5781771fff.npy"
+   },
+   {
+    "bytes": 16755,
+    "cached": true,
+    "listed_etag": "\"ab3f408ba8625e91d3092c4527866af0\"",
+    "sha256": "59f0b94b0b8da781005bf59b4ef41cd79d48a02cdb7ea77bbc29a19c6f2f9423",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.ap.f9daae7b-ff40-4091-a107-eac1b23f94a1.meta"
+   },
+   {
+    "bytes": 160,
+    "cached": true,
+    "listed_etag": "\"c3b23c3bdf579cd33ff956860686b41a\"",
+    "sha256": "2aae2303f59bf102af3c8e56b271d6c78c7130d5238c8a139f55f5e1a878c09c",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.sync.ea043132-4685-49aa-ba8b-e11019ea1bda.npy"
+   },
+   {
+    "bytes": 37104,
+    "cached": true,
+    "listed_etag": "\"2d9026342f97f1c2d6ef20184419ec3c\"",
+    "sha256": "0dafad9b1ba71b075eb4d378d250496c338e29e6b9f64947fa87840d5aa6d31c",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/alf/%232025-03-03%23/_ibl_trials.table.9e7adfbf-0515-4464-8be5-8137b0681418.pqt"
+   },
+   {
+    "bytes": 6736,
+    "cached": true,
+    "listed_etag": "\"53ba05e25a370fea800a2d4b578ed9e5\"",
+    "sha256": "54a4ce43ccb7a906ccca8e4d6b995aa7e3aa2699b6ff8ee3bb29058dbd4f4123",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/alf/_ibl_trials.intervals_bpod.2798aec8-64aa-4690-bae2-664556ec2cee.npy"
+   },
+   {
+    "bytes": 3158776,
+    "cached": true,
+    "listed_etag": "\"da071596770e19a87964dbf672460b27\"",
+    "sha256": "745f8cf78e90387c8b004d8e7371a327bf5e4163bfe8d7465c8aa3f8a43f3df0",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/alf/_ibl_wheel.timestamps.db9dbd38-b463-4c6a-a73d-d23e61a699dd.npy"
+   },
+   {
+    "bytes": 3158776,
+    "cached": true,
+    "listed_etag": "\"945fe5f7c0ffb9c49a0324abb4a0b912\"",
+    "sha256": "478a0226f3dac60d410df99005047effe50d51ce6325dea7c12c22c5a3ac6df1",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/alf/_ibl_wheel.position.ed8d3725-a472-4f67-94b6-a754d91f779a.npy"
+   },
+   {
+    "bytes": 82443,
+    "key_count": 237,
+    "sha256": "3bf93bfa030265fd81ba5cc80bc7efde0f8b12acbe0646ced069b47939487014",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fzadorlab%2FSubjects%2FCSH_ZAD_025%2F2020-08-12%2F001%2F&max-keys=500"
+   },
+   {
+    "bytes": 6272,
+    "cached": true,
+    "listed_etag": "\"57994d0731697af0b5267acb59eb240c\"",
+    "sha256": "0b0dcf9c9eeb55bd668723a354209714527f208fe8be28aed0f027b2e5bef2a6",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/raw_ephys_data/probe00/_iblqc_ephysChannels.apRMS.928ad21e-9a58-466d-8d7c-983e1b536fe2.npy"
+   },
+   {
+    "bytes": 17763,
+    "cached": true,
+    "listed_etag": "\"029ebb278e80ad3e3551447b0a9de94b\"",
+    "sha256": "baaaf07cb467464c9851576db66391c175b1542fac2cf479de8b53316c962824",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.95bc07fe-0ac0-414a-9781-936317819d32.meta"
+   },
+   {
+    "bytes": 4768,
+    "cached": true,
+    "listed_etag": "\"f119fab42032ed289aab99dc82d46546\"",
+    "sha256": "ff1867614c3bf54dd055dc2e1c7ffa9ec33b114f987bf73cd4f6efa315e1ed2b",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.sync.52273b75-f9e2-4c60-91e8-1e67504c069f.npy"
+   },
+   {
+    "bytes": 80871,
+    "cached": true,
+    "listed_etag": "\"45cac7db700b8e5b908b252abfc7777a\"",
+    "sha256": "edf78d2773673772df9f0bbbe074a2339d4d2c65ec71bc1b94e3be0047dbdb5b",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/%232025-03-03%23/_ibl_trials.table.e6d52e31-fe02-43df-a439-fd2f06f2b924.pqt"
+   },
+   {
+    "bytes": 16976,
+    "cached": true,
+    "listed_etag": "\"62bf8c516ca6ed66710ba70e92f4c67a\"",
+    "sha256": "77a8fe98566af188f281d56428c6e48bf97e52cc7292fb9dd2ab2561b9c18ab4",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/_ibl_trials.intervals_bpod.8151fe82-6d79-4610-9994-359fe72dca4e.npy"
+   },
+   {
+    "bytes": 5607024,
+    "cached": true,
+    "listed_etag": "\"caf75fd92f70ac2c7763c932af14c788\"",
+    "sha256": "1d1d99de111a3bb6623e9843cfc6272a5b6e2c25a29072898071e9b4ad1d0432",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/_ibl_wheel.timestamps.4f37491b-7980-4e59-8aa9-5572a7c776a9.npy"
+   },
+   {
+    "bytes": 5607024,
+    "cached": true,
+    "listed_etag": "\"7daf2508ce0f197b70f5aa25d23fcefb\"",
+    "sha256": "ef9b6d3556fea52fe277ec87eb76885093ded1b3452d11d967378af134bd4106",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/_ibl_wheel.position.c846e170-ec07-4300-8837-592c8d58087b.npy"
+   },
+   {
+    "byte_range_half_open": [
+     0,
+     4
+    ],
+    "bytes": 4,
+    "listed_etag": "\"4a57e3ed95648e817b1b848d3eed8a6d-17\"",
+    "object_bytes": 136497435,
+    "purpose": "header",
+    "row_group": null,
+    "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.8928984d-cf11-4ad6-b1bc-29bdeb7af431.pqt"
+   },
+   {
+    "byte_range_half_open": [
+     136497427,
+     136497435
+    ],
+    "bytes": 8,
+    "listed_etag": "\"4a57e3ed95648e817b1b848d3eed8a6d-17\"",
+    "object_bytes": 136497435,
+    "purpose": "trailer",
+    "row_group": null,
+    "sha256": "36d541b9d247a391813d3b2fe8590d2277753f5f70b320519f8dc11a75aa7d27",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.8928984d-cf11-4ad6-b1bc-29bdeb7af431.pqt"
+   },
+   {
+    "byte_range_half_open": [
+     136490633,
+     136497427
+    ],
+    "bytes": 6794,
+    "listed_etag": "\"4a57e3ed95648e817b1b848d3eed8a6d-17\"",
+    "object_bytes": 136497435,
+    "purpose": "footer",
+    "row_group": null,
+    "sha256": "62059c4bdddee839b6e638c2dbd78c37be53edf5bd2df632bbc9b17918e0d4fd",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.8928984d-cf11-4ad6-b1bc-29bdeb7af431.pqt"
+   },
+   {
+    "bytes": 37634,
+    "cached": true,
+    "listed_etag": "\"a596d02147096ccf47560a2bc86973ec\"",
+    "sha256": "211a06f25aef68af04828316f7b19905dd20d7dbda19abdf049cef3ea1bca259",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/probe00/pykilosort/%232024-05-06%23/clusters.uuids.2ded1e31-97f1-4b70-9a8e-5e507084b79d.csv"
+   },
+   {
+    "bytes": 8264,
+    "cached": true,
+    "listed_etag": "\"aeeba09f79abb3734cec9100560e8011\"",
+    "sha256": "af0574e82a5eddc967532273e5fa78d22aec99f80d2b50b39900ecf972dd652e",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/probe00/pykilosort/%232024-05-06%23/clusters.channels.6f2ff7a8-6052-4d91-b23b-73697b93c6cd.npy"
+   },
+   {
+    "bytes": 3200,
+    "cached": true,
+    "listed_etag": "\"7d7f0dc19c1565e7c576e74439a2b4f0\"",
+    "sha256": "a84d6675c28899bd29f022effafa31a85bc18aa4a1dc89d34e0de9d55c941282",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/probe00/pykilosort/%232024-05-06%23/channels.brainLocationIds_ccf_2017.49946735-9f50-4489-93c5-8636b229d58f.npy"
+   },
+   {
+    "bytes": 3200,
+    "cached": true,
+    "listed_etag": "\"107094432e2d8a9586973b7b003483c4\"",
+    "sha256": "891dcdc2a62df368be9dcee0777340f98ce3f7d98ba2a25db334da7807c8724c",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/probe00/pykilosort/%232024-05-06%23/channels.rawInd.f746256a-c090-4df6-9e40-139b07d67438.npy"
+   },
+   {
+    "bytes": 61055,
+    "key_count": 174,
+    "sha256": "154d32523e7e6fb929936b4f9e9227a70ac30ba7f56a0644442b9d8f7db1d4e4",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fzadorlab%2FSubjects%2FCSH_ZAD_026%2F2020-09-04%2F001%2F&max-keys=500"
+   },
+   {
+    "bytes": 6272,
+    "cached": true,
+    "listed_etag": "\"a9c1b6d16a7b2ece8a4745d3ce86b152\"",
+    "sha256": "221850fe0e55931b1a14f11938e97f666f1421bb26320e766e3700f2f4a8e7dc",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/raw_ephys_data/probe00/_iblqc_ephysChannels.apRMS.e59c3679-f359-4439-80d2-c246d3ff62d2.npy"
+   },
+   {
+    "bytes": 17763,
+    "cached": true,
+    "listed_etag": "\"b7c3579f18c4b29af2b74ab909866222\"",
+    "sha256": "472ee7509eb0bcb8d0c35ca92c94fa9078b36c4009f29daaf1cda83049af5627",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.dd6291a0-151e-40ae-8848-46170e44edcf.meta"
+   },
+   {
+    "bytes": 5088,
+    "cached": true,
+    "listed_etag": "\"5d5135635333ebc06b3102576a354a48\"",
+    "sha256": "05b6d244a91e0f1e213fcd46d5404588af03eee10612d7fc659f7e8e4234de44",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.sync.6c33499e-d01c-4913-b0ee-4291dbfd0e26.npy"
+   },
+   {
+    "bytes": 69374,
+    "cached": true,
+    "listed_etag": "\"962232e58964e06fe550c5fd74057178\"",
+    "sha256": "710c7d8508acdb008f13c0ab60a2f2038bfd1b8ba086c2a55063a24e7b1b1265",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/%232025-03-03%23/_ibl_trials.table.4f0c1084-2cd1-4c1b-8cb8-dbf24b056346.pqt"
+   },
+   {
+    "bytes": 14432,
+    "cached": true,
+    "listed_etag": "\"3011f57f3fd077c8506dcc4d9c8f3bad\"",
+    "sha256": "205fca68551ba7cf5d3faf9629203d873afd81a116e9fb5095f80b7d8cb36e62",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/_ibl_trials.intervals_bpod.09384be6-863c-4a8c-adb3-fd1de82aa16b.npy"
+   },
+   {
+    "bytes": 7787944,
+    "cached": true,
+    "listed_etag": "\"c69723fa074885d47bab6f51b41eb36e\"",
+    "sha256": "0416f9a4c193651b70222ce6a8fa6dfe76772d012bd60712af00fc7b10722795",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/_ibl_wheel.timestamps.5213b227-6012-4994-bcc3-64d019ddbda3.npy"
+   },
+   {
+    "bytes": 7787944,
+    "cached": true,
+    "listed_etag": "\"0fbd35995950f677549d25a05498f5a9\"",
+    "sha256": "fdaa03cd6164d5d089267babd838dee45ee950a99da12ecd6833693dceb71a45",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/_ibl_wheel.position.29f093cb-a411-4570-9aef-8a00aae52931.npy"
+   },
+   {
+    "byte_range_half_open": [
+     0,
+     4
+    ],
+    "bytes": 4,
+    "listed_etag": "\"5d6584eec507c7ba137242d3cb4562f7-29\"",
+    "object_bytes": 236067397,
+    "purpose": "header",
+    "row_group": null,
+    "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4a608c8f-4e66-4153-aad4-c2ea34005141.pqt"
+   },
+   {
+    "byte_range_half_open": [
+     236067389,
+     236067397
+    ],
+    "bytes": 8,
+    "listed_etag": "\"5d6584eec507c7ba137242d3cb4562f7-29\"",
+    "object_bytes": 236067397,
+    "purpose": "trailer",
+    "row_group": null,
+    "sha256": "73e76b134cc5df0a4e2cb0089bce7129539601429292ae9c517a3aab10c43c21",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4a608c8f-4e66-4153-aad4-c2ea34005141.pqt"
+   },
+   {
+    "byte_range_half_open": [
+     236058036,
+     236067389
+    ],
+    "bytes": 9353,
+    "listed_etag": "\"5d6584eec507c7ba137242d3cb4562f7-29\"",
+    "object_bytes": 236067397,
+    "purpose": "footer",
+    "row_group": null,
+    "sha256": "e101471146e8b984d3424928732a7d2e70ec03ad2684ca0866ec65cb4d359920",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4a608c8f-4e66-4153-aad4-c2ea34005141.pqt"
+   },
+   {
+    "bytes": 33675,
+    "cached": true,
+    "listed_etag": "\"067e1ebd8de045e9b9993d49f4bee969\"",
+    "sha256": "e154e9c67f46746219d13a4ef52cc5f775fea39008ec8f8bce0ba460f8caa527",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/probe00/pykilosort/%232024-05-06%23/clusters.uuids.2f5cbdb8-1055-451a-9e4e-346b19a3bcb6.csv"
+   },
+   {
+    "bytes": 7408,
+    "cached": true,
+    "listed_etag": "\"8df57c41f6cf624a9aa72735e938dfcd\"",
+    "sha256": "2bba8c16918c4832473ec66cae2ae3cab880ae39e877d12978f707e4016f05a8",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/probe00/pykilosort/%232024-05-06%23/clusters.channels.fc8346a5-0f2a-4de4-846c-95030c315ee4.npy"
+   },
+   {
+    "bytes": 3200,
+    "cached": true,
+    "listed_etag": "\"61a4c82a373df51a4e0be3a1c606c86b\"",
+    "sha256": "aab606afeec4fe31e1fbdcc7e816c7c550a667f79e9cb4d1bdc8cfb5d38495b4",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/probe00/pykilosort/%232024-05-06%23/channels.brainLocationIds_ccf_2017.44d530c6-1eeb-470c-b60c-b43fa84290be.npy"
+   },
+   {
+    "bytes": 3200,
+    "cached": true,
+    "listed_etag": "\"107094432e2d8a9586973b7b003483c4\"",
+    "sha256": "891dcdc2a62df368be9dcee0777340f98ce3f7d98ba2a25db334da7807c8724c",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/probe00/pykilosort/%232024-05-06%23/channels.rawInd.fca4dfb6-497f-44a0-9588-6237b9818832.npy"
+   },
+   {
+    "bytes": 51068,
+    "key_count": 145,
+    "sha256": "38fd2f15be19dcac0b8bc208459c13de8bf3c1c390da65cba14ab8fba4de18ca",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fchurchlandlab%2FSubjects%2FCSHL053%2F2020-01-30%2F001%2F&max-keys=500"
+   },
+   {
+    "bytes": 6272,
+    "cached": false,
+    "listed_etag": "\"dc2571a9d199b5b30686144cfb5402ea\"",
+    "sha256": "5ea07e62b5ccfe9016c1f62726aa24b42d166cac473c23d207ed3d17888c9aab",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/raw_ephys_data/probe00/_iblqc_ephysChannels.apRMS.59a832c1-9193-4e97-8aad-379a4dcef3bb.npy"
+   },
+   {
+    "bytes": 16756,
+    "cached": false,
+    "listed_etag": "\"ad86af0f55a0d3f4b48c5f73e41ec6b6\"",
+    "sha256": "b494f80ea951215c268f00ec78c59f6eb8497803efa12d94191ef336cfc3591e",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.ap.a8730a84-6244-4418-92c0-9583fca9b98e.meta"
+   },
+   {
+    "bytes": 160,
+    "cached": false,
+    "listed_etag": "\"c3b23c3bdf579cd33ff956860686b41a\"",
+    "sha256": "2aae2303f59bf102af3c8e56b271d6c78c7130d5238c8a139f55f5e1a878c09c",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.sync.7320984a-8ba4-4af1-b2f2-863585f1406f.npy"
+   },
+   {
+    "bytes": 53753,
+    "cached": false,
+    "listed_etag": "\"ea85f2739d8cfe463c989868f3575f72\"",
+    "sha256": "49787cf1f69f3f6cab70f4358ed616cf8e52e9fc79e47746d1ee87fa4371c2f6",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/alf/%232025-03-03%23/_ibl_trials.table.e468c782-aa51-4d40-989a-d2b1fd6128bb.pqt"
+   },
+   {
+    "bytes": 10928,
+    "cached": false,
+    "listed_etag": "\"15206096bd20e7cc5903d6955dcc7b14\"",
+    "sha256": "431f3b7ce1830cc9a1be97d7494402ddd5706837361f64eda592e8dfa5f6f5d4",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/alf/_ibl_trials.intervals_bpod.3d16bdde-4ceb-421f-9517-47df729cc199.npy"
+   },
+   {
+    "bytes": 50371,
+    "key_count": 145,
+    "sha256": "d0c7a72a45c64d229e8fac0d51c1f744fc384f5c637de3740e9e4b7b7b1469c0",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fhausserlab%2FSubjects%2FPL050%2F2023-06-07%2F001%2F&max-keys=500"
+   },
+   {
+    "bytes": 6272,
+    "cached": true,
+    "listed_etag": "\"5954d4d097aa7721e4e2e68c543d9b38\"",
+    "sha256": "7b39c2e78a117107c56b9ecfdf6dd609e70ec3794fcdebe527c772c3e4a73a42",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/raw_ephys_data/probe00/_iblqc_ephysChannels.apRMS.88cc4495-bd64-4c61-8f06-ad5eb4bb4728.npy"
+   },
+   {
+    "bytes": 17799,
+    "cached": true,
+    "listed_etag": "\"f71c0ec9f9b6c03618b732a6cc717d52\"",
+    "sha256": "ed80c53f014dfbb517a88d34c9d560fc5d7b47ad248cb3d2a74fb48489249d31",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.2d8eb327-b90d-4e17-b1af-cb5d34be6cae.meta"
+   },
+   {
+    "bytes": 3424,
+    "cached": true,
+    "listed_etag": "\"bd59fa103a71eee14639df514ced8dbb\"",
+    "sha256": "87e181d43066d099d3d4cddf5879a4a9705883d68dab3c6bc6aed482cfba3677",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.sync.4cb90d52-331c-470f-9c77-41bc9c7ac1d3.npy"
+   },
+   {
+    "bytes": 55412,
+    "cached": true,
+    "listed_etag": "\"10cfc75e0b2b32a937f94fe02c2d7507\"",
+    "sha256": "6cbe834b0e7d8a67f36069cfca0a79103266a9c4c6eadee51a127bfed14dbc96",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/%232025-03-03%23/_ibl_trials.table.f7141d34-71d7-4899-a35c-995a6c491994.pqt"
+   },
+   {
+    "bytes": 11360,
+    "cached": true,
+    "listed_etag": "\"76926219091b26a950663e4787fab2db\"",
+    "sha256": "ae68b22d2af1fd201e5abc5e5098cf7bef3c0dc63b18b98008dbd68f37f0b963",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/_ibl_trials.intervals_bpod.ff9a6930-d58e-4476-923c-ae095c109e7e.npy"
+   },
+   {
+    "bytes": 6444288,
+    "cached": true,
+    "listed_etag": "\"b90f93350e85a2b5d593fde12e83d149\"",
+    "sha256": "cccbafdfef4563d0695494f4ed22f2367f87e956b8bd2e6b68b34e4def7acc43",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/_ibl_wheel.timestamps.73cf0f87-f2b3-494e-97ba-67c15d9ca2f9.npy"
+   },
+   {
+    "bytes": 6444288,
+    "cached": true,
+    "listed_etag": "\"5adaeb2134965b90e9592f6e403072c7\"",
+    "sha256": "b96d946f427103b4cbe9912b630e79fc1954cd0be443fd55c41b7bca7ccfc13b",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/_ibl_wheel.position.cb17521e-964f-4e14-ad83-07d92ec0c85c.npy"
+   },
+   {
+    "byte_range_half_open": [
+     0,
+     4
+    ],
+    "bytes": 4,
+    "listed_etag": "\"2ccaaa99abfad597f531c69a4839b797-9\"",
+    "object_bytes": 71855687,
+    "purpose": "header",
+    "row_group": null,
+    "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.16ca54bf-7468-4908-bbc6-3c4e3e7c206c.pqt"
+   },
+   {
+    "byte_range_half_open": [
+     71855679,
+     71855687
+    ],
+    "bytes": 8,
+    "listed_etag": "\"2ccaaa99abfad597f531c69a4839b797-9\"",
+    "object_bytes": 71855687,
+    "purpose": "trailer",
+    "row_group": null,
+    "sha256": "3e2ad4ad8e70f01ad3a903b73f409bf58b6e09e4f0f5504882faf53955824099",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.16ca54bf-7468-4908-bbc6-3c4e3e7c206c.pqt"
+   },
+   {
+    "byte_range_half_open": [
+     71850716,
+     71855679
+    ],
+    "bytes": 4963,
+    "listed_etag": "\"2ccaaa99abfad597f531c69a4839b797-9\"",
+    "object_bytes": 71855687,
+    "purpose": "footer",
+    "row_group": null,
+    "sha256": "b4cd86a314b027fd0f5d6862fb617663a757a5bd7f6c70722685db4eb04a9c4e",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.16ca54bf-7468-4908-bbc6-3c4e3e7c206c.pqt"
+   },
+   {
+    "bytes": 28421,
+    "cached": true,
+    "listed_etag": "\"4651ef21d1c0a644404082b40025f70b\"",
+    "sha256": "ebb6fbb41e56bd1695dc2df3a5571b9d2be9d0578e1b365f8c199e4d94e01080",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/probe00/pykilosort/%232024-05-06%23/clusters.uuids.7e3a4d0c-05f1-4ec9-9215-8dda8e5e01c6.csv"
+   },
+   {
+    "bytes": 6272,
+    "cached": true,
+    "listed_etag": "\"0e936048be3f9ce4d8e5d40d75c989bf\"",
+    "sha256": "9720ba70ecfed73e3bdf8f61158d5438c0077b4f9ebf0df0b61e18b957ca682f",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/probe00/pykilosort/%232024-05-06%23/clusters.channels.61ff80ac-9db3-4281-add9-27aeaa200536.npy"
+   },
+   {
+    "bytes": 3200,
+    "cached": true,
+    "listed_etag": "\"4baf1f0ff8c2406a51d7282c9c0c2395\"",
+    "sha256": "d521b0068f8887262a1ef94b2fb62d8c86b2625d009b3a8ce1ce2edc94b6fb89",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/probe00/pykilosort/%232024-05-06%23/channels.brainLocationIds_ccf_2017.7786f9d5-b35d-42c5-bd01-eba8e3c455b4.npy"
+   },
+   {
+    "bytes": 3200,
+    "cached": true,
+    "listed_etag": "\"107094432e2d8a9586973b7b003483c4\"",
+    "sha256": "891dcdc2a62df368be9dcee0777340f98ce3f7d98ba2a25db334da7807c8724c",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/probe00/pykilosort/%232024-05-06%23/channels.rawInd.6b73a839-4eff-46bf-b7cf-d33891d5710b.npy"
+   },
+   {
+    "bytes": 82411,
+    "key_count": 241,
+    "sha256": "7e1ff307a2bca91255cbf25fe779ebd6dd5d3f09b77707738769bb29c0320484",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fcortexlab%2FSubjects%2FKS043%2F2020-12-06%2F001%2F&max-keys=500"
+   },
+   {
+    "bytes": 6272,
+    "cached": true,
+    "listed_etag": "\"5672ca47e92b3d16c3f9cf19bbc9d292\"",
+    "sha256": "577dd826e2b2ac73d7cd3b397954279408ffa2873f3a89ede922295bbc59e2ae",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/raw_ephys_data/probe01/_iblqc_ephysChannels.apRMS.c0d4dd22-a0c1-4cc1-a69d-74fb99caf07e.npy"
+   },
+   {
+    "bytes": 17790,
+    "cached": true,
+    "listed_etag": "\"f4a76e1fb2bd1e339661356089aa0675\"",
+    "sha256": "24e865216884aba87bc0868923a39925417ee167286b5804cdd3a3e4c27484d9",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.ap.da8f15cb-e6cc-4afc-b21b-faf9103ec251.meta"
+   },
+   {
+    "bytes": 3952,
+    "cached": true,
+    "listed_etag": "\"81953de80433d59a22e8a7203ebe04e0\"",
+    "sha256": "5f173992c08c7f2d8dea1d8624391079afa033e03aac5fa2784b6f92e0a1fe12",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.sync.ce2c70e1-2a2d-46e8-8850-be5f7f094847.npy"
+   },
+   {
+    "bytes": 44225,
+    "cached": true,
+    "listed_etag": "\"44032e11d2a1561fd5531deac71091ca\"",
+    "sha256": "8a121e7fb9147278640cd42764b2fec548e742d9dd99629b2f4f953a1122a2fb",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/%232025-03-03%23/_ibl_trials.table.85877fba-ecfc-4e86-8a08-a3c5fb45be1f.pqt"
+   },
+   {
+    "bytes": 8352,
+    "cached": true,
+    "listed_etag": "\"3b950055ec97505883c06f08cbccda73\"",
+    "sha256": "26a4d8ddefe128d54bd0d57093b264d1f97630750202eaef6439604be85152c4",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/_ibl_trials.intervals_bpod.5d819da7-6f5a-43ec-8f40-4e775eb768cf.npy"
+   },
+   {
+    "bytes": 7962832,
+    "cached": true,
+    "listed_etag": "\"a5af1cfb8a07e54df1ea8e5e5a27c865\"",
+    "sha256": "c771b51302764df46997a10f80d5894240bd439acd03961a9018b26cacfa0acd",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/_ibl_wheel.timestamps.be289f3a-9a2c-402b-9cf6-a0180e512e49.npy"
+   },
+   {
+    "bytes": 7962832,
+    "cached": true,
+    "listed_etag": "\"ad62b5dc8019dacbb5450dab50198e11\"",
+    "sha256": "7a34dcca43c9e4e54ff5d76d232911dd8703b6bf59d3f4e5c08320d17dd69272",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/_ibl_wheel.position.e0f4c281-2370-4090-b94c-bb253898e421.npy"
+   },
+   {
+    "byte_range_half_open": [
+     0,
+     4
+    ],
+    "bytes": 4,
+    "listed_etag": "\"4f891d057f579a3c22c05b54b75978d4-5\"",
+    "object_bytes": 40971247,
+    "purpose": "header",
+    "row_group": null,
+    "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.ef5ca152-cdbd-4c0d-8cbf-b428dd373c7c.pqt"
+   },
+   {
+    "byte_range_half_open": [
+     40971239,
+     40971247
+    ],
+    "bytes": 8,
+    "listed_etag": "\"4f891d057f579a3c22c05b54b75978d4-5\"",
+    "object_bytes": 40971247,
+    "purpose": "trailer",
+    "row_group": null,
+    "sha256": "a08bc3d0903ec5c4b5eb5ddc11e4007bad9862f16cf36f9bccb629f126f0433f",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.ef5ca152-cdbd-4c0d-8cbf-b428dd373c7c.pqt"
+   },
+   {
+    "byte_range_half_open": [
+     40966886,
+     40971239
+    ],
+    "bytes": 4353,
+    "listed_etag": "\"4f891d057f579a3c22c05b54b75978d4-5\"",
+    "object_bytes": 40971247,
+    "purpose": "footer",
+    "row_group": null,
+    "sha256": "3ba558ea77dd6dd2edb24d820a237e2486502f6995c3616c8fd32bbd67a121e6",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.ef5ca152-cdbd-4c0d-8cbf-b428dd373c7c.pqt"
+   },
+   {
+    "bytes": 19689,
+    "cached": true,
+    "listed_etag": "\"47e31ea730b648bf6e7e23edc5f126b2\"",
+    "sha256": "26d011a8713389544520e22de06c4e9d9d31526789c48144c812c7cd02d4062c",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/probe01/pykilosort/%232024-05-06%23/clusters.uuids.76f43949-0be1-4d71-9398-168f1efdd5e9.csv"
+   },
+   {
+    "bytes": 4384,
+    "cached": true,
+    "listed_etag": "\"5c27c9ef1c9c9a5e925b0887b608e961\"",
+    "sha256": "e59ac9a8313e365d18b40944a2b6e374d0324f70fd793ec5d5ee3f71994e9a6d",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/probe01/pykilosort/%232024-05-06%23/clusters.channels.4cd4471f-7c0d-4087-9ad2-b82542461a2b.npy"
+   },
+   {
+    "bytes": 3200,
+    "cached": true,
+    "listed_etag": "\"d254f8902279175998caec1345827806\"",
+    "sha256": "78edeabb39a9e7735a0ef20c14b438ecbfe7da956f71b8444347a6782f49f975",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/probe01/pykilosort/%232024-05-06%23/channels.brainLocationIds_ccf_2017.2de01922-1644-4019-ada9-ff2fdee116a7.npy"
+   },
+   {
+    "bytes": 3200,
+    "cached": true,
+    "listed_etag": "\"107094432e2d8a9586973b7b003483c4\"",
+    "sha256": "891dcdc2a62df368be9dcee0777340f98ce3f7d98ba2a25db334da7807c8724c",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/probe01/pykilosort/%232024-05-06%23/channels.rawInd.3d0ed6c8-167c-4e52-bdfa-88338a663dc0.npy"
+   },
+   {
+    "bytes": 90624,
+    "key_count": 258,
+    "sha256": "4931c818ab91ebf8868d026577eec29fc2fc6e6d1ad191d26553704d9e54f597",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fchurchlandlab_ucla%2FSubjects%2FUCLA048%2F2022-08-16%2F001%2F&max-keys=500"
+   },
+   {
+    "bytes": 6272,
+    "cached": true,
+    "listed_etag": "\"2b1171ba1bbce705f6d7226fe0eae19a\"",
+    "sha256": "6add4fba5c82100565c1632b2660295f8758d098a3c561b790b9f1e1a7ae0d8f",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/raw_ephys_data/probe00/_iblqc_ephysChannels.apRMS.5dbd93d9-0826-410c-bd66-d65887d08fc5.npy"
+   },
+   {
+    "bytes": 17828,
+    "cached": true,
+    "listed_etag": "\"f62fd73cde55b1f168889c130965f2b6\"",
+    "sha256": "01ab5740b9caa89964756687aff4e34f6598ba09483cbd02d3cf62f27f1ba0c1",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.e3515688-9edf-4481-a49c-f5841fd06c1f.meta"
+   },
+   {
+    "bytes": 3296,
+    "cached": true,
+    "listed_etag": "\"aa4c7253156e4eb1b8449095999eb67c\"",
+    "sha256": "18de685c95dc38c7a5157471f399a922da581b907a3bd2a5307efe03b84ddbc4",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.sync.6f586119-58b2-4008-8de8-119fddd416c1.npy"
+   },
+   {
+    "bytes": 40105,
+    "cached": true,
+    "listed_etag": "\"cf89b5802e8772e47cc16a5b864869bc\"",
+    "sha256": "9c1bb4345bffa4bf3f96186d0852905ece3a0e38f3ca066b09084a003aa03860",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/%232025-03-03%23/_ibl_trials.table.ee894866-35f8-4cd2-b51b-ba503128b8d2.pqt"
+   },
+   {
+    "bytes": 7456,
+    "cached": true,
+    "listed_etag": "\"4b96a4eed9daaa772bb02d9ef6c225fc\"",
+    "sha256": "f9c990e37d50539622d4776dc00058077668239b00c1b912d392f883704bceaf",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/_ibl_trials.intervals_bpod.525de04f-c3d4-4978-ba35-4b804066860f.npy"
+   },
+   {
+    "bytes": 8069864,
+    "cached": true,
+    "listed_etag": "\"885a0348f022f5ae0bbf6c97e130fef0\"",
+    "sha256": "3ff4552357cab4ef99fb35a0bda5eaea51463b6de75b3ffb2068ffa98828154f",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/_ibl_wheel.timestamps.8e409a42-79ae-45ab-ab03-ce556baa2f4b.npy"
+   },
+   {
+    "bytes": 8069864,
+    "cached": true,
+    "listed_etag": "\"9a1083e6be7caf40cb0f26f1a08051f7\"",
+    "sha256": "58b7cd8add886c972ea974d27d7870a01d6a2b54ad24095d466c9f20e3f68eef",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/_ibl_wheel.position.d3ffd152-798d-47b3-8157-5cc296fdcb7d.npy"
+   },
+   {
+    "byte_range_half_open": [
+     0,
+     4
+    ],
+    "bytes": 4,
+    "listed_etag": "\"b5b09c5f5e14ff648fc2c53d52a46c3e-13\"",
+    "object_bytes": 104249345,
+    "purpose": "header",
+    "row_group": null,
+    "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.a7e06ce3-31db-4e98-91f9-3a91b9708dbf.pqt"
+   },
+   {
+    "byte_range_half_open": [
+     104249337,
+     104249345
+    ],
+    "bytes": 8,
+    "listed_etag": "\"b5b09c5f5e14ff648fc2c53d52a46c3e-13\"",
+    "object_bytes": 104249345,
+    "purpose": "trailer",
+    "row_group": null,
+    "sha256": "11b6e1b21f42bb1a1bfc1e1644a05210890a1a8ae22abca509c61d11a1b9c5a5",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.a7e06ce3-31db-4e98-91f9-3a91b9708dbf.pqt"
+   },
+   {
+    "byte_range_half_open": [
+     104243168,
+     104249337
+    ],
+    "bytes": 6169,
+    "listed_etag": "\"b5b09c5f5e14ff648fc2c53d52a46c3e-13\"",
+    "object_bytes": 104249345,
+    "purpose": "footer",
+    "row_group": null,
+    "sha256": "259b8f3c3cd46f9e47aa418d37c90358d934054e24eac90710a32d216d522407",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.a7e06ce3-31db-4e98-91f9-3a91b9708dbf.pqt"
+   },
+   {
+    "bytes": 24906,
+    "cached": true,
+    "listed_etag": "\"1d8fd90462de813c77a72b4a8dc7582f\"",
+    "sha256": "c934d9629eb85ce4c68b0c8820beffdc555ff629fe6a9e38ffaa04390ad74bbc",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/probe00/pykilosort/%232024-05-06%23/clusters.uuids.acb6dbe2-83b9-4d43-8218-ad5c8911a80f.csv"
+   },
+   {
+    "bytes": 5512,
+    "cached": true,
+    "listed_etag": "\"12b47c9cfc07a2b2e7b421155c8dc525\"",
+    "sha256": "e68d23d64feaada27b8c76b087914118cc01b51012822b3151d80f39d183db7e",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/probe00/pykilosort/%232024-05-06%23/clusters.channels.417940c1-60d3-4285-a379-403724f83e2f.npy"
+   },
+   {
+    "bytes": 3200,
+    "cached": true,
+    "listed_etag": "\"414a99e2ea9db0ff9b9cca780786541d\"",
+    "sha256": "3b6161772d201ed6df55580bf5db34fcbb9dfaf46341ebbe983c482df855fd93",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/probe00/pykilosort/%232024-05-06%23/channels.brainLocationIds_ccf_2017.06c93d1d-58b5-4230-9ad4-511667aa475c.npy"
+   },
+   {
+    "bytes": 3200,
+    "cached": true,
+    "listed_etag": "\"107094432e2d8a9586973b7b003483c4\"",
+    "sha256": "891dcdc2a62df368be9dcee0777340f98ce3f7d98ba2a25db334da7807c8724c",
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/probe00/pykilosort/%232024-05-06%23/channels.rawInd.d1dda2aa-a260-43d5-a44a-33ad54913aa6.npy"
+   }
+  ],
+  "opens": [
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fchurchlandlab%2FSubjects%2FCSHL045%2F2020-02-24%2F001%2F&max-keys=500"
+   },
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fmainenlab%2FSubjects%2FZM_1897%2F2019-12-02%2F001%2F&max-keys=500"
+   },
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fzadorlab%2FSubjects%2FCSH_ZAD_025%2F2020-08-12%2F001%2F&max-keys=500"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=0-3",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.8928984d-cf11-4ad6-b1bc-29bdeb7af431.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=136497427-136497434",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.8928984d-cf11-4ad6-b1bc-29bdeb7af431.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=136490633-136497426",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_025/2020-08-12/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.8928984d-cf11-4ad6-b1bc-29bdeb7af431.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fzadorlab%2FSubjects%2FCSH_ZAD_026%2F2020-09-04%2F001%2F&max-keys=500"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=0-3",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4a608c8f-4e66-4153-aad4-c2ea34005141.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=236067389-236067396",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4a608c8f-4e66-4153-aad4-c2ea34005141.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=236058036-236067388",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-09-04/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.4a608c8f-4e66-4153-aad4-c2ea34005141.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fchurchlandlab%2FSubjects%2FCSHL053%2F2020-01-30%2F001%2F&max-keys=500"
+   },
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/raw_ephys_data/probe00/_iblqc_ephysChannels.apRMS.59a832c1-9193-4e97-8aad-379a4dcef3bb.npy"
+   },
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.ap.a8730a84-6244-4418-92c0-9583fca9b98e.meta"
+   },
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.sync.7320984a-8ba4-4af1-b2f2-863585f1406f.npy"
+   },
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/alf/%232025-03-03%23/_ibl_trials.table.e468c782-aa51-4d40-989a-d2b1fd6128bb.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab/Subjects/CSHL053/2020-01-30/001/alf/_ibl_trials.intervals_bpod.3d16bdde-4ceb-421f-9517-47df729cc199.npy"
+   },
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fhausserlab%2FSubjects%2FPL050%2F2023-06-07%2F001%2F&max-keys=500"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=0-3",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.16ca54bf-7468-4908-bbc6-3c4e3e7c206c.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=71855679-71855686",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.16ca54bf-7468-4908-bbc6-3c4e3e7c206c.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=71850716-71855678",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-07/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.16ca54bf-7468-4908-bbc6-3c4e3e7c206c.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fcortexlab%2FSubjects%2FKS043%2F2020-12-06%2F001%2F&max-keys=500"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=0-3",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.ef5ca152-cdbd-4c0d-8cbf-b428dd373c7c.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=40971239-40971246",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.ef5ca152-cdbd-4c0d-8cbf-b428dd373c7c.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=40966886-40971238",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS043/2020-12-06/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.ef5ca152-cdbd-4c0d-8cbf-b428dd373c7c.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": null,
+    "status": 200,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/?list-type=2&prefix=data%2Fchurchlandlab_ucla%2FSubjects%2FUCLA048%2F2022-08-16%2F001%2F&max-keys=500"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=0-3",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.a7e06ce3-31db-4e98-91f9-3a91b9708dbf.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=104249337-104249344",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.a7e06ce3-31db-4e98-91f9-3a91b9708dbf.pqt"
+   },
+   {
+    "attempt": 1,
+    "range": "bytes=104243168-104249336",
+    "status": 206,
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA048/2022-08-16/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.a7e06ce3-31db-4e98-91f9-3a91b9708dbf.pqt"
+   }
+  ]
+ }
+}
