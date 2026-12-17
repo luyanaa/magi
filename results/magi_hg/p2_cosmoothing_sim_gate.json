@@ -1,0 +1,259 @@
+{
+ "schema": "magi_hg.p2_cosmoothing.sim_gate.v1",
+ "protocol_sha256": "70c6081d7cb09dbc3e874a616d22b3fbd0861220471c4a7775d72807b9ad2828",
+ "protocol_recalculated_sha256": "70c6081d7cb09dbc3e874a616d22b3fbd0861220471c4a7775d72807b9ad2828",
+ "created_utc": "2026-12-17T06:47:08Z",
+ "scored": false,
+ "promotion": "none",
+ "geometry": {
+  "bin_ms": 250,
+  "dt": 0.25,
+  "t_fit_bins": 440,
+  "t_eval_bins": 280,
+  "n_units": 20,
+  "latent_k": 4,
+  "lags": 4,
+  "horizon_bins": 8,
+  "n_origins": 24,
+  "origin_spacing_bins": 8,
+  "mc_seed_stride": 7919
+ },
+ "heldout_selection": "np.random.default_rng(4242).permutation(20)[:12]",
+ "heldout_indices": [
+  19,
+  5,
+  10,
+  12,
+  4,
+  18,
+  8,
+  9,
+  0,
+  13,
+  3,
+  1
+ ],
+ "n_cells": 9,
+ "truth_verdicts": {
+  "S_PLDS": {
+   "criterion": "median_seeds(mean_heldout_units[mean(C1,C2) - C3]) >= +2e-4",
+   "inner_stat": "mean over heldout units of per-unit risk difference",
+   "median_seeds": 0.0036862079768098335,
+   "per_seed_cell_mean_primary": {
+    "101": 0.007125716731217267,
+    "202": 0.0036862079768098335,
+    "303": -0.006834698780026183
+   },
+   "per_seed_cell_median_secondary": {
+    "101": 0.003138332427939261,
+    "202": 0.0037844618014904463,
+    "303": -0.005146357405090063
+   },
+   "per_seed_Cbest_self_minus_C3_per_unit": {
+    "101": [
+     0.043265718301607414,
+     -0.02046718516212631,
+     -0.015897183529382852,
+     0.006828188484937492,
+     0.06352145824627886,
+     0.018018999236246502,
+     -0.014133298037251274,
+     0.011328148661264414,
+     -0.0005515236290589698,
+     -0.0023178049111687304,
+     -0.016822775194254014,
+     0.01273585830751467
+    ],
+    "202": [
+     0.06460142055802454,
+     0.029171516214447024,
+     -0.04153292793234886,
+     -0.01798114901603176,
+     0.005063368517125522,
+     0.002505555085855371,
+     0.008052585797730605,
+     -0.02985837325018359,
+     0.013763271446711522,
+     0.02795194371429277,
+     -0.012157882826201893,
+     -0.005344832587703241
+    ],
+    "303": [
+     -0.001756168439507766,
+     0.010014316816465696,
+     0.0003167989175715258,
+     -0.018831421008742688,
+     -0.0555210465925744,
+     -0.018782200963587403,
+     -0.023930215766148955,
+     -0.00853654637067236,
+     -0.028453998463654595,
+     0.02145000107628059,
+     0.04345398444858595,
+     -0.0014398890143297871
+    ]
+   },
+   "ceiling": 0.0002,
+   "pass": true
+  },
+  "S_INDDRIFT": {
+   "criterion": "median_seeds(mean_heldout_units[mean(C1,C2) - C3]) <= +2e-4",
+   "inner_stat": "mean over heldout units of per-unit risk difference",
+   "median_seeds": -0.15256644785235374,
+   "per_seed_cell_mean_primary": {
+    "101": -0.17612205033266726,
+    "202": -0.15256644785235374,
+    "303": -0.027500836026247272
+   },
+   "per_seed_cell_median_secondary": {
+    "101": -0.05623038260071622,
+    "202": -0.06227639477333091,
+    "303": -0.00610945256114126
+   },
+   "per_seed_Cbest_self_minus_C3_per_unit": {
+    "101": [
+     0.01631023339069171,
+     -0.14377197934165986,
+     -0.05127036678802588,
+     -0.07247435880704689,
+     0.0031998642956874157,
+     -0.061190398413406566,
+     -0.023581940426765202,
+     -1.5124790027260957,
+     -0.019943744251168738,
+     -0.07224067431476877,
+     -0.19151197056763536,
+     0.015489733958186536
+    ],
+    "202": [
+     -0.042944326754613016,
+     -0.20942359126802446,
+     -0.08160846279204881,
+     -0.016719793395487015,
+     -0.9014015784393563,
+     -0.004419907048474503,
+     -0.011950344460613715,
+     -0.11338264978870116,
+     -0.012263749134275859,
+     -0.2777944974775721,
+     -0.13247995820596303,
+     -0.026408515463114846
+    ],
+    "303": [
+     -0.004796454708262843,
+     -0.1370565305525404,
+     -0.0017091301859570862,
+     -0.029822035691068116,
+     0.005402896650206435,
+     -0.0025231835651253753,
+     -0.007422450414019677,
+     0.0040765713921526725,
+     -0.1204333002011273,
+     -0.036463169510611015,
+     0.009128422942941805,
+     -0.008391668471556368
+    ]
+   },
+   "ceiling": 0.0002,
+   "pass": true
+  },
+  "S_GLM": {
+   "criterion": "median_seeds(mean_heldout_units[mean(C1,C2) - C3]) <= +2e-4",
+   "inner_stat": "mean over heldout units of per-unit risk difference",
+   "median_seeds": -0.04617554814316251,
+   "per_seed_cell_mean_primary": {
+    "101": -0.052846683811922056,
+    "202": -0.04617554814316251,
+    "303": -0.027370224245131507
+   },
+   "per_seed_cell_median_secondary": {
+    "101": -0.03041031770022873,
+    "202": -0.009149845660776257,
+    "303": -0.012948963107064837
+   },
+   "per_seed_Cbest_self_minus_C3_per_unit": {
+    "101": [
+     0.006442152439567694,
+     -0.15395283644152702,
+     -0.010403814189644756,
+     -0.033366334912969364,
+     -0.005145770299968211,
+     -0.029010001004225128,
+     8.731100287429072e-05,
+     -0.06408430933115294,
+     -0.03181063439623233,
+     -0.11066501200753587,
+     -0.17859704341436244,
+     -0.023653913187888564
+    ],
+    "202": [
+     -0.006737324798623545,
+     -0.18691025385365334,
+     0.013614796049562283,
+     0.0024076416684279955,
+     -0.03437112577388568,
+     -0.009744613292343995,
+     -0.012032896253642233,
+     -0.057328821699013766,
+     -0.008555078029208518,
+     0.005484862891933506,
+     -0.2541865175763913,
+     -0.005747247051111515
+    ],
+    "303": [
+     -0.011626030415742283,
+     -0.07542122709450716,
+     -0.003693413971306736,
+     -0.09069857538683124,
+     -0.005326249014825812,
+     -0.012761476936764105,
+     0.003574600439094855,
+     -0.019592114194023624,
+     -0.047584218854384464,
+     -0.03991252599242401,
+     -0.01313644927736557,
+     -0.012265010242497931
+    ]
+   },
+   "ceiling": 0.0002,
+   "pass": true
+  }
+ },
+ "plds_pass": true,
+ "inddrift_pass": true,
+ "glm_pass": true,
+ "all_truths_fail": false,
+ "proceed_to_stage2": true,
+ "branch": "instrument_discriminates",
+ "interpretation": "S_PLDS PASS and S_INDDRIFT/S_GLM PASS: instrument has discrimination; real-data E_CO admissible.",
+ "protocol_truth_spec": {
+  "S_GLM": {
+   "generator": "corrected per-unit history GLM (m6_1a_bin250_a2.simulate_glm_panel lineage)",
+   "pass_criterion": "median_seeds(Cbest_self - C3) <= +2e-4"
+  },
+  "S_INDDRIFT": {
+   "generator": "unit-independent drift truth: per-unit piecewise-constant log-rate baseline, 1s segments, gaussian increments std 0.02 (M8-Drift empirical sigma_b mode), PLUS per-unit sparse history kernels from the corrected _glm_truth lineage; NO shared latent",
+   "pass_criterion": "median_seeds(Cbest_self - C3) <= +2e-4 (no phantom cross-unit transfer beyond self arms)"
+  },
+  "S_PLDS": {
+   "generator": "simulate_plds (m6_count_lds_v3), identical to bin250 A2 usage",
+   "pass_criterion": "median_seeds(Cbest_self - C3) >= +2e-4 (positive transfer detectable)"
+  }
+ },
+ "protocol_interpretation": {
+  "negative_fail": "instrument misreads unit-independent drift as cross-unit transfer; positive real-data readout inadmissible; archived as-is",
+  "s_plds_fail": "instrument insensitive; negative real-data readout inadmissible",
+  "s_plds_pass_and_negative_pass": "instrument discriminates; real-data E_CO admissible"
+ },
+ "cell_sha256": {
+  "results/magi_hg/p2_cosmoothing_sim_cells/sim_S_PLDS_s101.json": "22f3301af7d395ba97fd114932b4e0955e0a1d3b76c258750918482d2373cb89",
+  "results/magi_hg/p2_cosmoothing_sim_cells/sim_S_PLDS_s202.json": "f591c61cd973ba5fbd4a1ee687a8d43576a77ebfafab421e3e3b9f1160f5d9e9",
+  "results/magi_hg/p2_cosmoothing_sim_cells/sim_S_PLDS_s303.json": "727a2c09492c9897c9ffc2dcc4a1b8dd91b3671bf99be77fea012c2db0e0bc39",
+  "results/magi_hg/p2_cosmoothing_sim_cells/sim_S_INDDRIFT_s101.json": "d51de7c04f856a7c3476278fde1a1b3bb929a2ec8ac0171a7bc45e48f0e6c729",
+  "results/magi_hg/p2_cosmoothing_sim_cells/sim_S_INDDRIFT_s202.json": "02df981fbface9b0c405c2c6a4a673e0930788f845218f276acd0f7ddddef172",
+  "results/magi_hg/p2_cosmoothing_sim_cells/sim_S_INDDRIFT_s303.json": "cc0ff453f029f42d82e0e858286dce32e0a6804487ecac5e7492e77bb5245ff7",
+  "results/magi_hg/p2_cosmoothing_sim_cells/sim_S_GLM_s101.json": "1b13bf37a913b770f09a1aafb0fe1ab13a91e37f4b23d433370bf4062c1f6959",
+  "results/magi_hg/p2_cosmoothing_sim_cells/sim_S_GLM_s202.json": "0215413029aaeb60ae8bcfa811bb8ead516d077e7fd3ba5b2ee450c49acc7c58",
+  "results/magi_hg/p2_cosmoothing_sim_cells/sim_S_GLM_s303.json": "6ae04bcb3cabf71da5f84a837f52dbaa8f2a3f8512657a59b70b24f05da8e369"
+ }
+}
