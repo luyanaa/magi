@@ -1,0 +1,3576 @@
+{
+ "all_four_truth_gates_pass": false,
+ "animals_order": [
+  "ZM_2240",
+  "ZFM-02373",
+  "UCLA034",
+  "ZM_2241",
+  "CSH_ZAD_029",
+  "KS094"
+ ],
+ "cells": {
+  "T_IND_OU": {
+   "CSH_ZAD_029": {
+    "animal": "CSH_ZAD_029",
+    "cell_sha256": "6ecd27fa1701f5ad5e7ad4034c528bad83a0bceec33c4018f342cfd77f182b48",
+    "counts_sha256": "4579b2e0dc69abbea2163ee52709c27e25800d0d92560f258ef5b4e6bf79cf7f",
+    "delta_ll_vs_drift_only": 75.27568166158744,
+    "delta_ll_vs_shared_only": 1464.0446563787082,
+    "joint": {
+     "converged": true,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 7,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.8881531279562782
+    },
+    "ll_drift_only": -14959.67260409269,
+    "ll_joint": -14884.396922431102,
+    "ll_joint_final": -14908.885469018458,
+    "ll_shared_only": -16348.44157880981,
+    "metrics": {
+     "drift_share_corr": null,
+     "drift_share_mae": 0.38964397216154545,
+     "drift_share_mean": 0.6103560278384547,
+     "drift_share_med": 0.7928438136966667,
+     "drift_share_med_hat": 0.7928438136966667,
+     "drift_share_overestimate": -0.20715618630333332,
+     "drift_share_real_sample_med": 1.0,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": 0.19031366903608568,
+     "phi_mae": 0.1374568302917146,
+     "phi_med": 0.8405991990798185,
+     "phi_true_max": 0.96,
+     "phi_true_med": 0.88,
+     "phi_true_min": 0.7,
+     "share_hat_max": 0.9314899106615224,
+     "share_hat_min": 0.15758754365669558,
+     "sigma2_med": 0.08970226000484793,
+     "spurious_drift_fraction_mean": 0.6103560278384547,
+     "spurious_drift_fraction_med": 0.7928438136966667,
+     "spurious_shared_fraction_mean": 0.38964397216154545,
+     "spurious_shared_fraction_med": 0.20715618630333327
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_IND_OU__CSH_ZAD_029.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 27,
+     "newton_converged": true,
+     "newton_iters": 8,
+     "spectral_radius_A": 0.9614000617570848
+    },
+    "simseed": 221178740,
+    "structural_pass": true,
+    "template_counts_sha256": "ce43fc0bffd227e0c1c800637094b42ece4ba456414af898d5449c4908688c00",
+    "truth": "T_IND_OU",
+    "truth_per_animal_pass": true
+   },
+   "KS094": {
+    "animal": "KS094",
+    "cell_sha256": "66be95e3766b20f0974a1806936cb42274fa49f5f05e742d7a77e46c0eaa607f",
+    "counts_sha256": "696ed4aed3a29c81d3a07660da7d3f91c7e9eec6510415fb78f3661fc3eef57c",
+    "delta_ll_vs_drift_only": 71.05740505373251,
+    "delta_ll_vs_shared_only": 1601.9219238126389,
+    "joint": {
+     "converged": true,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 2,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.8838221113089383
+    },
+    "ll_drift_only": -16898.774155462743,
+    "ll_joint": -16827.71675040901,
+    "ll_joint_final": -16877.109517430887,
+    "ll_shared_only": -18429.63867422165,
+    "metrics": {
+     "drift_share_corr": null,
+     "drift_share_mae": 0.3325453777025462,
+     "drift_share_mean": 0.6674546222974537,
+     "drift_share_med": 0.7712375367566502,
+     "drift_share_med_hat": 0.7712375367566502,
+     "drift_share_overestimate": -0.2287624632433498,
+     "drift_share_real_sample_med": 1.0,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": -0.020093604489404376,
+     "phi_mae": 0.19289945658385615,
+     "phi_med": 0.7593217731596889,
+     "phi_true_max": 0.96,
+     "phi_true_med": 0.88,
+     "phi_true_min": 0.7,
+     "share_hat_max": 0.987170137241085,
+     "share_hat_min": 0.0834665085470216,
+     "sigma2_med": 0.10617901998637672,
+     "spurious_drift_fraction_mean": 0.6674546222974537,
+     "spurious_drift_fraction_med": 0.7712375367566502,
+     "spurious_shared_fraction_mean": 0.3325453777025462,
+     "spurious_shared_fraction_med": 0.2287624632433498
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_IND_OU__KS094.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 30,
+     "newton_converged": true,
+     "newton_iters": 7,
+     "spectral_radius_A": 0.9592389470610557
+    },
+    "simseed": 621559593,
+    "structural_pass": true,
+    "template_counts_sha256": "cd89370647db6756eace2694fea74d3979765123506396151947ff77f913b125",
+    "truth": "T_IND_OU",
+    "truth_per_animal_pass": true
+   },
+   "UCLA034": {
+    "animal": "UCLA034",
+    "cell_sha256": "87942d799ec491280be487c380a59ac53e649f48b07464eea87a36f5459f85fa",
+    "counts_sha256": "c8d5ec01b0f0b206ac29113cc43de801700775f2444eb4fb1fbb98b424dd0f24",
+    "delta_ll_vs_drift_only": 82.16075565891151,
+    "delta_ll_vs_shared_only": 3137.570046257126,
+    "joint": {
+     "converged": true,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 8,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9111238008517257
+    },
+    "ll_drift_only": -20666.931657279503,
+    "ll_joint": -20584.77090162059,
+    "ll_joint_final": -20609.92714519486,
+    "ll_shared_only": -23722.340947877718,
+    "metrics": {
+     "drift_share_corr": null,
+     "drift_share_mae": 0.30282242127806186,
+     "drift_share_mean": 0.6971775787219382,
+     "drift_share_med": 0.844947900959744,
+     "drift_share_med_hat": 0.844947900959744,
+     "drift_share_overestimate": -0.15505209904025596,
+     "drift_share_real_sample_med": 1.0,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": 0.4395489047166485,
+     "phi_mae": 0.10960789375478745,
+     "phi_med": 0.859085710585884,
+     "phi_true_max": 0.96,
+     "phi_true_med": 0.88,
+     "phi_true_min": 0.7,
+     "share_hat_max": 0.9744063184253963,
+     "share_hat_min": 0.10150500881268142,
+     "sigma2_med": 0.0956031357107197,
+     "spurious_drift_fraction_mean": 0.6971775787219382,
+     "spurious_drift_fraction_med": 0.844947900959744,
+     "spurious_shared_fraction_mean": 0.30282242127806186,
+     "spurious_shared_fraction_med": 0.1550520990402559
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_IND_OU__UCLA034.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 15,
+     "newton_converged": true,
+     "newton_iters": 7,
+     "spectral_radius_A": 0.9684165533669599
+    },
+    "simseed": 1366890382,
+    "structural_pass": true,
+    "template_counts_sha256": "83d7f2e7980f8175ce5f7f4d0514f8358437ce756df69365e909cc421cfb3ac2",
+    "truth": "T_IND_OU",
+    "truth_per_animal_pass": true
+   },
+   "ZFM-02373": {
+    "animal": "ZFM-02373",
+    "cell_sha256": "b4562acadbd0bdf980c40fcd3076780d172a2e82d657d18fe4b158c4de8d554d",
+    "counts_sha256": "f5cb6a20139d13451b0cb967667689845ddb9ae6c9cac80ebc6df9b2bf8e23a5",
+    "delta_ll_vs_drift_only": 47.08826486830185,
+    "delta_ll_vs_shared_only": 1370.6046222474197,
+    "joint": {
+     "converged": false,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 2,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.8159880601448458
+    },
+    "ll_drift_only": -15675.165590240878,
+    "ll_joint": -15628.077325372577,
+    "ll_joint_final": -15645.79666431407,
+    "ll_shared_only": -16998.681947619996,
+    "metrics": {
+     "drift_share_corr": null,
+     "drift_share_mae": 0.4211958641121053,
+     "drift_share_mean": 0.5788041358878947,
+     "drift_share_med": 0.7304438319492186,
+     "drift_share_med_hat": 0.7304438319492186,
+     "drift_share_overestimate": -0.2695561680507814,
+     "drift_share_real_sample_med": 1.0,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": 0.5192400533791309,
+     "phi_mae": 0.17619972447819626,
+     "phi_med": 0.8103776668419624,
+     "phi_true_max": 0.96,
+     "phi_true_med": 0.88,
+     "phi_true_min": 0.7,
+     "share_hat_max": 0.9568900475280404,
+     "share_hat_min": 0.1090576964508703,
+     "sigma2_med": 0.09628828515390854,
+     "spurious_drift_fraction_mean": 0.5788041358878947,
+     "spurious_drift_fraction_med": 0.7304438319492186,
+     "spurious_shared_fraction_mean": 0.4211958641121053,
+     "spurious_shared_fraction_med": 0.2695561680507815
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_IND_OU__ZFM-02373.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 21,
+     "newton_converged": true,
+     "newton_iters": 8,
+     "spectral_radius_A": 0.9607060770602279
+    },
+    "simseed": 1866178396,
+    "structural_pass": true,
+    "template_counts_sha256": "1ef8e0c888cc92d1ee467762533bc18c3d40033e46b967d6e56f610bbf92c745",
+    "truth": "T_IND_OU",
+    "truth_per_animal_pass": true
+   },
+   "ZM_2240": {
+    "animal": "ZM_2240",
+    "cell_sha256": "8f751590583556501c6f5046c4698447f67f9c6c027b7c324d2a5ce5d75f9ef2",
+    "counts_sha256": "814babaf6e07e22bd90fb5c6288d06bbead1904c65d781f22736d32bbe88d0cc",
+    "delta_ll_vs_drift_only": 81.63953607791336,
+    "delta_ll_vs_shared_only": 1245.0555936102664,
+    "joint": {
+     "converged": true,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 7,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9611168593153216
+    },
+    "ll_drift_only": -15572.046359242735,
+    "ll_joint": -15490.406823164822,
+    "ll_joint_final": -15513.996110218142,
+    "ll_shared_only": -16735.462416775088,
+    "metrics": {
+     "drift_share_corr": null,
+     "drift_share_mae": 0.44993773133719506,
+     "drift_share_mean": 0.5500622686628049,
+     "drift_share_med": 0.6562073980602818,
+     "drift_share_med_hat": 0.6562073980602818,
+     "drift_share_overestimate": -0.34379260193971817,
+     "drift_share_real_sample_med": 1.0,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": 0.6276942012555912,
+     "phi_mae": 0.09616145493321217,
+     "phi_med": 0.8158512057901708,
+     "phi_true_max": 0.96,
+     "phi_true_med": 0.88,
+     "phi_true_min": 0.7,
+     "share_hat_max": 0.8987406489024007,
+     "share_hat_min": 0.13492402284633767,
+     "sigma2_med": 0.08806870206935874,
+     "spurious_drift_fraction_mean": 0.5500622686628049,
+     "spurious_drift_fraction_med": 0.6562073980602818,
+     "spurious_shared_fraction_mean": 0.44993773133719506,
+     "spurious_shared_fraction_med": 0.3437926019397181
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_IND_OU__ZM_2240.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 22,
+     "newton_converged": true,
+     "newton_iters": 7,
+     "spectral_radius_A": 0.9748176727086553
+    },
+    "simseed": 1420815789,
+    "structural_pass": true,
+    "template_counts_sha256": "3a661c1d8dfdb4db92e1964ddd3817afd91f99c317cbe9802a5af320eb20940c",
+    "truth": "T_IND_OU",
+    "truth_per_animal_pass": true
+   },
+   "ZM_2241": {
+    "animal": "ZM_2241",
+    "cell_sha256": "841a00c515f6425ba759ad739e69fe70e0f95bb8e2028f56a380ee3fc86df790",
+    "counts_sha256": "925bf4d06532414969af4f87eb90dc295fc8e85a177ffb155f4c28a460a7ac21",
+    "delta_ll_vs_drift_only": 55.07750503400166,
+    "delta_ll_vs_shared_only": 1019.756612725072,
+    "joint": {
+     "converged": true,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 7,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9483129705195975
+    },
+    "ll_drift_only": -13398.079616542918,
+    "ll_joint": -13343.002111508917,
+    "ll_joint_final": -13373.763147118445,
+    "ll_shared_only": -14362.758724233989,
+    "metrics": {
+     "drift_share_corr": null,
+     "drift_share_mae": 0.5296555833897758,
+     "drift_share_mean": 0.47034441661022414,
+     "drift_share_med": 0.41054037833270657,
+     "drift_share_med_hat": 0.41054037833270657,
+     "drift_share_overestimate": -0.5894596216672934,
+     "drift_share_real_sample_med": 1.0,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": -0.018999932914016953,
+     "phi_mae": 0.18463537396762214,
+     "phi_med": 0.7684180452523219,
+     "phi_true_max": 0.96,
+     "phi_true_med": 0.88,
+     "phi_true_min": 0.7,
+     "share_hat_max": 0.9538759200835516,
+     "share_hat_min": 0.09467049489233392,
+     "sigma2_med": 0.10176556495713157,
+     "spurious_drift_fraction_mean": 0.47034441661022414,
+     "spurious_drift_fraction_med": 0.41054037833270657,
+     "spurious_shared_fraction_mean": 0.5296555833897758,
+     "spurious_shared_fraction_med": 0.5894596216672935
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_IND_OU__ZM_2241.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 25,
+     "newton_converged": true,
+     "newton_iters": 10,
+     "spectral_radius_A": 0.9094022111729405
+    },
+    "simseed": 2082902921,
+    "structural_pass": true,
+    "template_counts_sha256": "2ad8556639e3c0ba434a0562c3fcccfd08e9878ab6e5e5aa66a6f5470f098036",
+    "truth": "T_IND_OU",
+    "truth_per_animal_pass": false
+   }
+  },
+  "T_SHARED": {
+   "CSH_ZAD_029": {
+    "animal": "CSH_ZAD_029",
+    "cell_sha256": "1c67cb97d7c8cf22b891487d3e517f420df94378c5130620f2b871c5076ee721",
+    "counts_sha256": "cbcf63489e46ec321353fb626cc8d4b44da5b6ae23bb562bf10e6f1e58b75333",
+    "delta_ll_vs_drift_only": 1506.9672552761094,
+    "delta_ll_vs_shared_only": -127.63066933274968,
+    "joint": {
+     "converged": true,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 22,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.98767731831312
+    },
+    "ll_drift_only": -17273.694531367088,
+    "ll_joint": -15766.727276090978,
+    "ll_joint_final": -15819.016404671771,
+    "ll_shared_only": -15639.096606758229,
+    "metrics": {
+     "drift_share_corr": null,
+     "drift_share_mae": 0.07209956860094498,
+     "drift_share_mean": 0.07209956860094498,
+     "drift_share_med": 0.034491881672021454,
+     "drift_share_med_hat": 0.034491881672021454,
+     "drift_share_overestimate": 0.034491881672021454,
+     "drift_share_real_sample_med": 0.0,
+     "phi_cap_fraction": 0.03571428571428571,
+     "phi_corr": null,
+     "phi_mae": 0.18433908741081825,
+     "phi_med": 0.058494497776100385,
+     "phi_true_max": 0.0,
+     "phi_true_med": 0.0,
+     "phi_true_min": 0.0,
+     "share_hat_max": 0.4119548130882264,
+     "share_hat_min": 0.00015869355539149327,
+     "sigma2_med": 0.05913217951106419,
+     "spurious_drift_fraction_mean": 0.07209956860094498,
+     "spurious_drift_fraction_med": 0.034491881672021454,
+     "spurious_shared_fraction_mean": 0.9279004313990552,
+     "spurious_shared_fraction_med": 0.9655081183279786
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED__CSH_ZAD_029.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 32,
+     "newton_converged": true,
+     "newton_iters": 13,
+     "spectral_radius_A": 0.9137925339605296
+    },
+    "simseed": 638076909,
+    "structural_pass": true,
+    "template_counts_sha256": "ce43fc0bffd227e0c1c800637094b42ece4ba456414af898d5449c4908688c00",
+    "truth": "T_SHARED",
+    "truth_per_animal_pass": true
+   },
+   "KS094": {
+    "animal": "KS094",
+    "cell_sha256": "10d3d192bacd55bdf36cd336eda12cf333d4b452f92988a6badc439fcb8ba4db",
+    "counts_sha256": "253a268117011bbba496b80be291b10b7d54148399ec6d1a125542be79a0648f",
+    "delta_ll_vs_drift_only": 960.0354723681994,
+    "delta_ll_vs_shared_only": -174.67727403211939,
+    "joint": {
+     "converged": false,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 2,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9398673551491259
+    },
+    "ll_drift_only": -17438.325129092704,
+    "ll_joint": -16478.289656724504,
+    "ll_joint_final": -16609.780599802994,
+    "ll_shared_only": -16303.612382692385,
+    "metrics": {
+     "drift_share_corr": null,
+     "drift_share_mae": 0.1390596268656822,
+     "drift_share_mean": 0.1390596268656822,
+     "drift_share_med": 0.1049707237562057,
+     "drift_share_med_hat": 0.1049707237562057,
+     "drift_share_overestimate": 0.1049707237562057,
+     "drift_share_real_sample_med": 0.0,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": null,
+     "phi_mae": 0.1715211846362759,
+     "phi_med": 0.09210045308972444,
+     "phi_true_max": 0.0,
+     "phi_true_med": 0.0,
+     "phi_true_min": 0.0,
+     "share_hat_max": 0.48467842882306433,
+     "share_hat_min": 0.014178411460165057,
+     "sigma2_med": 0.056814053266199094,
+     "spurious_drift_fraction_mean": 0.1390596268656822,
+     "spurious_drift_fraction_med": 0.1049707237562057,
+     "spurious_shared_fraction_mean": 0.8609403731343176,
+     "spurious_shared_fraction_med": 0.8950292762437944
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED__KS094.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 12,
+     "newton_converged": true,
+     "newton_iters": 9,
+     "spectral_radius_A": 0.9482957526210647
+    },
+    "simseed": 979972337,
+    "structural_pass": true,
+    "template_counts_sha256": "cd89370647db6756eace2694fea74d3979765123506396151947ff77f913b125",
+    "truth": "T_SHARED",
+    "truth_per_animal_pass": true
+   },
+   "UCLA034": {
+    "animal": "UCLA034",
+    "cell_sha256": "6d6be2613896bce2553f1b3d6052e881a5ac6e4cd4eaecabc3ac8694501b1de5",
+    "counts_sha256": "4796d3be88fca38eee39eb6d9c74327ac6f6d471c51f09e48d6d1f3bd7f9f85c",
+    "delta_ll_vs_drift_only": 753.8790464430713,
+    "delta_ll_vs_shared_only": -83.86098198938998,
+    "joint": {
+     "converged": true,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 38,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9949999999999992
+    },
+    "ll_drift_only": -20044.908346860902,
+    "ll_joint": -19291.02930041783,
+    "ll_joint_final": -19310.988032674642,
+    "ll_shared_only": -19207.16831842844,
+    "metrics": {
+     "drift_share_corr": null,
+     "drift_share_mae": 0.1748599064786857,
+     "drift_share_mean": 0.1748599064786857,
+     "drift_share_med": 0.12042234781339822,
+     "drift_share_med_hat": 0.12042234781339822,
+     "drift_share_overestimate": 0.12042234781339822,
+     "drift_share_real_sample_med": 0.0,
+     "phi_cap_fraction": 0.03571428571428571,
+     "phi_corr": null,
+     "phi_mae": 0.1426166204145535,
+     "phi_med": 0.0,
+     "phi_true_max": 0.0,
+     "phi_true_med": 0.0,
+     "phi_true_min": 0.0,
+     "share_hat_max": 0.8377298805414092,
+     "share_hat_min": 0.0050377458422047675,
+     "sigma2_med": 0.04127891172684868,
+     "spurious_drift_fraction_mean": 0.1748599064786857,
+     "spurious_drift_fraction_med": 0.12042234781339822,
+     "spurious_shared_fraction_mean": 0.8251400935213143,
+     "spurious_shared_fraction_med": 0.8795776521866018
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED__UCLA034.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 13,
+     "newton_converged": true,
+     "newton_iters": 11,
+     "spectral_radius_A": 0.9437109043198396
+    },
+    "simseed": 1427428139,
+    "structural_pass": true,
+    "template_counts_sha256": "83d7f2e7980f8175ce5f7f4d0514f8358437ce756df69365e909cc421cfb3ac2",
+    "truth": "T_SHARED",
+    "truth_per_animal_pass": true
+   },
+   "ZFM-02373": {
+    "animal": "ZFM-02373",
+    "cell_sha256": "64d59401d972b1f4a168f6a241ae6cc412596ade4892256d9f7d2ca37d6e9cf3",
+    "counts_sha256": "a55df32c1d689fbbd7dd438782f8ce5b95a94e4922b602fa8908bfa7c60194f4",
+    "delta_ll_vs_drift_only": 1282.2025665393448,
+    "delta_ll_vs_shared_only": 90.3663158141062,
+    "joint": {
+     "converged": false,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 40,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9949999999999986
+    },
+    "ll_drift_only": -16158.751812360808,
+    "ll_joint": -14876.549245821463,
+    "ll_joint_final": -14872.573378751878,
+    "ll_shared_only": -14966.91556163557,
+    "metrics": {
+     "drift_share_corr": null,
+     "drift_share_mae": 0.06220165728767811,
+     "drift_share_mean": 0.06220165728767811,
+     "drift_share_med": 0.015298418566627984,
+     "drift_share_med_hat": 0.015298418566627984,
+     "drift_share_overestimate": 0.015298418566627984,
+     "drift_share_real_sample_med": 0.0,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": null,
+     "phi_mae": 0.19937318360144873,
+     "phi_med": 0.1429629071984495,
+     "phi_true_max": 0.0,
+     "phi_true_med": 0.0,
+     "phi_true_min": 0.0,
+     "share_hat_max": 0.6737305363025312,
+     "share_hat_min": 0.0011947380470945111,
+     "sigma2_med": 0.0935967421027471,
+     "spurious_drift_fraction_mean": 0.06220165728767811,
+     "spurious_drift_fraction_med": 0.015298418566627984,
+     "spurious_shared_fraction_mean": 0.9377983427123218,
+     "spurious_shared_fraction_med": 0.9847015814333719
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED__ZFM-02373.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 121,
+     "newton_converged": true,
+     "newton_iters": 8,
+     "spectral_radius_A": 0.7129407348168075
+    },
+    "simseed": 1996474759,
+    "structural_pass": true,
+    "template_counts_sha256": "1ef8e0c888cc92d1ee467762533bc18c3d40033e46b967d6e56f610bbf92c745",
+    "truth": "T_SHARED",
+    "truth_per_animal_pass": true
+   },
+   "ZM_2240": {
+    "animal": "ZM_2240",
+    "cell_sha256": "2ed57dc5b74e2ac1f1ce2081c4a9fa524d495cb3ca4d7e38234eeae37020df3e",
+    "counts_sha256": "52a4598f058a2906b3a3addf77326dcc95c5f9d3c4f474630c0a02dc20b5af7f",
+    "delta_ll_vs_drift_only": 1063.1045337635678,
+    "delta_ll_vs_shared_only": -29.5456580467835,
+    "joint": {
+     "converged": false,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 40,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9932171330188173
+    },
+    "ll_drift_only": -16469.432716187555,
+    "ll_joint": -15406.328182423988,
+    "ll_joint_final": -15409.734756960252,
+    "ll_shared_only": -15376.782524377204,
+    "metrics": {
+     "drift_share_corr": null,
+     "drift_share_mae": 0.10542925259147383,
+     "drift_share_mean": 0.10542925259147383,
+     "drift_share_med": 0.032662825926714406,
+     "drift_share_med_hat": 0.032662825926714406,
+     "drift_share_overestimate": 0.032662825926714406,
+     "drift_share_real_sample_med": 0.0,
+     "phi_cap_fraction": 0.07142857142857142,
+     "phi_corr": null,
+     "phi_mae": 0.2506084209559666,
+     "phi_med": 0.11043674265930586,
+     "phi_true_max": 0.0,
+     "phi_true_med": 0.0,
+     "phi_true_min": 0.0,
+     "share_hat_max": 0.5169611550518193,
+     "share_hat_min": 0.0007665768977090415,
+     "sigma2_med": 0.039844849130344084,
+     "spurious_drift_fraction_mean": 0.10542925259147383,
+     "spurious_drift_fraction_med": 0.032662825926714406,
+     "spurious_shared_fraction_mean": 0.8945707474085263,
+     "spurious_shared_fraction_med": 0.9673371740732857
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED__ZM_2240.json",
+    "shared_only": {
+     "converged": false,
+     "em_iterations": 150,
+     "newton_converged": true,
+     "newton_iters": 9,
+     "spectral_radius_A": 0.8581949557408182
+    },
+    "simseed": 1949147065,
+    "structural_pass": true,
+    "template_counts_sha256": "3a661c1d8dfdb4db92e1964ddd3817afd91f99c317cbe9802a5af320eb20940c",
+    "truth": "T_SHARED",
+    "truth_per_animal_pass": true
+   },
+   "ZM_2241": {
+    "animal": "ZM_2241",
+    "cell_sha256": "9ffbb09d5c29a30f6f100a0c07064ef40397cbd42c23dcb05f43bf3cf638efd5",
+    "counts_sha256": "03284b1841f94e424cf58909c11e4b71f913255ac919957e14123bddb5893581",
+    "delta_ll_vs_drift_only": 675.3864722711132,
+    "delta_ll_vs_shared_only": -95.8428156049631,
+    "joint": {
+     "converged": true,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 8,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.8714655349900156
+    },
+    "ll_drift_only": -13317.420412571548,
+    "ll_joint": -12642.033940300435,
+    "ll_joint_final": -12649.848724683236,
+    "ll_shared_only": -12546.191124695471,
+    "metrics": {
+     "drift_share_corr": null,
+     "drift_share_mae": 0.22766464866965358,
+     "drift_share_mean": 0.22766464866965358,
+     "drift_share_med": 0.14034444578131663,
+     "drift_share_med_hat": 0.14034444578131663,
+     "drift_share_overestimate": 0.14034444578131663,
+     "drift_share_real_sample_med": 0.0,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": null,
+     "phi_mae": 0.28499045005877094,
+     "phi_med": 0.22179965693259363,
+     "phi_true_max": 0.0,
+     "phi_true_med": 0.0,
+     "phi_true_min": 0.0,
+     "share_hat_max": 0.884431075276134,
+     "share_hat_min": 0.00841746588207534,
+     "sigma2_med": 0.11600636848812118,
+     "spurious_drift_fraction_mean": 0.22766464866965358,
+     "spurious_drift_fraction_med": 0.14034444578131663,
+     "spurious_shared_fraction_mean": 0.7723353513303465,
+     "spurious_shared_fraction_med": 0.8596555542186833
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED__ZM_2241.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 13,
+     "newton_converged": true,
+     "newton_iters": 11,
+     "spectral_radius_A": 0.87048598426273
+    },
+    "simseed": 142431258,
+    "structural_pass": true,
+    "template_counts_sha256": "2ad8556639e3c0ba434a0562c3fcccfd08e9878ab6e5e5aa66a6f5470f098036",
+    "truth": "T_SHARED",
+    "truth_per_animal_pass": true
+   }
+  },
+  "T_SHARED_OU": {
+   "CSH_ZAD_029": {
+    "animal": "CSH_ZAD_029",
+    "cell_sha256": "ed96aa07222a3434cc00c81bb6bb276600439a3597b41b8011615ad0058bec98",
+    "counts_sha256": "89c5961f812a4d16d4071d9dba039776f04e8c2205059e47effd106e7a855d74",
+    "delta_ll_vs_drift_only": 1139.1615777449297,
+    "delta_ll_vs_shared_only": 2833.333432514468,
+    "joint": {
+     "converged": true,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 10,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9256437121366219
+    },
+    "ll_drift_only": -18955.407751312192,
+    "ll_joint": -17816.246173567262,
+    "ll_joint_final": -17881.955956294667,
+    "ll_shared_only": -20649.57960608173,
+    "metrics": {
+     "drift_share_corr": 0.9134321659160519,
+     "drift_share_mae": 0.1393784973076664,
+     "drift_share_mean": 0.31733634001988315,
+     "drift_share_med": 0.25893530106086415,
+     "drift_share_med_hat": 0.25893530106086415,
+     "drift_share_overestimate": -0.19958086139263398,
+     "drift_share_real_sample_med": 0.45851616245349813,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": 0.3298971930696114,
+     "phi_mae": 0.12314664971774292,
+     "phi_med": 0.8115376483793649,
+     "phi_true_max": 0.96,
+     "phi_true_med": 0.88,
+     "phi_true_min": 0.7,
+     "share_hat_max": 0.9202409148860287,
+     "share_hat_min": 0.01136882057183485,
+     "sigma2_med": 0.14878738858971446,
+     "spurious_drift_fraction_mean": 0.31733634001988315,
+     "spurious_drift_fraction_med": 0.25893530106086415,
+     "spurious_shared_fraction_mean": 0.6826636599801168,
+     "spurious_shared_fraction_med": 0.7410646989391358
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_OU__CSH_ZAD_029.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 12,
+     "newton_converged": true,
+     "newton_iters": 11,
+     "spectral_radius_A": 0.8859347505733907
+    },
+    "simseed": 106789813,
+    "structural_pass": true,
+    "template_counts_sha256": "ce43fc0bffd227e0c1c800637094b42ece4ba456414af898d5449c4908688c00",
+    "truth": "T_SHARED_OU",
+    "truth_per_animal_pass": true
+   },
+   "KS094": {
+    "animal": "KS094",
+    "cell_sha256": "9c6f57a1631b94997f6c13a2e55682cb587bb7e6f2d51f89f5c002a42ad735fc",
+    "counts_sha256": "f493f15b39ee7717b7352e230e8b027b1c5be2a330983253734a930c21690255",
+    "delta_ll_vs_drift_only": 501.7724360775246,
+    "delta_ll_vs_shared_only": 4078.2840700309825,
+    "joint": {
+     "converged": false,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 2,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.8763446687043908
+    },
+    "ll_drift_only": -19135.510050083074,
+    "ll_joint": -18633.73761400555,
+    "ll_joint_final": -18662.47545364285,
+    "ll_shared_only": -22712.021684036532,
+    "metrics": {
+     "drift_share_corr": 0.7710846080857066,
+     "drift_share_mae": 0.12651615549927922,
+     "drift_share_mean": 0.47832987072228267,
+     "drift_share_med": 0.4541551900428932,
+     "drift_share_med_hat": 0.4541551900428932,
+     "drift_share_overestimate": 0.0004022680121215094,
+     "drift_share_real_sample_med": 0.45375292203077167,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": 0.6644271503123793,
+     "phi_mae": 0.05598982198770116,
+     "phi_med": 0.8551460382615071,
+     "phi_true_max": 0.96,
+     "phi_true_med": 0.88,
+     "phi_true_min": 0.7,
+     "share_hat_max": 0.9262239586392106,
+     "share_hat_min": 0.05447869428443178,
+     "sigma2_med": 0.12800137428726827,
+     "spurious_drift_fraction_mean": 0.47832987072228267,
+     "spurious_drift_fraction_med": 0.4541551900428932,
+     "spurious_shared_fraction_mean": 0.5216701292777174,
+     "spurious_shared_fraction_med": 0.5458448099571069
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_OU__KS094.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 44,
+     "newton_converged": true,
+     "newton_iters": 9,
+     "spectral_radius_A": 0.9503262804390634
+    },
+    "simseed": 264947368,
+    "structural_pass": true,
+    "template_counts_sha256": "cd89370647db6756eace2694fea74d3979765123506396151947ff77f913b125",
+    "truth": "T_SHARED_OU",
+    "truth_per_animal_pass": true
+   },
+   "UCLA034": {
+    "animal": "UCLA034",
+    "cell_sha256": "88c47ff6a35574497aca40e4540d91adea23e7e256e30e0c55b89854bca06059",
+    "counts_sha256": "0dd9e223abaa83f12dca1ad102111ad69082eb9519ad4e8043ba2620f5786a46",
+    "delta_ll_vs_drift_only": 367.5756864777686,
+    "delta_ll_vs_shared_only": 5326.657850780452,
+    "joint": {
+     "converged": true,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 7,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9715308382679386
+    },
+    "ll_drift_only": -22860.90656843298,
+    "ll_joint": -22493.33088195521,
+    "ll_joint_final": -22530.883707344074,
+    "ll_shared_only": -27819.988732735663,
+    "metrics": {
+     "drift_share_corr": 0.8576557289400127,
+     "drift_share_mae": 0.1333233934753065,
+     "drift_share_mean": 0.5603016341743993,
+     "drift_share_med": 0.5782365509680221,
+     "drift_share_med_hat": 0.5782365509680221,
+     "drift_share_overestimate": -0.17848832197637332,
+     "drift_share_real_sample_med": 0.7567248729443954,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": 0.5718407643393872,
+     "phi_mae": 0.07882182533500316,
+     "phi_med": 0.8654338632365437,
+     "phi_true_max": 0.96,
+     "phi_true_med": 0.88,
+     "phi_true_min": 0.7,
+     "share_hat_max": 0.9802010132441882,
+     "share_hat_min": 0.025837260307209897,
+     "sigma2_med": 0.13602302227129306,
+     "spurious_drift_fraction_mean": 0.5603016341743993,
+     "spurious_drift_fraction_med": 0.5782365509680221,
+     "spurious_shared_fraction_mean": 0.43969836582560073,
+     "spurious_shared_fraction_med": 0.421763449031978
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_OU__UCLA034.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 26,
+     "newton_converged": true,
+     "newton_iters": 6,
+     "spectral_radius_A": 0.9491919123886146
+    },
+    "simseed": 257160324,
+    "structural_pass": true,
+    "template_counts_sha256": "83d7f2e7980f8175ce5f7f4d0514f8358437ce756df69365e909cc421cfb3ac2",
+    "truth": "T_SHARED_OU",
+    "truth_per_animal_pass": true
+   },
+   "ZFM-02373": {
+    "animal": "ZFM-02373",
+    "cell_sha256": "31cdb3cba37410be8c61b285a6201618303dfbcd8edbef17474fc7969a8e85fa",
+    "counts_sha256": "fdbde7acab6532b74a6469aa0159102a10c62804f40f14f113e20bdaa1e2c653",
+    "delta_ll_vs_drift_only": 684.3942228716842,
+    "delta_ll_vs_shared_only": 3385.942001998301,
+    "joint": {
+     "converged": true,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 13,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9397726677945135
+    },
+    "ll_drift_only": -17655.642565815797,
+    "ll_joint": -16971.248342944113,
+    "ll_joint_final": -17039.146998795033,
+    "ll_shared_only": -20357.190344942414,
+    "metrics": {
+     "drift_share_corr": 0.7860920239118055,
+     "drift_share_mae": 0.20015104711872753,
+     "drift_share_mean": 0.33499076235649466,
+     "drift_share_med": 0.2865331284766396,
+     "drift_share_med_hat": 0.2865331284766396,
+     "drift_share_overestimate": -0.24824777291093658,
+     "drift_share_real_sample_med": 0.5347809013875762,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": 0.5075994688260332,
+     "phi_mae": 0.1107501345736462,
+     "phi_med": 0.836944500367768,
+     "phi_true_max": 0.96,
+     "phi_true_med": 0.88,
+     "phi_true_min": 0.7,
+     "share_hat_max": 0.8046516631172304,
+     "share_hat_min": 0.007244604661182723,
+     "sigma2_med": 0.1552709208007469,
+     "spurious_drift_fraction_mean": 0.33499076235649466,
+     "spurious_drift_fraction_med": 0.2865331284766396,
+     "spurious_shared_fraction_mean": 0.6650092376435054,
+     "spurious_shared_fraction_med": 0.7134668715233603
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_OU__ZFM-02373.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 12,
+     "newton_converged": true,
+     "newton_iters": 7,
+     "spectral_radius_A": 0.9102068027943886
+    },
+    "simseed": 1946359119,
+    "structural_pass": true,
+    "template_counts_sha256": "1ef8e0c888cc92d1ee467762533bc18c3d40033e46b967d6e56f610bbf92c745",
+    "truth": "T_SHARED_OU",
+    "truth_per_animal_pass": false
+   },
+   "ZM_2240": {
+    "animal": "ZM_2240",
+    "cell_sha256": "a87531813623d48dfe01a53ce0cd813a037186ac942f10964772bf1f1f3ce7ee",
+    "counts_sha256": "eed2325fa1505a02b275e030c78385c5a64cad83223cd4e0a93824585c6d996e",
+    "delta_ll_vs_drift_only": 638.9903363788362,
+    "delta_ll_vs_shared_only": 2864.285691441757,
+    "joint": {
+     "converged": true,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 6,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.8473761022656771
+    },
+    "ll_drift_only": -17944.244763606624,
+    "ll_joint": -17305.25442722779,
+    "ll_joint_final": -17331.747645799886,
+    "ll_shared_only": -20169.540118669545,
+    "metrics": {
+     "drift_share_corr": 0.8911941816172838,
+     "drift_share_mae": 0.10119288857210511,
+     "drift_share_mean": 0.4526454694735084,
+     "drift_share_med": 0.3942618453754637,
+     "drift_share_med_hat": 0.3942618453754637,
+     "drift_share_overestimate": -0.0819730136507329,
+     "drift_share_real_sample_med": 0.4762348590261966,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": 0.5400915610159279,
+     "phi_mae": 0.07172053832814951,
+     "phi_med": 0.8595379845110105,
+     "phi_true_max": 0.96,
+     "phi_true_med": 0.88,
+     "phi_true_min": 0.7,
+     "share_hat_max": 0.9793923365564783,
+     "share_hat_min": 0.007897135909465345,
+     "sigma2_med": 0.1109755109523042,
+     "spurious_drift_fraction_mean": 0.4526454694735084,
+     "spurious_drift_fraction_med": 0.3942618453754637,
+     "spurious_shared_fraction_mean": 0.5473545305264916,
+     "spurious_shared_fraction_med": 0.6057381546245363
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_OU__ZM_2240.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 14,
+     "newton_converged": true,
+     "newton_iters": 8,
+     "spectral_radius_A": 0.8305240280059987
+    },
+    "simseed": 1548676344,
+    "structural_pass": true,
+    "template_counts_sha256": "3a661c1d8dfdb4db92e1964ddd3817afd91f99c317cbe9802a5af320eb20940c",
+    "truth": "T_SHARED_OU",
+    "truth_per_animal_pass": true
+   },
+   "ZM_2241": {
+    "animal": "ZM_2241",
+    "cell_sha256": "3cb570ecf00ca593efac354f2609718276fcbfa6c514811c4d101459e7e7e579",
+    "counts_sha256": "64e63d5910e5a28b4aa90d8e6fb2dbf1f53c967f7486aa9190e2b03ec524008f",
+    "delta_ll_vs_drift_only": 423.3934982742867,
+    "delta_ll_vs_shared_only": 1915.823342994916,
+    "joint": {
+     "converged": true,
+     "coord_steps": 7,
+     "coord_stop": "rel_tol",
+     "iterations": 7,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.8584011448576623
+    },
+    "ll_drift_only": -14987.43007910182,
+    "ll_joint": -14564.036580827533,
+    "ll_joint_final": -14604.220158570433,
+    "ll_shared_only": -16479.85992382245,
+    "metrics": {
+     "drift_share_corr": 0.8892004709544306,
+     "drift_share_mae": 0.13305164604613864,
+     "drift_share_mean": 0.38533778806618363,
+     "drift_share_med": 0.3185286461761589,
+     "drift_share_med_hat": 0.3185286461761589,
+     "drift_share_overestimate": -0.10643263139027953,
+     "drift_share_real_sample_med": 0.4249612775664384,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": 0.032576609137365584,
+     "phi_mae": 0.1292520692351178,
+     "phi_med": 0.8039713046915359,
+     "phi_true_max": 0.96,
+     "phi_true_med": 0.88,
+     "phi_true_min": 0.7,
+     "share_hat_max": 0.9172951067189347,
+     "share_hat_min": 0.02785005812450379,
+     "sigma2_med": 0.14389902726005327,
+     "spurious_drift_fraction_mean": 0.38533778806618363,
+     "spurious_drift_fraction_med": 0.3185286461761589,
+     "spurious_shared_fraction_mean": 0.6146622119338163,
+     "spurious_shared_fraction_med": 0.681471353823841
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_OU__ZM_2241.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 50,
+     "newton_converged": true,
+     "newton_iters": 12,
+     "spectral_radius_A": 0.8462349516251249
+    },
+    "simseed": 1836226898,
+    "structural_pass": true,
+    "template_counts_sha256": "2ad8556639e3c0ba434a0562c3fcccfd08e9878ab6e5e5aa66a6f5470f098036",
+    "truth": "T_SHARED_OU",
+    "truth_per_animal_pass": true
+   }
+  },
+  "T_SHARED_RW": {
+   "CSH_ZAD_029": {
+    "animal": "CSH_ZAD_029",
+    "cell_sha256": "badf8fd446057f14b9797f07cd506bed5f76f1bde5515e3066cc7056277d9432",
+    "counts_sha256": "6bc7f0b5e1ed23b93cf4c621f3323cd8f367297166eba7d2471e2444feb5ebe8",
+    "delta_ll_vs_drift_only": 1575.5132400363145,
+    "delta_ll_vs_shared_only": 681.67176918732,
+    "joint": {
+     "converged": true,
+     "coord_steps": 8,
+     "coord_stop": "rel_tol",
+     "iterations": 38,
+     "newton_converged": true,
+     "newton_iters": 2,
+     "spectral_radius_A": 0.9949999999999996
+    },
+    "ll_drift_only": -18612.80370594227,
+    "ll_joint": -17037.290465905957,
+    "ll_joint_final": -17214.04762315836,
+    "ll_shared_only": -17718.962235093277,
+    "metrics": {
+     "drift_share_corr": 0.6984671997699485,
+     "drift_share_mae": 0.18840223216258553,
+     "drift_share_mean": 0.07753233969102018,
+     "drift_share_med": 0.030302415877725367,
+     "drift_share_med_hat": 0.030302415877725367,
+     "drift_share_overestimate": -0.15533088541401152,
+     "drift_share_real_sample_med": 0.18563330129173689,
+     "phi_cap_fraction": 0.14285714285714285,
+     "phi_corr": null,
+     "phi_mae": 0.3207518256197539,
+     "phi_med": 0.8620857454950877,
+     "phi_true_max": 1.0,
+     "phi_true_med": 1.0,
+     "phi_true_min": 1.0,
+     "share_hat_max": 0.6687692045333129,
+     "share_hat_min": 0.0008299569135105169,
+     "sigma2_med": 0.05002631887868078,
+     "spurious_drift_fraction_mean": 0.07753233969102018,
+     "spurious_drift_fraction_med": 0.030302415877725367,
+     "spurious_shared_fraction_mean": 0.92246766030898,
+     "spurious_shared_fraction_med": 0.9696975841222746
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_RW__CSH_ZAD_029.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 15,
+     "newton_converged": true,
+     "newton_iters": 11,
+     "spectral_radius_A": 0.9688379695955343
+    },
+    "simseed": 2055161991,
+    "structural_pass": true,
+    "template_counts_sha256": "ce43fc0bffd227e0c1c800637094b42ece4ba456414af898d5449c4908688c00",
+    "truth": "T_SHARED_RW",
+    "truth_per_animal_pass": true
+   },
+   "KS094": {
+    "animal": "KS094",
+    "cell_sha256": "a383437dded3965be77740005488aeb0d9c81e5773ee0409b0dd963da8c50aac",
+    "counts_sha256": "945d0ba89f7ee6db9e93b6f588c719e13239e64012687ef4de1570e60d118dbc",
+    "delta_ll_vs_drift_only": 809.642947279448,
+    "delta_ll_vs_shared_only": 216.5990053328569,
+    "joint": {
+     "converged": false,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 2,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9641927204422904
+    },
+    "ll_drift_only": -17208.690032884188,
+    "ll_joint": -16399.04708560474,
+    "ll_joint_final": -16423.5425941426,
+    "ll_shared_only": -16615.646090937596,
+    "metrics": {
+     "drift_share_corr": 0.5464282333496483,
+     "drift_share_mae": 0.15754255115550864,
+     "drift_share_mean": 0.23891850271187387,
+     "drift_share_med": 0.17721306515168164,
+     "drift_share_med_hat": 0.17721306515168164,
+     "drift_share_overestimate": 0.07500813899582981,
+     "drift_share_real_sample_med": 0.10220492615585183,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": null,
+     "phi_mae": 0.4353671284260049,
+     "phi_med": 0.5892923551664618,
+     "phi_true_max": 1.0,
+     "phi_true_med": 1.0,
+     "phi_true_min": 1.0,
+     "share_hat_max": 0.7522865970671383,
+     "share_hat_min": 0.012420170533992558,
+     "sigma2_med": 0.05732818240272432,
+     "spurious_drift_fraction_mean": 0.23891850271187387,
+     "spurious_drift_fraction_med": 0.17721306515168164,
+     "spurious_shared_fraction_mean": 0.761081497288126,
+     "spurious_shared_fraction_med": 0.8227869348483183
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_RW__KS094.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 20,
+     "newton_converged": true,
+     "newton_iters": 10,
+     "spectral_radius_A": 0.9861667427173229
+    },
+    "simseed": 607977872,
+    "structural_pass": true,
+    "template_counts_sha256": "cd89370647db6756eace2694fea74d3979765123506396151947ff77f913b125",
+    "truth": "T_SHARED_RW",
+    "truth_per_animal_pass": true
+   },
+   "UCLA034": {
+    "animal": "UCLA034",
+    "cell_sha256": "f0eca6debec5e9826389d1c2a25857e4178b24f97a3b499f7415eb3c73bcbfef",
+    "counts_sha256": "97f8171cf78f492afb2c612c7cd902b77aa9e664a0ea2059378e960987afde28",
+    "delta_ll_vs_drift_only": 648.7727946341001,
+    "delta_ll_vs_shared_only": 752.74619076604,
+    "joint": {
+     "converged": true,
+     "coord_steps": 7,
+     "coord_stop": "rel_tol",
+     "iterations": 32,
+     "newton_converged": true,
+     "newton_iters": 2,
+     "spectral_radius_A": 0.9950000000000014
+    },
+    "ll_drift_only": -21425.410576279548,
+    "ll_joint": -20776.637781645448,
+    "ll_joint_final": -20869.068874576697,
+    "ll_shared_only": -21529.383972411488,
+    "metrics": {
+     "drift_share_corr": 0.46653558037304305,
+     "drift_share_mae": 0.22152050832795925,
+     "drift_share_mean": 0.3314092515148173,
+     "drift_share_med": 0.3154039305573342,
+     "drift_share_med_hat": 0.3154039305573342,
+     "drift_share_overestimate": -0.0818562571746333,
+     "drift_share_real_sample_med": 0.3972601877319675,
+     "phi_cap_fraction": 0.17857142857142858,
+     "phi_corr": null,
+     "phi_mae": 0.35213977158763704,
+     "phi_med": 0.8708696716830073,
+     "phi_true_max": 1.0,
+     "phi_true_med": 1.0,
+     "phi_true_min": 1.0,
+     "share_hat_max": 0.8289177737925764,
+     "share_hat_min": 0.001298285002632923,
+     "sigma2_med": 0.03881804242054611,
+     "spurious_drift_fraction_mean": 0.3314092515148173,
+     "spurious_drift_fraction_med": 0.3154039305573342,
+     "spurious_shared_fraction_mean": 0.6685907484851829,
+     "spurious_shared_fraction_med": 0.6845960694426658
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_RW__UCLA034.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 18,
+     "newton_converged": true,
+     "newton_iters": 10,
+     "spectral_radius_A": 0.9720878498357418
+    },
+    "simseed": 676433743,
+    "structural_pass": true,
+    "template_counts_sha256": "83d7f2e7980f8175ce5f7f4d0514f8358437ce756df69365e909cc421cfb3ac2",
+    "truth": "T_SHARED_RW",
+    "truth_per_animal_pass": true
+   },
+   "ZFM-02373": {
+    "animal": "ZFM-02373",
+    "cell_sha256": "43ca82721d36a0f2977f67bee6780917850a97baa05e29ea3b3dcff3c7659b48",
+    "counts_sha256": "6eb185798db10a0ac479c26732d6941f8b90fde0374b01b602016a421bde217e",
+    "delta_ll_vs_drift_only": 1161.0531882771738,
+    "delta_ll_vs_shared_only": 726.2113701667022,
+    "joint": {
+     "converged": true,
+     "coord_steps": 16,
+     "coord_stop": "rel_tol",
+     "iterations": 28,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9889555476464682
+    },
+    "ll_drift_only": -17085.87668863406,
+    "ll_joint": -15924.823500356886,
+    "ll_joint_final": -15967.632624253614,
+    "ll_shared_only": -16651.03487052359,
+    "metrics": {
+     "drift_share_corr": 0.6325037219281555,
+     "drift_share_mae": 0.1981115792033598,
+     "drift_share_mean": 0.11945049586099829,
+     "drift_share_med": 0.022666644540682637,
+     "drift_share_med_hat": 0.022666644540682637,
+     "drift_share_overestimate": -0.19108068274904577,
+     "drift_share_real_sample_med": 0.2137473272897284,
+     "phi_cap_fraction": 0.0,
+     "phi_corr": null,
+     "phi_mae": 0.4848686925539273,
+     "phi_med": 0.5245106510284645,
+     "phi_true_max": 1.0,
+     "phi_true_med": 1.0,
+     "phi_true_min": 1.0,
+     "share_hat_max": 0.7422795663211126,
+     "share_hat_min": 0.0013796154916475808,
+     "sigma2_med": 0.08739105806169839,
+     "spurious_drift_fraction_mean": 0.11945049586099829,
+     "spurious_drift_fraction_med": 0.022666644540682637,
+     "spurious_shared_fraction_mean": 0.8805495041390018,
+     "spurious_shared_fraction_med": 0.9773333554593173
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_RW__ZFM-02373.json",
+    "shared_only": {
+     "converged": false,
+     "em_iterations": 150,
+     "newton_converged": true,
+     "newton_iters": 11,
+     "spectral_radius_A": 0.7256279134200964
+    },
+    "simseed": 2115264178,
+    "structural_pass": true,
+    "template_counts_sha256": "1ef8e0c888cc92d1ee467762533bc18c3d40033e46b967d6e56f610bbf92c745",
+    "truth": "T_SHARED_RW",
+    "truth_per_animal_pass": true
+   },
+   "ZM_2240": {
+    "animal": "ZM_2240",
+    "cell_sha256": "9529f0fcfbc189b36629a14e28c2ffc91aee7bf6b3d1607df8ed497a61d208e7",
+    "counts_sha256": "f0c296f762e2ea1698dac0a9a5a5b1d088779076eeb6256383280f5895347f49",
+    "delta_ll_vs_drift_only": 869.3300644355932,
+    "delta_ll_vs_shared_only": 525.5532286997404,
+    "joint": {
+     "converged": false,
+     "coord_steps": 25,
+     "coord_stop": "max_coord",
+     "iterations": 40,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.9949999999999998
+    },
+    "ll_drift_only": -16625.38583288943,
+    "ll_joint": -15756.055768453838,
+    "ll_joint_final": -15927.720073778788,
+    "ll_shared_only": -16281.608997153578,
+    "metrics": {
+     "drift_share_corr": 0.486753344593987,
+     "drift_share_mae": 0.19387259625127437,
+     "drift_share_mean": 0.21368466063016617,
+     "drift_share_med": 0.09977871045059443,
+     "drift_share_med_hat": 0.09977871045059443,
+     "drift_share_overestimate": -0.05445328134269507,
+     "drift_share_real_sample_med": 0.1542319917932895,
+     "phi_cap_fraction": 0.17857142857142858,
+     "phi_corr": null,
+     "phi_mae": 0.4001230749767073,
+     "phi_med": 0.6755189776831223,
+     "phi_true_max": 1.0,
+     "phi_true_med": 1.0,
+     "phi_true_min": 1.0,
+     "share_hat_max": 0.9417373679744747,
+     "share_hat_min": 0.0025357371511174334,
+     "sigma2_med": 0.08331603218444794,
+     "spurious_drift_fraction_mean": 0.21368466063016617,
+     "spurious_drift_fraction_med": 0.09977871045059443,
+     "spurious_shared_fraction_mean": 0.7863153393698337,
+     "spurious_shared_fraction_med": 0.9002212895494055
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_RW__ZM_2240.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 14,
+     "newton_converged": true,
+     "newton_iters": 10,
+     "spectral_radius_A": 0.9659448769690747
+    },
+    "simseed": 850762217,
+    "structural_pass": true,
+    "template_counts_sha256": "3a661c1d8dfdb4db92e1964ddd3817afd91f99c317cbe9802a5af320eb20940c",
+    "truth": "T_SHARED_RW",
+    "truth_per_animal_pass": true
+   },
+   "ZM_2241": {
+    "animal": "ZM_2241",
+    "cell_sha256": "64e1fa6416380c5616976cbbbfa620ab00fcdb2f1689d41ae7af0caf49454ca1",
+    "counts_sha256": "3b390aa9503e157459cbd9cbe95fbfc0e9e53ef83160ee1d7a0c103ee6f2f438",
+    "delta_ll_vs_drift_only": 575.3225544810612,
+    "delta_ll_vs_shared_only": 151.48142486431243,
+    "joint": {
+     "converged": true,
+     "coord_steps": 5,
+     "coord_stop": "rel_tol",
+     "iterations": 8,
+     "newton_converged": true,
+     "newton_iters": 1,
+     "spectral_radius_A": 0.8714637088824311
+    },
+    "ll_drift_only": -13172.269427814394,
+    "ll_joint": -12596.946873333332,
+    "ll_joint_final": -12589.451054705964,
+    "ll_shared_only": -12748.428298197645,
+    "metrics": {
+     "drift_share_corr": 0.9065195163702944,
+     "drift_share_mae": 0.08680676871475816,
+     "drift_share_mean": 0.29597891867157383,
+     "drift_share_med": 0.18515205321214884,
+     "drift_share_med_hat": 0.18515205321214884,
+     "drift_share_overestimate": 0.08836526173846124,
+     "drift_share_real_sample_med": 0.0967867914736876,
+     "phi_cap_fraction": 0.07142857142857142,
+     "phi_corr": null,
+     "phi_mae": 0.4185502349372902,
+     "phi_med": 0.6349479118155996,
+     "phi_true_max": 1.0,
+     "phi_true_med": 1.0,
+     "phi_true_min": 1.0,
+     "share_hat_max": 0.9649439591706308,
+     "share_hat_min": 0.01867520180994315,
+     "sigma2_med": 0.11813857263314745,
+     "spurious_drift_fraction_mean": 0.29597891867157383,
+     "spurious_drift_fraction_med": 0.18515205321214884,
+     "spurious_shared_fraction_mean": 0.7040210813284261,
+     "spurious_shared_fraction_med": 0.8148479467878511
+    },
+    "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_RW__ZM_2241.json",
+    "shared_only": {
+     "converged": true,
+     "em_iterations": 11,
+     "newton_converged": true,
+     "newton_iters": 11,
+     "spectral_radius_A": 0.9009034850189687
+    },
+    "simseed": 179717174,
+    "structural_pass": true,
+    "template_counts_sha256": "2ad8556639e3c0ba434a0562c3fcccfd08e9878ab6e5e5aa66a6f5470f098036",
+    "truth": "T_SHARED_RW",
+    "truth_per_animal_pass": true
+   }
+  }
+ },
+ "created_utc": "2026-12-17T23:57:09Z",
+ "design_doc": "docs/MAGI_HG_P0_STOCHASTIC_CONSISTENCY_DESIGN.zh-CN.md",
+ "design_doc_sha256": "71446a8e6e1a756cc483cf21ba2a3a771b603b8ee01616a48b6ccc33245102cc",
+ "disclosures": [
+  "scoring-layer calibration is not full generative-model calibration",
+  "S3 modifies only the predictive distribution, not A,Q or the generative law; no unified stochastic implementation is claimed",
+  "the 6 mice are disjoint from the 7-panel but belong to the same public IBL Brain-Wide Map release and are the same 6 mice as the existing P1 external mouse replication; this is not an independent cohort replication",
+  "P2 7-panel and Co-Smoothing are not independent cohorts",
+  "P2 second erratum: H(p*,q)=H(p*)+D_KL(p*||q); a negative E_REAL-E_BAYES_H alone cannot be used to infer over-dispersion",
+  "M3/M4 certified_source_side_partitions=0; within-session time splits are not source-side isolation",
+  "M8 k=1 RW-PLDS is not_usable and is not reused",
+  "no external validation is performed",
+  "gate thresholds and definitions are frozen in this protocol before simulation runs; gate failures are archived as-is and thresholds are never adjusted post hoc; archived cells are not rerun to change gates",
+  "this protocol is distinct from p1_joint_stochastic_realization (truths S_PLDS/S_IND/S_GLM, protocol SHA 7af2c0875b537db9165a6dea3b09227a10df86c8ddab5ad39549ae9e9bed9c9b); its scores are not reused as evidence",
+  "T_IND_OU gate permits residual estimated shared stationary variance fraction up to 0.55 (pilot range 0.253-0.467); the residual spurious shared fraction is reported, not claimed zero",
+  "T_SHARED_RW is a nonstationary boundary case: phi is capped at 0.995, drift_stationary_var_hat is a capped proxy, phi recovery is not gated, share_corr is not gated, and llJ-llS gain is reported but not gated (pilot ZM_2241 gain 84.5)",
+  "shared components are reconstructed from the frozen P1 6-mouse fits as templates; independent OU/RW truth is simulated from frozen grids; no real joint model fit is performed until all four truth gates pass",
+  "all new JSON outputs carry scored=false and promotion=none; these are identifiability diagnostics, not a scorecard"
+ ],
+ "frozen_rule_note": "Gate thresholds and definitions were frozen in the protocol before formal simulation runs; gate failures are archived as-is and thresholds are never adjusted post hoc; archived cells are not rerun to change gates.",
+ "gates": {
+  "G-ALL": false,
+  "G-DATA": true,
+  "G-FIN": true,
+  "G-IND-OU": false,
+  "G-NO-REAL": true,
+  "G-OPT": true,
+  "G-PROTO": true,
+  "G-SHARED": true,
+  "G-SHARED-OU": false,
+  "G-SHARED-RW": true
+ },
+ "independence": {
+  "cohort_is_independent_from_7panel": false,
+  "cohort_note": "6 mice (ZM_2240, ZFM-02373, UCLA034, ZM_2241, CSH_ZAD_029, KS094) are disjoint from the 7-panel mice but belong to the same public IBL Brain-Wide Map release; they are the same 6 mice used by the existing P1 external mouse replication. Not an independent cohort replication.",
+  "existing_p1_joint_stochastic_realization": {
+   "distinct_model_and_protocol": true,
+   "note": "Different model, protocol, and simulation truths; its scores are not reused as evidence for this P1 joint drift model.",
+   "path": "results/magi_hg/p1_joint_stochastic_realization_protocol.json",
+   "scores_reused_as_evidence": false,
+   "sha256": "7af2c0875b537db9165a6dea3b09227a10df86c8ddab5ad39549ae9e9bed9c9b",
+   "truths": [
+    "S_PLDS",
+    "S_IND",
+    "S_GLM"
+   ]
+  },
+  "external_validation": false,
+  "m8_k1_rw_plds": "not_usable",
+  "m8_note": "M8 k=1 RW-PLDS is not_usable and is not reused.",
+  "p2_7panel_and_cosmoothing_are_independent": false,
+  "p2_erratum_note": "P2 second erratum: H(p*,q)=H(p*)+D_KL(p*||q); a negative E_REAL-E_BAYES_H alone cannot be used to infer over-dispersion.",
+  "s3_note": "S3 modifies only the predictive distribution, not A,Q or the generative law; no unified stochastic implementation is claimed.",
+  "scoring_layer_note": "Scoring-layer calibration is not full generative-model calibration.",
+  "source_side_note": "M3/M4 certified_source_side_partitions=0; within-session time splits are not source-side isolation.",
+  "source_side_partitions": 0,
+  "templates_note": "Shared component templates are derived from the frozen P1 external 6-mouse fits; this simulation study is not empirical evidence of joint-model fit on real data."
+ },
+ "n_cells_expected": 24,
+ "n_cells_found": 24,
+ "non_goals": [
+  "no joint model fit on the real 6-animal panel in this protocol",
+  "no increase in the number of independent drift parameters",
+  "no modification of frozen protocols, templates, archived results, or design docs",
+  "no post-hoc adjustment of thresholds, definitions, seeds, grids, or optimizer settings",
+  "no claim of independent cohort replication, external validation, or full generative-model calibration",
+  "no reuse of p1_joint_stochastic_realization scores as evidence",
+  "no claim that residual spurious shared fraction in T_IND_OU is zero, or that T_SHARED_RW recovers phi=1/share separation"
+ ],
+ "priority_animals": [
+  "CSH_ZAD_029",
+  "KS094"
+ ],
+ "promotion": "none",
+ "protocol_path": "results/magi_hg/p1_joint_drift_identifiability_protocol.json",
+ "protocol_recalculated_sha256": "bfede7ad2d16cfa7e354a3a54384ec49914472b1ec16c31c83027b93bf4ddaba",
+ "protocol_sha256": "bfede7ad2d16cfa7e354a3a54384ec49914472b1ec16c31c83027b93bf4ddaba",
+ "protocol_sha256_constant": "bfede7ad2d16cfa7e354a3a54384ec49914472b1ec16c31c83027b93bf4ddaba",
+ "real_panel_joint_fit_authorized": false,
+ "real_panel_joint_fit_executed": false,
+ "real_panel_joint_fit_in_this_protocol": false,
+ "references_check": {
+  "mismatches": [],
+  "n_checked": 41,
+  "pass": true
+ },
+ "schema": "magi_hg.p1_joint_drift_identifiability.score.v1",
+ "schema_protocol": "magi_hg.p1_joint_drift_identifiability.protocol.v1",
+ "scored": false,
+ "structural_all_pass": true,
+ "templates_check": {
+  "n_animals": 6,
+  "pass": true,
+  "path": "results/magi_hg/p1_joint_drift_identifiability_templates.json",
+  "sha256": "f6aa2e135927ff9f708b88d6e4548a3222bc075d1de35ef6d57eadf24d1b3571"
+ },
+ "thresholds": {
+  "T_IND_OU": {
+   "cohort": {
+    "drift_share_med_median_min": 0.5,
+    "n_phi_corr_ge_min": 4,
+    "phi_corr_ge_threshold": 0.1,
+    "phi_corr_median_min": 0.2
+   },
+   "description": "\u7eaf\u72ec\u7acb OU \u771f\u503c\u4e0d\u4ea7\u751f\u865a\u5047\u5171\u4eab\u6f5c\u6001\uff1a\u8054\u5408\u4f3c\u7136\u76f8\u5bf9\u7eaf\u72ec\u7acb\u6f02\u79fb\u96f6\u6a21\u578b\u7684\u589e\u76ca\u5c0f\uff1b\u4f30\u8ba1\u6f02\u79fb\u4efd\u989d\u4e2d\u4f4d\u6570\u9ad8\u3001\u865a\u5047\u5171\u4eab\u4efd\u989d\u4f4e\uff1b\u6f02\u79fb phi \u6062\u590d\u5728\u96c6\u5408\u7ea7\u65b9\u5411\u6b63\u786e\uff08\u4e2d\u4f4d\u76f8\u5173\u4e0e\u81f3\u5c114/6\u6b63\u76f8\u5173\uff09\uff1b\u4ecd\u62a5\u544a\u6b8b\u4f59\u865a\u5047\u5171\u4eab\u4efd\u989d\uff0c\u4e0d\u5ba3\u79f0\u5176\u4e3a0\u3002",
+   "per_animal": {
+    "delta_ll_vs_drift_only_max": 150.0,
+    "delta_ll_vs_shared_only_min": 500.0,
+    "drift_share_med_min": 0.45,
+    "phi_mae_max": 0.3,
+    "spurious_shared_fraction_med_max": 0.55
+   }
+  },
+  "T_SHARED": {
+   "cohort": {
+    "n_animals": 6
+   },
+   "description": "\u7eaf\u5171\u4eab\u771f\u503c\u4e0d\u4ea7\u751f\u865a\u5047\u72ec\u7acb\u6f02\u79fb\uff1a\u8054\u5408\u4f3c\u7136\u663e\u8457\u9ad8\u4e8e\u7eaf\u72ec\u7acb\u6f02\u79fb\u96f6\u6a21\u578b\uff0c\u4f30\u8ba1\u6f02\u79fb\u4efd\u989d\u4e0e phi \u4e2d\u4f4d\u6570\u4f4e\uff0c\u9971\u548c\u5230 phi_max \u7684\u5355\u5143\u6bd4\u4f8b\u4f4e\uff1b\u540c\u65f6\u62a5\u544a llJ-llS\uff0c\u4f46\u4e0d\u4ee5\u5176\u6b63\u8d1f\u5355\u72ec\u8bbe\u95e8\u3002",
+   "per_animal": {
+    "delta_ll_vs_drift_only_min": 300.0,
+    "drift_share_med_max": 0.2,
+    "phi_cap_fraction_max": 0.1,
+    "phi_med_max": 0.35
+   }
+  },
+  "T_SHARED_OU": {
+   "cohort": {
+    "drift_share_corr_median_min": 0.8,
+    "n_phi_corr_ge_min": 4,
+    "phi_corr_ge_threshold": 0.05,
+    "phi_corr_median_min": 0.15
+   },
+   "description": "\u5171\u4eab+OU \u771f\u503c\u80fd\u5206\u79bb\u5171\u4eab\u4e0e\u72ec\u7acb\u65b9\u5dee\u6765\u6e90\u5e76\u6062\u590d\u6f02\u79fb\u76f8\u5173\uff1a\u8054\u5408\u4f3c\u7136\u663e\u8457\u4f18\u4e8e\u4e24\u96f6\u6a21\u578b\uff1b\u9010\u5355\u5143\u6f02\u79fb\u4efd\u989d\u4e0e\u62df\u5408\u7a97\u6837\u672c\u65b9\u5dee\u4efd\u989d\u76f8\u5173\u9ad8\u4e14\u7edd\u5bf9\u8bef\u5dee\u4f4e\uff1bphi \u7edd\u5bf9\u8bef\u5dee\u4f4e\u4e14\u5728\u96c6\u5408\u7ea7\u65b9\u5411\u6b63\u786e\u3002",
+   "per_animal": {
+    "delta_ll_vs_drift_only_min": 200.0,
+    "delta_ll_vs_shared_only_min": 500.0,
+    "drift_share_corr_min": 0.7,
+    "drift_share_mae_max": 0.2,
+    "phi_mae_max": 0.25
+   }
+  },
+  "T_SHARED_RW": {
+   "cohort": {
+    "phi_med_median_min": 0.5
+   },
+   "description": "\u5171\u4eab+RW \u771f\u503c\u62a5\u544a\u975e\u5e73\u7a33\u8fa8\u8bc6\u8fb9\u754c\u800c\u4e0d\u9ad8\u4f30\u5206\u79bb\uff1a\u8054\u5408\u4f3c\u7136\u4f18\u4e8e\u7eaf\u72ec\u7acb\u6f02\u79fb\u96f6\u6a21\u578b\uff1b\u4f30\u8ba1\u6f02\u79fb\u4efd\u989d\u4e2d\u4f4d\u6570\u4e0d\u8d85\u8fc7\u62df\u5408\u7a97\u63cf\u8ff0\u6027\u6837\u672c\u65b9\u5dee\u4efd\u989d+0.15\u4e14\u7edd\u5bf9\u503c\u4e0d\u865a\u9ad8\uff1b\u4e0d\u8981\u6c42\u6062\u590d phi=1 \u6216 phi_med \u9971\u548c\uff0c\u4e0d\u8981\u6c42 share_corr \u4e3a\u6b63\uff0c\u4e0d\u4ee5\u5176 llJ-llS \u5927\u5c0f\u8bbe\u95e8\uff1bphi_med \u4ec5\u8981\u6c42\u96c6\u5408\u4e2d\u4f4d\u4f53\u73b0\u9ad8\u6301\u7eed\u6027\uff1b\u5b8c\u6574\u62a5\u544a\u8fb9\u754c\u6307\u6807\u3002",
+   "per_animal": {
+    "delta_ll_vs_drift_only_min": 200.0,
+    "drift_share_med_max": 0.5,
+    "drift_share_overestimate_max": 0.15
+   }
+  },
+  "overall": {
+   "real_panel_joint_fit_authorized_only_if_all_four_pass": true,
+   "real_panel_joint_fit_in_this_protocol": false,
+   "require_all_four_truth_gates": true
+  },
+  "structural": {
+   "all_reported_scalars_finite": true,
+   "allowed_coord_stops": [
+    "max_coord",
+    "rel_tol",
+    "no_improvement"
+   ],
+   "coord_steps_max": 25,
+   "phi_max": 0.995,
+   "phi_min": 0.0,
+   "pool_units": 28,
+   "require_arrays_length_pool": true,
+   "require_converged": false,
+   "require_counts_sha256_match_template": true,
+   "require_joint_newton_finite": true,
+   "require_shared_only_newton_finite": true,
+   "sigma2_min": 0.0001,
+   "spectral_radius_A_max": 0.995000001,
+   "v0_min": 0.0001
+  }
+ },
+ "truth_gates": {
+  "T_IND_OU": {
+   "cohort": {
+    "checks": {
+     "drift_share_med_median_min": {
+      "op": ">=",
+      "pass": true,
+      "threshold": 0.5,
+      "value": 0.7508406843529344
+     },
+     "n_phi_corr_ge_min": {
+      "op": ">=",
+      "pass": true,
+      "phi_corr_ge_threshold": 0.1,
+      "threshold": 4.0,
+      "value": 4.0
+     },
+     "phi_corr_median_min": {
+      "op": ">=",
+      "pass": true,
+      "threshold": 0.2,
+      "value": 0.31493128687636707
+     }
+    },
+    "pass": true
+   },
+   "gate": "G-IND-OU",
+   "n_animals": 6,
+   "n_structural_pass": 6,
+   "n_threshold_pass": 5,
+   "pass": false,
+   "per_animal": {
+    "CSH_ZAD_029": {
+     "cell_sha256": "6ecd27fa1701f5ad5e7ad4034c528bad83a0bceec33c4018f342cfd77f182b48",
+     "delta_ll_vs_drift_only": 75.27568166158744,
+     "delta_ll_vs_shared_only": 1464.0446563787082,
+     "metrics": {
+      "drift_share_corr": null,
+      "drift_share_mae": 0.38964397216154545,
+      "drift_share_mean": 0.6103560278384547,
+      "drift_share_med": 0.7928438136966667,
+      "drift_share_med_hat": 0.7928438136966667,
+      "drift_share_overestimate": -0.20715618630333332,
+      "drift_share_real_sample_med": 1.0,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": 0.19031366903608568,
+      "phi_mae": 0.1374568302917146,
+      "phi_med": 0.8405991990798185,
+      "phi_true_max": 0.96,
+      "phi_true_med": 0.88,
+      "phi_true_min": 0.7,
+      "share_hat_max": 0.9314899106615224,
+      "share_hat_min": 0.15758754365669558,
+      "sigma2_med": 0.08970226000484793,
+      "spurious_drift_fraction_mean": 0.6103560278384547,
+      "spurious_drift_fraction_med": 0.7928438136966667,
+      "spurious_shared_fraction_mean": 0.38964397216154545,
+      "spurious_shared_fraction_med": 0.20715618630333327
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_IND_OU__CSH_ZAD_029.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 150.0,
+       "value": 75.27568166158744
+      },
+      "delta_ll_vs_shared_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 500.0,
+       "value": 1464.0446563787082
+      },
+      "drift_share_med_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 0.45,
+       "value": 0.7928438136966667
+      },
+      "phi_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.3,
+       "value": 0.1374568302917146
+      },
+      "spurious_shared_fraction_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.55,
+       "value": 0.20715618630333327
+      }
+     },
+     "threshold_pass": true
+    },
+    "KS094": {
+     "cell_sha256": "66be95e3766b20f0974a1806936cb42274fa49f5f05e742d7a77e46c0eaa607f",
+     "delta_ll_vs_drift_only": 71.05740505373251,
+     "delta_ll_vs_shared_only": 1601.9219238126389,
+     "metrics": {
+      "drift_share_corr": null,
+      "drift_share_mae": 0.3325453777025462,
+      "drift_share_mean": 0.6674546222974537,
+      "drift_share_med": 0.7712375367566502,
+      "drift_share_med_hat": 0.7712375367566502,
+      "drift_share_overestimate": -0.2287624632433498,
+      "drift_share_real_sample_med": 1.0,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": -0.020093604489404376,
+      "phi_mae": 0.19289945658385615,
+      "phi_med": 0.7593217731596889,
+      "phi_true_max": 0.96,
+      "phi_true_med": 0.88,
+      "phi_true_min": 0.7,
+      "share_hat_max": 0.987170137241085,
+      "share_hat_min": 0.0834665085470216,
+      "sigma2_med": 0.10617901998637672,
+      "spurious_drift_fraction_mean": 0.6674546222974537,
+      "spurious_drift_fraction_med": 0.7712375367566502,
+      "spurious_shared_fraction_mean": 0.3325453777025462,
+      "spurious_shared_fraction_med": 0.2287624632433498
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_IND_OU__KS094.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 150.0,
+       "value": 71.05740505373251
+      },
+      "delta_ll_vs_shared_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 500.0,
+       "value": 1601.9219238126389
+      },
+      "drift_share_med_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 0.45,
+       "value": 0.7712375367566502
+      },
+      "phi_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.3,
+       "value": 0.19289945658385615
+      },
+      "spurious_shared_fraction_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.55,
+       "value": 0.2287624632433498
+      }
+     },
+     "threshold_pass": true
+    },
+    "UCLA034": {
+     "cell_sha256": "87942d799ec491280be487c380a59ac53e649f48b07464eea87a36f5459f85fa",
+     "delta_ll_vs_drift_only": 82.16075565891151,
+     "delta_ll_vs_shared_only": 3137.570046257126,
+     "metrics": {
+      "drift_share_corr": null,
+      "drift_share_mae": 0.30282242127806186,
+      "drift_share_mean": 0.6971775787219382,
+      "drift_share_med": 0.844947900959744,
+      "drift_share_med_hat": 0.844947900959744,
+      "drift_share_overestimate": -0.15505209904025596,
+      "drift_share_real_sample_med": 1.0,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": 0.4395489047166485,
+      "phi_mae": 0.10960789375478745,
+      "phi_med": 0.859085710585884,
+      "phi_true_max": 0.96,
+      "phi_true_med": 0.88,
+      "phi_true_min": 0.7,
+      "share_hat_max": 0.9744063184253963,
+      "share_hat_min": 0.10150500881268142,
+      "sigma2_med": 0.0956031357107197,
+      "spurious_drift_fraction_mean": 0.6971775787219382,
+      "spurious_drift_fraction_med": 0.844947900959744,
+      "spurious_shared_fraction_mean": 0.30282242127806186,
+      "spurious_shared_fraction_med": 0.1550520990402559
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_IND_OU__UCLA034.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 150.0,
+       "value": 82.16075565891151
+      },
+      "delta_ll_vs_shared_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 500.0,
+       "value": 3137.570046257126
+      },
+      "drift_share_med_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 0.45,
+       "value": 0.844947900959744
+      },
+      "phi_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.3,
+       "value": 0.10960789375478745
+      },
+      "spurious_shared_fraction_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.55,
+       "value": 0.1550520990402559
+      }
+     },
+     "threshold_pass": true
+    },
+    "ZFM-02373": {
+     "cell_sha256": "b4562acadbd0bdf980c40fcd3076780d172a2e82d657d18fe4b158c4de8d554d",
+     "delta_ll_vs_drift_only": 47.08826486830185,
+     "delta_ll_vs_shared_only": 1370.6046222474197,
+     "metrics": {
+      "drift_share_corr": null,
+      "drift_share_mae": 0.4211958641121053,
+      "drift_share_mean": 0.5788041358878947,
+      "drift_share_med": 0.7304438319492186,
+      "drift_share_med_hat": 0.7304438319492186,
+      "drift_share_overestimate": -0.2695561680507814,
+      "drift_share_real_sample_med": 1.0,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": 0.5192400533791309,
+      "phi_mae": 0.17619972447819626,
+      "phi_med": 0.8103776668419624,
+      "phi_true_max": 0.96,
+      "phi_true_med": 0.88,
+      "phi_true_min": 0.7,
+      "share_hat_max": 0.9568900475280404,
+      "share_hat_min": 0.1090576964508703,
+      "sigma2_med": 0.09628828515390854,
+      "spurious_drift_fraction_mean": 0.5788041358878947,
+      "spurious_drift_fraction_med": 0.7304438319492186,
+      "spurious_shared_fraction_mean": 0.4211958641121053,
+      "spurious_shared_fraction_med": 0.2695561680507815
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_IND_OU__ZFM-02373.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 150.0,
+       "value": 47.08826486830185
+      },
+      "delta_ll_vs_shared_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 500.0,
+       "value": 1370.6046222474197
+      },
+      "drift_share_med_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 0.45,
+       "value": 0.7304438319492186
+      },
+      "phi_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.3,
+       "value": 0.17619972447819626
+      },
+      "spurious_shared_fraction_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.55,
+       "value": 0.2695561680507815
+      }
+     },
+     "threshold_pass": true
+    },
+    "ZM_2240": {
+     "cell_sha256": "8f751590583556501c6f5046c4698447f67f9c6c027b7c324d2a5ce5d75f9ef2",
+     "delta_ll_vs_drift_only": 81.63953607791336,
+     "delta_ll_vs_shared_only": 1245.0555936102664,
+     "metrics": {
+      "drift_share_corr": null,
+      "drift_share_mae": 0.44993773133719506,
+      "drift_share_mean": 0.5500622686628049,
+      "drift_share_med": 0.6562073980602818,
+      "drift_share_med_hat": 0.6562073980602818,
+      "drift_share_overestimate": -0.34379260193971817,
+      "drift_share_real_sample_med": 1.0,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": 0.6276942012555912,
+      "phi_mae": 0.09616145493321217,
+      "phi_med": 0.8158512057901708,
+      "phi_true_max": 0.96,
+      "phi_true_med": 0.88,
+      "phi_true_min": 0.7,
+      "share_hat_max": 0.8987406489024007,
+      "share_hat_min": 0.13492402284633767,
+      "sigma2_med": 0.08806870206935874,
+      "spurious_drift_fraction_mean": 0.5500622686628049,
+      "spurious_drift_fraction_med": 0.6562073980602818,
+      "spurious_shared_fraction_mean": 0.44993773133719506,
+      "spurious_shared_fraction_med": 0.3437926019397181
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_IND_OU__ZM_2240.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 150.0,
+       "value": 81.63953607791336
+      },
+      "delta_ll_vs_shared_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 500.0,
+       "value": 1245.0555936102664
+      },
+      "drift_share_med_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 0.45,
+       "value": 0.6562073980602818
+      },
+      "phi_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.3,
+       "value": 0.09616145493321217
+      },
+      "spurious_shared_fraction_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.55,
+       "value": 0.3437926019397181
+      }
+     },
+     "threshold_pass": true
+    },
+    "ZM_2241": {
+     "cell_sha256": "841a00c515f6425ba759ad739e69fe70e0f95bb8e2028f56a380ee3fc86df790",
+     "delta_ll_vs_drift_only": 55.07750503400166,
+     "delta_ll_vs_shared_only": 1019.756612725072,
+     "metrics": {
+      "drift_share_corr": null,
+      "drift_share_mae": 0.5296555833897758,
+      "drift_share_mean": 0.47034441661022414,
+      "drift_share_med": 0.41054037833270657,
+      "drift_share_med_hat": 0.41054037833270657,
+      "drift_share_overestimate": -0.5894596216672934,
+      "drift_share_real_sample_med": 1.0,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": -0.018999932914016953,
+      "phi_mae": 0.18463537396762214,
+      "phi_med": 0.7684180452523219,
+      "phi_true_max": 0.96,
+      "phi_true_med": 0.88,
+      "phi_true_min": 0.7,
+      "share_hat_max": 0.9538759200835516,
+      "share_hat_min": 0.09467049489233392,
+      "sigma2_med": 0.10176556495713157,
+      "spurious_drift_fraction_mean": 0.47034441661022414,
+      "spurious_drift_fraction_med": 0.41054037833270657,
+      "spurious_shared_fraction_mean": 0.5296555833897758,
+      "spurious_shared_fraction_med": 0.5894596216672935
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_IND_OU__ZM_2241.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 150.0,
+       "value": 55.07750503400166
+      },
+      "delta_ll_vs_shared_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 500.0,
+       "value": 1019.756612725072
+      },
+      "drift_share_med_min": {
+       "op": ">=",
+       "pass": false,
+       "threshold": 0.45,
+       "value": 0.41054037833270657
+      },
+      "phi_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.3,
+       "value": 0.18463537396762214
+      },
+      "spurious_shared_fraction_med_max": {
+       "op": "<=",
+       "pass": false,
+       "threshold": 0.55,
+       "value": 0.5894596216672935
+      }
+     },
+     "threshold_pass": false
+    }
+   },
+   "thresholds": {
+    "cohort": {
+     "drift_share_med_median_min": 0.5,
+     "n_phi_corr_ge_min": 4,
+     "phi_corr_ge_threshold": 0.1,
+     "phi_corr_median_min": 0.2
+    },
+    "description": "\u7eaf\u72ec\u7acb OU \u771f\u503c\u4e0d\u4ea7\u751f\u865a\u5047\u5171\u4eab\u6f5c\u6001\uff1a\u8054\u5408\u4f3c\u7136\u76f8\u5bf9\u7eaf\u72ec\u7acb\u6f02\u79fb\u96f6\u6a21\u578b\u7684\u589e\u76ca\u5c0f\uff1b\u4f30\u8ba1\u6f02\u79fb\u4efd\u989d\u4e2d\u4f4d\u6570\u9ad8\u3001\u865a\u5047\u5171\u4eab\u4efd\u989d\u4f4e\uff1b\u6f02\u79fb phi \u6062\u590d\u5728\u96c6\u5408\u7ea7\u65b9\u5411\u6b63\u786e\uff08\u4e2d\u4f4d\u76f8\u5173\u4e0e\u81f3\u5c114/6\u6b63\u76f8\u5173\uff09\uff1b\u4ecd\u62a5\u544a\u6b8b\u4f59\u865a\u5047\u5171\u4eab\u4efd\u989d\uff0c\u4e0d\u5ba3\u79f0\u5176\u4e3a0\u3002",
+    "per_animal": {
+     "delta_ll_vs_drift_only_max": 150.0,
+     "delta_ll_vs_shared_only_min": 500.0,
+     "drift_share_med_min": 0.45,
+     "phi_mae_max": 0.3,
+     "spurious_shared_fraction_med_max": 0.55
+    }
+   },
+   "truth": "T_IND_OU"
+  },
+  "T_SHARED": {
+   "cohort": {
+    "checks": {
+     "n_animals": {
+      "op": "==",
+      "pass": true,
+      "threshold": 6.0,
+      "value": 6.0
+     }
+    },
+    "pass": true
+   },
+   "gate": "G-SHARED",
+   "n_animals": 6,
+   "n_structural_pass": 6,
+   "n_threshold_pass": 6,
+   "pass": true,
+   "per_animal": {
+    "CSH_ZAD_029": {
+     "cell_sha256": "1c67cb97d7c8cf22b891487d3e517f420df94378c5130620f2b871c5076ee721",
+     "delta_ll_vs_drift_only": 1506.9672552761094,
+     "delta_ll_vs_shared_only": -127.63066933274968,
+     "metrics": {
+      "drift_share_corr": null,
+      "drift_share_mae": 0.07209956860094498,
+      "drift_share_mean": 0.07209956860094498,
+      "drift_share_med": 0.034491881672021454,
+      "drift_share_med_hat": 0.034491881672021454,
+      "drift_share_overestimate": 0.034491881672021454,
+      "drift_share_real_sample_med": 0.0,
+      "phi_cap_fraction": 0.03571428571428571,
+      "phi_corr": null,
+      "phi_mae": 0.18433908741081825,
+      "phi_med": 0.058494497776100385,
+      "phi_true_max": 0.0,
+      "phi_true_med": 0.0,
+      "phi_true_min": 0.0,
+      "share_hat_max": 0.4119548130882264,
+      "share_hat_min": 0.00015869355539149327,
+      "sigma2_med": 0.05913217951106419,
+      "spurious_drift_fraction_mean": 0.07209956860094498,
+      "spurious_drift_fraction_med": 0.034491881672021454,
+      "spurious_shared_fraction_mean": 0.9279004313990552,
+      "spurious_shared_fraction_med": 0.9655081183279786
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED__CSH_ZAD_029.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 300.0,
+       "value": 1506.9672552761094
+      },
+      "drift_share_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.2,
+       "value": 0.034491881672021454
+      },
+      "phi_cap_fraction_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.1,
+       "value": 0.03571428571428571
+      },
+      "phi_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.35,
+       "value": 0.058494497776100385
+      }
+     },
+     "threshold_pass": true
+    },
+    "KS094": {
+     "cell_sha256": "10d3d192bacd55bdf36cd336eda12cf333d4b452f92988a6badc439fcb8ba4db",
+     "delta_ll_vs_drift_only": 960.0354723681994,
+     "delta_ll_vs_shared_only": -174.67727403211939,
+     "metrics": {
+      "drift_share_corr": null,
+      "drift_share_mae": 0.1390596268656822,
+      "drift_share_mean": 0.1390596268656822,
+      "drift_share_med": 0.1049707237562057,
+      "drift_share_med_hat": 0.1049707237562057,
+      "drift_share_overestimate": 0.1049707237562057,
+      "drift_share_real_sample_med": 0.0,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": null,
+      "phi_mae": 0.1715211846362759,
+      "phi_med": 0.09210045308972444,
+      "phi_true_max": 0.0,
+      "phi_true_med": 0.0,
+      "phi_true_min": 0.0,
+      "share_hat_max": 0.48467842882306433,
+      "share_hat_min": 0.014178411460165057,
+      "sigma2_med": 0.056814053266199094,
+      "spurious_drift_fraction_mean": 0.1390596268656822,
+      "spurious_drift_fraction_med": 0.1049707237562057,
+      "spurious_shared_fraction_mean": 0.8609403731343176,
+      "spurious_shared_fraction_med": 0.8950292762437944
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED__KS094.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 300.0,
+       "value": 960.0354723681994
+      },
+      "drift_share_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.2,
+       "value": 0.1049707237562057
+      },
+      "phi_cap_fraction_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.1,
+       "value": 0.0
+      },
+      "phi_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.35,
+       "value": 0.09210045308972444
+      }
+     },
+     "threshold_pass": true
+    },
+    "UCLA034": {
+     "cell_sha256": "6d6be2613896bce2553f1b3d6052e881a5ac6e4cd4eaecabc3ac8694501b1de5",
+     "delta_ll_vs_drift_only": 753.8790464430713,
+     "delta_ll_vs_shared_only": -83.86098198938998,
+     "metrics": {
+      "drift_share_corr": null,
+      "drift_share_mae": 0.1748599064786857,
+      "drift_share_mean": 0.1748599064786857,
+      "drift_share_med": 0.12042234781339822,
+      "drift_share_med_hat": 0.12042234781339822,
+      "drift_share_overestimate": 0.12042234781339822,
+      "drift_share_real_sample_med": 0.0,
+      "phi_cap_fraction": 0.03571428571428571,
+      "phi_corr": null,
+      "phi_mae": 0.1426166204145535,
+      "phi_med": 0.0,
+      "phi_true_max": 0.0,
+      "phi_true_med": 0.0,
+      "phi_true_min": 0.0,
+      "share_hat_max": 0.8377298805414092,
+      "share_hat_min": 0.0050377458422047675,
+      "sigma2_med": 0.04127891172684868,
+      "spurious_drift_fraction_mean": 0.1748599064786857,
+      "spurious_drift_fraction_med": 0.12042234781339822,
+      "spurious_shared_fraction_mean": 0.8251400935213143,
+      "spurious_shared_fraction_med": 0.8795776521866018
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED__UCLA034.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 300.0,
+       "value": 753.8790464430713
+      },
+      "drift_share_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.2,
+       "value": 0.12042234781339822
+      },
+      "phi_cap_fraction_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.1,
+       "value": 0.03571428571428571
+      },
+      "phi_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.35,
+       "value": 0.0
+      }
+     },
+     "threshold_pass": true
+    },
+    "ZFM-02373": {
+     "cell_sha256": "64d59401d972b1f4a168f6a241ae6cc412596ade4892256d9f7d2ca37d6e9cf3",
+     "delta_ll_vs_drift_only": 1282.2025665393448,
+     "delta_ll_vs_shared_only": 90.3663158141062,
+     "metrics": {
+      "drift_share_corr": null,
+      "drift_share_mae": 0.06220165728767811,
+      "drift_share_mean": 0.06220165728767811,
+      "drift_share_med": 0.015298418566627984,
+      "drift_share_med_hat": 0.015298418566627984,
+      "drift_share_overestimate": 0.015298418566627984,
+      "drift_share_real_sample_med": 0.0,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": null,
+      "phi_mae": 0.19937318360144873,
+      "phi_med": 0.1429629071984495,
+      "phi_true_max": 0.0,
+      "phi_true_med": 0.0,
+      "phi_true_min": 0.0,
+      "share_hat_max": 0.6737305363025312,
+      "share_hat_min": 0.0011947380470945111,
+      "sigma2_med": 0.0935967421027471,
+      "spurious_drift_fraction_mean": 0.06220165728767811,
+      "spurious_drift_fraction_med": 0.015298418566627984,
+      "spurious_shared_fraction_mean": 0.9377983427123218,
+      "spurious_shared_fraction_med": 0.9847015814333719
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED__ZFM-02373.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 300.0,
+       "value": 1282.2025665393448
+      },
+      "drift_share_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.2,
+       "value": 0.015298418566627984
+      },
+      "phi_cap_fraction_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.1,
+       "value": 0.0
+      },
+      "phi_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.35,
+       "value": 0.1429629071984495
+      }
+     },
+     "threshold_pass": true
+    },
+    "ZM_2240": {
+     "cell_sha256": "2ed57dc5b74e2ac1f1ce2081c4a9fa524d495cb3ca4d7e38234eeae37020df3e",
+     "delta_ll_vs_drift_only": 1063.1045337635678,
+     "delta_ll_vs_shared_only": -29.5456580467835,
+     "metrics": {
+      "drift_share_corr": null,
+      "drift_share_mae": 0.10542925259147383,
+      "drift_share_mean": 0.10542925259147383,
+      "drift_share_med": 0.032662825926714406,
+      "drift_share_med_hat": 0.032662825926714406,
+      "drift_share_overestimate": 0.032662825926714406,
+      "drift_share_real_sample_med": 0.0,
+      "phi_cap_fraction": 0.07142857142857142,
+      "phi_corr": null,
+      "phi_mae": 0.2506084209559666,
+      "phi_med": 0.11043674265930586,
+      "phi_true_max": 0.0,
+      "phi_true_med": 0.0,
+      "phi_true_min": 0.0,
+      "share_hat_max": 0.5169611550518193,
+      "share_hat_min": 0.0007665768977090415,
+      "sigma2_med": 0.039844849130344084,
+      "spurious_drift_fraction_mean": 0.10542925259147383,
+      "spurious_drift_fraction_med": 0.032662825926714406,
+      "spurious_shared_fraction_mean": 0.8945707474085263,
+      "spurious_shared_fraction_med": 0.9673371740732857
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED__ZM_2240.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 300.0,
+       "value": 1063.1045337635678
+      },
+      "drift_share_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.2,
+       "value": 0.032662825926714406
+      },
+      "phi_cap_fraction_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.1,
+       "value": 0.07142857142857142
+      },
+      "phi_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.35,
+       "value": 0.11043674265930586
+      }
+     },
+     "threshold_pass": true
+    },
+    "ZM_2241": {
+     "cell_sha256": "9ffbb09d5c29a30f6f100a0c07064ef40397cbd42c23dcb05f43bf3cf638efd5",
+     "delta_ll_vs_drift_only": 675.3864722711132,
+     "delta_ll_vs_shared_only": -95.8428156049631,
+     "metrics": {
+      "drift_share_corr": null,
+      "drift_share_mae": 0.22766464866965358,
+      "drift_share_mean": 0.22766464866965358,
+      "drift_share_med": 0.14034444578131663,
+      "drift_share_med_hat": 0.14034444578131663,
+      "drift_share_overestimate": 0.14034444578131663,
+      "drift_share_real_sample_med": 0.0,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": null,
+      "phi_mae": 0.28499045005877094,
+      "phi_med": 0.22179965693259363,
+      "phi_true_max": 0.0,
+      "phi_true_med": 0.0,
+      "phi_true_min": 0.0,
+      "share_hat_max": 0.884431075276134,
+      "share_hat_min": 0.00841746588207534,
+      "sigma2_med": 0.11600636848812118,
+      "spurious_drift_fraction_mean": 0.22766464866965358,
+      "spurious_drift_fraction_med": 0.14034444578131663,
+      "spurious_shared_fraction_mean": 0.7723353513303465,
+      "spurious_shared_fraction_med": 0.8596555542186833
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED__ZM_2241.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 300.0,
+       "value": 675.3864722711132
+      },
+      "drift_share_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.2,
+       "value": 0.14034444578131663
+      },
+      "phi_cap_fraction_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.1,
+       "value": 0.0
+      },
+      "phi_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.35,
+       "value": 0.22179965693259363
+      }
+     },
+     "threshold_pass": true
+    }
+   },
+   "thresholds": {
+    "cohort": {
+     "n_animals": 6
+    },
+    "description": "\u7eaf\u5171\u4eab\u771f\u503c\u4e0d\u4ea7\u751f\u865a\u5047\u72ec\u7acb\u6f02\u79fb\uff1a\u8054\u5408\u4f3c\u7136\u663e\u8457\u9ad8\u4e8e\u7eaf\u72ec\u7acb\u6f02\u79fb\u96f6\u6a21\u578b\uff0c\u4f30\u8ba1\u6f02\u79fb\u4efd\u989d\u4e0e phi \u4e2d\u4f4d\u6570\u4f4e\uff0c\u9971\u548c\u5230 phi_max \u7684\u5355\u5143\u6bd4\u4f8b\u4f4e\uff1b\u540c\u65f6\u62a5\u544a llJ-llS\uff0c\u4f46\u4e0d\u4ee5\u5176\u6b63\u8d1f\u5355\u72ec\u8bbe\u95e8\u3002",
+    "per_animal": {
+     "delta_ll_vs_drift_only_min": 300.0,
+     "drift_share_med_max": 0.2,
+     "phi_cap_fraction_max": 0.1,
+     "phi_med_max": 0.35
+    }
+   },
+   "truth": "T_SHARED"
+  },
+  "T_SHARED_OU": {
+   "cohort": {
+    "checks": {
+     "drift_share_corr_median_min": {
+      "op": ">=",
+      "pass": true,
+      "threshold": 0.8,
+      "value": 0.8734280999472217
+     },
+     "n_phi_corr_ge_min": {
+      "op": ">=",
+      "pass": true,
+      "phi_corr_ge_threshold": 0.05,
+      "threshold": 4.0,
+      "value": 5.0
+     },
+     "phi_corr_median_min": {
+      "op": ">=",
+      "pass": true,
+      "threshold": 0.15,
+      "value": 0.5238455149209806
+     }
+    },
+    "pass": true
+   },
+   "gate": "G-SHARED-OU",
+   "n_animals": 6,
+   "n_structural_pass": 6,
+   "n_threshold_pass": 5,
+   "pass": false,
+   "per_animal": {
+    "CSH_ZAD_029": {
+     "cell_sha256": "ed96aa07222a3434cc00c81bb6bb276600439a3597b41b8011615ad0058bec98",
+     "delta_ll_vs_drift_only": 1139.1615777449297,
+     "delta_ll_vs_shared_only": 2833.333432514468,
+     "metrics": {
+      "drift_share_corr": 0.9134321659160519,
+      "drift_share_mae": 0.1393784973076664,
+      "drift_share_mean": 0.31733634001988315,
+      "drift_share_med": 0.25893530106086415,
+      "drift_share_med_hat": 0.25893530106086415,
+      "drift_share_overestimate": -0.19958086139263398,
+      "drift_share_real_sample_med": 0.45851616245349813,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": 0.3298971930696114,
+      "phi_mae": 0.12314664971774292,
+      "phi_med": 0.8115376483793649,
+      "phi_true_max": 0.96,
+      "phi_true_med": 0.88,
+      "phi_true_min": 0.7,
+      "share_hat_max": 0.9202409148860287,
+      "share_hat_min": 0.01136882057183485,
+      "sigma2_med": 0.14878738858971446,
+      "spurious_drift_fraction_mean": 0.31733634001988315,
+      "spurious_drift_fraction_med": 0.25893530106086415,
+      "spurious_shared_fraction_mean": 0.6826636599801168,
+      "spurious_shared_fraction_med": 0.7410646989391358
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_OU__CSH_ZAD_029.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 200.0,
+       "value": 1139.1615777449297
+      },
+      "delta_ll_vs_shared_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 500.0,
+       "value": 2833.333432514468
+      },
+      "drift_share_corr_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 0.7,
+       "value": 0.9134321659160519
+      },
+      "drift_share_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.2,
+       "value": 0.1393784973076664
+      },
+      "phi_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.25,
+       "value": 0.12314664971774292
+      }
+     },
+     "threshold_pass": true
+    },
+    "KS094": {
+     "cell_sha256": "9c6f57a1631b94997f6c13a2e55682cb587bb7e6f2d51f89f5c002a42ad735fc",
+     "delta_ll_vs_drift_only": 501.7724360775246,
+     "delta_ll_vs_shared_only": 4078.2840700309825,
+     "metrics": {
+      "drift_share_corr": 0.7710846080857066,
+      "drift_share_mae": 0.12651615549927922,
+      "drift_share_mean": 0.47832987072228267,
+      "drift_share_med": 0.4541551900428932,
+      "drift_share_med_hat": 0.4541551900428932,
+      "drift_share_overestimate": 0.0004022680121215094,
+      "drift_share_real_sample_med": 0.45375292203077167,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": 0.6644271503123793,
+      "phi_mae": 0.05598982198770116,
+      "phi_med": 0.8551460382615071,
+      "phi_true_max": 0.96,
+      "phi_true_med": 0.88,
+      "phi_true_min": 0.7,
+      "share_hat_max": 0.9262239586392106,
+      "share_hat_min": 0.05447869428443178,
+      "sigma2_med": 0.12800137428726827,
+      "spurious_drift_fraction_mean": 0.47832987072228267,
+      "spurious_drift_fraction_med": 0.4541551900428932,
+      "spurious_shared_fraction_mean": 0.5216701292777174,
+      "spurious_shared_fraction_med": 0.5458448099571069
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_OU__KS094.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 200.0,
+       "value": 501.7724360775246
+      },
+      "delta_ll_vs_shared_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 500.0,
+       "value": 4078.2840700309825
+      },
+      "drift_share_corr_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 0.7,
+       "value": 0.7710846080857066
+      },
+      "drift_share_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.2,
+       "value": 0.12651615549927922
+      },
+      "phi_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.25,
+       "value": 0.05598982198770116
+      }
+     },
+     "threshold_pass": true
+    },
+    "UCLA034": {
+     "cell_sha256": "88c47ff6a35574497aca40e4540d91adea23e7e256e30e0c55b89854bca06059",
+     "delta_ll_vs_drift_only": 367.5756864777686,
+     "delta_ll_vs_shared_only": 5326.657850780452,
+     "metrics": {
+      "drift_share_corr": 0.8576557289400127,
+      "drift_share_mae": 0.1333233934753065,
+      "drift_share_mean": 0.5603016341743993,
+      "drift_share_med": 0.5782365509680221,
+      "drift_share_med_hat": 0.5782365509680221,
+      "drift_share_overestimate": -0.17848832197637332,
+      "drift_share_real_sample_med": 0.7567248729443954,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": 0.5718407643393872,
+      "phi_mae": 0.07882182533500316,
+      "phi_med": 0.8654338632365437,
+      "phi_true_max": 0.96,
+      "phi_true_med": 0.88,
+      "phi_true_min": 0.7,
+      "share_hat_max": 0.9802010132441882,
+      "share_hat_min": 0.025837260307209897,
+      "sigma2_med": 0.13602302227129306,
+      "spurious_drift_fraction_mean": 0.5603016341743993,
+      "spurious_drift_fraction_med": 0.5782365509680221,
+      "spurious_shared_fraction_mean": 0.43969836582560073,
+      "spurious_shared_fraction_med": 0.421763449031978
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_OU__UCLA034.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 200.0,
+       "value": 367.5756864777686
+      },
+      "delta_ll_vs_shared_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 500.0,
+       "value": 5326.657850780452
+      },
+      "drift_share_corr_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 0.7,
+       "value": 0.8576557289400127
+      },
+      "drift_share_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.2,
+       "value": 0.1333233934753065
+      },
+      "phi_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.25,
+       "value": 0.07882182533500316
+      }
+     },
+     "threshold_pass": true
+    },
+    "ZFM-02373": {
+     "cell_sha256": "31cdb3cba37410be8c61b285a6201618303dfbcd8edbef17474fc7969a8e85fa",
+     "delta_ll_vs_drift_only": 684.3942228716842,
+     "delta_ll_vs_shared_only": 3385.942001998301,
+     "metrics": {
+      "drift_share_corr": 0.7860920239118055,
+      "drift_share_mae": 0.20015104711872753,
+      "drift_share_mean": 0.33499076235649466,
+      "drift_share_med": 0.2865331284766396,
+      "drift_share_med_hat": 0.2865331284766396,
+      "drift_share_overestimate": -0.24824777291093658,
+      "drift_share_real_sample_med": 0.5347809013875762,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": 0.5075994688260332,
+      "phi_mae": 0.1107501345736462,
+      "phi_med": 0.836944500367768,
+      "phi_true_max": 0.96,
+      "phi_true_med": 0.88,
+      "phi_true_min": 0.7,
+      "share_hat_max": 0.8046516631172304,
+      "share_hat_min": 0.007244604661182723,
+      "sigma2_med": 0.1552709208007469,
+      "spurious_drift_fraction_mean": 0.33499076235649466,
+      "spurious_drift_fraction_med": 0.2865331284766396,
+      "spurious_shared_fraction_mean": 0.6650092376435054,
+      "spurious_shared_fraction_med": 0.7134668715233603
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_OU__ZFM-02373.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 200.0,
+       "value": 684.3942228716842
+      },
+      "delta_ll_vs_shared_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 500.0,
+       "value": 3385.942001998301
+      },
+      "drift_share_corr_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 0.7,
+       "value": 0.7860920239118055
+      },
+      "drift_share_mae_max": {
+       "op": "<=",
+       "pass": false,
+       "threshold": 0.2,
+       "value": 0.20015104711872753
+      },
+      "phi_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.25,
+       "value": 0.1107501345736462
+      }
+     },
+     "threshold_pass": false
+    },
+    "ZM_2240": {
+     "cell_sha256": "a87531813623d48dfe01a53ce0cd813a037186ac942f10964772bf1f1f3ce7ee",
+     "delta_ll_vs_drift_only": 638.9903363788362,
+     "delta_ll_vs_shared_only": 2864.285691441757,
+     "metrics": {
+      "drift_share_corr": 0.8911941816172838,
+      "drift_share_mae": 0.10119288857210511,
+      "drift_share_mean": 0.4526454694735084,
+      "drift_share_med": 0.3942618453754637,
+      "drift_share_med_hat": 0.3942618453754637,
+      "drift_share_overestimate": -0.0819730136507329,
+      "drift_share_real_sample_med": 0.4762348590261966,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": 0.5400915610159279,
+      "phi_mae": 0.07172053832814951,
+      "phi_med": 0.8595379845110105,
+      "phi_true_max": 0.96,
+      "phi_true_med": 0.88,
+      "phi_true_min": 0.7,
+      "share_hat_max": 0.9793923365564783,
+      "share_hat_min": 0.007897135909465345,
+      "sigma2_med": 0.1109755109523042,
+      "spurious_drift_fraction_mean": 0.4526454694735084,
+      "spurious_drift_fraction_med": 0.3942618453754637,
+      "spurious_shared_fraction_mean": 0.5473545305264916,
+      "spurious_shared_fraction_med": 0.6057381546245363
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_OU__ZM_2240.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 200.0,
+       "value": 638.9903363788362
+      },
+      "delta_ll_vs_shared_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 500.0,
+       "value": 2864.285691441757
+      },
+      "drift_share_corr_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 0.7,
+       "value": 0.8911941816172838
+      },
+      "drift_share_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.2,
+       "value": 0.10119288857210511
+      },
+      "phi_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.25,
+       "value": 0.07172053832814951
+      }
+     },
+     "threshold_pass": true
+    },
+    "ZM_2241": {
+     "cell_sha256": "3cb570ecf00ca593efac354f2609718276fcbfa6c514811c4d101459e7e7e579",
+     "delta_ll_vs_drift_only": 423.3934982742867,
+     "delta_ll_vs_shared_only": 1915.823342994916,
+     "metrics": {
+      "drift_share_corr": 0.8892004709544306,
+      "drift_share_mae": 0.13305164604613864,
+      "drift_share_mean": 0.38533778806618363,
+      "drift_share_med": 0.3185286461761589,
+      "drift_share_med_hat": 0.3185286461761589,
+      "drift_share_overestimate": -0.10643263139027953,
+      "drift_share_real_sample_med": 0.4249612775664384,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": 0.032576609137365584,
+      "phi_mae": 0.1292520692351178,
+      "phi_med": 0.8039713046915359,
+      "phi_true_max": 0.96,
+      "phi_true_med": 0.88,
+      "phi_true_min": 0.7,
+      "share_hat_max": 0.9172951067189347,
+      "share_hat_min": 0.02785005812450379,
+      "sigma2_med": 0.14389902726005327,
+      "spurious_drift_fraction_mean": 0.38533778806618363,
+      "spurious_drift_fraction_med": 0.3185286461761589,
+      "spurious_shared_fraction_mean": 0.6146622119338163,
+      "spurious_shared_fraction_med": 0.681471353823841
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_OU__ZM_2241.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 200.0,
+       "value": 423.3934982742867
+      },
+      "delta_ll_vs_shared_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 500.0,
+       "value": 1915.823342994916
+      },
+      "drift_share_corr_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 0.7,
+       "value": 0.8892004709544306
+      },
+      "drift_share_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.2,
+       "value": 0.13305164604613864
+      },
+      "phi_mae_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.25,
+       "value": 0.1292520692351178
+      }
+     },
+     "threshold_pass": true
+    }
+   },
+   "thresholds": {
+    "cohort": {
+     "drift_share_corr_median_min": 0.8,
+     "n_phi_corr_ge_min": 4,
+     "phi_corr_ge_threshold": 0.05,
+     "phi_corr_median_min": 0.15
+    },
+    "description": "\u5171\u4eab+OU \u771f\u503c\u80fd\u5206\u79bb\u5171\u4eab\u4e0e\u72ec\u7acb\u65b9\u5dee\u6765\u6e90\u5e76\u6062\u590d\u6f02\u79fb\u76f8\u5173\uff1a\u8054\u5408\u4f3c\u7136\u663e\u8457\u4f18\u4e8e\u4e24\u96f6\u6a21\u578b\uff1b\u9010\u5355\u5143\u6f02\u79fb\u4efd\u989d\u4e0e\u62df\u5408\u7a97\u6837\u672c\u65b9\u5dee\u4efd\u989d\u76f8\u5173\u9ad8\u4e14\u7edd\u5bf9\u8bef\u5dee\u4f4e\uff1bphi \u7edd\u5bf9\u8bef\u5dee\u4f4e\u4e14\u5728\u96c6\u5408\u7ea7\u65b9\u5411\u6b63\u786e\u3002",
+    "per_animal": {
+     "delta_ll_vs_drift_only_min": 200.0,
+     "delta_ll_vs_shared_only_min": 500.0,
+     "drift_share_corr_min": 0.7,
+     "drift_share_mae_max": 0.2,
+     "phi_mae_max": 0.25
+    }
+   },
+   "truth": "T_SHARED_OU"
+  },
+  "T_SHARED_RW": {
+   "cohort": {
+    "checks": {
+     "phi_med_median_min": {
+      "op": ">=",
+      "pass": true,
+      "threshold": 0.5,
+      "value": 0.655233444749361
+     }
+    },
+    "pass": true
+   },
+   "gate": "G-SHARED-RW",
+   "n_animals": 6,
+   "n_structural_pass": 6,
+   "n_threshold_pass": 6,
+   "pass": true,
+   "per_animal": {
+    "CSH_ZAD_029": {
+     "cell_sha256": "badf8fd446057f14b9797f07cd506bed5f76f1bde5515e3066cc7056277d9432",
+     "delta_ll_vs_drift_only": 1575.5132400363145,
+     "delta_ll_vs_shared_only": 681.67176918732,
+     "metrics": {
+      "drift_share_corr": 0.6984671997699485,
+      "drift_share_mae": 0.18840223216258553,
+      "drift_share_mean": 0.07753233969102018,
+      "drift_share_med": 0.030302415877725367,
+      "drift_share_med_hat": 0.030302415877725367,
+      "drift_share_overestimate": -0.15533088541401152,
+      "drift_share_real_sample_med": 0.18563330129173689,
+      "phi_cap_fraction": 0.14285714285714285,
+      "phi_corr": null,
+      "phi_mae": 0.3207518256197539,
+      "phi_med": 0.8620857454950877,
+      "phi_true_max": 1.0,
+      "phi_true_med": 1.0,
+      "phi_true_min": 1.0,
+      "share_hat_max": 0.6687692045333129,
+      "share_hat_min": 0.0008299569135105169,
+      "sigma2_med": 0.05002631887868078,
+      "spurious_drift_fraction_mean": 0.07753233969102018,
+      "spurious_drift_fraction_med": 0.030302415877725367,
+      "spurious_shared_fraction_mean": 0.92246766030898,
+      "spurious_shared_fraction_med": 0.9696975841222746
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_RW__CSH_ZAD_029.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 200.0,
+       "value": 1575.5132400363145
+      },
+      "drift_share_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.5,
+       "value": 0.030302415877725367
+      },
+      "drift_share_overestimate_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.15,
+       "value": -0.15533088541401152
+      }
+     },
+     "threshold_pass": true
+    },
+    "KS094": {
+     "cell_sha256": "a383437dded3965be77740005488aeb0d9c81e5773ee0409b0dd963da8c50aac",
+     "delta_ll_vs_drift_only": 809.642947279448,
+     "delta_ll_vs_shared_only": 216.5990053328569,
+     "metrics": {
+      "drift_share_corr": 0.5464282333496483,
+      "drift_share_mae": 0.15754255115550864,
+      "drift_share_mean": 0.23891850271187387,
+      "drift_share_med": 0.17721306515168164,
+      "drift_share_med_hat": 0.17721306515168164,
+      "drift_share_overestimate": 0.07500813899582981,
+      "drift_share_real_sample_med": 0.10220492615585183,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": null,
+      "phi_mae": 0.4353671284260049,
+      "phi_med": 0.5892923551664618,
+      "phi_true_max": 1.0,
+      "phi_true_med": 1.0,
+      "phi_true_min": 1.0,
+      "share_hat_max": 0.7522865970671383,
+      "share_hat_min": 0.012420170533992558,
+      "sigma2_med": 0.05732818240272432,
+      "spurious_drift_fraction_mean": 0.23891850271187387,
+      "spurious_drift_fraction_med": 0.17721306515168164,
+      "spurious_shared_fraction_mean": 0.761081497288126,
+      "spurious_shared_fraction_med": 0.8227869348483183
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_RW__KS094.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 200.0,
+       "value": 809.642947279448
+      },
+      "drift_share_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.5,
+       "value": 0.17721306515168164
+      },
+      "drift_share_overestimate_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.15,
+       "value": 0.07500813899582981
+      }
+     },
+     "threshold_pass": true
+    },
+    "UCLA034": {
+     "cell_sha256": "f0eca6debec5e9826389d1c2a25857e4178b24f97a3b499f7415eb3c73bcbfef",
+     "delta_ll_vs_drift_only": 648.7727946341001,
+     "delta_ll_vs_shared_only": 752.74619076604,
+     "metrics": {
+      "drift_share_corr": 0.46653558037304305,
+      "drift_share_mae": 0.22152050832795925,
+      "drift_share_mean": 0.3314092515148173,
+      "drift_share_med": 0.3154039305573342,
+      "drift_share_med_hat": 0.3154039305573342,
+      "drift_share_overestimate": -0.0818562571746333,
+      "drift_share_real_sample_med": 0.3972601877319675,
+      "phi_cap_fraction": 0.17857142857142858,
+      "phi_corr": null,
+      "phi_mae": 0.35213977158763704,
+      "phi_med": 0.8708696716830073,
+      "phi_true_max": 1.0,
+      "phi_true_med": 1.0,
+      "phi_true_min": 1.0,
+      "share_hat_max": 0.8289177737925764,
+      "share_hat_min": 0.001298285002632923,
+      "sigma2_med": 0.03881804242054611,
+      "spurious_drift_fraction_mean": 0.3314092515148173,
+      "spurious_drift_fraction_med": 0.3154039305573342,
+      "spurious_shared_fraction_mean": 0.6685907484851829,
+      "spurious_shared_fraction_med": 0.6845960694426658
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_RW__UCLA034.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 200.0,
+       "value": 648.7727946341001
+      },
+      "drift_share_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.5,
+       "value": 0.3154039305573342
+      },
+      "drift_share_overestimate_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.15,
+       "value": -0.0818562571746333
+      }
+     },
+     "threshold_pass": true
+    },
+    "ZFM-02373": {
+     "cell_sha256": "43ca82721d36a0f2977f67bee6780917850a97baa05e29ea3b3dcff3c7659b48",
+     "delta_ll_vs_drift_only": 1161.0531882771738,
+     "delta_ll_vs_shared_only": 726.2113701667022,
+     "metrics": {
+      "drift_share_corr": 0.6325037219281555,
+      "drift_share_mae": 0.1981115792033598,
+      "drift_share_mean": 0.11945049586099829,
+      "drift_share_med": 0.022666644540682637,
+      "drift_share_med_hat": 0.022666644540682637,
+      "drift_share_overestimate": -0.19108068274904577,
+      "drift_share_real_sample_med": 0.2137473272897284,
+      "phi_cap_fraction": 0.0,
+      "phi_corr": null,
+      "phi_mae": 0.4848686925539273,
+      "phi_med": 0.5245106510284645,
+      "phi_true_max": 1.0,
+      "phi_true_med": 1.0,
+      "phi_true_min": 1.0,
+      "share_hat_max": 0.7422795663211126,
+      "share_hat_min": 0.0013796154916475808,
+      "sigma2_med": 0.08739105806169839,
+      "spurious_drift_fraction_mean": 0.11945049586099829,
+      "spurious_drift_fraction_med": 0.022666644540682637,
+      "spurious_shared_fraction_mean": 0.8805495041390018,
+      "spurious_shared_fraction_med": 0.9773333554593173
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_RW__ZFM-02373.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 200.0,
+       "value": 1161.0531882771738
+      },
+      "drift_share_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.5,
+       "value": 0.022666644540682637
+      },
+      "drift_share_overestimate_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.15,
+       "value": -0.19108068274904577
+      }
+     },
+     "threshold_pass": true
+    },
+    "ZM_2240": {
+     "cell_sha256": "9529f0fcfbc189b36629a14e28c2ffc91aee7bf6b3d1607df8ed497a61d208e7",
+     "delta_ll_vs_drift_only": 869.3300644355932,
+     "delta_ll_vs_shared_only": 525.5532286997404,
+     "metrics": {
+      "drift_share_corr": 0.486753344593987,
+      "drift_share_mae": 0.19387259625127437,
+      "drift_share_mean": 0.21368466063016617,
+      "drift_share_med": 0.09977871045059443,
+      "drift_share_med_hat": 0.09977871045059443,
+      "drift_share_overestimate": -0.05445328134269507,
+      "drift_share_real_sample_med": 0.1542319917932895,
+      "phi_cap_fraction": 0.17857142857142858,
+      "phi_corr": null,
+      "phi_mae": 0.4001230749767073,
+      "phi_med": 0.6755189776831223,
+      "phi_true_max": 1.0,
+      "phi_true_med": 1.0,
+      "phi_true_min": 1.0,
+      "share_hat_max": 0.9417373679744747,
+      "share_hat_min": 0.0025357371511174334,
+      "sigma2_med": 0.08331603218444794,
+      "spurious_drift_fraction_mean": 0.21368466063016617,
+      "spurious_drift_fraction_med": 0.09977871045059443,
+      "spurious_shared_fraction_mean": 0.7863153393698337,
+      "spurious_shared_fraction_med": 0.9002212895494055
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_RW__ZM_2240.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 200.0,
+       "value": 869.3300644355932
+      },
+      "drift_share_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.5,
+       "value": 0.09977871045059443
+      },
+      "drift_share_overestimate_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.15,
+       "value": -0.05445328134269507
+      }
+     },
+     "threshold_pass": true
+    },
+    "ZM_2241": {
+     "cell_sha256": "64e1fa6416380c5616976cbbbfa620ab00fcdb2f1689d41ae7af0caf49454ca1",
+     "delta_ll_vs_drift_only": 575.3225544810612,
+     "delta_ll_vs_shared_only": 151.48142486431243,
+     "metrics": {
+      "drift_share_corr": 0.9065195163702944,
+      "drift_share_mae": 0.08680676871475816,
+      "drift_share_mean": 0.29597891867157383,
+      "drift_share_med": 0.18515205321214884,
+      "drift_share_med_hat": 0.18515205321214884,
+      "drift_share_overestimate": 0.08836526173846124,
+      "drift_share_real_sample_med": 0.0967867914736876,
+      "phi_cap_fraction": 0.07142857142857142,
+      "phi_corr": null,
+      "phi_mae": 0.4185502349372902,
+      "phi_med": 0.6349479118155996,
+      "phi_true_max": 1.0,
+      "phi_true_med": 1.0,
+      "phi_true_min": 1.0,
+      "share_hat_max": 0.9649439591706308,
+      "share_hat_min": 0.01867520180994315,
+      "sigma2_med": 0.11813857263314745,
+      "spurious_drift_fraction_mean": 0.29597891867157383,
+      "spurious_drift_fraction_med": 0.18515205321214884,
+      "spurious_shared_fraction_mean": 0.7040210813284261,
+      "spurious_shared_fraction_med": 0.8148479467878511
+     },
+     "path": "results/magi_hg/p1_joint_drift_identifiability_cells/T_SHARED_RW__ZM_2241.json",
+     "structural_checks": {
+      "converged_reported": true,
+      "coord_steps_ok": true,
+      "coord_stop_allowed": true,
+      "counts_sha256_match_template": true,
+      "finite_all": true,
+      "joint_newton_finite": true,
+      "ll_values_finite": true,
+      "metrics_scalars_finite": true,
+      "opt_fields_finite": true,
+      "phi_range_ok": true,
+      "pool_shapes_ok": true,
+      "shared_only_newton_finite": true,
+      "sigma2_floor_ok": true,
+      "simulated_counts_sha256_ok": true,
+      "spectral_radius_A_ok": true,
+      "v0_floor_ok": true
+     },
+     "structural_failures": [],
+     "structural_pass": true,
+     "threshold_checks": {
+      "delta_ll_vs_drift_only_min": {
+       "op": ">=",
+       "pass": true,
+       "threshold": 200.0,
+       "value": 575.3225544810612
+      },
+      "drift_share_med_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.5,
+       "value": 0.18515205321214884
+      },
+      "drift_share_overestimate_max": {
+       "op": "<=",
+       "pass": true,
+       "threshold": 0.15,
+       "value": 0.08836526173846124
+      }
+     },
+     "threshold_pass": true
+    }
+   },
+   "thresholds": {
+    "cohort": {
+     "phi_med_median_min": 0.5
+    },
+    "description": "\u5171\u4eab+RW \u771f\u503c\u62a5\u544a\u975e\u5e73\u7a33\u8fa8\u8bc6\u8fb9\u754c\u800c\u4e0d\u9ad8\u4f30\u5206\u79bb\uff1a\u8054\u5408\u4f3c\u7136\u4f18\u4e8e\u7eaf\u72ec\u7acb\u6f02\u79fb\u96f6\u6a21\u578b\uff1b\u4f30\u8ba1\u6f02\u79fb\u4efd\u989d\u4e2d\u4f4d\u6570\u4e0d\u8d85\u8fc7\u62df\u5408\u7a97\u63cf\u8ff0\u6027\u6837\u672c\u65b9\u5dee\u4efd\u989d+0.15\u4e14\u7edd\u5bf9\u503c\u4e0d\u865a\u9ad8\uff1b\u4e0d\u8981\u6c42\u6062\u590d phi=1 \u6216 phi_med \u9971\u548c\uff0c\u4e0d\u8981\u6c42 share_corr \u4e3a\u6b63\uff0c\u4e0d\u4ee5\u5176 llJ-llS \u5927\u5c0f\u8bbe\u95e8\uff1bphi_med \u4ec5\u8981\u6c42\u96c6\u5408\u4e2d\u4f4d\u4f53\u73b0\u9ad8\u6301\u7eed\u6027\uff1b\u5b8c\u6574\u62a5\u544a\u8fb9\u754c\u6307\u6807\u3002",
+    "per_animal": {
+     "delta_ll_vs_drift_only_min": 200.0,
+     "drift_share_med_max": 0.5,
+     "drift_share_overestimate_max": 0.15
+    }
+   },
+   "truth": "T_SHARED_RW"
+  }
+ },
+ "truths": [
+  "T_SHARED",
+  "T_IND_OU",
+  "T_SHARED_OU",
+  "T_SHARED_RW"
+ ]
+}
