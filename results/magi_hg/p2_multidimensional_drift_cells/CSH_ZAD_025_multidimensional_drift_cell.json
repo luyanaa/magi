@@ -1,0 +1,490 @@
+{
+  "a_hat_ou": 0.995618506096954,
+  "a_hat_rw": 1.0,
+  "animal": "CSH_ZAD_025",
+  "c2": [
+    [
+      0.033389829921073456,
+      0.09087341437050356
+    ],
+    [
+      0.05742749473472923,
+      0.6428251977346939
+    ],
+    [
+      0.05694398486426472,
+      0.6459779637239406
+    ],
+    [
+      0.015722984398924757,
+      0.13185240487420888
+    ],
+    [
+      -0.02247751744241539,
+      0.13101549630303827
+    ],
+    [
+      0.03890135307518062,
+      0.06709582130737812
+    ],
+    [
+      0.017514923222151292,
+      0.10740403195803443
+    ],
+    [
+      0.05506583729330709,
+      0.307908970837137
+    ],
+    [
+      0.08802111869827618,
+      -0.007776210471921761
+    ],
+    [
+      0.6974378477081183,
+      -0.021598085511603193
+    ],
+    [
+      0.217699530690339,
+      -0.07640986993719037
+    ],
+    [
+      0.6672176893687221,
+      -0.09731041335745477
+    ]
+  ],
+  "c2_orthonormal_max_abs_err": 3.3306690738754696e-16,
+  "c2_recompute_max_abs_diff": 0.0,
+  "c2_rule": "top-2 left singular subspace of frozen k=4 C over strong units; orthonormal columns; max-abs-component sign canonicalized positive",
+  "c2_sha256": "8c67c5f42d5ba205942b3a28d0b4f1d749a15acc3f8c4e29acc1d8c96bbae1fd",
+  "c4_singular_values_top4": [
+    5.939767586119911,
+    3.46076594451887,
+    2.051768627131138,
+    1.1485899830472526
+  ],
+  "created_utc": "2026-12-17T16:54:11Z",
+  "data": {
+    "eval_counts_sha256_selected": "33d73bbf8b35c461090ee0f5446fd998871f85b5487abd9bd34ce1624d70a261",
+    "eval_counts_shape": [
+      280,
+      12
+    ],
+    "fit_counts_sha256_selected": "d0776b6f3b73b3419e6d6631a3eb0246d4c76c21d3a4956048848face7385c2e",
+    "fit_counts_shape": [
+      440,
+      12
+    ],
+    "full_counts_shape": [
+      720,
+      12
+    ]
+  },
+  "delta_ll": 15.645647805976296,
+  "delta_nll": -0.0015692710617376537,
+  "direction": "ou_favored",
+  "direction_rule": {
+    "indistinguishable": "-1.0 <= delta_ll <= 1.0",
+    "ou_favored": "delta_ll > 1.0",
+    "rw_favored": "delta_ll < -1.0"
+  },
+  "disclosure": {
+    "external_validation_performed": false,
+    "independent_cohort_replication_claim": false,
+    "m3_scope_verbatim": "Independent-animal repeat of the secondary short-time contrast in the same IBL Brain-Wide Map release. No new laboratory or external-cohort claim; no online release-clock, cross-animal fit, behavioral predictor, generation, H0 or Blind-6 access, or changes to existing artifacts or strategies.",
+    "m4_source_audit_boundary": "M4 source audit is a read-only metadata/AP-corroboration audit of six different subjects (ranks 31-36); it is not P2 data, not an alignment validation, and does not enter P2 analysis.",
+    "new_laboratory_or_external_cohort_claim": false,
+    "overlap_with_p1_joint_cohort": [],
+    "p1_external_replication_reused": false,
+    "p1_joint_cohort": [
+      "ZM_2240",
+      "ZFM-02373",
+      "UCLA034",
+      "ZM_2241",
+      "CSH_ZAD_029",
+      "KS094"
+    ],
+    "panel_source": "same public IBL Brain-Wide Map release; same 7 animals as P2 Co-Smoothing",
+    "same_panel_as_p2_cosmoothing": true
+  },
+  "fit": {
+    "OU2": {
+      "a_fallback": null,
+      "a_starts_requested": [
+        0.95
+      ],
+      "best": {
+        "Q": [
+          [
+            0.8443827827900777,
+            1.8427543018292174
+          ],
+          [
+            1.8427543018292174,
+            6.435311857515502
+          ]
+        ],
+        "V0": [
+          [
+            96.56942265900005,
+            210.7500563216451
+          ],
+          [
+            210.7500563216451,
+            735.986525752491
+          ]
+        ],
+        "a": 0.995618506096954,
+        "a_init": 0.95,
+        "b": [
+          0.6831499695329802,
+          0.10260267083991433,
+          0.08936082821356087,
+          2.8730928025669114,
+          1.8579153976533889,
+          2.436937218048628,
+          3.5579534568682942,
+          1.6778890851697243,
+          3.6766586827530072,
+          -1.1978318689375063,
+          1.589324969119925,
+          -0.35589234311534995
+        ],
+        "ll": -6896.521074328372,
+        "ll_obj": -6896.521074328372,
+        "logdet": 444.056519838878,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nc_false": 0,
+        "newton_converged": true,
+        "newton_iters": 8,
+        "nfev": 1530,
+        "nit": 52,
+        "success": true,
+        "wall_s": 125.75245213508606
+      },
+      "fallback_attempted": false,
+      "mode": "OU2",
+      "n_params": 16,
+      "starts": [
+        {
+          "Q": [
+            [
+              0.8443827827900777,
+              1.8427543018292174
+            ],
+            [
+              1.8427543018292174,
+              6.435311857515502
+            ]
+          ],
+          "V0": [
+            [
+              96.56942265900005,
+              210.7500563216451
+            ],
+            [
+              210.7500563216451,
+              735.986525752491
+            ]
+          ],
+          "a": 0.995618506096954,
+          "a_init": 0.95,
+          "b": [
+            0.6831499695329802,
+            0.10260267083991433,
+            0.08936082821356087,
+            2.8730928025669114,
+            1.8579153976533889,
+            2.436937218048628,
+            3.5579534568682942,
+            1.6778890851697243,
+            3.6766586827530072,
+            -1.1978318689375063,
+            1.589324969119925,
+            -0.35589234311534995
+          ],
+          "ll": -6896.521074328372,
+          "ll_obj": -6896.521074328372,
+          "logdet": 444.056519838878,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "nc_false": 0,
+          "newton_converged": true,
+          "newton_iters": 8,
+          "nfev": 1530,
+          "nit": 52,
+          "success": true,
+          "wall_s": 125.75245213508606
+        }
+      ]
+    },
+    "RW2": {
+      "a_fallback": null,
+      "a_starts_requested": [],
+      "best": {
+        "Q": [
+          [
+            1.070753269402988,
+            1.9074456312277515
+          ],
+          [
+            1.9074456312277515,
+            6.746150372071607
+          ]
+        ],
+        "V0": [
+          [
+            1e-08,
+            0.0
+          ],
+          [
+            0.0,
+            1e-08
+          ]
+        ],
+        "a": 1.0,
+        "a_init": null,
+        "b": [
+          0.6433625852713607,
+          0.045421523484194225,
+          0.06797951354469818,
+          2.86041556275252,
+          1.9417869345696335,
+          2.360447249678259,
+          3.5359169057324835,
+          1.5830154881482006,
+          3.4212201867103316,
+          -2.9952734280018265,
+          0.9911250682351607,
+          -2.209020332591998
+        ],
+        "ll": -6912.166722134349,
+        "ll_obj": -6912.166722134347,
+        "logdet": 278.31487544479364,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nc_false": 16,
+        "newton_converged": true,
+        "newton_iters": 8,
+        "nfev": 1088,
+        "nit": 37,
+        "success": true,
+        "wall_s": 118.1398389339447
+      },
+      "fallback_attempted": false,
+      "mode": "RW2",
+      "n_params": 15,
+      "starts": [
+        {
+          "Q": [
+            [
+              1.070753269402988,
+              1.9074456312277515
+            ],
+            [
+              1.9074456312277515,
+              6.746150372071607
+            ]
+          ],
+          "V0": [
+            [
+              1e-08,
+              0.0
+            ],
+            [
+              0.0,
+              1e-08
+            ]
+          ],
+          "a": 1.0,
+          "a_init": null,
+          "b": [
+            0.6433625852713607,
+            0.045421523484194225,
+            0.06797951354469818,
+            2.86041556275252,
+            1.9417869345696335,
+            2.360447249678259,
+            3.5359169057324835,
+            1.5830154881482006,
+            3.4212201867103316,
+            -2.9952734280018265,
+            0.9911250682351607,
+            -2.209020332591998
+          ],
+          "ll": -6912.166722134349,
+          "ll_obj": -6912.166722134347,
+          "logdet": 278.31487544479364,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "nc_false": 16,
+          "newton_converged": true,
+          "newton_iters": 8,
+          "nfev": 1088,
+          "nit": 37,
+          "success": true,
+          "wall_s": 118.1398389339447
+        }
+      ]
+    }
+  },
+  "flags": {
+    "external_validation_performed": false,
+    "independent_cohort_replication_claim": false,
+    "promotion": "none",
+    "same_panel_as_p2_cosmoothing": true,
+    "scored": false
+  },
+  "latent_dim": 2,
+  "ll_ou": -6896.521074328372,
+  "ll_rw": -6912.166722134349,
+  "nll_ou": 1.5545496892572574,
+  "nll_rw": 1.5529804181955198,
+  "pmf_rowsum_max_err": 1.3322676295501878e-15,
+  "pred": {
+    "OU2": {
+      "finite": true,
+      "mean_nll": 1.5545496892572574,
+      "mean_nll_per_unit": [
+        1.461622019563083,
+        0.24000608717076477,
+        0.17678711830835003,
+        2.045957517420619,
+        1.5266550690859644,
+        1.7220302783355828,
+        2.5094849255506904,
+        1.2034350509636231,
+        2.515467497192461,
+        1.1474996438577938,
+        2.350911462943099,
+        1.7547396006950606
+      ],
+      "pmf_rowsum_max_err": 1.3322676295501878e-15
+    },
+    "RW2": {
+      "finite": true,
+      "mean_nll": 1.5529804181955198,
+      "mean_nll_per_unit": [
+        1.451880993210507,
+        0.2371258979791991,
+        0.17665231346912702,
+        2.0502747648855237,
+        1.5284468543583953,
+        1.7280130908051003,
+        2.5121962864244285,
+        1.2015362746046054,
+        2.49347358179702,
+        1.1641789338903796,
+        2.3229514329351684,
+        1.769034593986785
+      ],
+      "pmf_rowsum_max_err": 1.1102230246251565e-15
+    }
+  },
+  "prediction_endpoint": "j=440..719 one-step predictive pmf; full 720-bin filter",
+  "prediction_seed_prefix": "magi_hg.p2_multidimensional_drift.v1|",
+  "promotion": "none",
+  "protocol_sha256": "17b17f6e1611f09bd72b26de3d6150dc2f1955640c89da047304a7a762fcd31d",
+  "q_eigenvalues_desc_ou": [
+    6.988035695463028,
+    0.2916589448425522
+  ],
+  "q_eigenvalues_desc_rw": [
+    7.327644986432192,
+    0.48925865504240307
+  ],
+  "schema": "magi_hg.p2_multidimensional_drift.real_cell.v1",
+  "scored": false,
+  "source": {
+    "eval_bins": 280,
+    "eval_counts_path": "artifacts/magi_hg/m6_count_lds_v2_sens/bin250/CSH_ZAD_025_eval_counts.npy",
+    "eval_counts_sha256": "f4c0789f3b4caf87a5c07f4c332c051334c931705c98082370efbccce190a440",
+    "eval_counts_sum": 37718,
+    "eval_counts_sum_selected": 8880,
+    "fit_bins": 440,
+    "fit_counts_path": "artifacts/magi_hg/m6_count_lds_v2_sens/bin250/CSH_ZAD_025_fit_counts.npy",
+    "fit_counts_sha256": "0b2ba3798e4fc18c3b36f636101fbeed395c846e8ba156af1234adb8a12a9ed0",
+    "fit_counts_sum": 52831,
+    "fit_counts_sum_selected": 10926,
+    "fitmeta_path": "artifacts/magi_hg/m6_1a/bin250/CSH_ZAD_025_m61a_fitmeta.json",
+    "fitmeta_sha256": "9fdfa9619191ccf56835ba47d748d1ed907d449ae3ceee2619ecc73c31227f76",
+    "n_selected": 12,
+    "n_units_total": 56,
+    "plds_fit_path": "artifacts/magi_hg/m6_1_decomposition_v1_sens/bin250/CSH_ZAD_025_armP_fit.npz",
+    "plds_fit_sha256": "e81c473e934fbc095dd70e238c140db355d935951f5a695ad6b61a6d6b61ff8f"
+  },
+  "strong_unit_rule": {
+    "loading_norm": [
+      1.8102238623637157,
+      2.2781169385068467,
+      2.2884248553233357,
+      0.6387666556289425,
+      0.8160345681536082,
+      0.7198101773039703,
+      0.47772783915678596,
+      1.463541775356399,
+      0.5284184927708573,
+      4.147721829536353,
+      1.3408832453249553,
+      3.9799632022811493
+    ],
+    "loading_sqnorm": [
+      3.2769104318710083,
+      5.189816785511807,
+      5.236888318461629,
+      0.40802284034338404,
+      0.6659124164216458,
+      0.5181266913503733,
+      0.22822388830541193,
+      2.1419545282133603,
+      0.2792261035022246,
+      17.203596375212392,
+      1.7979678775931842,
+      15.84010709151202
+    ],
+    "mu_per_bin": [
+      0.375,
+      0.5522727272727272,
+      0.5568181818181818,
+      3.4386363636363635,
+      1.5113636363636365,
+      2.143181818181818,
+      6.886363636363637,
+      0.9840909090909091,
+      7.154545454545454,
+      0.08409090909090909,
+      0.9295454545454546,
+      0.2159090909090909
+    ],
+    "n_selected": 12,
+    "rule": "w_u = ||C_{4,u}||_2^2 * mean_fit(y_u) >= 1.0",
+    "sum_w": 22.74617656837141,
+    "threshold": 1.0,
+    "units": [
+      2,
+      3,
+      5,
+      16,
+      17,
+      33,
+      34,
+      40,
+      45,
+      48,
+      50,
+      52
+    ],
+    "w": [
+      1.228841411951628,
+      2.8661942701803844,
+      2.9159946318706798,
+      1.4030421759989546,
+      1.0064358111827147,
+      1.1104397044168226,
+      1.571632685375905,
+      2.1078779789008752,
+      1.9977358496022795,
+      1.4466660588246785,
+      1.6712928680354826,
+      3.4200231220310044
+    ]
+  },
+  "task": "MAGI-HG P2 Multidimensional Drift",
+  "wall_s": 247.6573350429535
+}

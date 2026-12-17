@@ -1,0 +1,370 @@
+{
+  "a_hat_ou": 0.8551498895494424,
+  "a_hat_rw": 1.0,
+  "animal": "KS043",
+  "c2": [
+    [
+      -0.09056467377332192,
+      0.976576907181956
+    ],
+    [
+      0.11804154498805618,
+      -0.02063549264499699
+    ],
+    [
+      -0.15225309955526978,
+      0.1770006713179945
+    ],
+    [
+      0.9770789257767141,
+      0.12059221846869855
+    ]
+  ],
+  "c2_orthonormal_max_abs_err": 5.551115123125783e-16,
+  "c2_recompute_max_abs_diff": 0.0,
+  "c2_rule": "top-2 left singular subspace of frozen k=4 C over strong units; orthonormal columns; max-abs-component sign canonicalized positive",
+  "c2_sha256": "3857deea75128583dba17b617773147f7057b0a25eb52e1470f4bd694920b75a",
+  "c4_singular_values_top4": [
+    2.4095878599176523,
+    1.5851144426592207,
+    1.3016486194263002,
+    0.08453460360362258
+  ],
+  "created_utc": "2026-12-17T16:51:41Z",
+  "data": {
+    "eval_counts_sha256_selected": "16f018c9dfc6e599817d8e9584084fd9c2e0d06a7aafa0a62126acb7a2a0eb59",
+    "eval_counts_shape": [
+      280,
+      4
+    ],
+    "fit_counts_sha256_selected": "b02db6c27512fc515b3f6a7e40a77916980eb63fef9d44b6268f4c90318368f1",
+    "fit_counts_shape": [
+      440,
+      4
+    ],
+    "full_counts_shape": [
+      720,
+      4
+    ]
+  },
+  "delta_ll": 25.520585105878126,
+  "delta_nll": 0.01638972273825101,
+  "direction": "ou_favored",
+  "direction_rule": {
+    "indistinguishable": "-1.0 <= delta_ll <= 1.0",
+    "ou_favored": "delta_ll > 1.0",
+    "rw_favored": "delta_ll < -1.0"
+  },
+  "disclosure": {
+    "external_validation_performed": false,
+    "independent_cohort_replication_claim": false,
+    "m3_scope_verbatim": "Independent-animal repeat of the secondary short-time contrast in the same IBL Brain-Wide Map release. No new laboratory or external-cohort claim; no online release-clock, cross-animal fit, behavioral predictor, generation, H0 or Blind-6 access, or changes to existing artifacts or strategies.",
+    "m4_source_audit_boundary": "M4 source audit is a read-only metadata/AP-corroboration audit of six different subjects (ranks 31-36); it is not P2 data, not an alignment validation, and does not enter P2 analysis.",
+    "new_laboratory_or_external_cohort_claim": false,
+    "overlap_with_p1_joint_cohort": [],
+    "p1_external_replication_reused": false,
+    "p1_joint_cohort": [
+      "ZM_2240",
+      "ZFM-02373",
+      "UCLA034",
+      "ZM_2241",
+      "CSH_ZAD_029",
+      "KS094"
+    ],
+    "panel_source": "same public IBL Brain-Wide Map release; same 7 animals as P2 Co-Smoothing",
+    "same_panel_as_p2_cosmoothing": true
+  },
+  "fit": {
+    "OU2": {
+      "a_fallback": null,
+      "a_starts_requested": [
+        0.95
+      ],
+      "best": {
+        "Q": [
+          [
+            3.128806174724796,
+            0.17571874498999873
+          ],
+          [
+            0.17571874498999873,
+            0.24869637533846914
+          ]
+        ],
+        "V0": [
+          [
+            11.643426995971252,
+            0.6539134305098651
+          ],
+          [
+            0.6539134305098651,
+            0.9254897646930236
+          ]
+        ],
+        "a": 0.8551498895494424,
+        "a_init": 0.95,
+        "b": [
+          2.2511901120951068,
+          2.3669206989895457,
+          2.5634726362115132,
+          -0.15019416177130646
+        ],
+        "ll": -3323.1504534177725,
+        "ll_obj": -3323.1504534177725,
+        "logdet": 865.7396430228129,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nc_false": 0,
+        "newton_converged": true,
+        "newton_iters": 9,
+        "nfev": 540,
+        "nit": 27,
+        "success": true,
+        "wall_s": 44.41808605194092
+      },
+      "fallback_attempted": false,
+      "mode": "OU2",
+      "n_params": 8,
+      "starts": [
+        {
+          "Q": [
+            [
+              3.128806174724796,
+              0.17571874498999873
+            ],
+            [
+              0.17571874498999873,
+              0.24869637533846914
+            ]
+          ],
+          "V0": [
+            [
+              11.643426995971252,
+              0.6539134305098651
+            ],
+            [
+              0.6539134305098651,
+              0.9254897646930236
+            ]
+          ],
+          "a": 0.8551498895494424,
+          "a_init": 0.95,
+          "b": [
+            2.2511901120951068,
+            2.3669206989895457,
+            2.5634726362115132,
+            -0.15019416177130646
+          ],
+          "ll": -3323.1504534177725,
+          "ll_obj": -3323.1504534177725,
+          "logdet": 865.7396430228129,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "nc_false": 0,
+          "newton_converged": true,
+          "newton_iters": 9,
+          "nfev": 540,
+          "nit": 27,
+          "success": true,
+          "wall_s": 44.41808605194092
+        }
+      ]
+    },
+    "RW2": {
+      "a_fallback": null,
+      "a_starts_requested": [],
+      "best": {
+        "Q": [
+          [
+            2.828789293996994,
+            0.18818323900677986
+          ],
+          [
+            0.18818323900677986,
+            0.20576180565639482
+          ]
+        ],
+        "V0": [
+          [
+            1e-08,
+            0.0
+          ],
+          [
+            0.0,
+            1e-08
+          ]
+        ],
+        "a": 1.0,
+        "a_init": null,
+        "b": [
+          -0.3209049638425431,
+          2.351149634623364,
+          2.149097946994699,
+          -0.6173945843680771
+        ],
+        "ll": -3348.6710385236506,
+        "ll_obj": -3348.6710385095807,
+        "logdet": 1058.894501146817,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nc_false": 0,
+        "newton_converged": true,
+        "newton_iters": 10,
+        "nfev": 592,
+        "nit": 23,
+        "success": true,
+        "wall_s": 51.047401905059814
+      },
+      "fallback_attempted": false,
+      "mode": "RW2",
+      "n_params": 7,
+      "starts": [
+        {
+          "Q": [
+            [
+              2.828789293996994,
+              0.18818323900677986
+            ],
+            [
+              0.18818323900677986,
+              0.20576180565639482
+            ]
+          ],
+          "V0": [
+            [
+              1e-08,
+              0.0
+            ],
+            [
+              0.0,
+              1e-08
+            ]
+          ],
+          "a": 1.0,
+          "a_init": null,
+          "b": [
+            -0.3209049638425431,
+            2.351149634623364,
+            2.149097946994699,
+            -0.6173945843680771
+          ],
+          "ll": -3348.6710385236506,
+          "ll_obj": -3348.6710385095807,
+          "logdet": 1058.894501146817,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "nc_false": 0,
+          "newton_converged": true,
+          "newton_iters": 10,
+          "nfev": 592,
+          "nit": 23,
+          "success": true,
+          "wall_s": 51.047401905059814
+        }
+      ]
+    }
+  },
+  "flags": {
+    "external_validation_performed": false,
+    "independent_cohort_replication_claim": false,
+    "promotion": "none",
+    "same_panel_as_p2_cosmoothing": true,
+    "scored": false
+  },
+  "latent_dim": 2,
+  "ll_ou": -3323.1504534177725,
+  "ll_rw": -3348.6710385236506,
+  "nll_ou": 1.7472327283993312,
+  "nll_rw": 1.7636224511375822,
+  "pmf_rowsum_max_err": 1.3322676295501878e-15,
+  "pred": {
+    "OU2": {
+      "finite": true,
+      "mean_nll": 1.7472327283993312,
+      "mean_nll_per_unit": [
+        2.009847558330203,
+        2.0663009415282247,
+        2.1761541336899746,
+        0.7366282800489237
+      ],
+      "pmf_rowsum_max_err": 1.3322676295501878e-15
+    },
+    "RW2": {
+      "finite": true,
+      "mean_nll": 1.7636224511375822,
+      "mean_nll_per_unit": [
+        2.0515900819013386,
+        2.030357307500415,
+        2.20371184428207,
+        0.7688305708665031
+      ],
+      "pmf_rowsum_max_err": 1.1102230246251565e-15
+    }
+  },
+  "prediction_endpoint": "j=440..719 one-step predictive pmf; full 720-bin filter",
+  "prediction_seed_prefix": "magi_hg.p2_multidimensional_drift.v1|",
+  "promotion": "none",
+  "protocol_sha256": "17b17f6e1611f09bd72b26de3d6150dc2f1955640c89da047304a7a762fcd31d",
+  "q_eigenvalues_desc_ou": [
+    3.139487361117295,
+    0.23801518894596993
+  ],
+  "q_eigenvalues_desc_rw": [
+    2.8422212968634097,
+    0.19232980278997863
+  ],
+  "schema": "magi_hg.p2_multidimensional_drift.real_cell.v1",
+  "scored": false,
+  "source": {
+    "eval_bins": 280,
+    "eval_counts_path": "artifacts/magi_hg/m6_count_lds_v2_sens/bin250/KS043_eval_counts.npy",
+    "eval_counts_sha256": "d0551a4275e4e156de4c5c060dfc20e566c90f1a8bbad263183163b503d3bb9e",
+    "eval_counts_sum": 15478,
+    "eval_counts_sum_selected": 2499,
+    "fit_bins": 440,
+    "fit_counts_path": "artifacts/magi_hg/m6_count_lds_v2_sens/bin250/KS043_fit_counts.npy",
+    "fit_counts_sha256": "2e39c21fc31be53181de1403dd39ac530d56bfaa9dbf3922fd99034e9291726a",
+    "fit_counts_sum": 28467,
+    "fit_counts_sum_selected": 5245,
+    "fitmeta_path": "artifacts/magi_hg/m6_1a/bin250/KS043_m61a_fitmeta.json",
+    "fitmeta_sha256": "b8d20cb35f51d0197dacc22d8c4b050e59369b2d97515c59a617caef4e20155e",
+    "n_selected": 4,
+    "n_units_total": 43,
+    "plds_fit_path": "artifacts/magi_hg/m6_1_decomposition_v1_sens/bin250/KS043_armP_fit.npz",
+    "plds_fit_sha256": "7664e463c0de6836422d419985d053669328f772132aa65a7286003ab62e58c0"
+  },
+  "strong_unit_rule": {
+    "loading_norm": [
+      1.5633902454341058,
+      1.3118721344723439,
+      0.5100500705374058,
+      2.365330430927454
+    ],
+    "loading_sqnorm": [
+      2.4441890595185134,
+      1.7210084972050235,
+      0.2601510744552127,
+      5.5947880474714555
+    ],
+    "mu_per_bin": [
+      4.8090909090909095,
+      2.1863636363636365,
+      4.595454545454546,
+      0.32954545454545453
+    ],
+    "n_selected": 4,
+    "rule": "w_u = ||C_{4,u}||_2^2 * mean_fit(y_u) >= 1.0",
+    "sum_w": 18.556327190191382,
+    "threshold": 1.0,
+    "units": [
+      0,
+      1,
+      8,
+      29
+    ],
+    "w": [
+      11.754327386229942,
+      3.7627503961618927,
+      1.195512437610091,
+      1.8437369701894568
+    ]
+  },
+  "task": "MAGI-HG P2 Multidimensional Drift",
+  "wall_s": 98.27957105636597
+}
