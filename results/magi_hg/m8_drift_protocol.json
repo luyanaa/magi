@@ -1,0 +1,644 @@
+{
+ "adjudication": {
+  "criterion": "tiered",
+  "drift_arms": [
+   "D-RW",
+   "D-EWMA-10",
+   "D-EWMA-60"
+  ],
+  "lambda_grid": [
+   0.1,
+   1.0,
+   10.0,
+   100.0,
+   1000.0
+  ],
+  "oracle_arm": false
+ },
+ "arms": {
+  "D-EWMA-10": {
+   "description": "exponential-forgetting recount of baseline offset at fit-window end, half-life 10s; forward-fill constant across horizon",
+   "halflife_s": 10.0
+  },
+  "D-EWMA-60": {
+   "description": "same with half-life 60s",
+   "halflife_s": 60.0
+  },
+  "D-RW": {
+   "description": "random-walk baseline intercept per unit: b0_j(t) gaussian RW prior with noise sigma_b, piecewise-constant per-bin adaptation during fit; forward-fill of final causal state across horizon (no extrapolation)",
+   "scoring": "horizon rows use last fit-window intercept state, forward-filled constant",
+   "sigma_b_grid": [
+    0.02,
+    0.05,
+    0.1,
+    0.2
+   ],
+   "sigma_b_selection": "per-cell 5-fold expanding CV inside fit window, same fold geometry as lambda selection; joint (lambda, sigma_b) grid search, tie-break by larger sigma_b then larger lambda"
+  },
+  "D0": {
+   "baseline_drift": "none",
+   "description": "frozen-intercept control refit under lambda grid without 0.01 (NOT bitwise M8 reuse; arm comparisons within-grid only)"
+  }
+ },
+ "constants": {
+  "channels": 13,
+  "dt_s": 0.05,
+  "eval_bins": 3600,
+  "fold_rule": {
+   "note": "v1 fractions 1000/2200=0.454545.. rounded to 4dp as written; recompute per-cell, record actual bin indices per cell",
+   "rounding": "train_end = round(frac*T_bins); val_end = min(train_end + round(0.0909*T_bins), T_bins)",
+   "semantics": "expanding 5-fold CV, ratio-preserving rescale of v1 FOLDS [(0,1000,1200)..(0,1800,2000)] on FIT_BINS=2200",
+   "train_end_fracs": [
+    0.4545,
+    0.5455,
+    0.6364,
+    0.7273,
+    0.8182
+   ],
+   "validation_len_frac": 0.0909
+  },
+  "horizon_bins": 20,
+  "n_grid": 200,
+  "n_origins": 48,
+  "origin0_bin": 2400,
+  "origin_stride": 20
+ },
+ "data_manifest_sha256": "c62018da862aac99c929d1212d45ab0e87b521f62b6903ce22b015db0fab83e3",
+ "design_doc": "docs/MAGI_HG_M8_DRIFT_DESIGN.zh-CN.md",
+ "endpoints": {
+  "E_ARM": "D-RW vs D-EWMA-x raw NLL at T=1760, descriptive",
+  "E_FITCOST": "in-fit CV NLL change of drift fit vs D0",
+  "E_SELECT": "per-cell selected sigma_b/lambda distribution",
+  "E_T_DRIFT": "per-arm per-animal raw eval NLL slope vs log2(T), U1 primary",
+  "primary_criterion": "slope negative in >= 6/7 animals AND median raw NLL(T=1760) strictly below median raw NLL(T=110) under the same arm",
+  "secondary_criterion": "arm slope significantly below same-grid D0 cohort slopes (one-sided exact Wilcoxon p<=0.05 on per-animal slope differences D0 minus arm; positive = arm better)"
+ },
+ "execution_revisions": [],
+ "frozen_at_utc": "2026-12-17T00:00:00+00:00",
+ "gates": {
+  "G-CAUSAL": "perturbing counts/inputs after origin leaves drift-arm scoring outputs bitwise unchanged",
+  "G-DATA": "M8 artifact SHAs re-verified bitwise before use",
+  "G-FIN": "all NLL finite; count of cells with any rate >1e3 recorded",
+  "G-FOLD": "per-cell fold boundaries recorded; identical-formula recompute matches M8 folds for same T"
+ },
+ "grid": {
+  "animals": {
+   "CSH_ZAD_025": {
+    "dropout_fraction": 0.27423,
+    "eval_window": {
+     "length_s": 180.0,
+     "start_s": 4269.703718
+    },
+    "fit_end_anchor_s": 4209.70371846445,
+    "gap_s": 60.0,
+    "n_units": 83,
+    "unit_order_seed": 888001,
+    "unit_subsets": {
+     "16": [
+      219,
+      269,
+      663,
+      684,
+      718,
+      735,
+      738,
+      757,
+      764,
+      780,
+      783,
+      785,
+      805,
+      816,
+      995,
+      1011
+     ],
+     "32": [
+      12,
+      207,
+      216,
+      219,
+      256,
+      269,
+      273,
+      663,
+      673,
+      677,
+      684,
+      693,
+      694,
+      715,
+      718,
+      735,
+      738,
+      757,
+      760,
+      764,
+      778,
+      780,
+      783,
+      785,
+      797,
+      803,
+      804,
+      805,
+      816,
+      836,
+      995,
+      1011
+     ],
+     "8": [
+      663,
+      684,
+      735,
+      764,
+      780,
+      783,
+      785,
+      1011
+     ]
+    }
+   },
+   "DY_009": {
+    "dropout_fraction": 0.28292,
+    "eval_window": {
+     "length_s": 180.0,
+     "start_s": 2235.109165
+    },
+    "fit_end_anchor_s": 2175.1091649324153,
+    "gap_s": 60.0,
+    "n_units": 72,
+    "unit_order_seed": 888001,
+    "unit_subsets": {
+     "16": [
+      166,
+      214,
+      226,
+      251,
+      252,
+      256,
+      264,
+      270,
+      271,
+      278,
+      336,
+      342,
+      568,
+      577,
+      636,
+      641
+     ],
+     "32": [
+      166,
+      202,
+      214,
+      226,
+      235,
+      251,
+      252,
+      256,
+      264,
+      270,
+      271,
+      278,
+      286,
+      295,
+      328,
+      336,
+      342,
+      349,
+      567,
+      568,
+      577,
+      589,
+      616,
+      619,
+      623,
+      630,
+      633,
+      634,
+      636,
+      640,
+      641,
+      642
+     ],
+     "8": [
+      214,
+      226,
+      251,
+      270,
+      336,
+      342,
+      636,
+      641
+     ]
+    }
+   },
+   "DY_016": {
+    "dropout_fraction": 0.06188,
+    "eval_window": {
+     "length_s": 180.0,
+     "start_s": 2560.867119
+    },
+    "fit_end_anchor_s": 2500.867119212741,
+    "gap_s": 60.0,
+    "n_units": 118,
+    "unit_order_seed": 888001,
+    "unit_subsets": {
+     "16": [
+      91,
+      119,
+      144,
+      167,
+      174,
+      185,
+      195,
+      208,
+      213,
+      224,
+      247,
+      323,
+      342,
+      522,
+      584,
+      591
+     ],
+     "32": [
+      78,
+      91,
+      119,
+      138,
+      144,
+      145,
+      167,
+      174,
+      181,
+      185,
+      195,
+      196,
+      208,
+      213,
+      224,
+      236,
+      247,
+      268,
+      303,
+      319,
+      321,
+      323,
+      329,
+      339,
+      342,
+      522,
+      529,
+      542,
+      568,
+      578,
+      584,
+      591
+     ],
+     "8": [
+      144,
+      167,
+      174,
+      185,
+      213,
+      323,
+      342,
+      522
+     ]
+    }
+   },
+   "KS043": {
+    "dropout_fraction": 0.09681,
+    "eval_window": {
+     "length_s": 180.0,
+     "start_s": 3230.64592
+    },
+    "fit_end_anchor_s": 3170.645920066454,
+    "gap_s": 60.0,
+    "n_units": 56,
+    "unit_order_seed": 888001,
+    "unit_subsets": {
+     "16": [
+      34,
+      211,
+      216,
+      263,
+      278,
+      304,
+      343,
+      351,
+      355,
+      364,
+      387,
+      416,
+      440,
+      444,
+      489,
+      517
+     ],
+     "32": [
+      7,
+      34,
+      211,
+      216,
+      220,
+      263,
+      278,
+      286,
+      287,
+      304,
+      308,
+      327,
+      343,
+      351,
+      355,
+      364,
+      372,
+      386,
+      387,
+      397,
+      400,
+      410,
+      411,
+      416,
+      417,
+      440,
+      444,
+      457,
+      489,
+      501,
+      508,
+      517
+     ],
+     "8": [
+      34,
+      263,
+      278,
+      304,
+      351,
+      387,
+      416,
+      489
+     ]
+    }
+   },
+   "PL033": {
+    "dropout_fraction": 0.00651,
+    "eval_window": {
+     "length_s": 180.0,
+     "start_s": 2937.253377
+    },
+    "fit_end_anchor_s": 2877.2533768231174,
+    "gap_s": 60.0,
+    "n_units": 36,
+    "unit_order_seed": 888001,
+    "unit_subsets": {
+     "16": [
+      7,
+      10,
+      20,
+      36,
+      53,
+      97,
+      298,
+      327,
+      580,
+      582,
+      587,
+      588,
+      589,
+      612,
+      614,
+      630
+     ],
+     "32": [
+      7,
+      10,
+      20,
+      36,
+      50,
+      53,
+      55,
+      97,
+      273,
+      298,
+      327,
+      335,
+      580,
+      582,
+      587,
+      588,
+      589,
+      592,
+      595,
+      597,
+      598,
+      601,
+      612,
+      613,
+      614,
+      620,
+      630,
+      634,
+      660,
+      670,
+      734,
+      741
+     ],
+     "8": [
+      7,
+      10,
+      36,
+      327,
+      587,
+      589,
+      614,
+      630
+     ]
+    }
+   },
+   "PL050": {
+    "dropout_fraction": 0.02264,
+    "eval_window": {
+     "length_s": 180.0,
+     "start_s": 2602.528619
+    },
+    "fit_end_anchor_s": 2542.5286193127827,
+    "gap_s": 60.0,
+    "n_units": 41,
+    "unit_order_seed": 888001,
+    "unit_subsets": {
+     "16": [
+      35,
+      51,
+      77,
+      88,
+      89,
+      139,
+      147,
+      151,
+      538,
+      568,
+      581,
+      624,
+      632,
+      636,
+      672,
+      675
+     ],
+     "32": [
+      35,
+      43,
+      49,
+      51,
+      77,
+      83,
+      88,
+      89,
+      97,
+      102,
+      110,
+      129,
+      139,
+      147,
+      151,
+      538,
+      543,
+      564,
+      568,
+      575,
+      576,
+      579,
+      581,
+      624,
+      632,
+      636,
+      661,
+      662,
+      665,
+      672,
+      675,
+      735
+     ],
+     "8": [
+      77,
+      89,
+      139,
+      151,
+      538,
+      632,
+      636,
+      672
+     ]
+    }
+   },
+   "UCLA048": {
+    "dropout_fraction": 0.03374,
+    "eval_window": {
+     "length_s": 180.0,
+     "start_s": 2417.876871
+    },
+    "fit_end_anchor_s": 2357.8768709969017,
+    "gap_s": 60.0,
+    "n_units": 48,
+    "unit_order_seed": 888001,
+    "unit_subsets": {
+     "16": [
+      294,
+      301,
+      308,
+      499,
+      501,
+      506,
+      507,
+      508,
+      512,
+      516,
+      529,
+      531,
+      534,
+      539,
+      546,
+      620
+     ],
+     "32": [
+      280,
+      285,
+      290,
+      294,
+      301,
+      303,
+      304,
+      305,
+      307,
+      308,
+      499,
+      501,
+      506,
+      507,
+      508,
+      511,
+      512,
+      515,
+      516,
+      527,
+      529,
+      531,
+      534,
+      537,
+      539,
+      540,
+      543,
+      544,
+      546,
+      585,
+      620,
+      657
+     ],
+     "8": [
+      294,
+      301,
+      501,
+      506,
+      531,
+      534,
+      546,
+      620
+     ]
+    }
+   }
+  },
+  "cells": "7 animals x 5 T x 1 N = 35 fit cells; per cell 3 arms scored",
+  "n_label": "all",
+  "t_lattice_s": [
+   110,
+   220,
+   440,
+   880,
+   1760
+  ]
+ },
+ "non_goals": [
+  "no oracle arm",
+  "no time-varying dynamics weights",
+  "no cross-unit baseline",
+  "no N lattice"
+ ],
+ "parent_protocol": {
+  "path": "results/magi_hg/m8_scaling_protocol.json",
+  "sha256": "c6df6545e42c390fb3f864b469668180fa6fd73bdf381c7186391bea2a50af10"
+ },
+ "promotion": "none",
+ "schema": "magi_hg.m8_drift.protocol.v1",
+ "scored": false,
+ "scoring": {
+  "controls": [
+   "U0",
+   "U3"
+  ],
+  "machine": "score_strategy_set semantics bitwise; rate vector mu(t)=exp(beta0+b_drift(t)+x beta); D0 has b_drift=0",
+  "primary_strategy": "U1",
+  "pstats": "reuse M8 per-cell pstats artifacts bitwise (no re-estimation)"
+ }
+}
