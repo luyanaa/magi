@@ -217,7 +217,7 @@ P0-J cells 路径模式：`results/magi_hg/p0j_mismatch_decomposition_cells/<ani
 - `sim_d1`：I2 终止信息 `CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH`，`nit=113`、`nfev=njev=127`、`min_step_delta=2.2737367544323206e-11`、`proj=1.0139375107078858e-4 > 1e-4`，因此即使 `success=true` 且参考差 `1.0995790944434702e-9 <= 1e-3`，`G-STATIONARY=false`。I3 四起点均成功，选中 `jitter_b`（`F=-4789.89616353166`、`nit=140`、`proj=1.9861372384966103e-05`），参考差 `0.0`，五门全 true。I0 轨迹复现 `trace_ok=true`、`trace_param_max_abs_diff=0.0`。
 - `sim_d1` I1 最后提议 `proposal_delta=-0.25630912295855524`，`alpha=0.0`、`accepted=false`，早停于 4 次迭代；其 `param_stationary_direct_grad_max=35.07973629108624`。
 - `sim_d2` I2 在 `maxiter=200` 达到 `STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT`（`success=false`、`nfev=njev=211`、`proj=0.4567183157339174`）；从 I2 最终参数继续 500 次迭代仅到 `F=-4974.170512978864`，仍触及 `maxiter`、`proj≈0.003976`，最大梯度分量索引 31=`0.45672`、14=`0.41494`、35=`0.29357`，为平坦病态谷而非实现异常。I3 在 `maxiter_ref=500` 下 `success=false`，但 `F_ref=-4974.170514265592`、`proj=0.0017374756078201853`、参考差 `0.0`，因此 `G-REFERENCE=true`、`G-STATIONARY=false`、`G-TERMINATE=false`。
-- `sim_d2` I1 最后提议 `proposal_delta=-4.1764282074937`，`alpha=0.0`、`accepted=false`，`iterations=1`、`F` 不变；`param_stationary_direct_grad_max=154.648216877996`。
+- `sim_d2` I1 最后提议 `proposal_delta=-4.1764282074937`，`alpha=0.0`、`accepted=false`，`iterations=1`、`F` 不变；`param_stationary_direct_grad_max=152.85984431205327`（I0 为 `154.648216877996`）。
 - 仿真 I3 四起点：
 
 | cell | 起点 | F_final | nit | success | projected grad inf |
