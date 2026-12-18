@@ -1,0 +1,55 @@
+{
+  "schema": "magi_v2.z1_p3_dev_smoke.v1",
+  "scope": "Fixed-ROI development-only mask isolation. No outcome scoring, Blind-6 replay, or strategy selection.",
+  "blind6_archive_commit": "ec31bcdcd67ae9ca7a1f9492eeed8f42d3010230",
+  "replay_entrypoint": "experiments/zebrafish_v2_round/z1_p3_mask_causality.py",
+  "calibration_frames": [0, 256],
+  "eval_frames": [5040, 5195],
+  "roi_selection": "First 32 valid nonduplicate ROI columns from the first 256, screened only on the calibration slice.",
+  "roi_count": 32,
+  "rank": 6,
+  "slow_rank": 2,
+  "budget": 4,
+  "plan": "Consecutive disjoint packets of four ROI indices, cycling modulo 32.",
+  "dt_s": 0.5,
+  "gap_frames": 88,
+  "drop_slots_one_second": [0, 2],
+  "arms": ["raw_slow_drift", "causal_ewma"],
+  "advance_on_ack": [false, true],
+  "unavailable_raw_replacements": ["finite_1e5", "nan"],
+  "identical_fields": ["commands", "receiver_observations", "receiver_mean", "receiver_covariance", "reference_mean"],
+  "versions": {"python": "3.12.16", "numpy": "2.5.5", "scipy": "1.18.1", "h5py": "3.16.0", "hdf5plugin": "7.1.0"},
+  "fish": {
+    "5112020_f0_ok": {
+      "roi_indices": [0, 1, 2, 5, 6, 7, 8, 9, 11, 12, 14, 15, 16, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37],
+      "calibration_sha256": "aeb79577e348a3cffd1c59676ec5832c439d204d98b1d5fbea8b8747b77e48fc",
+      "eval_slice_sha256": "0937b372a0d0519f17c2a3f1b2f2610e38e5a8a0249070224a9327f11995a727",
+      "available_roi_values_per_replay": 1092,
+      "invariance_checks_passed": 8,
+      "delivered_positive_controls_passed": 4
+    },
+    "5112020_f1_ok": {
+      "roi_indices": [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33],
+      "calibration_sha256": "cae7422080c07ed3b9038c31d5ad3d3772369b7cb1eb2a10c7abc9102d5b8938",
+      "eval_slice_sha256": "3f14ac889b02264f6a39b7f5a69f3418d4187599837c8c1386d762cddd7779e9",
+      "available_roi_values_per_replay": 1092,
+      "invariance_checks_passed": 8,
+      "delivered_positive_controls_passed": 4
+    }
+  },
+  "unavailable_raw_invariance_checks_passed": 16,
+  "delivered_positive_controls_passed": 8,
+  "unit_tests": {
+    "passed": 41,
+    "elapsed_s": 1.15,
+    "interpreter": ".venv/bin/python",
+    "files": [
+      "tests/test_v2_z1_p3_mask_causality.py",
+      "tests/test_v2_z1_p_causality.py",
+      "tests/test_v2_z1_p2_and_z1_x.py",
+      "tests/test_v2_z2_invariants.py",
+      "tests/test_v2_z1_s_sync_objective.py",
+      "tests/test_v2_z3_blind6_protocol.py"
+    ]
+  }
+}

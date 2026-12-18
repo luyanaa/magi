@@ -1,0 +1,10 @@
+{
+ "schema": "magi_hg.param_store.bitvalidation.v1",
+ "store": "results/magi_hg/z_p0_c2_param_store_v1",
+ "n_fish": 22,
+ "pass": true,
+ "first_diff": null,
+ "execution": "fresh-process extraction pass1 + replay pass2, both sequential (--workers 1) main-process context per pinned contract; pass1 wrote into a byte-isolated scratch copy (.tmp_bitval22_store) so production pinned bundle bytes were never touched",
+ "runtime_note": "CPython 3.12.16, numpy 2.4.6, scipy 1.17.1",
+ "acceptance": "full 22-fish extraction-replay acceptance: bitwise-identical analysis payloads across both passes"
+}

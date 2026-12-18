@@ -1,0 +1,164 @@
+{
+  "schema": "magi_hg.h0_t.msc.protocol.v1",
+  "scope": "Wave 1 Experiment 3: two-subject offline within-run temporal holdout of native resting-state BOLD. Not cross-day longitudinal, online release validation, motion/HRF ground truth, anatomy validation, clinical assessment, external confirmation or promotion. No participant anatomy, task runs, other sessions, future model selection, credentials, uploads or Blind-6.",
+  "sources": {
+    "raw_prefix": {
+      "path": "results/magi_hg/h0_hcptrt_raw_prefix_v1_protocol.json",
+      "sha256": "1d7e7f0237c099af5510b62502c5d9b4c1904c8846dccc8840bce88d372a4429"
+    },
+    "pg2_metrics": {
+      "path": "results/magi_hg/pg2_v1_protocol.json",
+      "sha256": "5817dbda3152f576a28afcf5945f2419d233d75f150cf1ff15583d7c83cf1d0c"
+    },
+    "msc": {
+      "dataset": "ds000224",
+      "root": "https://s3.amazonaws.com/openneuro.org/ds000224/",
+      "dataset_description": "dataset_description.json",
+      "open_licenses": [
+        "CC0",
+        "CC0-1.0",
+        "PDDL",
+        "PDDL-1.0",
+        "ODC-PDDL-1.0"
+      ],
+      "session": "ses-func01",
+      "task": "rest",
+      "bold_pattern": "{subject}/ses-func01/func/{subject}_ses-func01_task-rest_bold.nii.gz",
+      "candidate_order": [
+        "sub-MSC01",
+        "sub-MSC02",
+        "sub-MSC03",
+        "sub-MSC04",
+        "sub-MSC05",
+        "sub-MSC06",
+        "sub-MSC07",
+        "sub-MSC08",
+        "sub-MSC09",
+        "sub-MSC10"
+      ],
+      "required_subjects": 2,
+      "rule": "Nominate sub-MSC01 and sub-MSC02 plus deterministic ascending reserves. Open a reserve only to replace a valid run with insufficient Schaefer-100 spatial/readout coverage. Stop immediately once two runs are admitted. A prefix-invariance or sensitivity-control failure on an otherwise spatially admissible run halts the experiment. Missing, truncated, version-mismatched or malformed sources are engineering failures, not an invitation to inspect a different dataset. No other object listing, session or anatomical sidecar."
+    }
+  },
+  "transport": {
+    "max_gets": 32,
+    "max_total_bytes": 4294967296,
+    "max_metadata_bytes": 65536,
+    "max_raw_gzip_bytes_each": 402653184,
+    "max_uncompressed_run_bytes": 536870912,
+    "max_frame_voxels": 1300000,
+    "max_frames": 818,
+    "socket_timeout_s": 40,
+    "rule": "Only the pinned TemplateFlow mirror+Git blob paths and exact anonymous MSC metadata/BOLD paths. Obtain and archive the source ETag and content length, then full exact If-Match download with no redirects, confirm version, complete length and archive SHA-256. For one transient read truncation, at most one exact pre-decode transport restart under the same caps/version; never retry integrity mismatch. Decode one NIfTI volume at a time from a bounded private temporary path. No raw images, coordinates, participant timestamps, traces or identifying metadata in the repo."
+  },
+  "stage0": {
+    "volumes": 818,
+    "nominal_tr_s": 2.2,
+    "max_abs_tr_delta_s": 1e-06,
+    "fit_window_half_open": [
+      4,
+      24
+    ],
+    "probe_frames": 48,
+    "withheld_indices_zero_based": [
+      7,
+      27
+    ],
+    "prefix_cuts_half_open": [
+      32,
+      40
+    ],
+    "gain_probe_frame": 30,
+    "minimum_available_fit_volumes": 19,
+    "poison_constant": 100000.0,
+    "required_parcels": 100,
+    "max_abs_prefix_delta": 0.0,
+    "rule": "Reuse the prelocked H0 native foreground, single-threaded rigid MNI T2 registration, Schaefer100 atlas projection and bounded non-wrapping current-volume translation (same thresholds and templates). At each of two cuts compare true truncation and future replacement by NaN or +1e5; compare withheld-value NaN and +1e5 independently (eight tests). Match fitted state, delivery state, finite mask, motion, nominal release time and every observed prefix value exactly; positive delivered gain and noncausal complete-probe mean must respond. No optimizer/model or forecast at stage 0. Real unmasked seed projection must also support all 100 parcels and emit a complete calibration-probe volume. Require both admissions before any Stage 1 score."
+  },
+  "stage1": {
+    "split_frames": {
+      "native_calibration": [
+        0,
+        24
+      ],
+      "fit": [
+        24,
+        324
+      ],
+      "embargo": [
+        324,
+        354
+      ],
+      "calibration": [
+        354,
+        490
+      ],
+      "evaluation": [
+        490,
+        818
+      ]
+    },
+    "release_time": "Volume i becomes available only at the nominal complete-volume edge (i+1)*2.2 s; offline only.",
+    "preprocessing": [
+      "raw_slow_drift",
+      "causal_ewma"
+    ],
+    "ewma_tau_s": 60.0,
+    "scale_floor": 1e-06,
+    "scale": "Train-only per-parcel z scale after each causal preprocessing arm; no pooled fit across runs or arms. Raw retains drift; EWMA uses (x-b)/max(abs(b),1e-6), b updated with the current admitted volume. Reset at fit and calibration, carry into evaluation. No embargo observations and no interpolated input where a frame is absent.",
+    "prediction_horizons_tr": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "models": [
+      "train_mean",
+      "persistence",
+      "diag_ar1",
+      "local_causal",
+      "pca_ou_8",
+      "pca_ou_16",
+      "pca_ou_32"
+    ],
+    "pca_dims": [
+      8,
+      16,
+      32
+    ],
+    "rho_cap": 0.995,
+    "ou_rho_min": 1e-06,
+    "local_mean_half_life_s": 60.0,
+    "draws": 16,
+    "rollout_tr": 20,
+    "planned_origin_count": 16,
+    "minimum_complete_origins": 8,
+    "seed": 20261703,
+    "scoring": {
+      "lags_frames": [
+        1,
+        4,
+        8
+      ],
+      "spatial_probe_prefix": 16,
+      "psd_probe_prefix": 16,
+      "diagnostic_tail_fit_sd": 5.0,
+      "epsilon_variance": 1e-12
+    },
+    "rule": "Fixed common non-overlapping outcome blocks starting at frame 490, then every 20 frames; initialize at the last preceding index. Score only windows with all 100 regions valid at origin and every target frame, same grid for all methods/arms, no replacements. If fewer than eight complete windows report engineering insufficiency; do not choose alternate horizons or subjects. Forecast MSE is the R1 cumulative-window joint mean over steps 1..h and 100 parcels. Fit only within the training split using complete frames and genuinely adjacent valid pairs; train mean/persistence have degenerate deterministic paths. Diagonal AR with positive bounded poles and fit Gaussian diagonal innovations, same poles plus prefix-gated frozen local mean for local_causal; PCA-OU with independent fitted positive latent poles and fitted innovation/readout scale, no future corrections. Freeze fit coefficients and fit Gaussian readout for an OBS-oracle projecting contemporaneous future rows, explicitly noncausal. Use PG2 per-window ES, amplitude, spatial_cov, temporal_cov, acf definitions, record per-run/arm and origin aggregate, no cross-width or inferential pooling. Calibration only warms causal state. No held-out normalization, model/threshold tuning, rank change or replacement based on model results. Recompute the causal predictors after poisoning the available future suffix from frame 654; predictions from earlier origins must be bitwise identical. OBS-oracle is deliberately excluded from that test.",
+    "forecast_prefix_cut_frame": 654
+  },
+  "runtime": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "nibabel": "5.4.2",
+    "simpleitk": "2.5.3",
+    "linear_algebra_backend": "scipy-openblas",
+    "blas_threads": 1
+  },
+  "artifacts": {
+    "result": "results/magi_hg/h0_t_msc_v1_results.json",
+    "report": "docs/MAGI_HG_H0_T_MSC.zh-CN.md"
+  }
+}

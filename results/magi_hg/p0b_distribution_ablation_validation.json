@@ -1,0 +1,330 @@
+{
+ "all_pass": true,
+ "checks": {
+  "G-PROTO": true,
+  "cell_flags_ok": true,
+  "cells_gates_all_pass": true,
+  "cells_present": true,
+  "protocol_sha_constant": true,
+  "references_mismatch_zero": true,
+  "score_cells_sha_ok": true,
+  "score_flags_ok": true,
+  "score_recalculated_matches": true,
+  "score_schema_ok": true
+ },
+ "design_doc": "docs/MAGI_HG_P0_STOCHASTIC_CONSISTENCY_DESIGN.zh-CN.md",
+ "design_doc_sha256": "71446a8e6e1a756cc483cf21ba2a3a771b603b8ee01616a48b6ccc33245102cc",
+ "gate_summary": {
+  "branch_verdicts": {
+   "latent_uncertainty_marginal": "latent_uncertainty_marginal_supported",
+   "shared_dependence_joint": "shared_dependence_joint_not_supported"
+  },
+  "cells": [
+   "ZM_2240",
+   "ZFM-02373",
+   "UCLA034",
+   "ZM_2241",
+   "CSH_ZAD_029",
+   "KS094"
+  ],
+  "gate_details_by_animal": {
+   "CSH_ZAD_029": {
+    "base_pmf_match_max": 1.3322676295501878e-15,
+    "causal_worst": 0.0,
+    "decoder_plugin_match": 0.0,
+    "max_rho": 0.893212460244731,
+    "min_P_h_eig": 0.12308169430629362,
+    "nlb_maxdiff": 0.0,
+    "pmf_row_sum_by_arm": {
+     "S0": 2.220446049250313e-16,
+     "S1": 4.440892098500626e-16,
+     "S2": 1.5543122344752192e-15,
+     "S3": 4.440892098500626e-16,
+     "S4": 4.440892098500626e-16,
+     "S4_uncal": 2.220446049250313e-16
+    },
+    "pmf_row_sum_max": 1.5543122344752192e-15,
+    "s2_joint_metrics_max_abs_diff": 0.0,
+    "s2_p0a_tail_repro_max_abs_diff": 1.5959455978986625e-16,
+    "s2_p2_pmf_match_max_abs_diff": 1.3322676295501878e-15,
+    "s3_selected_by_probe": [
+     2.0,
+     3.0,
+     3.0,
+     1.0,
+     3.0,
+     3.0,
+     1.0,
+     1.0,
+     1.0,
+     3.0,
+     1.0,
+     1.0
+    ]
+   },
+   "KS094": {
+    "base_pmf_match_max": 1.3322676295501878e-15,
+    "causal_worst": 0.0,
+    "decoder_plugin_match": 0.0,
+    "max_rho": 0.9239007007686192,
+    "min_P_h_eig": 0.12530337402276617,
+    "nlb_maxdiff": 0.0,
+    "pmf_row_sum_by_arm": {
+     "S0": 2.220446049250313e-16,
+     "S1": 2.220446049250313e-16,
+     "S2": 1.3322676295501878e-15,
+     "S3": 4.440892098500626e-16,
+     "S4": 4.440892098500626e-16,
+     "S4_uncal": 2.220446049250313e-16
+    },
+    "pmf_row_sum_max": 1.3322676295501878e-15,
+    "s2_joint_metrics_max_abs_diff": 0.0,
+    "s2_p0a_tail_repro_max_abs_diff": 1.5872719805187785e-16,
+    "s2_p2_pmf_match_max_abs_diff": 1.3322676295501878e-15,
+    "s3_selected_by_probe": [
+     0.1,
+     0.0,
+     1.5,
+     3.0,
+     1.5,
+     3.0,
+     3.0,
+     1.5,
+     0.0,
+     0.0,
+     2.0,
+     1.5
+    ]
+   },
+   "UCLA034": {
+    "base_pmf_match_max": 9.992007221626409e-16,
+    "causal_worst": 0.0,
+    "decoder_plugin_match": 0.0,
+    "max_rho": 0.9488165746780182,
+    "min_P_h_eig": 0.1606359949000546,
+    "nlb_maxdiff": 0.0,
+    "pmf_row_sum_by_arm": {
+     "S0": 2.220446049250313e-16,
+     "S1": 2.220446049250313e-16,
+     "S2": 8.881784197001252e-16,
+     "S3": 2.220446049250313e-16,
+     "S4": 2.220446049250313e-16,
+     "S4_uncal": 4.440892098500626e-16
+    },
+    "pmf_row_sum_max": 8.881784197001252e-16,
+    "s2_joint_metrics_max_abs_diff": 0.0,
+    "s2_p0a_tail_repro_max_abs_diff": 2.220446049250313e-16,
+    "s2_p2_pmf_match_max_abs_diff": 9.992007221626409e-16,
+    "s3_selected_by_probe": [
+     1.5,
+     0.75,
+     3.0,
+     3.0,
+     0.0,
+     0.0,
+     3.0,
+     0.75,
+     3.0,
+     3.0,
+     3.0,
+     3.0
+    ]
+   },
+   "ZFM-02373": {
+    "base_pmf_match_max": 1.1102230246251565e-15,
+    "causal_worst": 0.0,
+    "decoder_plugin_match": 0.0,
+    "max_rho": 0.7130867421950126,
+    "min_P_h_eig": 0.4172816617716218,
+    "nlb_maxdiff": 0.0,
+    "pmf_row_sum_by_arm": {
+     "S0": 2.220446049250313e-16,
+     "S1": 4.440892098500626e-16,
+     "S2": 1.3322676295501878e-15,
+     "S3": 2.220446049250313e-16,
+     "S4": 2.220446049250313e-16,
+     "S4_uncal": 2.220446049250313e-16
+    },
+    "pmf_row_sum_max": 1.3322676295501878e-15,
+    "s2_joint_metrics_max_abs_diff": 0.0,
+    "s2_p0a_tail_repro_max_abs_diff": 1.6726867829199021e-16,
+    "s2_p2_pmf_match_max_abs_diff": 1.1102230246251565e-15,
+    "s3_selected_by_probe": [
+     1.5,
+     3.0,
+     3.0,
+     1.0,
+     3.0,
+     3.0,
+     0.75,
+     1.5,
+     0.75,
+     3.0,
+     1.0,
+     3.0
+    ]
+   },
+   "ZM_2240": {
+    "base_pmf_match_max": 1.3322676295501878e-15,
+    "causal_worst": 0.0,
+    "decoder_plugin_match": 0.0,
+    "max_rho": 0.8519428439975487,
+    "min_P_h_eig": 0.2291197998834463,
+    "nlb_maxdiff": 0.0,
+    "pmf_row_sum_by_arm": {
+     "S0": 2.220446049250313e-16,
+     "S1": 4.440892098500626e-16,
+     "S2": 1.3322676295501878e-15,
+     "S3": 2.220446049250313e-16,
+     "S4": 2.220446049250313e-16,
+     "S4_uncal": 4.440892098500626e-16
+    },
+    "pmf_row_sum_max": 1.3322676295501878e-15,
+    "s2_joint_metrics_max_abs_diff": 0.0,
+    "s2_p0a_tail_repro_max_abs_diff": 1.3834419720915037e-16,
+    "s2_p2_pmf_match_max_abs_diff": 1.3322676295501878e-15,
+    "s3_selected_by_probe": [
+     3.0,
+     3.0,
+     3.0,
+     1.5,
+     3.0,
+     3.0,
+     3.0,
+     3.0,
+     1.5,
+     3.0,
+     3.0,
+     3.0
+    ]
+   },
+   "ZM_2241": {
+    "base_pmf_match_max": 1.3322676295501878e-15,
+    "causal_worst": 0.0,
+    "decoder_plugin_match": 0.0,
+    "max_rho": 0.8016799081127418,
+    "min_P_h_eig": 0.12923165666789904,
+    "nlb_maxdiff": 0.0,
+    "pmf_row_sum_by_arm": {
+     "S0": 2.220446049250313e-16,
+     "S1": 2.220446049250313e-16,
+     "S2": 1.1102230246251565e-15,
+     "S3": 2.220446049250313e-16,
+     "S4": 2.220446049250313e-16,
+     "S4_uncal": 4.440892098500626e-16
+    },
+    "pmf_row_sum_max": 1.1102230246251565e-15,
+    "s2_joint_metrics_max_abs_diff": 0.0,
+    "s2_p0a_tail_repro_max_abs_diff": 1.9223692622251422e-16,
+    "s2_p2_pmf_match_max_abs_diff": 1.3322676295501878e-15,
+    "s3_selected_by_probe": [
+     0.0,
+     3.0,
+     0.0,
+     1.5,
+     3.0,
+     2.0,
+     0.0,
+     3.0,
+     0.0,
+     0.5,
+     3.0,
+     0.0
+    ]
+   }
+  },
+  "gates_by_animal": {
+   "CSH_ZAD_029": {
+    "G-CAUSAL": true,
+    "G-DATA": true,
+    "G-FIN": true,
+    "G-NLB": true,
+    "G-PROTO": true,
+    "G-REPRO": true
+   },
+   "KS094": {
+    "G-CAUSAL": true,
+    "G-DATA": true,
+    "G-FIN": true,
+    "G-NLB": true,
+    "G-PROTO": true,
+    "G-REPRO": true
+   },
+   "UCLA034": {
+    "G-CAUSAL": true,
+    "G-DATA": true,
+    "G-FIN": true,
+    "G-NLB": true,
+    "G-PROTO": true,
+    "G-REPRO": true
+   },
+   "ZFM-02373": {
+    "G-CAUSAL": true,
+    "G-DATA": true,
+    "G-FIN": true,
+    "G-NLB": true,
+    "G-PROTO": true,
+    "G-REPRO": true
+   },
+   "ZM_2240": {
+    "G-CAUSAL": true,
+    "G-DATA": true,
+    "G-FIN": true,
+    "G-NLB": true,
+    "G-PROTO": true,
+    "G-REPRO": true
+   },
+   "ZM_2241": {
+    "G-CAUSAL": true,
+    "G-DATA": true,
+    "G-FIN": true,
+    "G-NLB": true,
+    "G-PROTO": true,
+    "G-REPRO": true
+   }
+  }
+ },
+ "promotion": "none",
+ "protocol_checks": {
+  "animals_keys": true,
+  "animals_order": true,
+  "arms_keys": true,
+  "arms_order": true,
+  "branches": true,
+  "design_doc": true,
+  "design_doc_sha": true,
+  "design_sha_written": true,
+  "gates_keys": true,
+  "geometry": true,
+  "independence": {
+   "external_validation_claim": true,
+   "independent_cohort_replication_claim": true,
+   "m3_assay_score_reuse": true,
+   "new_laboratory_or_external_cohort_claim": true,
+   "overlap_with_7_panel": true,
+   "p2_obs_scaling_archive_rescored": true,
+   "same_animals_as_p0a_moment_audit": true,
+   "same_animals_as_p1_external_mouse_replication": true,
+   "same_cohort_different_endpoint_or_dimension_not_independent_replication": true,
+   "same_public_release_as_7_panel": true,
+   "source_side_isolation_partition_claim": true,
+   "thresholds_pre_registered_no_post_hoc_adjustment": true
+  },
+  "independence_all": true,
+  "joint_common": true,
+  "model": true,
+  "physical_sha": true,
+  "promotion_none": true,
+  "quadrature": true,
+  "references_mismatch_zero": true,
+  "references_nonempty": true,
+  "schema": true,
+  "scored_false": true
+ },
+ "protocol_path": "results/magi_hg/p0b_distribution_ablation_protocol.json",
+ "protocol_sha256": "cf9e1ea926edcef853ee285572745e8cdaec7a4417cded02fbfaa96786adcebc",
+ "references_count": 43,
+ "references_mismatch_count": 0,
+ "schema": "magi_hg.p0b_distribution_ablation.validation.v1",
+ "scored": false
+}

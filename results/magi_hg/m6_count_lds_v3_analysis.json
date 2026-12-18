@@ -1,0 +1,96 @@
+{
+ "endpoints": {
+  "NB_minus_P": {
+   "negative_share": 1.0,
+   "per_animal": {
+    "CSH_ZAD_025": -0.033491040555694296,
+    "KS043": -0.0015708164332663421,
+    "PL050": -0.002258114590664384,
+    "UCLA048": -0.003724322926542678
+   },
+   "wilcoxon_negative": {
+    "mean": -0.010261073626541925,
+    "median": -0.002991218758603531,
+    "n": 4,
+    "p": 0.0625,
+    "p_exact": 0.0625
+   },
+   "wilcoxon_positive": {
+    "mean": -0.010261073626541925,
+    "median": -0.002991218758603531,
+    "n": 4,
+    "p": 1.0,
+    "p_exact": 1.0
+   }
+  },
+  "P_minus_G": {
+   "negative_share": 1.0,
+   "per_animal": {
+    "CSH_ZAD_025": -0.5102635279384585,
+    "KS043": -0.3919632554890129,
+    "PL050": -0.24963138337385915,
+    "UCLA048": -1.0793982303669258
+   },
+   "wilcoxon_negative": {
+    "mean": -0.5578140992920642,
+    "median": -0.4511133917137357,
+    "n": 4,
+    "p": 0.0625,
+    "p_exact": 0.0625
+   },
+   "wilcoxon_positive": {
+    "mean": -0.5578140992920642,
+    "median": -0.4511133917137357,
+    "n": 4,
+    "p": 1.0,
+    "p_exact": 1.0
+   }
+  },
+  "P_minus_H0": {
+   "negative_share": 0.5,
+   "per_animal": {
+    "CSH_ZAD_025": 0.02001646643118571,
+    "KS043": -0.014974186640013376,
+    "PL050": -0.02364910689971267,
+    "UCLA048": 0.03098224286688711
+   },
+   "wilcoxon_negative": {
+    "mean": 0.0030938539395866937,
+    "median": 0.0025211398955861664,
+    "n": 4,
+    "p": 0.6875,
+    "p_exact": 0.6875
+   },
+   "wilcoxon_positive": {
+    "mean": 0.0030938539395866937,
+    "median": 0.0025211398955861664,
+    "n": 4,
+    "p": 0.4375,
+    "p_exact": 0.4375
+   }
+  }
+ },
+ "inputs": {
+  "protocol": {
+   "path": "results/magi_hg/m6_count_lds_v3_protocol.json",
+   "sha256": "9416107317955bc7020ae2bb1f0d3e67917435e57c5b904c3e46321ca21395a1"
+  },
+  "results": {
+   "path": "results/magi_hg/m6_count_lds_v3_results.json",
+   "sha256": "22bf6c5f655c513d99da4d765a34dd2e960892d3831bc76b768d10f46a396b74"
+  }
+ },
+ "n_animals": 4,
+ "primary": {
+  "endpoint": "P_minus_G",
+  "negative_animals": 4,
+  "positive_animals": 0,
+  "rule_source": "protocol decision.rule (frozen verbatim)",
+  "verdict": "indecisive",
+  "wilcoxon_negative_p": 0.0625,
+  "wilcoxon_positive_p": 1.0
+ },
+ "promotion": "none",
+ "schema": "magi_hg.m6_count_lds.analysis.v2",
+ "scored": false
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "magi_hg.nl3.row9_synthetic_diagnostic.protocol.v1",
+  "scope": "Standalone exploratory synthetic diagnostic. Do not run NL3, read any animal signal, use a fitted animal parameter/readout, or access Blind-6. Do not amend the NL3 result or its decision rules.",
+  "base_seed": 630912,
+  "worlds": [
+    {"id": "white_null", "rho": 0.0},
+    {"id": "weak_color", "rho": 0.25},
+    {"id": "strong_color", "rho": 0.8}
+  ],
+  "replicates_per_world": 4,
+  "generator": {
+    "dimension": 8,
+    "rotation_radii": [0.92, 0.88, 0.83, 0.76],
+    "rotation_angles_radians": [0.15, 0.3, 0.48, 0.65],
+    "intercept_endpoints": [-0.025, 0.025],
+    "total_forcing_variance_endpoints": [0.04, 0.1],
+    "stationary_colored_fraction": 0.35,
+    "measurement_variance_multiple": 0.35,
+    "rule": "A has four radius-scaled two-dimensional rotation blocks; b and the diagonal of Q are evenly spaced between the endpoints. R = measurement_variance_multiple * Q. For every world Qs = (1-f)*Q and Qw = (1-rho^2)*f*Q; only persistence changes, not the instantaneous forcing variance. Simulate from the exact stationary augmented model with no burn-in. The fixed oracle competitor is m1 with the same A,b,R and the collapsed Q, identical in observation law to the rho=0 world. For nonzero rho it is a fixed reference, not the best possible m1.",
+    "fit_frames": 448,
+    "score_frames": 2520,
+    "score_warmup_frames": 120,
+    "seed_rule": "SeedSequence([base_seed, purpose, replicate, ...]); purposes 0 and 1 generate independent fit and score series, respectively, with streams paired across worlds. Purpose 2: [trial, origin] for paired-or-independent oracle ensembles. Purpose 3: [arm_index, origin] for the 100-step fitted-arm rollout witness. No parameters, seeds or origins depend on score outcomes."
+  },
+  "refit": {
+    "budgets": [100, 200],
+    "extension_iterations": 200,
+    "ridge_relative": 0.001,
+    "eigenvalue_floor": 0.000001,
+    "relative_loglik_tolerance": 1e-8,
+    "initial_noise_fractions": [0.2, 0.5, 0.8],
+    "initial_rho": 0.5,
+    "nested_start_colored_fraction": 0.2,
+    "rule": "At each ordinary budget use the NL2 m1/m2/m3 fitting policy, including the training-only m3 parent choice. For the extension, continue the selected 200-step m1 and m3 fits for up to 200 more iterations, and also try one up-to-200-step m3 start from the extended m1 fit embedded at rho=0 (floor both splits; disclose any change to their sum). Select extended candidates by likelihood recomputed on the returned training parameters, with their initial candidates eligible. Report continuation-only and multi-start outcomes separately; m2 stays fixed at its 200-step fit in the extension. Record fit diagnostics and distinguish capping from convergence."
+  },
+  "scoring": {
+    "path_frames": 55,
+    "windows": [4, 16],
+    "draws": [8, 64],
+    "draw_repeats_per_forecast": 8,
+    "diagnostic_gain_reference_nats_per_dim": 0.005,
+    "numerical_tolerance": 1e-10,
+    "rule": "Use mean one-step NLL over the post-warmup common score origins. Use 16 evenly spaced picks from the stride-55 origin grid; 4 are an evenly spaced subset. At each fixed history compare known truth vs collapsed reference: exact one-step Gaussian KL, exact joint path Gaussian KL, expected dimension-normalized energy-score regret under the true law, and sampled energy-score differences. Change draw count and window count separately and together with arm-independent normals; also compare shared observation-space normals at 64 draws and 16 windows. Reuse windows, truth and nested prefixes of draws. Archive eight rerandomizations at fixed truth to isolate ensemble noise; these are not independent datasets. Also score the three 100-step fitted arms at 8 draws and 4 windows using the original conditional rollout routine with independent arm streams. Positive margins favor m3 (or the true oracle over the fixed m1 reference).",
+    "required_checks": "White-null oracle predictive means, covariances, sample log scores, expected KL/energy margins and coupled energy margins must agree within numerical_tolerance. The dense conditional Gaussian path log score must match the causal-chain likelihood for both oracle arms. Expected regrets must be nonnegative up to the numerical tolerance."
+  },
+  "interpretation": "Descriptive pilot, not a calibrated classifier or a power estimate. Count signs and contrasts, not p-values. The 0.005 reference is descriptive only. If the null oracle agrees yet the refits rank differently, the ranking cannot recover an observationally equivalent label. Under color, compare the oracle and fitted margins to localize a possible estimation loss; a fixed-reference oracle win alone does not establish family separation. Compare expected energy regret with the within-truth ensemble variation and between-dataset variation; more draws do not add observed truth. The score is chart-space synthetic, not validation of the NL3 hidden-probe endpoint.",
+  "artifact": "results/magi_hg/nl3_row9_synthetic_diagnostic_v1_results.json"
+}

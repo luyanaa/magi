@@ -1,0 +1,60 @@
+{
+  "schema": "magi_hg.pg1.protocol.v1",
+  "scope": "One-shot paired PG1 development-only comparison of continuous-time OU drift families. No Blind-6, salt, taxis, schedules, real hardware, cross-animal transfer, or PG2 scoring.",
+  "inherited_source_revision": "c0bbd3bc87c2c6f91f360ef6b08c7edddfa957a1",
+  "data": {
+    "release": "Palieri, 10.5281/zenodo.10281421, two previously used long temperature development recordings",
+    "fish": [
+      {"id": "5112020_f0_ok", "rois": 21268, "traces_sha256": "7c69efb5058cefc9859ea57f6cd81e75eed974f01f41f4da0f996bd62dc05ba7"},
+      {"id": "5112020_f1_ok", "rois": 17812, "traces_sha256": "ebde842adaafd07b218a4dde465ccb8cdd34880a53a3d23d5d9ffbf1f01d6be0"}
+    ],
+    "dt_s": 0.5,
+    "fit_frames": [0, 3780],
+    "cal_frames": [3780, 5040],
+    "eval_frames": [5040, 7560],
+    "roi_seed_first_fish": 20261290,
+    "historical_design_count": 4096,
+    "context_rois": 512,
+    "probe_rois": 512,
+    "roi_rule": "Use Z1-P fit-only validity and exact-duplicate filter, then its seeded permutation. Sort the first context_rois entries for context and entries [historical_design_count:historical_design_count+probe_rois] for score probes. Probe fit traces are used only to fit a shared observation readout and its residual variances."
+  },
+  "design": {
+    "primary_dim": 64,
+    "sensitivity_dim": 32,
+    "slow_rank": 4,
+    "slow_basis_tau_s": 180.0,
+    "scale_floor": 1e-6,
+    "chart": "Z1-P raw_slow_drift chart fit solely to context ROI fit frames, with seed equal to ROI seed plus fish index. Use the nested leading d columns and scale their fit-time scores to unit standard deviation. No online EWMA, dF/F, future inputs, or post-origin assimilation.",
+    "horizons_frames": [9, 27, 55],
+    "primary_horizon_frames": 55,
+    "origin_stride_frames": 55,
+    "origin_rule": "In each scored split take its first frame as first origin, then uniform strides while every target remains in that split. Initialize from the current context observation via the shared frozen projection. No scoring origin is selected by signal. Cal is descriptive only; no tuning on cal or eval."
+  },
+  "fit": {
+    "arms": ["diagonal_ou", "coupled_dissipative_r2", "oscillatory_blocks"],
+    "descriptive_legacy_reference": "diagonal_ou_moments_ref, Z1-P moment-fit rates on the same context chart, common origin and probe model. This is a second diagonal guard on primary RMSE, not a tuning arm or a v2 result reproduction.",
+    "damping_rates_per_s": [0.0009765625, 4.0],
+    "coupling_rank": 2,
+    "coupling_init_per_column_s_inv_sqrt": 0.1,
+    "coupling_penalty": 0.001,
+    "omega_nyquist_fraction": 0.5,
+    "optimizer": {"maxiter": 1000, "ftol": 1e-11, "gtol": 1e-7, "maxls": 30},
+    "objective": "All three use the same exact-discrete half one-step latent squared error summed over dimensions and averaged over fit transitions. Add the same coefficient times squared Frobenius norm of the structured correction to each non-diagonal arm. Diagonal is the bounded analytic optimum. Coupled F=-D-UU^T: seed U with the leading eigenvectors of the symmetric unpenalized drift gradient at the diagonal fit. Oscillatory F=-D+S: disjoint consecutive chart-mode pairs, each initialized at its diagonal fit and zero angular speed; absolute angular speed at most omega_nyquist_fraction times pi/dt. No dense F arm.",
+    "innovation_var_floor": 1e-6,
+    "probe_residual_var_floor": 0.0001,
+    "noise_rule": "Shared diagonal continuous diffusion is obtained by exactly mapping each matched diagonal OU fit one-step residual variance (population second moment) to diffusion. Fit one linear whitened-latent-to-standardized-probe readout per fish/d using fit rows only, and common diagonal probe residual variance from that fit. Compute exact finite-horizon OU innovation covariance from the stationary Lyapunov equation. Plug-in origin is fixed; forecast marginal variance excludes origin-state uncertainty."
+  },
+  "acceptance": {
+    "min_primary_rmse_gain_fraction_vs_both_diagonals": 0.01,
+    "max_short_rmse_increase_fraction_vs_matched_diagonal": 0.01,
+    "max_primary_marginal_nll_increase_nats_vs_matched_diagonal": 0.02,
+    "max_task_weighted_homogeneous_gain": 4.0,
+    "numeric_abs_tol": 1e-9,
+    "task_metric_rank_tol_rel": 1e-12,
+    "semigroup_first_s": 0.37,
+    "resolved_min_cycles_over_fit": 1.0,
+    "resolved_max_omega_fraction_of_cap": 0.95,
+    "rule": "For each structured arm independently, both fish at primary_dim must pass convergence, dissipativity, Lyapunov, PSD and transition/covariance semigroup checks, full-rank readout-weighted gain guard, primary RMSE gain versus both diagonal references, and the short RMSE and primary marginal Gaussian NLL guardrails. The oscillator additionally needs at least one allowed complex eigenpair per fish within the specified frequency interior and fit-span resolution; this is a numerical frequency proxy, not intrinsic rhythm identification. Sensitivity dimension and marginal 90% coverage are descriptive. A pass qualifies only for a later independent locked test; no pooled-window inference or refit after scoring."
+  },
+  "output": "results/magi_hg/pg1_v1_results.json"
+}

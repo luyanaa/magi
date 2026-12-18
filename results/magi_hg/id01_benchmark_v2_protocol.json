@@ -1,0 +1,50 @@
+{
+  "schema": "magi_hg.id01.synthetic_benchmark.protocol.v2",
+  "scope": "Synthetic only. Preserve the existing MAGI-HG neural-only C0 policies (250 ms short candidate; 1 s at 5–30 s), all named hardware/intervention holds and all historical results. Do not read/checksum animal data, old M0-Stim outcome payloads, Blind-6, Palieri or ZAPBench; no network access. No thresholds for real VAL or biological mechanism, no causal attribution of PG1/PG2 outcomes, no sampler/scheduler/model/animal promotion.",
+  "sources": {
+    "legacy_protocol": {"path": "results/magi_hg/longitudinal_launch_v1_protocol.json", "sha256": "ff973c746cf66844847462b05ef1180eac0fa567a23161db72098def8d647e61", "commit": "874a674d3bb587a8ab357b3db96a283a461c40e3"},
+    "legacy_synthetic_result": {"path": "results/magi_hg/id01_launch_v1_results.json", "sha256": "24d63b773c30784fb04599de1d0ecd6fb9394a6e553b53bd829cc74b19b1ea70"},
+    "code_sha256": {
+      "experiments/magi_hg_round/id01_launch.py": "3691b194ca45d8dfd6b2117258da33733272033814477abde579274fed2f2e6e",
+      "experiments/magi_hg_round/launch_contract.py": "5fb6c26d9eb41dbbb6668452336f5d3a944fcecb37a41d97ae75faa533b81243"
+    }
+  },
+  "legacy_repeat": {
+    "independent_seed": 90276143,
+    "id0_steps": 512, "id0_test_steps": 84, "id0_short_path": 18,
+    "expected_cells": 72, "replicates_per_cell": 1024, "train_unused_test_pairs": [28,4,16], "bins_ms": 10,
+    "rule": "Run the original ID0 exact recovery, similarity, equal-energy, observed sensitivity and four-component truth-replacement diagnostics and original ID1 engine with only the seed changed in memory. Preserve all nine power SNRs and eight nuisance/interaction cells, exact response and improvement criteria, paired true/independent-pseudo innovations, and the original negative controls. Original headline: first declared SNR with joint pass >=0.80 in every b>0, f>0 cell and joint pass <=0.05 in every structural-null b=0 or f=0 cell. Wilson 95% intervals are descriptive over synthetic replicates. Report point gates exactly, all per-arm and per-regime results, and new vs old headline (no pooling, interpolation, seeking a different seed or requiring agreement as a validity gate). A missing threshold is a valid outcome. Do not overwrite or re-run the original seed artifact."
+  },
+  "id0_fisher": {
+    "input_seed": 90276144, "steps": 32,
+    "transition": [[0.82,0.11],[-0.06,0.76]], "input_gains": [[0.75,0.18],[-0.22,0.45]],
+    "initial_mean": [0.2,-0.3], "initial_covariance": [[0.3,0.04],[0.04,0.2]],
+    "process_covariance": [[0.12,0.025],[0.025,0.08]], "measurement_variance": 0.3,
+    "mixed_readout": [[1.0,0.25]], "similarity": [[1.25,0.4],[-0.2,0.9]],
+    "scenarios": [
+      {"name":"full_rank1", "readout":"full", "input":"rank1", "state_rank":2, "gain_rank":2},
+      {"name":"full_rank2", "readout":"full", "input":"rank2", "state_rank":2, "gain_rank":4},
+      {"name":"mixed_rank1", "readout":"mixed", "input":"rank1", "state_rank":2, "gain_rank":2},
+      {"name":"mixed_rank2", "readout":"mixed", "input":"rank2", "state_rank":2, "gain_rank":4},
+      {"name":"hidden_rank2", "readout":"hidden", "input":"rank2", "state_rank":1, "gain_rank":2},
+      {"name":"mixed_zero", "readout":"mixed", "input":"zero", "state_rank":2, "gain_rank":0}
+    ],
+    "rank_relative_tolerance": 1e-10, "derivative_step": 1e-5, "derivative_atol": 2e-8,
+    "moment_identity_atol": 1e-11, "legacy_exact_atol": 1e-10,
+    "rule": "Measure full trajectory of t=0..32 in a stable 2D stochastic LGSSM. Fixed balanced +/-e1 and +/-e2 cycles permuted with PCG64, rank1 retains the same signs but sets all directions to e1, total energy identical; zero excitation is a separate control. Full H=I; mixed H as declared; hidden H=[1,0] with the same diagonal of A and zero off-diagonals. Compute finite-horizon state observability rank and covariance-aware observed-output Fisher separately for row-major entries of B and log scale beta where Q=exp(beta) Q0 at beta=0; A, H, P0, R fixed for this parametric comparison. No ridge before rank. Compute B Fisher from the whitened mean Jacobian and beta Fisher from half the Frobenius norm squared of the whitened covariance derivative, with zero mixed block; confirm by central finite differences. Verify equality of stacked Gaussian means and covariances for the mixed/2-input case under joint invertible similarity of A,B,H,m0,P0,Q, leaving R unchanged with nonzero parameter changes. Positive state rank is not evidence of all parameter directions; nonzero local Fisher is conditional on the fixed parameterization."
+  },
+  "id1_oracle_diagnostic": {
+    "seed": 90276145, "validation_trials_per_cell": 8192, "maximum_abs_z_mc_se": 5.0, "guard_gap_bins": 4, "risk_gain_gate": 0.02,
+    "witness_cells": [
+      {"snr_power":0,"noise_ar1":0.75,"state_baseline_sd":0.5,"interaction_fraction":0.5},
+      {"snr_power":0.32,"noise_ar1":0,"state_baseline_sd":0.5,"interaction_fraction":0.5},
+      {"snr_power":0.64,"noise_ar1":0.75,"state_baseline_sd":0.5,"interaction_fraction":0.5},
+      {"snr_power":1.28,"noise_ar1":0.75,"state_baseline_sd":0,"interaction_fraction":0.5}
+    ],
+    "information_sets": ["pre_mean_only","pre_mean_plus_oracle_state"],
+    "models": ["no_response","fixed_kernel","conditional_kernel"],
+    "rule": "Use one dimensionless readout from the same known Gaussian model, unit-variance stationary AR(1), p=b*z+average(pre noise), independent z~N(0,1), the same 18+4+28 bins, and the original centered, orthogonal unit-RMS kernels. Compute population conditional mean/risk using X=[p] or X=[p,z] with known nuisance, correct background AR covariance across the gap and no future labels. All three oracle heads share the optimal background for their X; add no response, the fixed response, or fixed plus conditional response. Archive best-case C vs fixed and C vs no-response relative population MSE separately and the first registered SNR reaching 2% within each background/information set. Do not conflate these levels with finite-trial pass probabilities, the historical empirical joint gate, or biological floors. Verify risk algebra against independently drawn trial losses (trial-level Monte Carlo SE, <=5 SE) in the four frozen witnesses, both information sets and all three heads; require conditional vs fixed incremental risk to be zero up to 1e-11 for SNR=0, moderation f=0, or inability to observe z (b=0 for pre_mean_only); absolute response gain must be zero at SNR=0. No model chosen from oracle diagnostics."
+  },
+  "runtime": {"python":"3.12.16", "numpy":"2.4.6", "blas_threads":1},
+  "artifacts": {"result":"results/magi_hg/id01_benchmark_v2_results.json", "report":"docs/MAGI_HG_ID01_SYNTHETIC_BENCHMARK_V2.zh-CN.md"}
+}

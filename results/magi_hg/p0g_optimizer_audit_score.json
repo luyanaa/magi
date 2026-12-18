@@ -1,0 +1,52 @@
+{
+ "accepted_backtracked_steps": 3,
+ "cells": {
+  "degenerate_d1_fit_k2": {
+   "path": "results/magi_hg/p0g_optimizer_audit_cells/degenerate_d1_fit_k2_p0g_optimizer_audit_cell.json",
+   "sha256": "7b2098b405940b5f04f11a35cbb2b101701255456cc41b3d0c9419170d47a3be"
+  },
+  "sim_d1": {
+   "path": "results/magi_hg/p0g_optimizer_audit_cells/sim_d1_p0g_optimizer_audit_cell.json",
+   "sha256": "6b2b825e9c3081fd5f96d1222f67293645e5a0c59794fe2c9a1d8a8e7552516a"
+  },
+  "sim_d2": {
+   "path": "results/magi_hg/p0g_optimizer_audit_cells/sim_d2_p0g_optimizer_audit_cell.json",
+   "sha256": "81fe110233032f348b19bd4a579e037e7ea03656a2cbbfe3b64040aec23199ae"
+  },
+  "sim_d4": {
+   "path": "results/magi_hg/p0g_optimizer_audit_cells/sim_d4_p0g_optimizer_audit_cell.json",
+   "sha256": "cdd2da757e1875001faf1b246738199eae1d06d15dd987bb8b0e30578c046157"
+  }
+ },
+ "created_utc": "2026-12-18T00:24:48Z",
+ "degenerate_activation_any": true,
+ "design_doc": "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_DESIGN.zh-CN.md",
+ "design_doc_sha256": "ffefc0be6e1ec28c8fbd71f88dc4489d1f5b09640177ddff721cf77184b8c2c6",
+ "gates": {
+  "G-ALL": true,
+  "G-AUDIT": true,
+  "G-CONV": true,
+  "G-DATA": true,
+  "G-FINITE": true,
+  "G-GRAD": true,
+  "G-MONO": true,
+  "G-PROTO": true
+ },
+ "grad_check_count": 145,
+ "grad_fd_tol": 0.0001,
+ "m6_negative_convergence": [],
+ "m6_negative_convergence_count": 0,
+ "max_emission_grad_rel_diff": 5.592476161053182e-08,
+ "max_reproduction_diff": 0.0,
+ "promotion": "none",
+ "protocol_path": "results/magi_hg/p0defg_protocol.json",
+ "protocol_sha256": "5ef6eed3c667826720f9f70322404afd704bab67cb8277eb3bbd58fe194d90a2",
+ "schema": "magi_hg.p0g_optimizer_audit.score.v1",
+ "scored": false,
+ "verdict": "PASS",
+ "wrapper_improves_over_m6": {
+  "sim_d1": 4.059894743185396,
+  "sim_d2": 3.4919835812806923,
+  "sim_d4": 2.112752757643648
+ }
+}

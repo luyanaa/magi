@@ -1,0 +1,108 @@
+{
+  "schema": "magi_hg.pg2_d.protocol.v1",
+  "scope": "Development-only, low-cost attribution diagnostics for the frozen PG2 two-fish generation result. No Blind-6, salt, taxis, new datasets, schedule refits, PG1/PG2 promotion changes, hardware, intervention, or external release. All diagnostics use the two pinned Palieri development traces, the PG1 context/probe panels, the PG2 chart fits, and the PG2 conditional origins/seed stream.",
+  "frozen_inputs": {
+    "pg2_protocol_path": "results/magi_hg/pg2_v1_protocol.json",
+    "pg2_protocol_sha256": "5817dbda3152f576a28afcf5945f2419d233d75f150cf1ff15583d7c83cf1d0c",
+    "pg2_runner_path": "experiments/zebrafish_v2_round/pg2_slow_fast_generation.py",
+    "pg2_runner_sha256": "df9b07a01ddcbeecf1dab91e7d5b75d8c0d48e680fdedbda04e1727378585ebb",
+    "pg2_results_path": "results/magi_hg/pg2_v1_results.json",
+    "pg2_results_sha256": "aa1f08e7fb4f6ac7af00e8e65f7786209fd27bab9ec2f39535bdde4620126166",
+    "pg1_protocol_path": "results/magi_hg/pg1_v1_protocol.json",
+    "pg1_protocol_sha256": "19b43436e8b9cc398e498d2b0a12975addd7ea1c866ddf97b66f75001a6590ce",
+    "pg1_loader_path": "experiments/zebrafish_v2_round/pg1_structured_ou.py",
+    "pg1_loader_sha256": "615cfd97af0b436869e97da62f702c957e89f0fdf8cd99c4e316a7a309cc189d",
+    "development_fish": [
+      {"id": "5112020_f0_ok", "traces_sha256": "7c69efb5058cefc9859ea57f6cd81e75eed974f01f41f4da0f996bd62dc05ba7"},
+      {"id": "5112020_f1_ok", "traces_sha256": "ebde842adaafd07b218a4dde465ccb8cdd34880a53a3d23d5d9ffbf1f01d6be0"}
+    ],
+    "fit_frames": [0, 3780],
+    "middle_frames_not_scored": [3780, 5040],
+    "eval_frames": [5040, 7560],
+    "dt_s": 0.5,
+    "context_rois": 512,
+    "probe_rois": 512,
+    "primary_total_slots": 64,
+    "sensitivity_total_slots": [32],
+    "slow_rank": 4,
+    "fast_slots_slow_fast": 60,
+    "fast_slots_colored": 44,
+    "residual_slots_64": 16,
+    "residual_slots_32": 8,
+    "conditional_origins_per_fish": 16,
+    "conditional_frames": 55,
+    "draws": 16,
+    "base_seed": 20261620,
+    "stationary_frames": 360
+  },
+  "claim": "The frozen PG2 result rejects promotion of slow_fast and slow_fast_colored, but it does not identify which component is responsible: latent truth is unavailable, probes are observations, and an open-loop failure can arise from readout reconstruction, initial state, accumulated propagation, or innovation distribution. This protocol pre-locks four attributable substitutions that change one component at a time while holding the frozen PG2 data, chart, fits, slots, seeds, A, H, Q and measurement model fixed where applicable. The outputs are diagnostics, not new promotion tests.",
+  "parity": {
+    "baseline_recomputation": "Recompute every frozen PG2 conditional and stationary window statistic from the pinned inputs using an unchanged copy of the PG2 generator fit and rollout path. Compare every per-window metric and every aggregate mean to results/magi_hg/pg2_v1_results.json.",
+    "abs_tolerance": 1e-9,
+    "require_all_windows": true,
+    "slot_accounting": "No arm adds stochastic slots. diagonal_ou keeps 64 or 32 raw chart slots; slow_fast keeps 4 slow plus 60 fast at 64 and 4 plus 28 at 32; slow_fast_white and slow_fast_colored keep 4 slow, 44 fast and 16 residual at 64 and 4, 20, 8 at 32. No extra 80-slot fast state is introduced.",
+    "seed_rule": "Baseline and all substitutions reuse SeedSequence([20261620, fish index, total slots, regime flag, origin frame]) streams. Diagnostic streams use disjoint pre-locked regime flags: D1 measurement noise 100, D2/D3 unchanged origin rollouts 0 unless a new random stream is explicitly needed, D3 reset 200, D4 Gaussian 300, D4 joint-row shuffled 301, D4 joint-row sequential 302, D4 stationary 400 plus sampler flag, and D4 shared measurement noise 350. No stream is selected by score."
+  },
+  "d1_obs_oracle": {
+    "question": "How much PG2 probe error remains when the latent trajectory is replaced by the future same-instant context projection passed through the arm's existing train-fitted readout?",
+    "latent_rule": "For each future frame, compute the PG1 chart projection from the 512 context ROIs only. diagonal_ou uses its raw projected scores. slow_fast, slow_fast_white and slow_fast_colored replace the first four projected scores by the frozen causal EWMA 180 s anchor and keep the remaining raw projected scores; this exactly matches the anchored features used to fit those arms. No probe value is an input.",
+    "readout_rule": "Use each arm's frozen train-fitted linear readout and probe measurement variance. Do not refit a decoder, do not change latent state, and do not use a probe-derived correction.",
+    "ensemble_rule": "Decode the deterministic oracle latent path, then add 16 independent measurement-noise draws from the arm's fitted diagonal probe SD using regime flag 100. Report also the noiseless single-member oracle errors for amplitude, spatial covariance, temporal covariance, ACF and PSD; do not compare its energy score to a 16-draw energy score.",
+    "scope": "All four arms and both budgets. slow_fast_white and slow_fast_colored must produce identical oracle paths and metrics because they share readout and anchored features; a mismatch is a failure of the diagnostic.",
+    "interpretation": "This is a non-causal reconstruction-floor reference. It uses future context observations, is not deployable, cannot be promoted, and isolates the observation/readout floor rather than dynamics. A low floor means PG2 error is not explained by decoder or probe reconstruction; a high floor means the context chart and train-fitted readout cannot represent the probes even with future context.",
+    "not_attempted": "No true decoder replacement is attempted in this protocol. The OBS-oracle uses the frozen train-fitted readout, so no decoder-substitution effect is claimed."
+  },
+  "d2_initial_state": {
+    "question": "How much of PG2 error is attributable to the initial state alone?",
+    "causal_assimilation": {
+      "rule": "Hold A, H, Q and the rollout seed fixed. Replace only the origin state by a causal multi-frame EWMA of the projected context state with pre-locked tau 2.0 s. For diagonal_ou apply it to all slots. For slow_fast and the two residual arms keep the first four slots at the frozen 180 s anchor and apply the 2.0 s causal EWMA only to the remaining projected slots. Use context at or before the origin only.",
+      "status": "causal and potentially deployable; still diagnostic, not promoted."
+    },
+    "noncausal_backcast": {
+      "rule": "Hold A, H, Q and the rollout seed fixed. Estimate the origin state from context projections at frames o, o+1, o+2, o+3, o+4 by a ridge-regularized fixed-A backcast: minimize sum_k ||z_(o+k) - A^k z0||^2 + lambda ||z0||^2 with pre-locked lambda 1e-3. Use the full block transition implied by the fitted generator, including the residual block when present. Do not use probes.",
+      "matching_window": "Discard the first four generated frames and score generated frames 5 through 55 against probes o+5 through o+55 on both the backcast and the matched baseline. This is exactly the post-start +2.0 s window.",
+      "status": "non-causal reference; explicitly not deployable and not promoted."
+    },
+    "scope": "All four arms and both budgets. Report paired per-window differences and fish means for baseline, causal assimilation, and non-causal backcast on the backcast matching window.",
+    "interpretation": "A causal-assimilation gain isolates initial-state estimation. A backcast gain is only an upper reference for how much future context could repair the start. A causal gain without a backcast gain, or a backcast gain without a causal gain, is mixed evidence and must not be forced into a single initial-state root cause."
+  },
+  "d3_prior_reset": {
+    "question": "How much error is accumulated propagation after the origin, and how much is one-step reconstruction, when A, H and Q are held fixed?",
+    "reset_rule": "Hold the frozen generator A, H and Q. For every target frame t>o, set the prior mean to the context-derived latent state at t-1 (same anchored/raw feature definition as the arm), draw one model innovation with covariance Q and one measurement-noise draw, and decode the one-step prediction. Never read probes. This is a per-frame prior context reset, not an open-loop forecast.",
+    "realized_innovation_rule": "Report the realized latent change e_t = z_t - A z_(t-1) from context projections as a descriptive quantity. It contains context-chart reconstruction error as well as any state change; it is not the process innovation and must not be called one. Report its mean, covariance, and maximum absolute deviation from the fitted model Q.",
+    "decomposition_rule": "For the deterministic mean paths in probe space, report per-window mean squared error and the exact sum of a propagation term ||open-loop mean - oracle mean||^2, a reconstruction term ||oracle mean - truth||^2, and twice their cross term. Report the cross term separately; do not present the three terms as additive error shares or independent causes.",
+    "scope": "All four arms and both budgets. Compare the reset ensemble to the matched open-loop ensemble on all 55 frames.",
+    "interpretation": "A reset gain measures the contribution of accumulated open-loop propagation relative to one-step context-conditioned prediction. It cannot establish that A is misspecified because the reset injects future context observations and realized changes. No A replacement is attempted here. If reset gains and oracle floors disagree across fish or budgets, report mixed evidence."
+  },
+  "d4_innovation_shape": {
+    "question": "With initial state, A, H, Q first and second moments, and slots fixed, does replacing Gaussian innovations by train-only real proxy latent innovations change conditional generation error?",
+    "proxy_rule": "From the exact fitted arm coordinates, compute train-only proxy innovations e_t = z_(t+1) - A z_t for t in the fit prefix only. Never compute innovations from evaluation probes and never update a latent state with an evaluation probe.",
+    "q_matching_rule": "Hold the fitted model innovation covariance Q. Center the training innovation pool, whiten it with its exact sample covariance, then rescale by the fixed model factor so that the pool has exactly zero mean and covariance Q up to numerical precision. Report the pool maximum absolute covariance defect. Do not change Q, A, H, measurement noise, initial state or slots.",
+    "arms": ["diagonal_ou", "slow_fast", "slow_fast_colored"],
+    "samplers": {
+      "gaussian": "IID standard-normal innovations, the frozen PG2 process law.",
+      "joint_row_shuffled": "Resample complete train innovation rows jointly with replacement, preserving cross-slot joint dependence but destroying temporal order.",
+      "joint_row_sequential": "Resample contiguous train blocks of 9 frames (4.5 s) jointly with replacement, preserving local temporal order and cross-slot joint dependence within each block."
+    },
+    "shared_conditions": "Every sampler uses the same initial state and the same 16 measurement-noise realizations per origin, generated from the pre-locked shared stream 350. Innovation streams are 300, 301 and 302. The 180 s stationary diagnostic is run only for diagonal_ou and slow_fast at 64 slots with a fit-only Gaussian initial state shared across samplers and a shared measurement-noise stream; it is descriptive, not a forecast.",
+    "scope": "Both budgets for all three arms; stationary only at 64 slots for diagonal_ou and slow_fast.",
+    "interpretation": "A gain of either resampler over Gaussian isolates innovation-distribution shape or temporal dependence, conditional on matched Q. No gain means the tested non-Gaussian/temporal innovation structure does not explain the PG2 error at this sample size. Mixed fish or budget evidence must be reported as mixed, not as a unique root cause. No promotion follows."
+  },
+  "evidence_gates": {
+    "historical_numeric_parity": "All recomputed baseline per-window metrics and means must match the frozen PG2 result within 1e-9 absolute. A failure stops interpretation and is reported as a parity failure.",
+    "information_set": "Tests must show that (a) open-loop generation is unchanged by poisoning every future context frame and every evaluation probe; (b) OBS-oracle and per-frame reset outputs are unchanged by poisoning evaluation probes; (c) non-causal backcast outputs are unchanged by poisoning context after o+4 and all probes; (d) D4 innovation pools are built only from the fit prefix. A failed information-set check invalidates that diagnostic.",
+    "zero_perturbation": "A synthetic known linear-Gaussian system and a zero process-noise limit must isolate the components: OBS-oracle removes propagation error and leaves the readout/measurement floor; causal assimilation reduces a deliberately perturbed origin error; per-frame reset matches the one-step conditional mean in the zero-Q limit; Gaussian and resampling innovations coincide when the train innovation pool is degenerate or Q is zero.",
+    "q_matching": "The D4 standardized train pool must match the fixed model Q with maximum absolute covariance defect at most 1e-10. Sampler finite-ensemble second moments are reported, not gated.",
+    "promotion": "No diagnostic is promoted. The original PG2 two-fish gates, non-promotion of slow_fast and slow_fast_colored, non-promotion of white, the 32-slot sensitivity, and the 180 s stationary accounting remain exactly as frozen. Non-causal references are never candidates. No result adds stochastic slots or reinterprets fixed fast states as extra slots.",
+    "mixed_evidence": "If D1-D4 disagree across fish or budgets, the report must state that the evidence does not identify a unique root cause. Do not pool windows as independent animals and do not select a root cause by the largest descriptive number.",
+    "reporting": "Report per-fish and per-budget windows, fish-equal-weight means, paired differences, and explicit diagnostic status. State all non-promotion and information-set limitations in the archived report."
+  },
+  "outputs": {
+    "execution_lock": "results/magi_hg/pg2_d_v1_execution_lock.json",
+    "results": "results/magi_hg/pg2_d_v1_results.json",
+    "runner": "experiments/zebrafish_v2_round/pg2_d_diagnostics.py",
+    "tests": "tests/test_magi_hg_pg2_d.py",
+    "report": "docs/MAGI_HG_PG2_D_ATTRIBUTION.zh-CN.md"
+  },
+  "execution_rule": "Commit this protocol independently before reading any trace content. After implementing the runner, commit the runner and an execution lock containing its SHA-256 and pre-run commit before the single locked run. The runner must refuse to overwrite an existing result. After the run, archive the result and report without refitting, rerunning, or changing thresholds. An independent recomputation from archived per-window numbers and targeted tests must accompany the report."
+}

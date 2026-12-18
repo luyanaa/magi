@@ -1,0 +1,124 @@
+{
+ "arms": {
+  "I3": {
+   "model": "z_{t+1} = A z_t + B u_t + w_t",
+   "name": "neural history + additive known input (frozen M7-1 machine)",
+   "role": "paired baseline arm; fit artifacts of M7-1 are reused byte-identically (SHA-verified), never refit"
+  },
+  "I4": {
+   "interaction_channels": {
+    "disclosure": "in the simulation gate these channels are AR(1) continuous analogs, not binary/wheel-like real channels; the gate probes machine recovery, not channel realism (same disclosure as M7-1 v3).",
+    "indices": [
+     1,
+     5
+    ],
+    "names": [
+     "wheel_speed_abs",
+     "in_trial"
+    ],
+    "rationale": "predeclared before any I4 fit: these are the slow, state-like channels whose additive B-column norms were strongest in the M7-1 real fits; movement-magnitude and task-engagement are the scientifically natural modulators of dynamics. signed_contrast excluded because its additive norm was exactly zero in all 7 animals in M7-1."
+   },
+   "model": "z_{t+1} = (A0 + sum_{m in J} u_{m,t} A_m) z_t + B u_t + w_t; emission as I3",
+   "name": "neural history + input-dependent transition matrix",
+   "transition_indexing": "the transition from bin s to bin s+1 consumes u at the start of bin s (identical to I3)"
+  }
+ },
+ "base_protocol": {
+  "note": "windows, cohort, geometry, custodian artifacts, input channel definitions, rollout freeze rules, scoring geometry, EM hyperparameters and the additive I3 arm are inherited unchanged; M7-1 itself chains to the frozen M7-0 protocol sha256 db478de1d78c872e6ecee617371849bbc17ed488f0a741d01fa108cf41feff66",
+  "path": "results/magi_hg/m7_1_protocol.json",
+  "sha256": "03d3dc00b5a3969fa390caf024eb8147fb43a6840a4cf552c77873c5927c59d7"
+ },
+ "created_utc": "2026-12-16T15:51:34.148901+00:00",
+ "dual_simulation_gate": {
+  "criteria": {
+   "determinism": "two fits with identical seeds produce bitwise-identical A, Am, B, Q, C, b and Laplace loglik",
+   "latent_recovery": {
+    "method": "centered least-squares alignment of fitted z_mean to true z, per-dimension absolute correlation (power truth, seed 53700)",
+    "min_recovered_dims": 3,
+    "min_subspace_abs_corr": 0.8
+   },
+   "pmf_normalization": "predictive pmf rows sum to 1 within 1e-9",
+   "power_benefit": {
+    "power_benefit_max_e": -0.0005,
+    "precedent": "M6-3 S1 threshold -0.0005 median over reps",
+    "rule": "median E_AofU over power seeds must be <= -0.0005 (mirrors M6-3 S1: the machine must detect a benefit of a frozen magnitude scale)"
+   },
+   "power_recovery": {
+    "method": "z_true ~ z_fit @ W^T by centered least squares; A_true ~ W^T A_fit (W^T)^{-1} comparison",
+    "power_am_rel_fro_max": 0.6,
+    "rule": "worst aligned-gauge relative Frobenius error of fitted A_m over interaction channels and power seeds <= 0.6; NOTE pilot evidence shows the regression-level identifiability floor at this regime is relerr ~0.3-0.4 even for ORACLE latents, so 0.6 grants EM slack beyond the oracle floor"
+   },
+   "specificity": {
+    "precedent": "M6-3 S2 threshold median >= -0.0002",
+    "rule": "median over specificity seeds >= -0.0002 AND worst (most negative) >= -0.0005 (mirrors M6-3 S2: no significant phantom gain tolerated; the worst-case margin ~2x median scatter observed in the pilot)",
+    "specificity_median_min_e": -0.0002,
+    "specificity_worst_min_e": -0.0005
+   },
+   "support_stability": "worst-case spectral radius of fitted A(u) over the fit support < 1.0 in every gate cell"
+  },
+  "gate_pass_rule": "ALL criteria must pass. Failure terminates the machine-family program at M7-2 with an archived negative result and zero real-data contact (M6-3 discipline). Pass makes the real-data stage ELIGIBLE but, per the user's frozen gate_only decision of 2026-12-16, does NOT execute it: an explicit user go/no-go is required before any real-data I4 fit.",
+  "materiality_trap_disclosure": "pilot calibration (archived in results/magi_hg/m7_2_pilot.json, calibration_annex) documents a structural trap: the ORACLE ceiling benefit at the strongest stable interaction magnitude is ~-0.001, and the EM-attained power benefit in pilot cells is ~-0.0006, both within 2-3x of the phantom scatter scale (+0.0002..+0.0014 measured on additive truth). Per M6-3 discipline the gate criteria are frozen anyway and executed once; failure is archived as the program-level negative result. The trap means the frozen M7-geometry measurement program cannot resolve input-dependent transitions beyond its own noise floor even at interaction magnitudes near the stability boundary; a PASSING gate would additionally be scientifically suspect unless the benefit clearly exceeds the phantom scale.",
+  "power_seeds": [
+   53700,
+   53705
+  ],
+  "seed_rule": "gate seeds distinct from the pilot calibration seeds (517xx/527xx); pilot archive in results/magi_hg/m7_2_pilot.json",
+  "specificity_seeds": [
+   53701,
+   53702,
+   53703,
+   53704
+  ],
+  "truth_construction": {
+   "A0": "eye(k)*0.95 + rng.standard_normal((k,k))*0.03 scaled to spectral radius 0.80 (headroom for positive modulation)",
+   "Am_power": "interaction truth only: random unit-spectral-norm directions scaled to spectral norm 0.06 per interaction channel; realized worst-case spectral radius over the fit support 0.91-0.99 across probe seeds incl. all gate seeds; regime choice archived in results/magi_hg/m7_2_pilot.json calibration_annex: strongest stable magnitude, since weaker magnitudes have oracle benefit ceilings inside the phantom scatter and are unmeasurable by construction",
+   "Am_specificity": "specificity truth: zero \u2014 the generative model is exactly I3",
+   "B": "M7-1 frozen 1:1 stationary-variance calibration on the additive part",
+   "C": "rng.standard_normal((n,k))*0.35",
+   "Q": "eye(k)*0.02",
+   "V0": "eye(k)*0.05",
+   "b": "log of rates uniform in [0.5, 30] Hz",
+   "interaction_magnitude_disclosure": "the 0.06 norm is a frozen a-priori construction choice per pilot calibration: the strongest stable modulation. Documented oracle-identifiability floor: even with exact true latents the regression recovers A_m only at relerr ~0.3-0.4 (noise floor ~ true magnitude at norm 0.03). Chosen BEFORE gate execution and independent of gate outcomes.",
+   "mu0": "zeros(k)",
+   "u": "independent AR(1) per channel, rho=0.9, unit variance, standardized on the fit window"
+  },
+  "why_dual": "M6-3 archived evidence: phantom harvest is structural \u2014 approximate-Laplace filter residuals feed any flexible causal term, phantom benefit median -1.1e-3 vs true signal -3.6e-3 (same order). A pure power gate cannot separate signal from phantom; the specificity arm on pure-additive truth bounds the phantom."
+ },
+ "endpoints": {
+  "primary": {
+   "definition": "R(I4) - R(I3)",
+   "interpretation": "negative = input-dependent transitions add predictive value beyond additive input effects",
+   "name": "E_AofU",
+   "wilcoxon": "exact one-sided Wilcoxon over animals, n=7, min p = 1/128 = 0.0078"
+  },
+  "secondary": "per-animal support worst-case spectral radius of fitted A(u); stability-enforcement shrink counts; interaction matrix norms"
+ },
+ "estimation": {
+  "I4_extra": "augmented joint ridge regression of z_{t+1} on x_t = [z_t; u_{j1} z_t; u_{j2} z_t; u_t] with Theta rows [A0 | A_{j1} | A_{j2} | B]; exact posterior moments (Sigma + m m^T and cross covariances) throughout; Am initialized at zeros so the first E-step is the I3 recursion; after each regression the spectral radius of A(u) over the realized fit-window input support is capped at spectral_cap by capping A0 alone and, if needed, bisecting a joint shrink factor on all A_m (deterministic, logged per iteration); gauge normalization identical to m6_plds/m7_1 leaves A0 and A_m invariant while rescaling z, Q, V0, mu0, C and B",
+  "em_max_iterations": 50,
+  "em_rel_tol": 1e-05,
+  "init_rule": "moment initialization plus frozen-seed jitter, select higher fit-window Laplace log-likelihood; identical across animals and arms",
+  "jitter_seed_base": 20261216,
+  "latent_k": 4,
+  "m_inner": 25,
+  "m_tol": 1e-08,
+  "max_newton": 50,
+  "n_inits": 2,
+  "newton_tol": 1e-09,
+  "ridge": 1e-06,
+  "ridge_decision": "uniform ridge inherited unchanged, NO tuning grid. M6-3 demonstrated that phantom harvest is structural (approximate-Laplace filter residuals feed any flexible causal term) and no ridge strength separates phantom from signal; freezing the machine design and letting the dual gate decide is the protocol-driven response.",
+  "spectral_cap": 0.995
+ },
+ "fit_isolation": "fit actions read only fit-window artifacts; eval counts/inputs are opened only at score time after all fit artifacts are sealed and SHA-verified",
+ "phase": "M7-2 input-dependent transition matrix (I4)",
+ "promotion": "none",
+ "schema": "magi_hg.m7_2.protocol.v1",
+ "scored": false,
+ "scoring": {
+  "horizon_inputs": "transitions inside the rollout consume the SAME frozen rollout input rows for both the additive term and the interaction matrices, so horizon interactions inherit the frozen rollout semantics",
+  "inheritance": "geometry, origins, horizon, seed pairing, MC replication, lattice and per-unit-per-bin normalization are byte-identical to M7-1; the I3 path is the frozen machine, the I4 path uses the time-varying filter and predictive machines of m7_2_plds_inputdep.py; rollout input rows follow the same frozen rollout rules (recency/in_trial channels recompute exactly under the no-new-events extrapolation; wheel/contrast channels frozen at origin values)",
+  "scoring_unit": "per-unit marginal NLL mean over origins x units x horizon bins"
+ },
+ "status": "locked_before_real_data_execution",
+ "termination": "gate failure: archive gate ledger, write termination report, program ends at M7-2. Real-data stage (fit/score): implemented in the same code paths the gate exercises (same scoring core), but executes only after explicit user confirmation following a passing gate."
+}

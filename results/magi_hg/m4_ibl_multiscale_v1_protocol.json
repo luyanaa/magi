@@ -1,0 +1,627 @@
+{
+  "schema": "magi_hg.m4_ibl.multiscale.protocol.v1",
+  "scope": "Wholly unused-animal IBL Brain-Wide Map test of one deterministic multiscale C0 time gate. The 250 ms short model is locked as the only 0.5 s evidence arm; the 1 s local_causal C0 is unchanged at >=5 s. No behavior, no gate-weight fitting, no model reselection, no old-animal or old-test tuning, no cross-laboratory, online, generation, H0 or Blind-6 claim. A 5 s w=0 endpoint is a construction identity, not new generalization. The prior +14.95% short-repeat result is historical context only and is not assumed, inherited, or used as a threshold.",
+  "sources": {
+    "base": {
+      "path": "results/magi_hg/m0_ibl_v1_protocol.json",
+      "sha256": "afbe22e4e8534c23ec0eac3f863922a53a55eaeff02d4bc48ea843658a685a82"
+    },
+    "development_protocol": {
+      "path": "results/magi_hg/m3_ibl_abc_v2_protocol.json",
+      "sha256": "21024c3ebf34aeadf0e143ebfe028e2e6cf797c65c3431e40b53942e343eedad",
+      "commit": "1654ba01eab8de24b228fbffff165b477d596977"
+    },
+    "short_protocol": {
+      "path": "results/magi_hg/m3_ibl_short_replication_v1_protocol.json",
+      "sha256": "2a4595a9853b891746a3ba087b032c3a15e6f63c5bd64469266b0f1e220f10a6",
+      "commit": "050b506253b0a8dc57e6bf0d71a5e80d4d361347"
+    },
+    "short_split": {
+      "path": "results/magi_hg/m3_ibl_short_replication_v1_split.json",
+      "sha256": "0a1c7749da2dc8e58d711176b42d890b01352469f4f40fbcdd37da05ecab885f",
+      "commit": "cd386163c41029188fde215ba8c266e8b33880cf"
+    },
+    "short_result": {
+      "path": "results/magi_hg/m3_ibl_short_replication_v1_results.json",
+      "sha256": "1a3cc57601e8a9cab0c9696979ea250e38282fcbea2e8327d35b81d28e4b0595",
+      "commit": "8edee8f65fc2088e5883c6c4d2c09a866c054b70"
+    },
+    "causal_context_protocol": {
+      "path": "results/magi_hg/m3_ibl_causal_context_v1_protocol.json",
+      "sha256": "da2e36ceccde84a1b1eefe6e909bf3312591c71422c451ade59475e9d7e202af",
+      "commit": "0756235e2d726a14743b6b243334733969303f56"
+    },
+    "causal_context_result": {
+      "path": "results/magi_hg/m3_ibl_causal_context_v1_results.json",
+      "sha256": "d4602509c0c1ca3fd020b5e6319b11e4ffd16076da851606d3839583c80671c9",
+      "commit": "8d6e0da50c92fa02813f29522376aefb0e80e2ed"
+    },
+    "same_release_public_registry": "https://registry.opendata.aws/ibl-brain-wide-map/",
+    "aggregate_cluster_sha256": "b4e50f8ba09e29e67aa8e5196cb430a99d61ff3a38fe2159f54725f888d7c418",
+    "prior_artifacts": [
+      {
+        "path": "results/magi_hg/m0_ibl_v1_results.json",
+        "sha256": "9a93bf3707520876a0853386c97c28775224799823bae529459e9f31ed233e82"
+      },
+      {
+        "path": "results/magi_hg/m0_ibl_range_v1_protocol.json",
+        "sha256": "42ac2d0589e1f176844211f549a0eb4abdca8614ce5e38912f16852cb102e25b"
+      },
+      {
+        "path": "results/magi_hg/m0_ibl_range_v1_results.json",
+        "sha256": "9689dee94112e71d7147727ac32f89c6589285dcd827c8dd14f5b965c2f1cc8a"
+      },
+      {
+        "path": "results/magi_hg/m1_ibl_temporal_v1_results.json",
+        "sha256": "7bd9ef1388697490698527f90a5cd8d800b4e81a48644253adaeca17277c0dc7"
+      },
+      {
+        "path": "results/magi_hg/m1_ibl_mean_calibration_v1_results.json",
+        "sha256": "aff0e3efd3d62498ac55986181d5a6a5160ef32b1ede17c74fddf704db7c1ec1"
+      },
+      {
+        "path": "results/magi_hg/m1_ibl_mean_replication_v1_results.json",
+        "sha256": "e323679f8e39fb00de6a71997ad94009cc0e2cb8b3d86360c9527a83f8a1cbcc"
+      },
+      {
+        "path": "results/magi_hg/m2_ibl_loao_v1_results.json",
+        "sha256": "fec6bb029b68a64efde1a44858a52dd3600852484583437808bc20c34c35cadf"
+      },
+      {
+        "path": "results/magi_hg/m2_ibl_loao_v2_split.json",
+        "sha256": "0f5822585f27f9f9b10bece427d0ceaae5c745eaa0df78dfbb79bb52f7b0342c"
+      },
+      {
+        "path": "results/magi_hg/m2_ibl_loao_v3_split.json",
+        "sha256": "e1baccdfa5fb1179d316401c8aaacf66fc893b5c9d96bbab690475e15c826863"
+      },
+      {
+        "path": "results/magi_hg/m2_ibl_loao_v3_results.json",
+        "sha256": "01b4d9bcdfc2eb3c62f43c1659e75ec883f28a1d8585eb6647aa22d53a5098e8"
+      },
+      {
+        "path": "results/magi_hg/m3_ibl_abc_v2_results.json",
+        "sha256": "71fe0baca8751c8fbfea54d26accf5ba75fe5948131feb0fe7eb281e6c3c5005"
+      },
+      {
+        "path": "results/magi_hg/m3_ibl_short_replication_v1_protocol.json",
+        "sha256": "2a4595a9853b891746a3ba087b032c3a15e6f63c5bd64469266b0f1e220f10a6",
+        "commit": "050b506253b0a8dc57e6bf0d71a5e80d4d361347"
+      },
+      {
+        "path": "results/magi_hg/m3_ibl_short_replication_v1_split.json",
+        "sha256": "0a1c7749da2dc8e58d711176b42d890b01352469f4f40fbcdd37da05ecab885f",
+        "commit": "cd386163c41029188fde215ba8c266e8b33880cf"
+      },
+      {
+        "path": "results/magi_hg/m3_ibl_short_replication_v1_results.json",
+        "sha256": "1a3cc57601e8a9cab0c9696979ea250e38282fcbea2e8327d35b81d28e4b0595",
+        "commit": "8edee8f65fc2088e5883c6c4d2c09a866c054b70"
+      },
+      {
+        "path": "results/magi_hg/m3_ibl_causal_context_v1_protocol.json",
+        "sha256": "da2e36ceccde84a1b1eefe6e909bf3312591c71422c451ade59475e9d7e202af",
+        "commit": "0756235e2d726a14743b6b243334733969303f56"
+      },
+      {
+        "path": "results/magi_hg/m3_ibl_causal_context_v1_results.json",
+        "sha256": "d4602509c0c1ca3fd020b5e6319b11e4ffd16076da851606d3839583c80671c9",
+        "commit": "8d6e0da50c92fa02813f29522376aefb0e80e2ed"
+      }
+    ],
+    "code_sha256": {
+      "experiments/magi_hg_round/launch_contract.py": "5fb6c26d9eb41dbbb6668452336f5d3a944fcecb37a41d97ae75faa533b81243",
+      "experiments/magi_hg_round/m0_ibl.py": "0c4239a60a9b8ebdd1ffddb667b0fc5b2020b70db32ed2fff998e88ce4c041e0",
+      "experiments/magi_hg_round/m0_ibl_sources.py": "6de1b0c8cb84d474ccaf39883be5c4d3a33231b345926fcd51a1a917a857be9b",
+      "experiments/magi_hg_round/m0_ibl_ranges.py": "6387dc6607b1b426df874df7127e909d855fcf954be59dbdcf0607815d7a17a9",
+      "experiments/magi_hg_round/m1_ibl_temporal.py": "13e8dcf9f6b04fec50767600724ab625a8122aa53a02ae847758b12ea8c40525",
+      "experiments/magi_hg_round/m2_ibl_v3_screen.py": "ce256adebf41db5ef92db2f991ef66bc0ea844925313889bab90af980e40cc18",
+      "experiments/magi_hg_round/m2_ibl_v3_replay.py": "980d77fb2011bcce85d80ed8921d23fc36bbbedbe4401d0a53d8ba86207becab",
+      "experiments/magi_hg_round/m3_ibl_launch.py": "4926a055723ecdaeed0b6a6e74f835357fbace9fedf631326181606350258c77",
+      "experiments/magi_hg_round/m3_ibl_abc_neural.py": "735f0d6db0b93c941f80b661605c95b1721c9b0b5a2c80bf4124947fedbd3870",
+      "experiments/magi_hg_round/m3_ibl_short_assay.py": "b5b0630837ca990d22434eb062e0da2550f83d860f7f0c7e6981616152c0c9fb",
+      "experiments/magi_hg_round/m3_ibl_short_replication.py": "f4eb309e051426c18985983e1361357093d611e922893a16620fe707d65ff0d7"
+    }
+  },
+  "excluded_identities": [
+    {
+      "subject": "CSH_ZAD_019",
+      "eid": "5adab0b7-dfd0-467d-b09d-43cb7ca5d59c",
+      "pid": "b4131145-9675-4433-88e1-9ae016c701dd",
+      "lab": "zadorlab",
+      "roles": [
+        "M0 range/M1/M2/M3-v2 development or scoring subject"
+      ],
+      "signal_access": true,
+      "sources": [
+        "results/magi_hg/m0_ibl_range_v1_protocol.json"
+      ]
+    },
+    {
+      "subject": "DY_010",
+      "eid": "931a70ae-90ee-448e-bedb-9d41f3eda647",
+      "pid": "eb99c2c8-e614-4240-931b-169bed23e9f5",
+      "lab": "danlab",
+      "roles": [
+        "M0/M1/M2/M3-v2 development or scoring subject"
+      ],
+      "signal_access": true,
+      "sources": [
+        "results/magi_hg/m0_ibl_v1_results.json"
+      ]
+    },
+    {
+      "subject": "ZFM-01936",
+      "eid": "2c44a360-5a56-4971-8009-f469fb59de98",
+      "pid": "eab03c6e-bf98-48d2-8a0c-1887f34dd554",
+      "lab": "mainenlab",
+      "roles": [
+        "M0/M1/M2/M3-v2 development or scoring subject"
+      ],
+      "signal_access": true,
+      "sources": [
+        "results/magi_hg/m0_ibl_v1_results.json"
+      ]
+    },
+    {
+      "subject": "MFD_09",
+      "eid": "ebce500b-c530-47de-8cb1-963c552703ea",
+      "pid": "8c732bf2-639d-496c-bf82-464bc9c2d54b",
+      "lab": "churchlandlab_ucla",
+      "roles": [
+        "M2-v3/M3-v2 development or scoring subject"
+      ],
+      "signal_access": true,
+      "sources": [
+        "results/magi_hg/m0_ibl_v1_results.json"
+      ]
+    },
+    {
+      "subject": "UCLA006",
+      "eid": "19e66dc9-bf9f-430b-9d6a-acfa85de6fb7",
+      "pid": "f967a527-257f-404a-871d-b91575dca3b4",
+      "lab": "churchlandlab_ucla",
+      "roles": [
+        "M2-v3/M3-v2 development or scoring subject"
+      ],
+      "signal_access": true,
+      "sources": [
+        "results/magi_hg/m0_ibl_v1_results.json"
+      ]
+    },
+    {
+      "subject": "ZFM-01935",
+      "eid": "1a507308-c63a-4e02-8f32-3239a07dc578",
+      "pid": "7be00744-2e27-4062-8f56-3969e24e9990",
+      "lab": "mainenlab",
+      "roles": [
+        "M2-v3/M3-v2 development or scoring subject"
+      ],
+      "signal_access": true,
+      "sources": [
+        "results/magi_hg/m0_ibl_v1_results.json"
+      ]
+    },
+    {
+      "subject": "ZM_2240",
+      "eid": "510b1a50-825d-44ce-86f6-9678f5396e02",
+      "pid": "38124fca-a0ac-4b58-8e8b-84a2357850e6",
+      "lab": "mainenlab",
+      "roles": [
+        "M3 short-replication scored and M3 causal-context scored"
+      ],
+      "signal_access": true,
+      "sources": [
+        "results/magi_hg/m3_ibl_short_replication_v1_protocol.json"
+      ]
+    },
+    {
+      "subject": "ZFM-02373",
+      "eid": "0802ced5-33a3-405e-8336-b65ebc5cb07c",
+      "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+      "lab": "mainenlab",
+      "roles": [
+        "M3 short-replication scored and M3 causal-context scored"
+      ],
+      "signal_access": true,
+      "sources": [
+        "results/magi_hg/m3_ibl_short_replication_v1_protocol.json"
+      ]
+    },
+    {
+      "subject": "UCLA034",
+      "eid": "3537d970-f515-4786-853f-23de525e110f",
+      "pid": "501ab543-9d02-4085-956d-22b9b3eeb543",
+      "lab": "churchlandlab_ucla",
+      "roles": [
+        "M3 short-replication scored and M3 causal-context scored"
+      ],
+      "signal_access": true,
+      "sources": [
+        "results/magi_hg/m3_ibl_short_replication_v1_protocol.json"
+      ]
+    },
+    {
+      "subject": "ZM_2241",
+      "eid": "ee40aece-cffd-4edb-a4b6-155f158c666a",
+      "pid": "f03b61b4-6b13-479d-940f-d1608eb275cc",
+      "lab": "mainenlab",
+      "roles": [
+        "M3 short-replication scored and M3 causal-context scored"
+      ],
+      "signal_access": true,
+      "sources": [
+        "results/magi_hg/m3_ibl_short_replication_v1_protocol.json"
+      ]
+    },
+    {
+      "subject": "CSH_ZAD_029",
+      "eid": "c7bd79c9-c47e-4ea5-aea3-74dda991b48e",
+      "pid": "79f44ba1-c931-4346-82eb-f628a9374045",
+      "lab": "zadorlab",
+      "roles": [
+        "M3 short-replication scored and M3 causal-context scored"
+      ],
+      "signal_access": true,
+      "sources": [
+        "results/magi_hg/m3_ibl_short_replication_v1_protocol.json"
+      ]
+    },
+    {
+      "subject": "CSHL052",
+      "eid": "3663d82b-f197-4e8b-b299-7b803a155b84",
+      "pid": "b46e219c-6a87-4a93-9924-1070841381e9",
+      "lab": "churchlandlab",
+      "roles": [
+        "M3 short-replication frozen candidate, screened not eligible; no event rows opened"
+      ],
+      "signal_access": false,
+      "sources": [
+        "results/magi_hg/m3_ibl_short_replication_v1_protocol.json"
+      ]
+    },
+    {
+      "subject": "KS094",
+      "eid": "3f859b5c-e73a-4044-b49e-34bb81e96715",
+      "pid": "6b6af675-e1ef-43a6-b408-95cfc71fe2cc",
+      "lab": "cortexlab",
+      "roles": [
+        "M3 short-replication scored and M3 causal-context scored"
+      ],
+      "signal_access": true,
+      "sources": [
+        "results/magi_hg/m3_ibl_short_replication_v1_protocol.json"
+      ]
+    },
+    {
+      "subject": "KS023",
+      "eid": "aad23144-0e52-4eac-80c5-c4ee2decb198",
+      "pid": "b749446c-18e3-4987-820a-50649ab0f826",
+      "lab": "cortexlab",
+      "roles": [
+        "M3 short-replication frozen candidate, not screened"
+      ],
+      "signal_access": false,
+      "sources": [
+        "results/magi_hg/m3_ibl_short_replication_v1_protocol.json"
+      ]
+    },
+    {
+      "subject": "CSHL058",
+      "eid": "f312aaec-3b6f-44b3-86b4-3a0c119c0438",
+      "pid": "eeb27b45-5b85-4e5c-b6ff-f639ca5687de",
+      "lab": "churchlandlab",
+      "roles": [
+        "M3 short-replication frozen candidate, not screened"
+      ],
+      "signal_access": false,
+      "sources": [
+        "results/magi_hg/m3_ibl_short_replication_v1_protocol.json"
+      ]
+    },
+    {
+      "subject": "DY_020",
+      "eid": "4a45c8ba-db6f-4f11-9403-56e06a33dfa4",
+      "pid": "63517fd4-ece1-49eb-9259-371dc30b1dd6",
+      "lab": "danlab",
+      "roles": [
+        "M3 short-replication frozen candidate, not screened"
+      ],
+      "signal_access": false,
+      "sources": [
+        "results/magi_hg/m3_ibl_short_replication_v1_protocol.json"
+      ]
+    },
+    {
+      "subject": "MFD_07",
+      "eid": "15b69921-d471-4ded-8814-2adad954bcd8",
+      "pid": "7a620688-66cb-44d3-b79b-ccac1c8ba23e",
+      "lab": "churchlandlab_ucla",
+      "roles": [
+        "M3 short-replication frozen candidate, not screened"
+      ],
+      "signal_access": false,
+      "sources": [
+        "results/magi_hg/m3_ibl_short_replication_v1_protocol.json"
+      ]
+    },
+    {
+      "subject": "UCLA037",
+      "eid": "2bdf206a-820f-402f-920a-9e86cd5388a4",
+      "pid": "afe87fbb-3a17-461f-b333-e22903f1d70d",
+      "lab": "churchlandlab_ucla",
+      "roles": [
+        "M3 short-replication frozen candidate, not screened"
+      ],
+      "signal_access": false,
+      "sources": [
+        "results/magi_hg/m3_ibl_short_replication_v1_protocol.json"
+      ]
+    }
+  ],
+  "enrollment": {
+    "registry_distinct_mouse_rank_limit": 139,
+    "expected_gross_unused_mice": 18,
+    "candidate_limit": 12,
+    "excluded_previous_subjects": [
+      "CSHL052",
+      "CSHL058",
+      "CSH_ZAD_019",
+      "CSH_ZAD_029",
+      "DY_010",
+      "DY_020",
+      "KS023",
+      "KS094",
+      "MFD_07",
+      "MFD_09",
+      "UCLA006",
+      "UCLA034",
+      "UCLA037",
+      "ZFM-01935",
+      "ZFM-01936",
+      "ZFM-02373",
+      "ZM_2240",
+      "ZM_2241"
+    ],
+    "required_targets": 6,
+    "phase_s": 180,
+    "fit_gap_s": 60,
+    "grid_step_s": 30,
+    "max_start_positions": 60,
+    "min_complete_trials_per_phase": 20,
+    "regions": [
+      "Isocortex",
+      "TH"
+    ],
+    "units_per_region": 20,
+    "good_label_min": 1.0,
+    "ap_amplitude_rms_proxy_min": 3.0,
+    "fit_min_spikes_per_unit": 10,
+    "rule": "Offline reuse of the exact pinned IBL release registry, aggregate unit anatomy and quality metadata only; zero HTTP and zero event values in this census. Rebuild the M0 tie/rank order before filtering. Exclude whole subjects listed in excluded_identities, including every earlier M0/M1/M2/M3 development, scored or frozen candidate and every repeat session of those animals; no substitution after signal access. Freeze exactly the first 12 remaining mice with gross >=20 label>=1 units in each of Isocortex and TH on one insertion, preserving registry rank. Screen only this frozen prefix in order and only until the first six are eligible; never open a later mouse or an alternative insertion. Inspect only immutable source paths, AP/RMS and identity sidecars, AP/Bpod/wheel/task coverage and Parquet metadata. Use the first admissible 3-phase split on the fixed 0..1770 s grid: fit [s,s+180), gap [s+180,s+240), calibration [s+240,s+420), evaluation [s+420,s+600). If fewer than six are eligible, stop: no score, no backfill and no reuse of any prior animal."
+  },
+  "candidates_in_order": [
+    {
+      "rank": 19,
+      "subject": "KS096",
+      "lab": "cortexlab",
+      "probe_name": "probe01",
+      "eid": "8928f98a-b411-497e-aa4b-aa752434686d",
+      "pid": "ad714133-1e03-4d3a-8427-33fc483daf1a",
+      "gross_units": [
+        32,
+        109
+      ]
+    },
+    {
+      "rank": 20,
+      "subject": "CSHL059",
+      "lab": "churchlandlab",
+      "probe_name": "probe00",
+      "eid": "dda5fc59-f09a-4256-9fb5-66c67667a466",
+      "pid": "69f42a9c-095d-4a25-bca8-61a9869871d3",
+      "gross_units": [
+        31,
+        50
+      ]
+    },
+    {
+      "rank": 21,
+      "subject": "UCLA036",
+      "lab": "churchlandlab_ucla",
+      "probe_name": "probe00",
+      "eid": "e2b845a1-e313-4a08-bc61-a5f662ed295e",
+      "pid": "80f6ffdd-f692-450f-ab19-cd6d45bfd73e",
+      "gross_units": [
+        29,
+        56
+      ]
+    },
+    {
+      "rank": 22,
+      "subject": "SWC_054",
+      "lab": "mrsicflogellab",
+      "probe_name": "probe01",
+      "eid": "56b57c38-2699-4091-90a8-aba35103155e",
+      "pid": "ce397420-3cd2-4a55-8fd1-5e28321981f4",
+      "gross_units": [
+        29,
+        152
+      ]
+    },
+    {
+      "rank": 23,
+      "subject": "DY_014",
+      "lab": "danlab",
+      "probe_name": "probe00",
+      "eid": "4720c98a-a305-4fba-affb-bbfa00a724a4",
+      "pid": "695476f6-4c14-4a2f-b658-948514629079",
+      "gross_units": [
+        28,
+        60
+      ]
+    },
+    {
+      "rank": 24,
+      "subject": "KS044",
+      "lab": "cortexlab",
+      "probe_name": "probe01",
+      "eid": "781b35fd-e1f0-4d14-b2bb-95b7263082bb",
+      "pid": "70da415f-444d-4148-ade7-a1f58a16fcf8",
+      "gross_units": [
+        27,
+        73
+      ]
+    },
+    {
+      "rank": 25,
+      "subject": "CSHL055",
+      "lab": "churchlandlab",
+      "probe_name": "probe00",
+      "eid": "0cbeae00-e229-4b7d-bdcc-1b0569d7e0c3",
+      "pid": "0eb65305-bb95-4bf1-a154-1b810c0cff25",
+      "gross_units": [
+        26,
+        55
+      ]
+    },
+    {
+      "rank": 26,
+      "subject": "KS051",
+      "lab": "cortexlab",
+      "probe_name": "probe00",
+      "eid": "0a018f12-ee06-4b11-97aa-bbbff5448e9f",
+      "pid": "16799c7a-e395-435d-a4c4-a678007e1550",
+      "gross_units": [
+        26,
+        86
+      ]
+    },
+    {
+      "rank": 27,
+      "subject": "NYU-48",
+      "lab": "angelakilab",
+      "probe_name": "probe00",
+      "eid": "3d59aa1a-b4ba-47fe-b9cf-741b5fdb0c7b",
+      "pid": "a63a7248-9393-478b-9478-64f421ef5eb8",
+      "gross_units": [
+        25,
+        31
+      ]
+    },
+    {
+      "rank": 28,
+      "subject": "UCLA015",
+      "lab": "churchlandlab_ucla",
+      "probe_name": "probe00",
+      "eid": "0c828385-6dd6-4842-a702-c5075f5f5e81",
+      "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+      "gross_units": [
+        24,
+        29
+      ]
+    },
+    {
+      "rank": 29,
+      "subject": "DY_008",
+      "lab": "danlab",
+      "probe_name": "probe00",
+      "eid": "0f25376f-2b78-4ddc-8c39-b6cdbe7bf5b9",
+      "pid": "44fc463b-405f-4048-9242-ac018b9f50f7",
+      "gross_units": [
+        24,
+        122
+      ]
+    },
+    {
+      "rank": 30,
+      "subject": "DY_011",
+      "lab": "danlab",
+      "probe_name": "probe00",
+      "eid": "741979ce-3f10-443a-8526-2275620c8473",
+      "pid": "b7612153-372f-415a-9770-7101fbbbdc59",
+      "gross_units": [
+        24,
+        34
+      ]
+    }
+  ],
+  "assay": {
+    "bins_ms": [
+      1000,
+      250
+    ],
+    "horizons_ms": [
+      500,
+      5000
+    ],
+    "primary_ms": 500,
+    "safety_ms": 5000,
+    "mean_half_life_s": 60,
+    "rho_max_at_1s": 0.995,
+    "ridge_relative": 0.01,
+    "fit_origins_s_inclusive": [
+      1,
+      150
+    ],
+    "evaluation_origins_s_inclusive": [
+      0,
+      150
+    ],
+    "prefix_cuts_s": [
+      60,
+      120
+    ],
+    "gate": {
+      "inner_s": 1.0,
+      "outer_s": 5.0,
+      "formula": "w(h)=1 for h<=1; w(h)=1-3u^2+2u^3 with u=(h-1)/4 for 1<h<5; w(h)=0 for h>=5. Deterministic constants only; no fitted or data-dependent gate weight.",
+      "descriptive_horizons_s": [
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5
+      ],
+      "one_second": "The original M3 250 ms arm has residual heads only for the 500 ms and 5000 ms physical targets. A 1 s target [t,t+1) has no locked 250 ms head; refitting a 1 s head or borrowing another head would change the locked model and cannot be called an independent 1 s test. The 1 s local_causal projection at 1 s is not a 250 ms-vs-1 s matched comparison. Therefore the 1 s endpoint is not scored.",
+      "rule": "At 0.5 s w=1 exactly, so the gate is exactly the locked 250 ms arm. At 5 s w=0 exactly, so the gate is exactly the unchanged 1 s local_causal arm; this is a construction identity and cannot provide generalization evidence. Interior 1<h<5 weights are described only because no registered 250 ms residual head exists at those horizons. Never fit, tune, interpolate or select gate weights on evaluation or old outcomes."
+    },
+    "rule": "Exactly M3-v2 C0 d=2: common past trailing second, common 1 s AR and EWMA, fit-only regional standardized direct residual heads with common fit intercept; the 250 ms arm additionally observes the three Helmert contrasts of four native 250 ms counts in the last completed second. No SVD, behavior, dimension or model reselection. Replay common 1 s counts independently and enforce exact per-unit conservation. Fit origins 1..150 and evaluation 0..150. Score the 0.5 s rate on [t,t+0.5) and the 5 s rate on [t+4,t+5) with identical physical targets, panel, origins and information sets in both arms. Independently truncate actual event suffixes at evaluation +60/+120 s, refit nothing and verify prefix equality plus positive controls."
+  },
+  "decision": {
+    "required_targets": 6,
+    "required_wins": 5,
+    "min_equal_mouse_relative_gain": 0.02,
+    "primary": "0.5 s gated predictor versus the unchanged 1 s local_causal arm, equal-mouse relative MSE gain; the gate is exactly the locked 250 ms arm at this endpoint.",
+    "guard": "5 s gated predictor versus the unchanged 1 s local_causal arm. w=0 makes the two vectors identical by construction. Report exact vector equality, zero relative difference and zero gain as a construction identity only; not a non-inferiority test and not generalization.",
+    "one_second": "Not scored under the frozen matched-target rule.",
+    "rule": "Primary support only with six wholly unused, engineering-pass mice, a stable sealed enrollment, at least five strict improvements and >=2% equal-mouse mean relative MSE gain. Report the exact one-sided sign p (nonzero pairs) as context, never a gate. The prior M3 short +14.95% is not an assumption, prior, threshold, fallback or expected value. Zero baseline MSE cannot support a relative decision. No rematching, threshold adjustment, animal substitution or reuse of prior outcomes for fitting. A short success never replaces the 1 s baseline outside the registered horizon."
+  },
+  "artifacts": {
+    "split": "results/magi_hg/m4_ibl_multiscale_v1_split.json",
+    "result": "results/magi_hg/m4_ibl_multiscale_v1_results.json",
+    "report": "docs/MAGI_HG_M4_MULTISCALE.zh-CN.md"
+  },
+  "transport": {
+    "cache_dir_name": "ibl-m4-multiscale-v1",
+    "screen_max_http_gets": 192,
+    "screen_max_total_bytes": 201326592,
+    "run_max_http_gets": 96,
+    "run_max_total_bytes": 301989888,
+    "socket_timeout_s": 25,
+    "max_sort_logical_object_bytes": 536870912,
+    "max_footer_bytes": 65536,
+    "max_projected_bytes_per_target": 50331648,
+    "max_projected_row_groups_per_target": 3,
+    "one_open_retry": true,
+    "rule": "Public official bucket only; new private cache, no writes to existing caches. Registry census zero GET. Screen allows only the three sorting metadata ranges (magic/trailer/footer), AP/RMS and identity sidecars, and behavior coverage sidecars; no event values. After a separately committed split, only exact frozen version-bounded byte ranges of times/samples/clusters and three rechecked Parquet metadata sections. No whole sorting downloads or AP/LFP. At most one retry of the same request on transient pre-body failures; no body/decode/digest/release fallback. Record previously unknown payload digests, not as historical receipts. Do not archive raw spike or behavior arrays."
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.4.6",
+    "pyarrow": "26.0.1",
+    "blas_threads": 1
+  }
+}

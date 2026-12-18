@@ -1,0 +1,175 @@
+{
+ "schema": "magi_hg.m6_1.acceptance.v1",
+ "started_at_utc": "2026-12-16T04:59:00Z",
+ "protocol": {
+  "path": "results/magi_hg/m6_1_decomposition_v1_protocol.json",
+  "sha256": "dd6807291918e565f0836edfe0432598ac8d7c78ed692a5f44f0bebcfe0fa6a4"
+ },
+ "all_pass": true,
+ "checks": {
+  "B1_sl_stationary_exact": {
+   "pass": true,
+   "details": [
+    {
+     "subject": "CSH_ZAD_025",
+     "arm": "P",
+     "lyapunov_residual": 7.771561172376096e-16,
+     "spectral_radius": 0.6738766706101933,
+     "determinism_diff": 0.0,
+     "rowsum_err": 8.881784197001252e-16,
+     "pass": true
+    },
+    {
+     "subject": "CSH_ZAD_025",
+     "arm": "NB",
+     "lyapunov_residual": 2.220446049250313e-16,
+     "spectral_radius": 0.9884403328272832,
+     "determinism_diff": 0.0,
+     "rowsum_err": 3.0242475190789264e-13,
+     "pass": true
+    },
+    {
+     "subject": "KS043",
+     "arm": "P",
+     "lyapunov_residual": 4.440892098500626e-16,
+     "spectral_radius": 0.9608303873549268,
+     "determinism_diff": 0.0,
+     "rowsum_err": 6.661338147750939e-16,
+     "pass": true
+    },
+    {
+     "subject": "KS043",
+     "arm": "NB",
+     "lyapunov_residual": 2.220446049250313e-16,
+     "spectral_radius": 0.963716687887855,
+     "determinism_diff": 0.0,
+     "rowsum_err": 2.8843594179761567e-13,
+     "pass": true
+    }
+   ]
+  },
+  "B3_pi_frozen_exact": {
+   "pass": true,
+   "details": [
+    {
+     "structural": "single _pmf_from_gaussian call reused across horizon bins; no (A,Q) anywhere in path",
+     "rowsum_err": 1.5543122344752192e-15
+    }
+   ]
+  },
+  "B4_rowsums": {
+   "pass": true,
+   "worst": 3.0242475190789264e-13
+  },
+  "B5_index_inheritance": {
+   "pass": true,
+   "details": [
+    {
+     "arm": "P",
+     "origin_index": 0,
+     "refilter_mean_diff": 0.0,
+     "refilter_cov_diff": 0.0,
+     "future_mean_diff": 0.0,
+     "future_cov_diff": 0.0,
+     "pass": true
+    },
+    {
+     "arm": "P",
+     "origin_index": 47,
+     "refilter_mean_diff": 0.0,
+     "refilter_cov_diff": 0.0,
+     "future_mean_diff": 0.0,
+     "future_cov_diff": 0.0,
+     "pass": true
+    },
+    {
+     "arm": "NB",
+     "origin_index": 0,
+     "refilter_mean_diff": 0.0,
+     "refilter_cov_diff": 0.0,
+     "future_mean_diff": 0.0,
+     "future_cov_diff": 0.0,
+     "pass": true
+    },
+    {
+     "arm": "NB",
+     "origin_index": 47,
+     "refilter_mean_diff": 0.0,
+     "refilter_cov_diff": 0.0,
+     "future_mean_diff": 0.0,
+     "future_cov_diff": 0.0,
+     "pass": true
+    }
+   ]
+  },
+  "B6_fit_byte_reuse": {
+   "pass": true,
+   "details": [
+    {
+     "subject": "CSH_ZAD_025",
+     "arm": "G",
+     "sha_match": true
+    },
+    {
+     "subject": "CSH_ZAD_025",
+     "arm": "NB",
+     "sha_match": true
+    },
+    {
+     "subject": "CSH_ZAD_025",
+     "arm": "P",
+     "sha_match": true
+    },
+    {
+     "subject": "PL050",
+     "arm": "G",
+     "sha_match": true
+    },
+    {
+     "subject": "PL050",
+     "arm": "NB",
+     "sha_match": true
+    },
+    {
+     "subject": "PL050",
+     "arm": "P",
+     "sha_match": true
+    },
+    {
+     "subject": "KS043",
+     "arm": "G",
+     "sha_match": true
+    },
+    {
+     "subject": "KS043",
+     "arm": "NB",
+     "sha_match": true
+    },
+    {
+     "subject": "KS043",
+     "arm": "P",
+     "sha_match": true
+    },
+    {
+     "subject": "UCLA048",
+     "arm": "G",
+     "sha_match": true
+    },
+    {
+     "subject": "UCLA048",
+     "arm": "NB",
+     "sha_match": true
+    },
+    {
+     "subject": "UCLA048",
+     "arm": "P",
+     "sha_match": true
+    }
+   ]
+  },
+  "B2_fh_limit_note": {
+   "pass": true,
+   "note": "frozen origins are all >= 10 s past the embargo; the zero-eval-history degenerate limit never occurs, so no numerical identity is required by the protocol"
+  }
+ }
+}

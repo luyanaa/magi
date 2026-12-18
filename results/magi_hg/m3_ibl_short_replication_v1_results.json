@@ -1,0 +1,2763 @@
+{
+  "schema": "magi_hg.m3_ibl.short_replication.result.v1",
+  "protocol": {
+    "path": "results/magi_hg/m3_ibl_short_replication_v1_protocol.json",
+    "sha256": "2a4595a9853b891746a3ba087b032c3a15e6f63c5bd64469266b0f1e220f10a6",
+    "commit": "050b506253b0a8dc57e6bf0d71a5e80d4d361347"
+  },
+  "split": {
+    "path": "results/magi_hg/m3_ibl_short_replication_v1_split.json",
+    "sha256": "0a1c7749da2dc8e58d711176b42d890b01352469f4f40fbcdd37da05ecab885f",
+    "commit": "cd386163c41029188fde215ba8c266e8b33880cf"
+  },
+  "runner_sha256": {
+    "experiments/magi_hg_round/m3_ibl_short_replication.py": "f4eb309e051426c18985983e1361357093d611e922893a16620fe707d65ff0d7",
+    "experiments/magi_hg_round/m3_ibl_short_assay.py": "b5b0630837ca990d22434eb062e0da2550f83d860f7f0c7e6981616152c0c9fb"
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "pyarrow": "26.0.1"
+  },
+  "exposures": {
+    "subject": [
+      "CSH_ZAD_019",
+      "DY_010",
+      "MFD_09",
+      "UCLA006",
+      "ZFM-01935",
+      "ZFM-01936"
+    ],
+    "eid": [
+      "19e66dc9-bf9f-430b-9d6a-acfa85de6fb7",
+      "1a507308-c63a-4e02-8f32-3239a07dc578",
+      "2c44a360-5a56-4971-8009-f469fb59de98",
+      "5adab0b7-dfd0-467d-b09d-43cb7ca5d59c",
+      "931a70ae-90ee-448e-bedb-9d41f3eda647",
+      "ebce500b-c530-47de-8cb1-963c552703ea"
+    ],
+    "pid": [
+      "7be00744-2e27-4062-8f56-3969e24e9990",
+      "8c732bf2-639d-496c-bf82-464bc9c2d54b",
+      "b4131145-9675-4433-88e1-9ae016c701dd",
+      "eab03c6e-bf98-48d2-8a0c-1887f34dd554",
+      "eb99c2c8-e614-4240-931b-169bed23e9f5",
+      "f967a527-257f-404a-871d-b91575dca3b4"
+    ]
+  },
+  "admission_complete": true,
+  "animals": [
+    {
+      "subject": "ZM_2240",
+      "eid": "510b1a50-825d-44ce-86f6-9678f5396e02",
+      "pid": "38124fca-a0ac-4b58-8e8b-84a2357850e6",
+      "lab": "mainenlab",
+      "windows_s_half_open": [
+        [
+          30,
+          210
+        ],
+        [
+          270,
+          450
+        ],
+        [
+          450,
+          630
+        ]
+      ],
+      "engineering_pass": true,
+      "panel": [
+        [
+          797,
+          798,
+          800,
+          801,
+          810,
+          811,
+          816,
+          817,
+          823,
+          837,
+          839,
+          840,
+          853,
+          854,
+          857,
+          858,
+          861,
+          862,
+          865,
+          871
+        ],
+        [
+          3,
+          12,
+          32,
+          34,
+          37,
+          44,
+          47,
+          48,
+          54,
+          68,
+          71,
+          75,
+          76,
+          78,
+          79,
+          84,
+          89,
+          91,
+          97,
+          98
+        ]
+      ],
+      "fit_support": {
+        "Isocortex": {
+          "qualified_units": 58,
+          "supported_units": 50,
+          "selected_cluster_ids": [
+            797,
+            798,
+            800,
+            801,
+            810,
+            811,
+            816,
+            817,
+            823,
+            837,
+            839,
+            840,
+            853,
+            854,
+            857,
+            858,
+            861,
+            862,
+            865,
+            871
+          ],
+          "selected_fit_events": [
+            3825,
+            2246,
+            929,
+            3252,
+            92,
+            33,
+            2291,
+            40,
+            229,
+            14,
+            1398,
+            186,
+            85,
+            2747,
+            69,
+            2441,
+            1903,
+            1127,
+            3005,
+            2870
+          ],
+          "fit_events": 28782
+        },
+        "TH": {
+          "qualified_units": 115,
+          "supported_units": 109,
+          "selected_cluster_ids": [
+            3,
+            12,
+            32,
+            34,
+            37,
+            44,
+            47,
+            48,
+            54,
+            68,
+            71,
+            75,
+            76,
+            78,
+            79,
+            84,
+            89,
+            91,
+            97,
+            98
+          ],
+          "selected_fit_events": [
+            300,
+            458,
+            321,
+            981,
+            4031,
+            15,
+            977,
+            426,
+            1667,
+            378,
+            1551,
+            205,
+            445,
+            3930,
+            445,
+            146,
+            246,
+            1053,
+            2348,
+            3893
+          ],
+          "fit_events": 23816
+        }
+      },
+      "ap": [
+        {
+          "ap_checks": 2048,
+          "ap_knots": 296,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 2.842170943040401e-14,
+          "ap_max_s": 2.842170943040401e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 296,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 5.684341886080802e-14,
+          "ap_max_s": 5.684341886080802e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 296,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 5.684341886080802e-14,
+          "ap_max_s": 1.1368683772161603e-13,
+          "ap_pass": true
+        }
+      ],
+      "bpod": {
+        "bpod_rows": 1075,
+        "bpod_rate": 1.0000111948756492,
+        "bpod_p95_s": 0.00012531580896393274,
+        "bpod_pass": true
+      },
+      "assay": {
+        "paired_eval_origins": 151,
+        "paired_fit_origins": 150,
+        "exact_per_unit_count_conservation": true,
+        "causal_prefix": [
+          {
+            "cut_s_relative": 60,
+            "origins_compared": 61,
+            "actual_events_held_out": 207275,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.12750548323690047,
+              "250": 2.0344797576713294
+            }
+          },
+          {
+            "cut_s_relative": 120,
+            "origins_compared": 121,
+            "actual_events_held_out": 103126,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.12750548323690225,
+              "250": 2.034479757671331
+            }
+          }
+        ],
+        "shared_ar_poles_1s": [
+          0.0047606482017590445,
+          0.0688496693464938
+        ],
+        "arms": {
+          "1000": {
+            "500": {
+              "matched_mse_hz2": 5.229786983176686,
+              "rmse_hz_by_region": [
+                2.9428259789668885,
+                1.3413982346309172
+              ],
+              "bias_hz_by_region": [
+                0.000297777386292268,
+                0.1585918186222199
+              ],
+              "n_origins": 151
+            },
+            "5000": {
+              "matched_mse_hz2": 3.5588363168687174,
+              "rmse_hz_by_region": [
+                2.374534336313977,
+                1.2162480501128756
+              ],
+              "bias_hz_by_region": [
+                -0.3420810133354928,
+                0.1645609461943629
+              ],
+              "n_origins": 151
+            }
+          },
+          "250": {
+            "500": {
+              "matched_mse_hz2": 4.647227920416365,
+              "rmse_hz_by_region": [
+                2.7528637467435058,
+                1.3100370348574262
+              ],
+              "bias_hz_by_region": [
+                0.05242356244802505,
+                0.09189936362594187
+              ],
+              "n_origins": 151
+            },
+            "5000": {
+              "matched_mse_hz2": 3.5913415664452115,
+              "rmse_hz_by_region": [
+                2.3857348293657465,
+                1.221045640769259
+              ],
+              "bias_hz_by_region": [
+                -0.3363353365842943,
+                0.15602849357734197
+              ],
+              "n_origins": 151
+            }
+          }
+        }
+      },
+      "transport": {
+        "GETs": 6,
+        "bytes": 14192997,
+        "offline_GETs": 0,
+        "ranges": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2240/2020-01-23/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d7cd3fa4-cc2b-4e51-aba0-65e572acdddd.pqt",
+            "listed_etag": "\"9e70640f46732b753502c8c680b9089e-33\"",
+            "object_bytes": 272727409,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2240/2020-01-23/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d7cd3fa4-cc2b-4e51-aba0-65e572acdddd.pqt",
+            "listed_etag": "\"9e70640f46732b753502c8c680b9089e-33\"",
+            "object_bytes": 272727409,
+            "bytes": 8,
+            "byte_range_half_open": [
+              272727401,
+              272727409
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "3375e47cc13a8d0dcd6d49e16a178e78140731fa84c4035e135f4cd81f932963"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2240/2020-01-23/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d7cd3fa4-cc2b-4e51-aba0-65e572acdddd.pqt",
+            "listed_etag": "\"9e70640f46732b753502c8c680b9089e-33\"",
+            "object_bytes": 272727409,
+            "bytes": 10619,
+            "byte_range_half_open": [
+              272716782,
+              272727401
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "d52327ac81e962e693c3d3ad598277909b0eb809194ef0ee32e5a5ff6b8b309f"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2240/2020-01-23/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d7cd3fa4-cc2b-4e51-aba0-65e572acdddd.pqt",
+            "listed_etag": "\"9e70640f46732b753502c8c680b9089e-33\"",
+            "object_bytes": 272727409,
+            "bytes": 8655304,
+            "byte_range_half_open": [
+              16206222,
+              24861526
+            ],
+            "purpose": "times",
+            "row_group": 0,
+            "sha256": "fa8181f2e7f86789deee59a4b95ed041ec556ee9d337b1f4741c1997c0d06bf1"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2240/2020-01-23/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d7cd3fa4-cc2b-4e51-aba0-65e572acdddd.pqt",
+            "listed_etag": "\"9e70640f46732b753502c8c680b9089e-33\"",
+            "object_bytes": 272727409,
+            "bytes": 4475316,
+            "byte_range_half_open": [
+              10678975,
+              15154291
+            ],
+            "purpose": "samples",
+            "row_group": 0,
+            "sha256": "890094d7bf351fcfc5ffd0761b52b2bbf0e6d2873e92919d6122c710f4b0d6ab"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2240/2020-01-23/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d7cd3fa4-cc2b-4e51-aba0-65e572acdddd.pqt",
+            "listed_etag": "\"9e70640f46732b753502c8c680b9089e-33\"",
+            "object_bytes": 272727409,
+            "bytes": 1051746,
+            "byte_range_half_open": [
+              4815303,
+              5867049
+            ],
+            "purpose": "clusters",
+            "row_group": 0,
+            "sha256": "67447c910ef32c9226d7f57ead23ac2997ff4d8cd2bfa46091afc0a33689b8c7"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2240/2020-01-23/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d7cd3fa4-cc2b-4e51-aba0-65e572acdddd.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2240/2020-01-23/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d7cd3fa4-cc2b-4e51-aba0-65e572acdddd.pqt",
+            "range": "bytes=272727401-272727408",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2240/2020-01-23/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d7cd3fa4-cc2b-4e51-aba0-65e572acdddd.pqt",
+            "range": "bytes=272716782-272727400",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2240/2020-01-23/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d7cd3fa4-cc2b-4e51-aba0-65e572acdddd.pqt",
+            "range": "bytes=16206222-24861525",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2240/2020-01-23/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d7cd3fa4-cc2b-4e51-aba0-65e572acdddd.pqt",
+            "range": "bytes=10678975-15154290",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2240/2020-01-23/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.d7cd3fa4-cc2b-4e51-aba0-65e572acdddd.pqt",
+            "range": "bytes=4815303-5867048",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "subject": "ZFM-02373",
+      "eid": "0802ced5-33a3-405e-8336-b65ebc5cb07c",
+      "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+      "lab": "mainenlab",
+      "windows_s_half_open": [
+        [
+          60,
+          240
+        ],
+        [
+          300,
+          480
+        ],
+        [
+          480,
+          660
+        ]
+      ],
+      "engineering_pass": true,
+      "panel": [
+        [
+          621,
+          622,
+          627,
+          629,
+          632,
+          636,
+          638,
+          642,
+          652,
+          653,
+          658,
+          660,
+          665,
+          666,
+          667,
+          671,
+          672,
+          676,
+          677,
+          678
+        ],
+        [
+          0,
+          1,
+          10,
+          17,
+          19,
+          20,
+          23,
+          24,
+          26,
+          28,
+          30,
+          36,
+          39,
+          40,
+          42,
+          43,
+          44,
+          47,
+          93,
+          94
+        ]
+      ],
+      "fit_support": {
+        "Isocortex": {
+          "qualified_units": 56,
+          "supported_units": 52,
+          "selected_cluster_ids": [
+            621,
+            622,
+            627,
+            629,
+            632,
+            636,
+            638,
+            642,
+            652,
+            653,
+            658,
+            660,
+            665,
+            666,
+            667,
+            671,
+            672,
+            676,
+            677,
+            678
+          ],
+          "selected_fit_events": [
+            84,
+            60,
+            88,
+            56,
+            401,
+            67,
+            127,
+            1294,
+            1532,
+            6873,
+            3111,
+            206,
+            670,
+            287,
+            19,
+            132,
+            3001,
+            112,
+            561,
+            298
+          ],
+          "fit_events": 18979
+        },
+        "TH": {
+          "qualified_units": 190,
+          "supported_units": 190,
+          "selected_cluster_ids": [
+            0,
+            1,
+            10,
+            17,
+            19,
+            20,
+            23,
+            24,
+            26,
+            28,
+            30,
+            36,
+            39,
+            40,
+            42,
+            43,
+            44,
+            47,
+            93,
+            94
+          ],
+          "selected_fit_events": [
+            1819,
+            685,
+            193,
+            720,
+            1913,
+            210,
+            280,
+            158,
+            2011,
+            871,
+            135,
+            2928,
+            823,
+            6897,
+            11,
+            2288,
+            3876,
+            1090,
+            3820,
+            2408
+          ],
+          "fit_events": 33136
+        }
+      },
+      "ap": [
+        {
+          "ap_checks": 2048,
+          "ap_knots": 196,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 2.842170943040401e-14,
+          "ap_max_s": 2.842170943040401e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 196,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 5.684341886080802e-14,
+          "ap_max_s": 5.684341886080802e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 196,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 1.1368683772161603e-13,
+          "ap_pass": true
+        }
+      ],
+      "bpod": {
+        "bpod_rows": 424,
+        "bpod_rate": 1.0000099049979927,
+        "bpod_p95_s": 0.00012395705769563379,
+        "bpod_pass": true
+      },
+      "assay": {
+        "paired_eval_origins": 151,
+        "paired_fit_origins": 150,
+        "exact_per_unit_count_conservation": true,
+        "causal_prefix": [
+          {
+            "cut_s_relative": 60,
+            "origins_compared": 61,
+            "actual_events_held_out": 264686,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.6995742690825892,
+              "250": 3.075786273814286
+            }
+          },
+          {
+            "cut_s_relative": 120,
+            "origins_compared": 121,
+            "actual_events_held_out": 134930,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.6995742690825901,
+              "250": 3.075786273814286
+            }
+          }
+        ],
+        "shared_ar_poles_1s": [
+          0.18549808937893336,
+          0.03800497631611849
+        ],
+        "arms": {
+          "1000": {
+            "500": {
+              "matched_mse_hz2": 11.75796443370228,
+              "rmse_hz_by_region": [
+                2.407677250545243,
+                4.20939652736725
+              ],
+              "bias_hz_by_region": [
+                -0.04339463825249414,
+                -0.11635246193195307
+              ],
+              "n_origins": 151
+            },
+            "5000": {
+              "matched_mse_hz2": 7.820660861558164,
+              "rmse_hz_by_region": [
+                2.4311667659192877,
+                3.119414989930945
+              ],
+              "bias_hz_by_region": [
+                -0.21521113752228405,
+                -0.21491871772681578
+              ],
+              "n_origins": 151
+            }
+          },
+          "250": {
+            "500": {
+              "matched_mse_hz2": 10.400051890059336,
+              "rmse_hz_by_region": [
+                2.182703832103875,
+                4.004485954706013
+              ],
+              "bias_hz_by_region": [
+                0.10971848983127692,
+                -0.3164398765539971
+              ],
+              "n_origins": 151
+            },
+            "5000": {
+              "matched_mse_hz2": 8.003745549602858,
+              "rmse_hz_by_region": [
+                2.45414189045581,
+                3.159854218269522
+              ],
+              "bias_hz_by_region": [
+                -0.19836744308467005,
+                -0.20369337793458347
+              ],
+              "n_origins": 151
+            }
+          }
+        }
+      },
+      "transport": {
+        "GETs": 9,
+        "bytes": 28520056,
+        "offline_GETs": 0,
+        "ranges": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "listed_etag": "\"5eaf8e23c990ef5e6d0da917b31f4dce-26\"",
+            "object_bytes": 210352387,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "listed_etag": "\"5eaf8e23c990ef5e6d0da917b31f4dce-26\"",
+            "object_bytes": 210352387,
+            "bytes": 8,
+            "byte_range_half_open": [
+              210352379,
+              210352387
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "bd5ad748706ec79fcb9190c85d7cabb4cf9ca3391434be6b4823b95d4905319a"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "listed_etag": "\"5eaf8e23c990ef5e6d0da917b31f4dce-26\"",
+            "object_bytes": 210352387,
+            "bytes": 8722,
+            "byte_range_half_open": [
+              210343657,
+              210352379
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "5da1aab930b71169e5e5314d658541788bad987f96b5f52636f3887e5f0bdaea"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "listed_etag": "\"5eaf8e23c990ef5e6d0da917b31f4dce-26\"",
+            "object_bytes": 210352387,
+            "bytes": 8654542,
+            "byte_range_half_open": [
+              16437904,
+              25092446
+            ],
+            "purpose": "times",
+            "row_group": 0,
+            "sha256": "0fbe54661edce0bc18c4d7f1cf0cb6df61d9f308db10f093a1e2111c14a81cbe"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "listed_etag": "\"5eaf8e23c990ef5e6d0da917b31f4dce-26\"",
+            "object_bytes": 210352387,
+            "bytes": 4442705,
+            "byte_range_half_open": [
+              10812040,
+              15254745
+            ],
+            "purpose": "samples",
+            "row_group": 0,
+            "sha256": "d7e2617c5b7b4ccbe336b3a74cf13d927b91e10ed4d16810f1aaeaf034dec2e1"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "listed_etag": "\"5eaf8e23c990ef5e6d0da917b31f4dce-26\"",
+            "object_bytes": 210352387,
+            "bytes": 1182974,
+            "byte_range_half_open": [
+              4815901,
+              5998875
+            ],
+            "purpose": "clusters",
+            "row_group": 0,
+            "sha256": "8145e38c02f976d662f81346f9796dfaa5acb3d12bf65b64e53281daba697129"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "listed_etag": "\"5eaf8e23c990ef5e6d0da917b31f4dce-26\"",
+            "object_bytes": 210352387,
+            "bytes": 8609784,
+            "byte_range_half_open": [
+              41527298,
+              50137082
+            ],
+            "purpose": "times",
+            "row_group": 1,
+            "sha256": "8569eb86106ea39d6c0c07e9fec69abf33283b90d28b12b147fbee5fe9e8b03d"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "listed_etag": "\"5eaf8e23c990ef5e6d0da917b31f4dce-26\"",
+            "object_bytes": 210352387,
+            "bytes": 4438343,
+            "byte_range_half_open": [
+              35905796,
+              40344139
+            ],
+            "purpose": "samples",
+            "row_group": 1,
+            "sha256": "b2fbc8a147062288c5ad76aeac72a6ea657a3e594988ab7b180e2f147cce2b23"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "listed_etag": "\"5eaf8e23c990ef5e6d0da917b31f4dce-26\"",
+            "object_bytes": 210352387,
+            "bytes": 1182974,
+            "byte_range_half_open": [
+              29908369,
+              31091343
+            ],
+            "purpose": "clusters",
+            "row_group": 1,
+            "sha256": "056819bf07bf7bac7a46535d66c5903fa741c137db242f0ed779558bf156ff17"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "range": "bytes=210352379-210352386",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "range": "bytes=210343657-210352378",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "range": "bytes=16437904-25092445",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "range": "bytes=10812040-15254744",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "range": "bytes=4815901-5998874",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "range": "bytes=41527298-50137081",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "range": "bytes=35905796-40344138",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.13597cba-7f7a-4da4-8ea3-4ab94709a08b.pqt",
+            "range": "bytes=29908369-31091342",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "subject": "UCLA034",
+      "eid": "3537d970-f515-4786-853f-23de525e110f",
+      "pid": "501ab543-9d02-4085-956d-22b9b3eeb543",
+      "lab": "churchlandlab_ucla",
+      "windows_s_half_open": [
+        [
+          30,
+          210
+        ],
+        [
+          270,
+          450
+        ],
+        [
+          450,
+          630
+        ]
+      ],
+      "engineering_pass": true,
+      "panel": [
+        [
+          776,
+          779,
+          782,
+          784,
+          786,
+          789,
+          792,
+          810,
+          814,
+          817,
+          820,
+          824,
+          826,
+          846,
+          847,
+          852,
+          855,
+          859,
+          861,
+          867
+        ],
+        [
+          83,
+          93,
+          96,
+          100,
+          106,
+          111,
+          113,
+          124,
+          128,
+          132,
+          138,
+          148,
+          158,
+          159,
+          160,
+          162,
+          163,
+          165,
+          166,
+          169
+        ]
+      ],
+      "fit_support": {
+        "Isocortex": {
+          "qualified_units": 52,
+          "supported_units": 49,
+          "selected_cluster_ids": [
+            776,
+            779,
+            782,
+            784,
+            786,
+            789,
+            792,
+            810,
+            814,
+            817,
+            820,
+            824,
+            826,
+            846,
+            847,
+            852,
+            855,
+            859,
+            861,
+            867
+          ],
+          "selected_fit_events": [
+            3801,
+            226,
+            1627,
+            3925,
+            444,
+            384,
+            4347,
+            835,
+            576,
+            547,
+            929,
+            383,
+            9043,
+            8588,
+            1689,
+            905,
+            5883,
+            676,
+            8175,
+            886
+          ],
+          "fit_events": 53869
+        },
+        "TH": {
+          "qualified_units": 129,
+          "supported_units": 122,
+          "selected_cluster_ids": [
+            83,
+            93,
+            96,
+            100,
+            106,
+            111,
+            113,
+            124,
+            128,
+            132,
+            138,
+            148,
+            158,
+            159,
+            160,
+            162,
+            163,
+            165,
+            166,
+            169
+          ],
+          "selected_fit_events": [
+            1732,
+            1380,
+            2114,
+            2792,
+            3647,
+            231,
+            3362,
+            1111,
+            154,
+            3319,
+            380,
+            1825,
+            2126,
+            4395,
+            2012,
+            2366,
+            1586,
+            89,
+            104,
+            2256
+          ],
+          "fit_events": 36981
+        }
+      },
+      "ap": [
+        {
+          "ap_checks": 2048,
+          "ap_knots": 203,
+          "ap_sample_rate_hz": 30000.079666,
+          "ap_p99_s": 2.842170943040401e-14,
+          "ap_max_s": 2.842170943040401e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 203,
+          "ap_sample_rate_hz": 30000.079666,
+          "ap_p99_s": 5.684341886080802e-14,
+          "ap_max_s": 5.684341886080802e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 203,
+          "ap_sample_rate_hz": 30000.079666,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 1.1368683772161603e-13,
+          "ap_pass": true
+        }
+      ],
+      "bpod": {
+        "bpod_rows": 503,
+        "bpod_rate": 1.0000170940005113,
+        "bpod_p95_s": 2.2843768624625225e-05,
+        "bpod_pass": true
+      },
+      "assay": {
+        "paired_eval_origins": 151,
+        "paired_fit_origins": 150,
+        "exact_per_unit_count_conservation": true,
+        "causal_prefix": [
+          {
+            "cut_s_relative": 60,
+            "origins_compared": 61,
+            "actual_events_held_out": 383456,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.8847893910502531,
+              "250": 2.5374807005151165
+            }
+          },
+          {
+            "cut_s_relative": 120,
+            "origins_compared": 121,
+            "actual_events_held_out": 190668,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.8847893910502478,
+              "250": 2.537480700515111
+            }
+          }
+        ],
+        "shared_ar_poles_1s": [
+          0.300084185431575,
+          0.5043563581162394
+        ],
+        "arms": {
+          "1000": {
+            "500": {
+              "matched_mse_hz2": 3.8991092798936053,
+              "rmse_hz_by_region": [
+                2.0246642550073006,
+                1.9232662879286746
+              ],
+              "bias_hz_by_region": [
+                0.06106462421063867,
+                0.1664338873493033
+              ],
+              "n_origins": 151
+            },
+            "5000": {
+              "matched_mse_hz2": 2.5875014910610723,
+              "rmse_hz_by_region": [
+                1.5468652266707483,
+                1.6679960889159777
+              ],
+              "bias_hz_by_region": [
+                -0.0730472331304654,
+                0.14883763005021933
+              ],
+              "n_origins": 151
+            }
+          },
+          "250": {
+            "500": {
+              "matched_mse_hz2": 4.014822283347411,
+              "rmse_hz_by_region": [
+                2.0365935787850993,
+                1.9702616987461645
+              ],
+              "bias_hz_by_region": [
+                0.17784778187010225,
+                0.040426667725064425
+              ],
+              "n_origins": 151
+            },
+            "5000": {
+              "matched_mse_hz2": 2.549604936592471,
+              "rmse_hz_by_region": [
+                1.571863093152614,
+                1.6212514578465735
+              ],
+              "bias_hz_by_region": [
+                -0.02604093614878001,
+                0.045574976300579294
+              ],
+              "n_origins": 151
+            }
+          }
+        }
+      },
+      "transport": {
+        "GETs": 9,
+        "bytes": 27940147,
+        "offline_GETs": 0,
+        "ranges": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "listed_etag": "\"b8aad8122318264b327b86360f1cb3b1-33\"",
+            "object_bytes": 274521470,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "listed_etag": "\"b8aad8122318264b327b86360f1cb3b1-33\"",
+            "object_bytes": 274521470,
+            "bytes": 8,
+            "byte_range_half_open": [
+              274521462,
+              274521470
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "3375e47cc13a8d0dcd6d49e16a178e78140731fa84c4035e135f4cd81f932963"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "listed_etag": "\"b8aad8122318264b327b86360f1cb3b1-33\"",
+            "object_bytes": 274521470,
+            "bytes": 10619,
+            "byte_range_half_open": [
+              274510843,
+              274521462
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "408fe2b854aaf29cb0df7dbf23306d5815dd184c366d06aa51a67dd4a4e8bda9"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "listed_etag": "\"b8aad8122318264b327b86360f1cb3b1-33\"",
+            "object_bytes": 274521470,
+            "bytes": 8597657,
+            "byte_range_half_open": [
+              16093031,
+              24690688
+            ],
+            "purpose": "times",
+            "row_group": 0,
+            "sha256": "3bd65ed20930be1eeb9553d87ea29a73342719cecbffea37a89b6e988c3cfa47"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "listed_etag": "\"b8aad8122318264b327b86360f1cb3b1-33\"",
+            "object_bytes": 274521470,
+            "bytes": 4360847,
+            "byte_range_half_open": [
+              10680187,
+              15041034
+            ],
+            "purpose": "samples",
+            "row_group": 0,
+            "sha256": "34472f7cbe96b329f44f9590ec6f83f49e546f4904eea8b7c526b4628c97b206"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "listed_etag": "\"b8aad8122318264b327b86360f1cb3b1-33\"",
+            "object_bytes": 274521470,
+            "bytes": 1051812,
+            "byte_range_half_open": [
+              4816919,
+              5868731
+            ],
+            "purpose": "clusters",
+            "row_group": 0,
+            "sha256": "ab596b03432df71f2cf676311a9029500a3514f4eced976b93798f41493193a6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "listed_etag": "\"b8aad8122318264b327b86360f1cb3b1-33\"",
+            "object_bytes": 274521470,
+            "bytes": 8504756,
+            "byte_range_half_open": [
+              40787401,
+              49292157
+            ],
+            "purpose": "times",
+            "row_group": 1,
+            "sha256": "be16bf230b7767789361838dcb704a05d806b1c918a0cc3580990157849f00b9"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "listed_etag": "\"b8aad8122318264b327b86360f1cb3b1-33\"",
+            "object_bytes": 274521470,
+            "bytes": 4362636,
+            "byte_range_half_open": [
+              35372772,
+              39735408
+            ],
+            "purpose": "samples",
+            "row_group": 1,
+            "sha256": "721e9ad00a42d6e5f76d61cbf4790b5c2b1787566f4714a1a1a5d7740b6dad95"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "listed_etag": "\"b8aad8122318264b327b86360f1cb3b1-33\"",
+            "object_bytes": 274521470,
+            "bytes": 1051808,
+            "byte_range_half_open": [
+              29507743,
+              30559551
+            ],
+            "purpose": "clusters",
+            "row_group": 1,
+            "sha256": "30ba5a01bb3b242b3e45d5c71379be514a5f490bdd3933e5bcda2fba19107e83"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "range": "bytes=274521462-274521469",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "range": "bytes=274510843-274521461",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "range": "bytes=16093031-24690687",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "range": "bytes=10680187-15041033",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "range": "bytes=4816919-5868730",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "range": "bytes=40787401-49292156",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "range": "bytes=35372772-39735407",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-28/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.fe05535c-40a1-4f4c-a629-16072ee76c4a.pqt",
+            "range": "bytes=29507743-30559550",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "subject": "ZM_2241",
+      "eid": "ee40aece-cffd-4edb-a4b6-155f158c666a",
+      "pid": "f03b61b4-6b13-479d-940f-d1608eb275cc",
+      "lab": "mainenlab",
+      "windows_s_half_open": [
+        [
+          30,
+          210
+        ],
+        [
+          270,
+          450
+        ],
+        [
+          450,
+          630
+        ]
+      ],
+      "engineering_pass": true,
+      "panel": [
+        [
+          872,
+          877,
+          883,
+          890,
+          898,
+          900,
+          901,
+          903,
+          914,
+          915,
+          917,
+          918,
+          920,
+          923,
+          927,
+          933,
+          934,
+          938,
+          940,
+          943
+        ],
+        [
+          43,
+          65,
+          79,
+          85,
+          101,
+          104,
+          127,
+          143,
+          154,
+          166,
+          180,
+          181,
+          184,
+          185,
+          187,
+          196,
+          197,
+          200,
+          201,
+          210
+        ]
+      ],
+      "fit_support": {
+        "Isocortex": {
+          "qualified_units": 42,
+          "supported_units": 36,
+          "selected_cluster_ids": [
+            872,
+            877,
+            883,
+            890,
+            898,
+            900,
+            901,
+            903,
+            914,
+            915,
+            917,
+            918,
+            920,
+            923,
+            927,
+            933,
+            934,
+            938,
+            940,
+            943
+          ],
+          "selected_fit_events": [
+            1751,
+            49,
+            728,
+            206,
+            355,
+            44,
+            6944,
+            428,
+            431,
+            121,
+            553,
+            890,
+            1110,
+            1542,
+            1865,
+            2087,
+            446,
+            26,
+            141,
+            437
+          ],
+          "fit_events": 20154
+        },
+        "TH": {
+          "qualified_units": 133,
+          "supported_units": 113,
+          "selected_cluster_ids": [
+            43,
+            65,
+            79,
+            85,
+            101,
+            104,
+            127,
+            143,
+            154,
+            166,
+            180,
+            181,
+            184,
+            185,
+            187,
+            196,
+            197,
+            200,
+            201,
+            210
+          ],
+          "selected_fit_events": [
+            7998,
+            8195,
+            1439,
+            865,
+            688,
+            2224,
+            37,
+            2485,
+            289,
+            1174,
+            597,
+            106,
+            890,
+            39,
+            1378,
+            277,
+            25,
+            566,
+            100,
+            38
+          ],
+          "fit_events": 29410
+        }
+      },
+      "ap": [
+        {
+          "ap_checks": 2048,
+          "ap_knots": 304,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 2.842170943040401e-14,
+          "ap_max_s": 2.842170943040401e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 304,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 5.684341886080802e-14,
+          "ap_max_s": 5.684341886080802e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 304,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 1.1368683772161603e-13,
+          "ap_pass": true
+        }
+      ],
+      "bpod": {
+        "bpod_rows": 994,
+        "bpod_rate": 1.0000109196026032,
+        "bpod_p95_s": 0.0002582185369874423,
+        "bpod_pass": true
+      },
+      "assay": {
+        "paired_eval_origins": 151,
+        "paired_fit_origins": 150,
+        "exact_per_unit_count_conservation": true,
+        "causal_prefix": [
+          {
+            "cut_s_relative": 60,
+            "origins_compared": 61,
+            "actual_events_held_out": 102105,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 1.2388483953058076,
+              "250": 4.183689760280894
+            }
+          },
+          {
+            "cut_s_relative": 120,
+            "origins_compared": 121,
+            "actual_events_held_out": 51028,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 1.238848395305805,
+              "250": 4.183689760280888
+            }
+          }
+        ],
+        "shared_ar_poles_1s": [
+          0.595455312541778,
+          0.4063195394346928
+        ],
+        "arms": {
+          "1000": {
+            "500": {
+              "matched_mse_hz2": 5.833048241396319,
+              "rmse_hz_by_region": [
+                2.511483848180149,
+                2.3148532055235953
+              ],
+              "bias_hz_by_region": [
+                -0.0334101040022295,
+                0.25322600738971995
+              ],
+              "n_origins": 151
+            },
+            "5000": {
+              "matched_mse_hz2": 4.999819582280242,
+              "rmse_hz_by_region": [
+                2.4584893020325715,
+                1.9888362216009343
+              ],
+              "bias_hz_by_region": [
+                0.37787688643310985,
+                0.44062126402032276
+              ],
+              "n_origins": 151
+            }
+          },
+          "250": {
+            "500": {
+              "matched_mse_hz2": 4.9694320808189465,
+              "rmse_hz_by_region": [
+                2.2941931794843806,
+                2.162300121825192
+              ],
+              "bias_hz_by_region": [
+                0.021494360660951693,
+                0.2554711766586294
+              ],
+              "n_origins": 151
+            },
+            "5000": {
+              "matched_mse_hz2": 5.152852909264211,
+              "rmse_hz_by_region": [
+                2.5096079466742984,
+                2.001892547695214
+              ],
+              "bias_hz_by_region": [
+                0.4245910583531959,
+                0.45781614996488906
+              ],
+              "n_origins": 151
+            }
+          }
+        }
+      },
+      "transport": {
+        "GETs": 6,
+        "bytes": 14300998,
+        "offline_GETs": 0,
+        "ranges": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-30/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.7eee3786-14e7-4a38-8d54-a162c5ad9091.pqt",
+            "listed_etag": "\"de05f370d652c5e7c7db03b18c60b24b-22\"",
+            "object_bytes": 179334239,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-30/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.7eee3786-14e7-4a38-8d54-a162c5ad9091.pqt",
+            "listed_etag": "\"de05f370d652c5e7c7db03b18c60b24b-22\"",
+            "object_bytes": 179334239,
+            "bytes": 8,
+            "byte_range_half_open": [
+              179334231,
+              179334239
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "987c76a22bb873dc72c75b18f3d39c91dbb68d9e8125f3c934df18c9f1c68afe"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-30/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.7eee3786-14e7-4a38-8d54-a162c5ad9091.pqt",
+            "listed_etag": "\"de05f370d652c5e7c7db03b18c60b24b-22\"",
+            "object_bytes": 179334239,
+            "bytes": 8086,
+            "byte_range_half_open": [
+              179326145,
+              179334231
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "eb1ba4f4b11f2205bdae4e5a6aaba1996e00d6ed5d6e9c992e0cb0f2df9e79c7"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-30/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.7eee3786-14e7-4a38-8d54-a162c5ad9091.pqt",
+            "listed_etag": "\"de05f370d652c5e7c7db03b18c60b24b-22\"",
+            "object_bytes": 179334239,
+            "bytes": 8666211,
+            "byte_range_half_open": [
+              16303426,
+              24969637
+            ],
+            "purpose": "times",
+            "row_group": 0,
+            "sha256": "18607afd2b49ee44aac9e07f216bc822357a871eafd053422669f3f1eda70cab"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-30/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.7eee3786-14e7-4a38-8d54-a162c5ad9091.pqt",
+            "listed_etag": "\"de05f370d652c5e7c7db03b18c60b24b-22\"",
+            "object_bytes": 179334239,
+            "bytes": 4574973,
+            "byte_range_half_open": [
+              10676552,
+              15251525
+            ],
+            "purpose": "samples",
+            "row_group": 0,
+            "sha256": "2c7c33a95b47f3aac576279d321c08ec1b2306f658a09d3635d25a71dd4bedab"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-30/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.7eee3786-14e7-4a38-8d54-a162c5ad9091.pqt",
+            "listed_etag": "\"de05f370d652c5e7c7db03b18c60b24b-22\"",
+            "object_bytes": 179334239,
+            "bytes": 1051716,
+            "byte_range_half_open": [
+              4815678,
+              5867394
+            ],
+            "purpose": "clusters",
+            "row_group": 0,
+            "sha256": "e0deb33d782b64fe507cafbc2b26945578633557a9715947724f569b6361d740"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-30/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.7eee3786-14e7-4a38-8d54-a162c5ad9091.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-30/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.7eee3786-14e7-4a38-8d54-a162c5ad9091.pqt",
+            "range": "bytes=179334231-179334238",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-30/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.7eee3786-14e7-4a38-8d54-a162c5ad9091.pqt",
+            "range": "bytes=179326145-179334230",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-30/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.7eee3786-14e7-4a38-8d54-a162c5ad9091.pqt",
+            "range": "bytes=16303426-24969636",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-30/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.7eee3786-14e7-4a38-8d54-a162c5ad9091.pqt",
+            "range": "bytes=10676552-15251524",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-30/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.7eee3786-14e7-4a38-8d54-a162c5ad9091.pqt",
+            "range": "bytes=4815678-5867393",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "subject": "CSH_ZAD_029",
+      "eid": "c7bd79c9-c47e-4ea5-aea3-74dda991b48e",
+      "pid": "79f44ba1-c931-4346-82eb-f628a9374045",
+      "lab": "zadorlab",
+      "windows_s_half_open": [
+        [
+          90,
+          270
+        ],
+        [
+          330,
+          510
+        ],
+        [
+          510,
+          690
+        ]
+      ],
+      "engineering_pass": true,
+      "panel": [
+        [
+          438,
+          440,
+          441,
+          456,
+          477,
+          480,
+          506,
+          515,
+          518,
+          539,
+          543,
+          560,
+          566,
+          579,
+          581,
+          589,
+          598,
+          602,
+          626,
+          627
+        ],
+        [
+          2,
+          6,
+          13,
+          14,
+          17,
+          22,
+          23,
+          24,
+          25,
+          29,
+          34,
+          36,
+          37,
+          38,
+          42,
+          43,
+          45,
+          46,
+          50,
+          57
+        ]
+      ],
+      "fit_support": {
+        "Isocortex": {
+          "qualified_units": 42,
+          "supported_units": 38,
+          "selected_cluster_ids": [
+            438,
+            440,
+            441,
+            456,
+            477,
+            480,
+            506,
+            515,
+            518,
+            539,
+            543,
+            560,
+            566,
+            579,
+            581,
+            589,
+            598,
+            602,
+            626,
+            627
+          ],
+          "selected_fit_events": [
+            339,
+            65,
+            22,
+            26,
+            2656,
+            606,
+            2448,
+            707,
+            377,
+            1153,
+            159,
+            3052,
+            88,
+            100,
+            3061,
+            200,
+            1703,
+            384,
+            760,
+            80
+          ],
+          "fit_events": 17986
+        },
+        "TH": {
+          "qualified_units": 61,
+          "supported_units": 60,
+          "selected_cluster_ids": [
+            2,
+            6,
+            13,
+            14,
+            17,
+            22,
+            23,
+            24,
+            25,
+            29,
+            34,
+            36,
+            37,
+            38,
+            42,
+            43,
+            45,
+            46,
+            50,
+            57
+          ],
+          "selected_fit_events": [
+            2314,
+            1146,
+            342,
+            2245,
+            1051,
+            2367,
+            2490,
+            1964,
+            1353,
+            243,
+            954,
+            781,
+            950,
+            1636,
+            1213,
+            1790,
+            2288,
+            678,
+            1895,
+            643
+          ],
+          "fit_events": 28343
+        }
+      },
+      "ap": [
+        {
+          "ap_checks": 2048,
+          "ap_knots": 306,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 2.842170943040401e-14,
+          "ap_max_s": 2.842170943040401e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 306,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 5.684341886080802e-14,
+          "ap_max_s": 5.684341886080802e-14,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 306,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 1.1368683772161603e-13,
+          "ap_pass": true
+        }
+      ],
+      "bpod": {
+        "bpod_rows": 1213,
+        "bpod_rate": 1.0000019771890003,
+        "bpod_p95_s": 0.00020113203390792478,
+        "bpod_pass": true
+      },
+      "assay": {
+        "paired_eval_origins": 151,
+        "paired_fit_origins": 150,
+        "exact_per_unit_count_conservation": true,
+        "causal_prefix": [
+          {
+            "cut_s_relative": 60,
+            "origins_compared": 61,
+            "actual_events_held_out": 83713,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.018377567435366338,
+              "250": 2.5903428312723538
+            }
+          },
+          {
+            "cut_s_relative": 120,
+            "origins_compared": 121,
+            "actual_events_held_out": 43642,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.018377567435366338,
+              "250": 2.5903428312723538
+            }
+          }
+        ],
+        "shared_ar_poles_1s": [
+          0.0,
+          0.11401406112688367
+        ],
+        "arms": {
+          "1000": {
+            "500": {
+              "matched_mse_hz2": 15.40360082259024,
+              "rmse_hz_by_region": [
+                5.116306886242548,
+                2.1518841722935673
+              ],
+              "bias_hz_by_region": [
+                0.09397367568013071,
+                -0.22890916352097937
+              ],
+              "n_origins": 151
+            },
+            "5000": {
+              "matched_mse_hz2": 11.252082489518116,
+              "rmse_hz_by_region": [
+                4.4857740270089925,
+                1.5433717496597366
+              ],
+              "bias_hz_by_region": [
+                0.17127168892516412,
+                -0.36068036999424385
+              ],
+              "n_origins": 151
+            }
+          },
+          "250": {
+            "500": {
+              "matched_mse_hz2": 9.497729844071646,
+              "rmse_hz_by_region": [
+                3.8009505037231794,
+                2.1326591280347165
+              ],
+              "bias_hz_by_region": [
+                -0.06584761175663287,
+                -0.2142173393550804
+              ],
+              "n_origins": 151
+            },
+            "5000": {
+              "matched_mse_hz2": 8.80137976079496,
+              "rmse_hz_by_region": [
+                3.9020997611096635,
+                1.5415501859938994
+              ],
+              "bias_hz_by_region": [
+                0.23417561152397914,
+                -0.3591577396175114
+              ],
+              "n_origins": 151
+            }
+          }
+        }
+      },
+      "transport": {
+        "GETs": 6,
+        "bytes": 14210273,
+        "offline_GETs": 0,
+        "ranges": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_029/2020-09-19/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.49983cc2-e178-4b68-bfd5-8830b1575784.pqt",
+            "listed_etag": "\"d05583bd7578f528a0da2e62b705f3e3-15\"",
+            "object_bytes": 120801317,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_029/2020-09-19/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.49983cc2-e178-4b68-bfd5-8830b1575784.pqt",
+            "listed_etag": "\"d05583bd7578f528a0da2e62b705f3e3-15\"",
+            "object_bytes": 120801317,
+            "bytes": 8,
+            "byte_range_half_open": [
+              120801309,
+              120801317
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "e9180fc6ebb002871e9b03d7405c898916cbf5f1b221a8f00ca4912ffce658d3"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_029/2020-09-19/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.49983cc2-e178-4b68-bfd5-8830b1575784.pqt",
+            "listed_etag": "\"d05583bd7578f528a0da2e62b705f3e3-15\"",
+            "object_bytes": 120801317,
+            "bytes": 6183,
+            "byte_range_half_open": [
+              120795126,
+              120801309
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "7bb0c530d195ee2e5e7f5f26811122a81248ed3b92807a1c155a62ac528f7e82"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_029/2020-09-19/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.49983cc2-e178-4b68-bfd5-8830b1575784.pqt",
+            "listed_etag": "\"d05583bd7578f528a0da2e62b705f3e3-15\"",
+            "object_bytes": 120801317,
+            "bytes": 8670695,
+            "byte_range_half_open": [
+              16081151,
+              24751846
+            ],
+            "purpose": "times",
+            "row_group": 0,
+            "sha256": "9ab8616b8cbdee71366c7ce4329840ca4931b20e4afdef5ff3d7076f35607b66"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_029/2020-09-19/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.49983cc2-e178-4b68-bfd5-8830b1575784.pqt",
+            "listed_etag": "\"d05583bd7578f528a0da2e62b705f3e3-15\"",
+            "object_bytes": 120801317,
+            "bytes": 4613262,
+            "byte_range_half_open": [
+              10547585,
+              15160847
+            ],
+            "purpose": "samples",
+            "row_group": 0,
+            "sha256": "758080830a0fe311e2a28bec5f10e45a5793a01156b3e43df16aefe3056cf787"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_029/2020-09-19/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.49983cc2-e178-4b68-bfd5-8830b1575784.pqt",
+            "listed_etag": "\"d05583bd7578f528a0da2e62b705f3e3-15\"",
+            "object_bytes": 120801317,
+            "bytes": 920121,
+            "byte_range_half_open": [
+              4816064,
+              5736185
+            ],
+            "purpose": "clusters",
+            "row_group": 0,
+            "sha256": "7bd56fb801b3eab963a49fde8ce22ece5bc0bd350123dce7a5b96005b93e952e"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_029/2020-09-19/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.49983cc2-e178-4b68-bfd5-8830b1575784.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_029/2020-09-19/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.49983cc2-e178-4b68-bfd5-8830b1575784.pqt",
+            "range": "bytes=120801309-120801316",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_029/2020-09-19/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.49983cc2-e178-4b68-bfd5-8830b1575784.pqt",
+            "range": "bytes=120795126-120801308",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_029/2020-09-19/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.49983cc2-e178-4b68-bfd5-8830b1575784.pqt",
+            "range": "bytes=16081151-24751845",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_029/2020-09-19/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.49983cc2-e178-4b68-bfd5-8830b1575784.pqt",
+            "range": "bytes=10547585-15160846",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_029/2020-09-19/001/alf/probe00/pykilosort/%232024-05-06%23/passingSpikes.table.49983cc2-e178-4b68-bfd5-8830b1575784.pqt",
+            "range": "bytes=4816064-5736184",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    },
+    {
+      "subject": "KS094",
+      "eid": "3f859b5c-e73a-4044-b49e-34bb81e96715",
+      "pid": "6b6af675-e1ef-43a6-b408-95cfc71fe2cc",
+      "lab": "cortexlab",
+      "windows_s_half_open": [
+        [
+          180,
+          360
+        ],
+        [
+          420,
+          600
+        ],
+        [
+          600,
+          780
+        ]
+      ],
+      "engineering_pass": true,
+      "panel": [
+        [
+          531,
+          536,
+          542,
+          555,
+          565,
+          567,
+          569,
+          571,
+          572,
+          573,
+          576,
+          583,
+          584,
+          586,
+          588,
+          589,
+          590,
+          601,
+          603,
+          604
+        ],
+        [
+          4,
+          10,
+          17,
+          18,
+          20,
+          21,
+          25,
+          27,
+          30,
+          31,
+          39,
+          42,
+          46,
+          47,
+          49,
+          51,
+          53,
+          54,
+          58,
+          63
+        ]
+      ],
+      "fit_support": {
+        "Isocortex": {
+          "qualified_units": 40,
+          "supported_units": 31,
+          "selected_cluster_ids": [
+            531,
+            536,
+            542,
+            555,
+            565,
+            567,
+            569,
+            571,
+            572,
+            573,
+            576,
+            583,
+            584,
+            586,
+            588,
+            589,
+            590,
+            601,
+            603,
+            604
+          ],
+          "selected_fit_events": [
+            449,
+            707,
+            110,
+            909,
+            41,
+            897,
+            1210,
+            135,
+            95,
+            1136,
+            94,
+            94,
+            1630,
+            2535,
+            6083,
+            87,
+            741,
+            767,
+            66,
+            17
+          ],
+          "fit_events": 17803
+        },
+        "TH": {
+          "qualified_units": 99,
+          "supported_units": 99,
+          "selected_cluster_ids": [
+            4,
+            10,
+            17,
+            18,
+            20,
+            21,
+            25,
+            27,
+            30,
+            31,
+            39,
+            42,
+            46,
+            47,
+            49,
+            51,
+            53,
+            54,
+            58,
+            63
+          ],
+          "selected_fit_events": [
+            2188,
+            1386,
+            3648,
+            321,
+            284,
+            2801,
+            1642,
+            1151,
+            107,
+            2019,
+            793,
+            1846,
+            1408,
+            317,
+            648,
+            294,
+            2423,
+            2326,
+            1297,
+            147
+          ],
+          "fit_events": 27046
+        }
+      },
+      "ap": [
+        {
+          "ap_checks": 2048,
+          "ap_knots": 41278,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 0.0,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 41278,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 0.0,
+          "ap_pass": true
+        },
+        {
+          "ap_checks": 2048,
+          "ap_knots": 41278,
+          "ap_sample_rate_hz": 30000.0,
+          "ap_p99_s": 0.0,
+          "ap_max_s": 0.0,
+          "ap_pass": true
+        }
+      ],
+      "bpod": {
+        "bpod_rows": 490,
+        "bpod_rate": 1.0000145803383433,
+        "bpod_p95_s": 0.00010597331444159823,
+        "bpod_pass": true
+      },
+      "assay": {
+        "paired_eval_origins": 151,
+        "paired_fit_origins": 150,
+        "exact_per_unit_count_conservation": true,
+        "causal_prefix": [
+          {
+            "cut_s_relative": 60,
+            "origins_compared": 61,
+            "actual_events_held_out": 151416,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.9320806613444619,
+              "250": 3.7748212298992483
+            }
+          },
+          {
+            "cut_s_relative": 120,
+            "origins_compared": 121,
+            "actual_events_held_out": 73913,
+            "prefix_max_abs_difference": {
+              "1000": 0.0,
+              "250": 0.0
+            },
+            "past_event_positive_control_max_abs_difference": {
+              "1000": 0.9320806613444619,
+              "250": 3.7748212298992483
+            }
+          }
+        ],
+        "shared_ar_poles_1s": [
+          0.3337371545744637,
+          0.30429600772802173
+        ],
+        "arms": {
+          "1000": {
+            "500": {
+              "matched_mse_hz2": 4.9878129567346,
+              "rmse_hz_by_region": [
+                2.2222203377866028,
+                2.244406978200878
+              ],
+              "bias_hz_by_region": [
+                -0.178522398260997,
+                -0.26471032524467725
+              ],
+              "n_origins": 151
+            },
+            "5000": {
+              "matched_mse_hz2": 4.261018674037429,
+              "rmse_hz_by_region": [
+                1.8300679617075606,
+                2.2743985146861125
+              ],
+              "bias_hz_by_region": [
+                -0.1837614652310398,
+                -0.23058285775089207
+              ],
+              "n_origins": 151
+            }
+          },
+          "250": {
+            "500": {
+              "matched_mse_hz2": 4.147464619231549,
+              "rmse_hz_by_region": [
+                1.9639524153038967,
+                2.1066134312884954
+              ],
+              "bias_hz_by_region": [
+                -0.2880930756123281,
+                -0.424205278569032
+              ],
+              "n_origins": 151
+            },
+            "5000": {
+              "matched_mse_hz2": 4.810127025801048,
+              "rmse_hz_by_region": [
+                1.9591907780525912,
+                2.404542689742849
+              ],
+              "bias_hz_by_region": [
+                -0.19775862362806312,
+                -0.30243436575879645
+              ],
+              "n_origins": 151
+            }
+          }
+        }
+      },
+      "transport": {
+        "GETs": 6,
+        "bytes": 14269941,
+        "offline_GETs": 0,
+        "ranges": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS094/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d446d7-fe30-4c03-89e2-6ed8f3d9610c.pqt",
+            "listed_etag": "\"6bfdf4cddf08d68faa670047aff2773c-17\"",
+            "object_bytes": 138258734,
+            "bytes": 4,
+            "byte_range_half_open": [
+              0,
+              4
+            ],
+            "purpose": "header",
+            "row_group": null,
+            "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS094/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d446d7-fe30-4c03-89e2-6ed8f3d9610c.pqt",
+            "listed_etag": "\"6bfdf4cddf08d68faa670047aff2773c-17\"",
+            "object_bytes": 138258734,
+            "bytes": 8,
+            "byte_range_half_open": [
+              138258726,
+              138258734
+            ],
+            "purpose": "trailer",
+            "row_group": null,
+            "sha256": "cd949cf6ec01d580d4903b699b7d8f254f6c461aa86d2880dff4f9b8e3c83550"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS094/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d446d7-fe30-4c03-89e2-6ed8f3d9610c.pqt",
+            "listed_etag": "\"6bfdf4cddf08d68faa670047aff2773c-17\"",
+            "object_bytes": 138258734,
+            "bytes": 6815,
+            "byte_range_half_open": [
+              138251911,
+              138258726
+            ],
+            "purpose": "footer",
+            "row_group": null,
+            "sha256": "8e09c389acb85011e54da184467acaed892dbaecc99f6831f17e0e703237d3d6"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS094/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d446d7-fe30-4c03-89e2-6ed8f3d9610c.pqt",
+            "listed_etag": "\"6bfdf4cddf08d68faa670047aff2773c-17\"",
+            "object_bytes": 138258734,
+            "bytes": 8668162,
+            "byte_range_half_open": [
+              16271539,
+              24939701
+            ],
+            "purpose": "times",
+            "row_group": 0,
+            "sha256": "6909ce5ff075b8930adc0309787d407c8b8430a81f1d44eff8e722f7aab34146"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS094/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d446d7-fe30-4c03-89e2-6ed8f3d9610c.pqt",
+            "listed_etag": "\"6bfdf4cddf08d68faa670047aff2773c-17\"",
+            "object_bytes": 138258734,
+            "bytes": 4543480,
+            "byte_range_half_open": [
+              10676402,
+              15219882
+            ],
+            "purpose": "samples",
+            "row_group": 0,
+            "sha256": "9df9481b937c9676d870ca8e53ea5ed0d2cc16c71655efd45ed71064a3d0d586"
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS094/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d446d7-fe30-4c03-89e2-6ed8f3d9610c.pqt",
+            "listed_etag": "\"6bfdf4cddf08d68faa670047aff2773c-17\"",
+            "object_bytes": 138258734,
+            "bytes": 1051472,
+            "byte_range_half_open": [
+              4814944,
+              5866416
+            ],
+            "purpose": "clusters",
+            "row_group": 0,
+            "sha256": "c194df979d5c99b0d618669f9fd621b8d65a058f4552514dbca083169bb3f04d"
+          }
+        ],
+        "opens": [
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS094/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d446d7-fe30-4c03-89e2-6ed8f3d9610c.pqt",
+            "range": "bytes=0-3",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS094/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d446d7-fe30-4c03-89e2-6ed8f3d9610c.pqt",
+            "range": "bytes=138258726-138258733",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS094/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d446d7-fe30-4c03-89e2-6ed8f3d9610c.pqt",
+            "range": "bytes=138251911-138258725",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS094/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d446d7-fe30-4c03-89e2-6ed8f3d9610c.pqt",
+            "range": "bytes=16271539-24939700",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS094/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d446d7-fe30-4c03-89e2-6ed8f3d9610c.pqt",
+            "range": "bytes=10676402-15219881",
+            "attempt": 1,
+            "status": 206
+          },
+          {
+            "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS094/2022-06-17/001/alf/probe01/pykilosort/%232024-05-06%23/passingSpikes.table.02d446d7-fe30-4c03-89e2-6ed8f3d9610c.pqt",
+            "range": "bytes=4814944-5866415",
+            "attempt": 1,
+            "status": 206
+          }
+        ]
+      }
+    }
+  ],
+  "transport": {
+    "GETs": 42,
+    "bytes": 113434412,
+    "offline_GETs": 0
+  },
+  "acceptance": {
+    "engineering_complete": true,
+    "endpoints": {
+      "500": {
+        "paired": [
+          {
+            "subject": "ZM_2240",
+            "mse_1000": 5.229786983176686,
+            "mse_250": 4.647227920416365,
+            "win": true,
+            "relative_gain": 0.1113925031046793
+          },
+          {
+            "subject": "ZFM-02373",
+            "mse_1000": 11.75796443370228,
+            "mse_250": 10.400051890059336,
+            "win": true,
+            "relative_gain": 0.11548874393179066
+          },
+          {
+            "subject": "UCLA034",
+            "mse_1000": 3.8991092798936053,
+            "mse_250": 4.014822283347411,
+            "win": false,
+            "relative_gain": -0.02967677875829197
+          },
+          {
+            "subject": "ZM_2241",
+            "mse_1000": 5.833048241396319,
+            "mse_250": 4.9694320808189465,
+            "win": true,
+            "relative_gain": 0.14805572058334962
+          },
+          {
+            "subject": "CSH_ZAD_029",
+            "mse_1000": 15.40360082259024,
+            "mse_250": 9.497729844071646,
+            "win": true,
+            "relative_gain": 0.3834084670551385
+          },
+          {
+            "subject": "KS094",
+            "mse_1000": 4.9878129567346,
+            "mse_250": 4.147464619231549,
+            "win": true,
+            "relative_gain": 0.1684803228975143
+          }
+        ],
+        "wins": 5,
+        "n_scored": 6,
+        "equal_mouse_mean_relative_gain": 0.1495248298023634,
+        "equal_mouse_mean_mse_gain_hz2": 1.5724323465914132,
+        "worst_mouse_relative_gain": -0.02967677875829197,
+        "nonzero_pairs": 6,
+        "descriptive_one_sided_sign_p": 0.109375
+      },
+      "5000": {
+        "paired": [
+          {
+            "subject": "ZM_2240",
+            "mse_1000": 3.5588363168687174,
+            "mse_250": 3.5913415664452115,
+            "win": false,
+            "relative_gain": -0.009133673673728904
+          },
+          {
+            "subject": "ZFM-02373",
+            "mse_1000": 7.820660861558164,
+            "mse_250": 8.003745549602858,
+            "win": false,
+            "relative_gain": -0.023410385808267476
+          },
+          {
+            "subject": "UCLA034",
+            "mse_1000": 2.5875014910610723,
+            "mse_250": 2.549604936592471,
+            "win": true,
+            "relative_gain": 0.014646002948991816
+          },
+          {
+            "subject": "ZM_2241",
+            "mse_1000": 4.999819582280242,
+            "mse_250": 5.152852909264211,
+            "win": false,
+            "relative_gain": -0.030607769833601757
+          },
+          {
+            "subject": "CSH_ZAD_029",
+            "mse_1000": 11.252082489518116,
+            "mse_250": 8.80137976079496,
+            "win": true,
+            "relative_gain": 0.21779992556987648
+          },
+          {
+            "subject": "KS094",
+            "mse_1000": 4.261018674037429,
+            "mse_250": 4.810127025801048,
+            "win": false,
+            "relative_gain": -0.12886785854973118
+          }
+        ],
+        "wins": 2,
+        "n_scored": 6,
+        "equal_mouse_mean_relative_gain": 0.006737706775589829,
+        "equal_mouse_mean_mse_gain_hz2": 0.26181127780383034,
+        "worst_mouse_relative_gain": -0.12886785854973118,
+        "nonzero_pairs": 6,
+        "descriptive_one_sided_sign_p": 0.890625
+      }
+    },
+    "primary_short_repeat_supported": true,
+    "technical_5s_guard_pass": false,
+    "decision": "short_repeat_only_keep_1s_for_5s"
+  },
+  "automatic_promotion": "none",
+  "started_at_utc": "2026-12-08T21:13:54.912101+00:00"
+}

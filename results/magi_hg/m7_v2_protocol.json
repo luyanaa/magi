@@ -1,0 +1,241 @@
+{
+ "acceptance_tests": {
+  "A1_conservation": "per-unit bin sums of the count artifacts equal exactly the number of clipped spike events per unit in the corresponding span",
+  "A2_fit_purity": "no count of bin >= 2200 enters any fit artifact or fit-stage quantity",
+  "A3_feature_causality": "constructed feature rows depend only on inputs with tau < bin start, verified by the future-truncation test and by targeted unit tests of the as-of searchsorted semantics",
+  "A4_clock": "the bpod affine fit recomputed on the full-session trial table is bitwise equal to the carried-forward admission receipt; the AP map gate recomputed on the clipped in-task window passes all frozen thresholds with ap_checks == 2048; knot coverage of the window verified; wheel coverage and max-gap re-verified at custodian",
+  "A5_pmf_normalization": "every scored predictive row sums to 1 within 1e-9 on the lattice",
+  "A6_placebo": "leakage_protocol.placebo_input_test (v2 seam-free redesign) passes before E_input is reported",
+  "A7_data_semantics": {
+   "causal_timestamps": "every contrast event time equals the stimOn time of its bearing trial; stream strictly ordered; as-of searchsorted semantics unit-tested",
+   "distribution_consistency": "the signed-contrast stream multiset equals exactly the raw-table recomputation per animal",
+   "event_conservation": "contrast event count == number of valid trials with finite stimOn_times and has_contrast; stim/feedback/goCue/trialstart streams unchanged from v1 semantics",
+   "nonzero_coverage": "per-channel variance and effective rank of the fit-window U matrix reported per animal; signed_contrast variance must be > 0 in every animal (hard requirement)",
+   "unilateral_nan": "every contrast-stream trial satisfies exactly-one-side-finite (xor) encoding; no both-finite or neither-finite trial enters the stream",
+   "zero_probe_preservation": "zero-contrast probe trials (finite 0.0 one side) are present in the stream in exactly the same count as in the raw valid trial table"
+  }
+ },
+ "arms": {
+  "I0": "homogeneous Poisson per unit, rate = fit-window counts mean / dt; constant count pmf; exact",
+  "I1": "per-unit ridge-penalized Poisson GLM on the 13 glm_features; penalized deviance fit by Newton/IRLS in float64; penalty selected per unit by 5 expanding chronological folds inside the fit window over the frozen grid {0.01,0.1,1,10,100,1000}: folds are exactly (train rows [0,T), validation rows [T,T+200)) for T in {1000,1200,1400,1600,1800}; selection criterion = mean validation Poisson NLL per bin; ties broken toward the larger penalty; the fold machinery never touches eval rows; exact Poisson pmf on the count lattice",
+  "I2": "Poisson count LDS k=4 without input (z' = A z + w), Laplace-EM identical to the M6 machine (m6_plds.fit_plds: 2 inits, max 50 iterations, rel_tol 1e-5, spectral cap 0.995), refit on the new in-task fit window; MC predictive count pmf, 256 draws, seed base 90601, per-origin seed 90601 + oi*7919",
+  "I3": "input-driven count LDS z' = A z + B u_t + w with the frozen 7-channel u vector; extended Laplace-EM (E-step transition mean includes B u_t; M-step joint regression on [z_t; u_t] with the same ridge/floor/cap discipline); simulation recovery gate BEFORE real fits (see gates.M7_1); same filtering/prediction machine as I2 with causally legal inputs",
+  "I4": "input-dependent transition z' = (A0 + sum_m u_{m,t} A_m) z_t + B u_t + w restricted to m in {wheel_speed_signed, signed_contrast} (2 pre-declared channels); no z-nonlinearities; power AND specificity simulation gates before any real-data scoring (design doc section 6)"
+ },
+ "cohort": [
+  "CSH_ZAD_025",
+  "PL050",
+  "KS043",
+  "UCLA048",
+  "DY_016",
+  "PL033",
+  "DY_009"
+ ],
+ "design_doc": "docs/MAGI_HG_M7_INPUT_DRIVEN_DESIGN.zh-CN.md",
+ "endpoints": {
+  "primary": {
+   "definition": "R(I3) - R(I1)",
+   "direction": "negative supports incremental predictive information of neural history beyond inputs",
+   "name": "E_hist_given_U",
+   "phase": "M7-1"
+  },
+  "scoring_unit": "per-unit marginal negative log predictive likelihood on the non-negative integer lattice 0..200 with tail mass merged into the final bin; rows normalized within 1e-9; animal statistic = mean over paired (origin, unit, horizon-bin); animal is the statistical unit; exact one-sided Wilcoxon signed-rank across the cohort with the sign-consistency share rule inherited from M6-1 (n=7 minimum p = 0.0078)",
+  "secondary": [
+   {
+    "definition": "R(I1) - R(I0)",
+    "name": "E_input",
+    "phase": "M7-0"
+   },
+   {
+    "definition": "R(I2) - R(I0)",
+    "name": "E_hist",
+    "phase": "M7-1"
+   },
+   {
+    "definition": "R(I3) - R(I2)",
+    "name": "E_input_given_F",
+    "phase": "M7-1"
+   },
+   {
+    "definition": "R(I4) - R(I3)",
+    "name": "E_AofU",
+    "phase": "M7-2"
+   }
+  ],
+  "telescoping": "R(I3)-R(I0) = E_input + E_hist_given_U = E_hist + E_input_given_F and R(I4)-R(I0) = (R(I3)-R(I0)) + E_AofU must hold exactly on the same paired observations"
+ },
+ "execution_revisions": [
+  {
+   "cause": "M7-Input-Audit P0: contrast encoding defect + placebo seam artifact + input-set asymmetry caveat",
+   "date_utc": "2026-12-17",
+   "rev": "v2"
+  }
+ ],
+ "features": {
+  "glm_features_i1": {
+   "columns": [
+    "u1..u7 as above",
+    "f8 wheel_signed_disp_0.25s = x(s) - x(s-0.25)",
+    "f9 wheel_abs_disp_0.25s",
+    "f10 wheel_signed_disp_1s = x(s) - x(s-1.0)",
+    "f11 wheel_abs_disp_1s",
+    "f12 wheel_signed_disp_2s = x(s) - x(s-2.0)",
+    "f13 phi(delta_goCue(s))"
+   ],
+   "description": "the encoder feature vector f(t) for arm I1; the u-vector plus cumulative wheel-history windows and the goCue recency; 13 columns"
+  },
+  "rollout_rule": "HORIZON INPUT CONVENTION (identical for every input-using arm, frozen): for prediction of bin starting at s >= origin O: (a) event-recency channels advance deterministically by time (their last causally known event time is fixed; delta grows as s advances); (b) the in_trial indicator recomputes deterministically from the advancing delta_stim under the same rule; (c) wheel channels, signed-contrast state, and all non-time-advancing channels are held frozen at their values at O; (d) no future event, future wheel sample, or future trial property is ever used.  Implementations must therefore be able to re-evaluate the recency channels at arbitrary s >= O from the frozen last-event times.",
+  "standardization": "for I1 only: columns z-scored with mean/std computed on fit-window bin rows [0,2200) only; frozen parameters recorded in the fit ledger; the raw-channel definitions are never altered",
+  "storage": "feature artifacts store per-bin channel values for fit and eval spans plus the per-channel last-event times and frozen origin states needed for rollout evaluation (see artifact_spec)",
+  "u_vector_i3": {
+   "channels": [
+    "u1 wheel_speed_signed = (x(s) - x(s-0.05)) / 0.05",
+    "u2 wheel_speed_abs = |u1|",
+    "u3 stim_recency_inverse phi(delta_stim(s))",
+    "u4 feedback_recency_inverse phi(delta_fb(s))",
+    "u5 signed_contrast_state c_signed(s)",
+    "u6 in_trial_indicator = 1 if delta_stim(s) < 2.0 else 0",
+    "u7 trialstart_recency_inverse phi(delta_trialstart(s))"
+   ],
+   "description": "the compact input vector u_t entering the I3/I4 transition at bin starting at s; 7 channels, all strictly causal",
+   "recency_transform": "phi(delta) = 1/(delta + 0.5), delta = min(s - tau_last, 180.0) with tau_last = most recent event strictly before s, or 180.0 if none"
+  }
+ },
+ "gates": {
+  "M7_0_exit": "all acceptance tests pass; window admission table complete for the cohort or shortfall declared; artifacts sealed both sides; I0/I1 reproducible; E_input reported per animal with exact one-sided Wilcoxon as descriptive baseline",
+  "M7_0_v2_exit": "all acceptance tests pass including A7 data semantics; E_input reported per animal with exact one-sided Wilcoxon as descriptive baseline",
+  "M7_1_entry": "M7-0 exit passed",
+  "M7_1_simulation_recovery": "synthetic PLDS+B recovery gate before real fits, thresholds frozen here: >=3 of k=4 latent dims recovered with subspace abs corr >= 0.8 and B-matrix element recovery correlation >= 0.7 on the frozen synthetic suite; failure terminates M7-1 without real-data scoring",
+  "M7_1_v2_conditional_refit": "PRE-REGISTERED DECISION RULE: the I3 additive-input latent arm is refit on v2 input artifacts ONLY IF E_input is negative in all 7 animals (sign-consistent, the cohort rule inherited from M6-1). Otherwise the encoding-level input signal is not stably beneficial and no I3 refit is executed this round; all results archived either way",
+  "M7_2_entry": "M7-1 complete AND (E_hist_given_U significant under the decision rule OR E_input_given_F directionally supported)",
+  "M7_2_power_and_specificity": "input-dependent-truth recoverable and detectable (power) AND pure-additive truth yields E_AofU within frozen noise threshold (specificity); specificity failure terminates M7-2 with no real-data scoring, per the M6-2/M6-3 precedent"
+ },
+ "input_channels": {
+  "channels": [
+   {
+    "availability": "sample timestamps",
+    "definition": "x(t) = wheel position of the last recorded sample with timestamp < t (searchsorted side='left' - 1); guaranteed to exist at every bin edge inside the window because admission requires wheel_t[0] < t0",
+    "kind": "continuous_asof",
+    "name": "wheel_pos"
+   },
+   {
+    "availability": "underlying samples",
+    "definition": "D(s) = x(s + 0.05) - x(s), the signed displacement across bin starting at s; for FEATURE USE at bin b the causal quantity is D of the bin ENDING at s (i.e. x(s) - x(s - 0.05)); fewer than one new sample inside yields the exact recorded as-of difference (no interpolation ever)",
+    "kind": "derived_per_bin",
+    "name": "wheel_disp"
+   },
+   {
+    "availability": "event timestamps",
+    "definition": "stimOn_times of complete trials, availability = event timestamp",
+    "kind": "event_times",
+    "name": "stim_events"
+   },
+   {
+    "availability": "event timestamps",
+    "definition": "feedback_times of complete trials, availability = event timestamp",
+    "kind": "event_times",
+    "name": "feedback_events"
+   },
+   {
+    "availability": "event timestamps",
+    "definition": "goCue_times of complete trials, availability = event timestamp",
+    "kind": "event_times",
+    "name": "goCue_events"
+   },
+   {
+    "availability": "event timestamps",
+    "definition": "intervals_0 of complete trials, availability = event timestamp",
+    "kind": "event_times",
+    "name": "trialstart_events"
+   },
+   {
+    "availability": "stimOn timestamps of the bearing trial",
+    "definition": "IBL unilateral-stimulus encoding: contrastLeft/contrastRight are finite ONLY on the stimulated side, NaN on the other. signed contrast of trial tr = (contrastRight if finite else 0) - (contrastLeft if finite else 0). has_contrast(tr) = isfinite(contrastLeft) OR isfinite(contrastRight). c_signed(t) = signed contrast of the most recent complete trial with stimOn_times < t AND has_contrast, else 0. Zero-contrast probe trials (finite 0.0 on the stimulated side, NaN on the other) are legitimate stimuli: they enter the stream and carry signed value exactly 0.0, resetting the state. availability = the stimOn timestamp (stimulus design variable, causal from presentation)",
+    "kind": "trial_property_state",
+    "name": "signed_contrast",
+    "v1_erratum": "v1 required BOTH sides finite, which no unilateral-encoded trial ever satisfies: the channel was identically zero in every animal (verified post-mortem: 0/1052, 0/702, 0/514, 0/458, 0/438, 0/658, 0/402 valid trials passed the v1 filter)"
+   }
+  ],
+  "definition_epoch": "u(t) is defined at bin-start instants s = t0 + b*0.05 for feature construction, and at origins O for rollout; strict causality: only inputs with availability tau < s (resp. tau < O) may enter",
+  "excluded": {
+   "choice": "post-response behavioral outcome; never an input (design doc section 2)",
+   "feedbackType": "behavioral outcome value; excluded in this phase",
+   "firstMovement_times": "behavioral outcome timing; excluded in this phase",
+   "licks/pupil/body": "no established ingestion or clock audit in the repo; excluded from M7 entirely",
+   "response_times": "behavioral outcome timing; excluded in this phase",
+   "rewardVolume/probabilityLeft": "static task constants in this task design; carry no temporal information"
+  }
+ },
+ "input_set_asymmetry_caveat": "I1 uses 13 encoder features, I3 uses the 7-channel u vector; the comparison R(I3)-R(I1) is therefore NOT a strict nested conditioning on identical exogenous information. This v2 corrects the encoding defect but does not resolve the asymmetry; the M7-1 mechanistic interpretation remains withdrawn until an information-matched arm pair is constructed (future work)",
+ "isolation": {
+  "artifact_split": "fit counts bins [0,2200); eval counts bins [2200,3600) including the embargo because causal filtering may consume embargo bins as history; input feature artifacts split identically; rollout sidecars (last-event times) are causally frozen quantities and ship with BOTH artifacts bitwise-identically",
+  "custodial_architecture": "identical discipline to the M6 chain: the custodian is the only stage touching raw IBL bytes; screen is metadata-only with event_rows_opened=0; fit artifacts sealed before any fit; eval artifacts sealed at emission and opened only at scoring after every fit artifact is written; SHA-256 of every artifact registered in the custodian ledger",
+  "hyperparameter_discipline": "all selection (GLM penalty, and later latent-model choices) inside fit-window expanding folds only; no eval contact"
+ },
+ "leakage_protocol": {
+  "causality_audit": "every channel's availability registered in input_channels; feature construction unit-tested for strict tau < s semantics",
+  "future_truncation_test": "zeroing/removing every input and neural datum after time O* must leave features at all bin starts <= O* and all rollout quantities at origins <= O* bitwise unchanged (bitwise for indices/times; exact-zero tolerance 1e-12 for float recomputation)",
+  "placebo_input_test": {
+   "design": "feature-block-consistent circular time shift, seam-free by construction: (a) wheel-derived columns {0,1,7,8,9,10,11} of the window feature matrix are circularly row-shifted by delta_bins = round(delta/0.05) within the full window rows [0,3600); wheel positions are NEVER circularly shifted before differentiation, so no nonphysical velocity seam can arise \u2014 shifted wheel channels are exact physical velocity/displacement values at wrong times; (b) trial-event times within [t0,t0+180) are circularly shifted modulo the window by the same delta; the signed-contrast property travels with its stim event; event-derived columns {2,3,4,5,6,12} are rebuilt from the shifted streams; both blocks share one uniform random delta per realization; (c) rollout evaluation uses the shifted streams end-to-end with the same frozen rollout rule as the true pipeline (recency channels recompute deterministically forward, wheel/contrast channels frozen at shifted origin values); (d) the complete I1 pipeline is re-run including fold penalty reselection; E_input rescored per animal; 5 realizations, frozen seeds 771000+r, delta uniform in [20,160) seconds (minimum 20 s: far beyond input autocorrelation length)",
+   "pass_criterion": "shuffled E_input >= -0.001 nats/bin (animal mean) for every realization and every animal; a repeatable negative benefit beyond this threshold is leakage or implementation failure: halt, no scientific reading",
+   "v1_erratum": "v1 circularly shifted wheel POSITION then differentiated across the wrap seam, creating ~632 sigma velocity spikes and GLM NLL divergence of 1e5-1e9; such a placebo proves nothing about specificity"
+  }
+ },
+ "lineage": {
+  "cohort_source": "results/magi_hg/m6_1_decomposition_v1_screen.json cohort; per-animal asset keys, ETags, footer SHA-256/metadata_bytes/upper_bytes, qualified_units, AP/bpod clock receipts carried forward bitwise from the m6_count_lds_v2 admission/custodian and m6_1 screen ledgers; nothing is re-negotiated.",
+  "not_reused": "M6-0/M6-1 [0,180)s count artifacts and fit bytes: the window is re-anchored per animal; all count/feature artifacts are newly extracted and newly sealed."
+ },
+ "lineage_v2": {
+  "counts_reuse": "v1 count artifacts reused bitwise, SHA-verified against the v1 custodian ledger; counts are input-independent by construction; window anchors, cohort, clock receipts unchanged",
+  "parent_protocol": "results/magi_hg/m7_v1_protocol.json",
+  "parent_sha256": "db478de1d78c872e6ecee617371849bbc17ed488f0a741d01fa108cf41feff66",
+  "revision_cause": "M7-Input-Audit: signed_contrast encoding defect (unilateral NaN filtering dropped 100% of valid trials in all 7 animals; channel identically zero), nonphysical placebo seam artifact, input-set asymmetry caveat; audit ordered corrected re-extraction of input artifacts without re-selecting animals",
+  "scope": "M7-0 level re-execution only (custodian-inputs, I0/I1 fit, validation, E_input scoring, acceptance) plus a pre-registered decision rule for a conditional I3 refit. M7-1 I3 refit, if triggered, uses the frozen m7_1 machinery unmodified on v2 input artifacts."
+ },
+ "multiplicity": {
+  "nb_mirror": "optional NB observation mirror reported as sensitivity only",
+  "negative_results": "negative/failed/indeterminate outcomes archived equally; no 'near-significant' rhetoric",
+  "primary_endpoint_only": "E_hist_given_U is the single primary endpoint; all other endpoints are secondary/descriptive and never re-ordered by results"
+ },
+ "name": "M7 Input-driven Dynamics v2 (input-encoding audit revision)",
+ "promotion": "none",
+ "question": "After conditioning on causally available exogenous inputs U (wheel kinematics and task-event timing/state), how much predictive information about the 1 s count future remains in neural history F, and does input enter the latent transition additively or through input-dependent dynamics?  Operationally the primary endpoint is the per-animal mean NLL difference E_hist_given_U = R(I3) - R(I1), the empirical realization of I(Y_{t+h}; F_t | U_t) under the frozen arm ladder; negative values support incremental predictive information of neural history beyond inputs.  NLL differences are predictive-information estimates under frozen model classes, not model-free mutual information and not interventional causal effects; per-unit marginal scoring cannot measure cross-unit joint dependence.",
+ "schema": "magi_hg.m7.protocol.v2",
+ "scored": false,
+ "status": "frozen_pre_execution",
+ "transport": {
+  "cache_dir_name": "ibl-m7-v1",
+  "max_footer_bytes": 8388608,
+  "max_projected_bytes_per_target": 67108864,
+  "max_sort_logical_object_bytes": 536870912,
+  "rule": "anonymous read-only official bucket; per-candidate byte-range projection of the row groups covering [t0, t0+180); sidecars re-opened from the pinned cache with SHA/ETag verification; one transient pre-response retry inherited; no post-response fallback",
+  "screen_max_http_gets": 200,
+  "screen_max_total_bytes": 268435456,
+  "socket_timeout_s": 22
+ },
+ "window": {
+  "admission_gates": {
+   "ap_anchor_coverage": "knots[0] <= t0 + 0.025 (half-bin lower slack) and t0+180 <= knots[-1] on the AP anchor span, same ANCHOR_SLACK_S=0.025 discipline as the M6 chain",
+   "clock": "bpod/AP gates inherited bitwise from m0_ibl_v1_protocol clock_gate as already verified in the M6 chain; re-verified bitwise at screen and custodian (no re-fit)",
+   "max_projected_bytes_per_target": 67108864,
+   "min_complete_trials_per_window": 20,
+   "task_coverage_pass": true,
+   "wheel_coverage_pass": true,
+   "wheel_max_gap_s_max": 5.0
+  },
+  "anchor_rule": "t0 = intervals_0 (exact float64) of the first complete trial with intervals_0 >= 60.0 s; complete = finite in all of intervals_0/intervals_1/stimOn_times/feedback_times/choice with intervals_0 <= stimOn_times <= feedback_times <= intervals_1 and intervals_0 < intervals_1. RETRY RULE: if any admission gate below fails for the candidate window, advance deterministically to the next complete trial start in ascending session order and re-test, up to 40 candidates per animal; if none passes the animal is excluded with cause recorded (shortfall cohort rule, no post-signal replacement).",
+  "scheme": "B trial-aligned, frozen before execution",
+  "shape": {
+   "bin_ms": 50,
+   "bins_per_s": 20,
+   "embargo_s_half_open": "[t0+110, t0+120)",
+   "eval_origins_window_relative_s": "range(120,168) = t0+120 .. t0+167 (48 origins)",
+   "eval_span_s": "[t0+110, t0+180) = bins [2200,3600) window-relative",
+   "fit_span_s": "[t0, t0+110) = bins [0,2200) window-relative",
+   "horizon_s": 1.0,
+   "n_grid_max": 200,
+   "note": "bins are exact half-open 50 ms on the window-relative axis; bin b covers [t0 + b*0.05, t0 + (b+1)*0.05) session seconds.  Origins fall on exact bin edges.",
+   "window_s_half_open": "[t0, t0+180)"
+  }
+ }
+}

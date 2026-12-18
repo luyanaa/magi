@@ -1,0 +1,65 @@
+{
+  "schema": "magi_hg.nl3.row9_synthetic_calibration.protocol.v1",
+  "scope": "Synthetic only. Never execute the NL3 production runner, read animal data, use fitted animal artifacts, or access Blind-6. Separate NLL and path_es RNG namespaces, endpoints, and archives; no joint gate and no change to NL3.",
+  "base_seed": 630913,
+  "generator": {
+    "dimension": 8,
+    "rotation_radii": [0.92, 0.88, 0.83, 0.76],
+    "rotation_angles_radians": [0.15, 0.3, 0.48, 0.65],
+    "intercept_endpoints": [-0.025, 0.025],
+    "total_forcing_variance_endpoints": [0.04, 0.1],
+    "stationary_colored_fraction": 0.35,
+    "measurement_variance_multiple": 0.35,
+    "fit_frames": 448,
+    "score_frames": 2520,
+    "score_warmup_frames": 120,
+    "rule": "Same fixed synthetic geometry and exact stationary augmented simulator as the row-9 pilot. There is no burn-in; initialization is stationary. Qs + Var(w) is held fixed when rho changes. At rho=0 the known augmented and collapsed white models have the same observation law. A measurement multiplier changes R in both true and collapsed models, never the fit procedure."
+  },
+  "nll": {
+    "artifact": "results/magi_hg/nl3_row9_synthetic_calibration_v1_nll_results.json",
+    "lane_seed": 1,
+    "alpha": 0.05,
+    "min_gain_nats_per_dim": 0.005,
+    "numerical_tolerance": 1e-10,
+    "calibration": {"id": "calibration_null", "rho": 0.0, "measurement_multiplier": 1.0, "replicates": 39},
+    "validation": [
+      {"id": "heldout_null", "rho": 0.0, "measurement_multiplier": 1.0, "replicates": 64},
+      {"id": "weak_color", "rho": 0.25, "measurement_multiplier": 1.0, "replicates": 32},
+      {"id": "strong_color", "rho": 0.8, "measurement_multiplier": 1.0, "replicates": 32},
+      {"id": "shifted_null", "rho": 0.0, "measurement_multiplier": 2.0, "replicates": 32}
+    ],
+    "fit": {
+      "max_iterations": 40,
+      "relative_loglik_tolerance": 1e-8,
+      "eigenvalue_floor": 0.000001,
+      "ridge_relative": 0.001,
+      "m1_initial_noise_fractions": [0.2, 0.5, 0.8],
+      "m3_initial_rhos": [0.0, 0.5],
+      "m3_stationary_colored_fraction_at_start": 0.2,
+      "rule": "Compare m1 and m3 only. Initialize m1 as in NL2 from fit-only ridge residual covariance and three noise fractions. Re-score the returned candidates on the fit data and select highest likelihood. Start m3 from the chosen m1 A,b,R with Q split into Qs=(1-f)*Q and Qw=(1-rho^2)*f*Q, flooring both covariances. Run both starts. Include the unoptimized rho=0 embedding among m3 train-likelihood candidates and disclose any covariance-floor split error. Select the highest actual training likelihood; record all convergence and boundary flags. This deliberately bounded two-arm policy is not the NL3 production EM policy."
+    },
+    "seed_rule": "SeedSequence([base_seed, lane_seed, group_index, replicate, phase]); group 0 is calibration, groups 1 onward are declared holdouts; phase 0 fit, phase 1 score. Same fit and score series for both arms. Calibration and every holdout have distinct streams.",
+    "rule": "T = mean(NLL_m1 - NLL_m3)/dimension on common post-warmup held-out origins. Calibrate before any validation: p = (1 + count(T_cal >= T))/(1+n_cal), ties conservative. A declaration needs p <= alpha AND observed T >= min_gain_nats_per_dim. Compare raw sign, minimum gain only, rank only, and both gates. Report binomial exact 95% Monte Carlo intervals on independent validation trials, not on calibration trials. Archive oracle fixed-parameter margins as controls, but never use them to set the threshold. Verify oracle equivalence at both zero-rho noise scales. NLL calibration is for this simulator and bounded refit policy, not a composite-null guarantee or a confidence bound on the effect size. The shifted null is only a transfer check."
+  },
+  "path_es": {
+    "artifact": "results/magi_hg/nl3_row9_synthetic_calibration_v1_path_es_results.json",
+    "lane_seed": 2,
+    "worlds": [
+      {"id": "white_null", "rho": 0.0},
+      {"id": "weak_color", "rho": 0.25},
+      {"id": "mid_color", "rho": 0.5},
+      {"id": "strong_color", "rho": 0.8}
+    ],
+    "replicates_per_world": 32,
+    "path_frames": 55,
+    "windows": [4, 16],
+    "draws": [8, 64],
+    "min_relative_gain": 0.01,
+    "numerical_tolerance": 1e-10,
+    "readout_channels": 16,
+    "readout_noise_variance": 0.05,
+    "seed_rule": "Freeze the readout with SeedSequence([base_seed, lane_seed, 0]). Use SeedSequence([base_seed, lane_seed, 1, world_index, replicate, purpose, ...]), purpose 0 for the synthetic context trajectory, purpose 1 for true-probe noise, and purpose 2 plus origin for ensemble draws. Truth uses no ensemble randomness.",
+    "readout_rule": "Normalize independent Gaussian rows of the fixed readout, then divide each row and the probe-noise standard deviation by its stationary probe SD under the white-null synthetic generator. Y_t = fixed readout times X_t plus independent diagonal Gaussian noise. Freeze the same map in all worlds. Score known true versus fixed collapsed forecast conditional on context through each origin; no refits, no NLL lane artifacts, and no real probes. This scaled synthetic probe endpoint is not the real NL3 readout.",
+    "rule": "Compare the unbiased dimension-normalized energy scores as (mean_ES_collapsed - mean_ES_true)/mean_ES_collapsed with a fixed 1% point threshold. Use the same stride-55 4/16 origins as the row-9 pilot. Prespecify independent 8x4, 8x16, 64x4, 64x16, and shared 64x16 as separate witnesses. Share prefixes of draws and subsets of windows. Shared couples the two arms by common standard normals in chart-observation path coordinates and common readout noise, preserving each forecast law. Use exact conditional Gaussian norm integrals for ES against the realized probe path (infinite-draw reference), and expected ES under the true probe law conditional on each origin (oracle reference). Average scores within windows before taking ratios. Grade declarations against the 16-window oracle threshold on independent datasets; compare draw RMSE against the same-window infinite-draw reference, and quantify residual realized-vs-expected variation separately. At rho=0 expected, infinite-draw and shared margins must vanish within tolerance. Pass counts are descriptive and cannot set or alter the threshold."
+  }
+}

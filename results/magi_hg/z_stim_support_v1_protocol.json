@@ -1,0 +1,140 @@
+{
+  "schema": "magi_hg.z_stim.support_audit.protocol.v1",
+  "status": "frozen_before_audit",
+  "scope": "Archive-only Z-Stim support audit on the 22 pinned Z-map fish. Decide whether the released archive admits (a) explicit exogenous stimulus trials, (b) trial-resolved timing, and (c) a response-kernel design matrix of full column rank. This is a support and identifiability audit, not an intervention experiment, not a stimulus-response claim, not a new cohort, and not a score.",
+  "isolation": "No network, no downloads, no new animals, no new labels, no hardware, no Blind-6 listing or read, no NL3 run, no edits to existing experiments, locks or results. Never infer a stimulus event from fluorescence, behavior or the nominal schedule. The pinned Z-map cache is read-only. HDF5 reads are restricted to object names, shapes, dtypes, attributes, link types and the one-dimensional timesteps vector; fluorescence values, labels, region_labels, centroids, coordinates, planes and average_frames are not read. Full-file digests are byte-integrity checks, not biological reads. The release manifest is read as metadata only; its sequence and behavior files are not admitted locally and are not downloaded.",
+  "parents": {
+    "zmap_protocol": {
+      "path": "results/magi_hg/zmap_v1_protocol.json",
+      "sha256": "89715fed52d7c427163319f96a346728d9fb35514155c71147645997ad6963b6"
+    },
+    "zmap_results": {
+      "path": "results/magi_hg/zmap_v1_results.json",
+      "sha256": "e200f8ae256d84c156dcbd75dbfe5a75db4f2751c0056d435bcaf7896afef280"
+    },
+    "archive_manifest": {
+      "cache_path": "dataverse.discovery.json",
+      "sha256": "9d1f1c90acfb5b9846120e5759d75d7b5fecd3f69442f10fc02196e61405c1aa",
+      "dataset_doi": "10.5683/SP3/IIVGOB",
+      "dataset_version": "1.1",
+      "release_time_utc": "2025-08-22T14:21:14Z"
+    },
+    "archive_readme": {
+      "cache_path": "README.txt",
+      "sha256": "0ffe4d9e1fba120b064443ac9afad774c39e058407719f636f15f2eadfe35bca"
+    },
+    "figure1_source": {
+      "cache_path": "Figure1-Analysis.source.json",
+      "sha256": "39139e2f955d2949a687618dbcbf9f35b0e571ce8bafca011e852ffe1aa270a6"
+    },
+    "figure5_source": {
+      "cache_path": "Figure5-Analysis.source.json",
+      "sha256": "d63acfd5abc70fd7ee105013fbef070113dabfbeb2686f9c454008a379a6b995"
+    }
+  },
+  "archive": {
+    "cache_root": "$HOME/Library/Caches/magi-hg/zmap-iivgob",
+    "local_admitted_subjects": 22,
+    "subject_data_pattern": "Subjects/fish{1..22}/data.hdf5",
+    "subject_pin_rule": "Select exactly one data.hdf5 for each Subjects/fish1..fish22 directory from the pinned manifest. Require the manifest size and MD5 for each, and archive a freshly computed SHA-256 and MD5 in the result. No partial, symlinked or extra subject file.",
+    "readme_declared_hdf5_keys": ["average_frames", "centroids", "planes", "centroids_atlas", "coordinates", "labels", "region_labels", "timeseries", "timesteps"],
+    "manifest_inventory_rule": "Record every manifest entry whose directoryLabel is Files or Subjects/fish1..fish22. Classify sequence_stimuli.npy, swim_events.npy and tail_angles.npy by path, id, byte length and published MD5. A manifest entry proves publication availability, not local admission, content, schema or trial semantics.",
+    "stimulus_like_tokens": ["stim", "trial", "event", "flash", "dark", "light", "photodiode", "ttl", "sync", "trigger", "sequence", "behav", "tail", "swim", "pupil", "reward", "shock"],
+    "stimulus_like_scan": "Case-insensitive token scan over HDF5 object names, group names, dataset names and file-level attributes. A hit is only a prompt for manual review; no token is treated as an event source by itself. Token scan is not evidence of stimulus delivery.",
+    "permitted_local_reads": ["HDF5 object/group names", "dataset shapes and dtypes", "compression and chunk metadata", "attributes", "link types", "timesteps vector", "full-file MD5/SHA-256 digest"],
+    "forbidden_local_reads": ["timeseries values", "average_frames values", "labels values", "region_labels values", "centroids values", "centroids_atlas values", "coordinates values", "planes values", "any fluorescence or ROI signal", "Blind-6 cache", "new labels", "sequence_stimuli.npy content without separate authorization", "swim_events.npy content without separate authorization", "tail_angles.npy content without separate authorization"]
+  },
+  "stimulus": {
+    "nominal_dark_period_s": [600, 780],
+    "nominal_source": "Figure5-Analysis.source.json code cell: sequence = np.load('Data/sequence_15mins_light_darkflash.npy'); regression = Regressors(sequence[600:], fps=1); create_regressor('dark', ['dark']) and create_regressor('light', ['light']). Figure1-Analysis.source.json states that the first 600 time steps are spontaneous activity and excludes the visual stimulation period.",
+    "interpretation": "The 600-780 s interval is a nominal study period relative to the first recorded frame. It is not a per-fish photodiode event, not a verified acquisition-start offset, and not a trial table. The notebook path Data/sequence_15mins_light_darkflash.npy is not present in the release manifest; the release manifest has Files/sequence_stimuli.npy, whose content and schema are not locally admitted. These two paths must not be assumed equivalent.",
+    "event_definition": "An explicit stimulus event is a timestamped exogenous onset or offset with a type, a source independent of the fluorescence it is meant to explain, and a documented mapping to the recording frame clock. A nominal period, a fluorescence change, a behavior event or a filename is not an explicit stimulus event.",
+    "trial_definition": "A trial is one bounded, repeated stimulus episode with a known onset, type, offset and usable pre/post windows. A single nominal block per fish is not a trial series.",
+    "support_levels": {
+      "S0": "No exogenous timing information.",
+      "S1": "Nominal study period only; shared schedule; no per-fish marker or verification.",
+      "S2": "Per-fish block markers or acquisition log; no repeated trial table.",
+      "S3": "Per-fish trial event table with onset and type, aligned to the frame clock.",
+      "S4": "S3 plus independent photodiode/TTL verification, randomized or jittered event times, and enough repetitions for a kernel design."
+    },
+    "do_not_invent": "Never promote the nominal 600-780 s period to a per-fish event, never create an onset from a fluorescence change, never infer a trial from a filename, and never count the same block as multiple trials."
+  },
+  "trial_support": {
+    "required_explicit_event_source_per_fish": true,
+    "minimum_onsets_per_fish": 10,
+    "minimum_distinct_itis": 3,
+    "minimum_event_separation_s": 10,
+    "minimum_pre_event_s": 30,
+    "minimum_post_event_s": 30,
+    "require_event_type": true,
+    "require_frame_alignment": true,
+    "require_absolute_start_alignment": true,
+    "rule": "Count explicit events from admitted event sources only. The nominal dark block may be reported as one nominal block with two nominal transitions, but it contributes zero trials to T1-T3. Behavior files, even when published, are not stimulus events."
+  },
+  "timing_support": {
+    "source_clock": "timesteps",
+    "median_step_bounds_s": [0.75, 1.25],
+    "max_gap_s": 2.5,
+    "grid_hz": 1,
+    "max_grid_age_s": 1.5,
+    "nominal_interval_s": [600, 780],
+    "max_event_uncertainty_frames": 1,
+    "minimum_post_block_s": 30,
+    "rule": "Timestamps must be finite and strictly increasing. The nominal block must lie inside the recording with pre and post windows. Report the exact frames bracketing 600 s and 780 s and the bracket width as the frame-level event-time uncertainty. Frame-level bracketing is not absolute stimulus verification: without a per-fish acquisition-start offset or photodiode, absolute onset uncertainty is unknown and must not be filled with a nominal value."
+  },
+  "kernel_support": {
+    "kernel_lengths_s": [5, 10, 20, 30],
+    "design": "Causal FIR with intercept: y[t] = b + sum_{k=0}^{L-1} h[k] x[t-k] + noise, where x is the event-onset impulse train and L is the number of 1 Hz taps. A design column is one lag of one event. The intercept is included because an isolated event plus a constant baseline can already be full rank.",
+    "rank_rule": "Per fish and L, rank is computed by singular value decomposition of [1, event-lag columns] on the common causal 1 Hz grid. Report rank, nullity, normalized condition number, observations per tap, and cohort common-drift separability. Rank alone is not sufficient: one isolated event can produce full FIR rank because each tap has a distinct post-event sample, but it supplies only one observation per tap and cannot estimate trial variability or separate the kernel from a time-locked drift.",
+    "minimum_events_rule": "A per-fish kernel is supported only with at least L isolated events (recommended 2L) and at least 3 distinct inter-trial intervals; one event gives one observation per tap and no trial-level replication. A cohort shared kernel can pool fish with per-fish intercepts, but only when onset times differ enough to break the common-drift collinearity. Identical nominal onsets leave h(t-onset) + d(t) confounded even when the pooled design is full rank.",
+    "pooling_rule": "Pooling fish with per-fish intercepts increases observations per tap under a shared-kernel assumption. It does not create independent onset phases: if every fish shares the same nominal onset, a common time-locked drift is indistinguishable from the shared kernel regardless of fish count. Fish-level replication is not onset-time replication.",
+    "boundary_rule": "No event may lie within L samples of a recording boundary; require pre and post windows of at least L samples.",
+    "confound_rule": "A single block is collinear with slow drift, adaptation, arousal and session time. A block contrast is descriptive unless event order, documented jitter or independent verification separates stimulus time from session time.",
+    "behavior_rule": "Behavior is a response/confound covariate, not a stimulus. Report availability but never convert swim events to stimulus events.",
+    "calcium_rule": "The 1 Hz volume clock and indicator low-pass dynamics limit kernel resolution. Taps faster than one frame and deconvolution without an indicator model are not identifiable from this archive.",
+    "gate": {
+      "required_rank_per_fish": 11,
+      "max_condition_number": 10.0,
+      "minimum_onsets_per_fish": 10,
+      "minimum_distinct_itis": 3,
+      "minimum_observations_per_tap_per_fish": 10,
+      "minimum_behavior_coverage_fraction": 0.9,
+      "require_documented_onset_jitter_for_shared_kernel": true,
+      "minimum_documented_onset_phase_spread_frames": 2
+    }
+  },
+  "synthetic_validation": {
+    "seed": 20261213,
+    "noise_sd": 0.05,
+    "kernel_lengths": [5, 10, 20],
+    "events": [1, 2, 5, 10, 20],
+    "jitter_frames": [0.0, 0.25, 0.5, 1.0],
+    "placebo_draws": 256,
+    "alpha": 0.05,
+    "checks": [
+      "an isolated event plus intercept has full FIR rank but only one observation per tap; nullity is zero",
+      "rank of a one-event FIR design equals L+1 including intercept, and per-tap observation count equals 1",
+      "a nominal two-transition block has at most two observations per tap and no trial-level replication",
+      "a shared kernel plus a common time-locked drift is not separable at zero onset jitter and becomes separable as documented onset jitter increases",
+      "frame-quantized event timing changes the fitted kernel relative to exact timing",
+      "placebo/random event times produce apparent kernel fits under the null"
+    ],
+    "rule": "Synthetic checks validate the audit's rank, per-tap observation, common-drift, timing-sensitivity and placebo logic. They are not archive evidence, not a fitted biological kernel, and never enter a score."
+  },
+  "gates": {
+    "admission": "22/22 data.hdf5 present with manifest size and MD5, fresh SHA-256 archived, HDF5 readable, no external/soft link used as a dataset.",
+    "timing_coverage": "22/22 timestamps pass the Z-map clock bounds and the causal 1 Hz grid covers [0,780) s with no invented frame.",
+    "explicit_trial_events": "22/22 fish have an admitted explicit event source with >=10 typed onsets and >=3 distinct ITIs.",
+    "timing_verification": "22/22 fish have frame-aligned event markers or photodiode and a documented absolute acquisition-start offset with <=1 frame uncertainty.",
+    "kernel_identifiability": "For L=10, every fish has full rank 11 for [intercept, 10 lags], normalized condition number <=10, at least 10 isolated onsets and 10 observations per tap, at least 3 distinct ITIs, usable pre/post windows, and either a per-fish repeated-event design or a documented onset-jitter/randomization that separates a shared kernel from common drift. Rank alone cannot pass this gate.",
+    "behavior_covariate": "At least 90% of fish have an admitted behavior/response covariate for confound sensitivity.",
+    "synthetic": "All deterministic synthetic checks pass.",
+    "verdict_rule": "trial_level_scoring_supported requires explicit_trial_events, timing_verification and kernel_identifiability. kernel_scoring_supported additionally requires synthetic and behavior_covariate. descriptive_nominal_block_contrast_supported may be true only when timing_coverage passes and must be labeled nominal, non-causal and confounded. scored is always false and promotion is always none."
+  },
+  "artifacts": {
+    "result": "results/magi_hg/z_stim_support_v1_results.json",
+    "report": "docs/MAGI_HG_Z_STIM_SUPPORT.zh-CN.md"
+  },
+  "scored": false,
+  "promotion": "none"
+}

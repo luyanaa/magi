@@ -1,0 +1,14 @@
+{
+  "schema": "magi_hg.m0_stim.replication.clock_amendment.v2",
+  "parent_protocol": {"path": "results/magi_hg/m0_stim_replication_v1_protocol.json", "commit": "fb37491498aef577fa80db0a3d7bd76068d3ba25", "sha256": "bfa54a01f6a18b94e00c97bf4f3ba6b3e8871f629a931e2c11ccd1a83b5c128a"},
+  "exact_two_probe_audit": {"path": "results/magi_hg/m0_stim_replication_v1_enrollment.json", "commit": "c7bf3a79c261c1bbad4fa2051179cf86f5cc4a5a", "sha256": "17303def4a32840870326e9a02c782c808450780f1298a7aa642a12cb8e20233"},
+  "amendment_reason": "The exact-two-probe screen enrolled nothing. Thirteen assets were rejected solely at the probe-count check before trial/QC review. No EEG, sorted spike values or scores were read. Extra published clocks are not additional analysis channels. Compatibility is determined using metadata only; the exact-two-probe no-enrollment result remains unchanged.",
+  "clock_compatibility": {"min_released_probe_clocks": 2, "validate_all_released_probe_clocks": true},
+  "enrollment_rule": "Carry forward all prior exclusions except assets stopped solely for having more than two released probe clocks. Inspect only those remaining assets in the original pinned order, using all previous eligibility checks and requiring every released probe clock to cover the complete excerpt. Stop at the first eligible recording; commit its enrolled asset SHA before decoding responses. If none qualifies, stop without any score. Do not alter the dose, event class, 48-trial/600 s support, guards, channels, unit thresholds, projection budget, split, fit, score or outcome gates. Never replace a locked asset after decoding.",
+  "interpretation": "This is an outcome-blind engineering amendment, not a successful hardware-matched replication. The assay itself is unchanged. MOs remains the primary within-session replication readout; no cross-lab or causal claim. Same pilot/Blind-6 exclusion.",
+  "artifacts": {
+    "enrollment": "results/magi_hg/m0_stim_replication_v2_enrollment.json",
+    "results": "results/magi_hg/m0_stim_replication_v2_results.json",
+    "excerpt": "m0-stim-replication-v2.npz"
+  }
+}

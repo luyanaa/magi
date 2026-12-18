@@ -1,0 +1,48 @@
+{
+  "schema": "magi_hg.h1_dyn.execution_lock.v1",
+  "authorization": "Fresh user approval: single execution of H1-Dyn (h1_multivariate dynamics=True) on MSC01/02 rest derivatives. No task, no donor extrapolation, no retry or second network acquisition.",
+  "source": "OpenNeuro ds000224 fMRIPrep 22.0.2: all and only the 40 entries in the pinned R2-C source.objects, anonymous HEAD then GET, no redirects; 3085721295 body bytes, plus pinned public Schaefer-100 atlas (643520 bytes) in /tmp temporary storage.",
+  "retention": "Private /tmp directory deleted per scan before the next fetch; zero frame-wise matrices, images, or dates archived. Only receipts, digests, day-level scores, direct audit diffs, and summary contrasts archived.",
+  "evaluation": "Frozen h1_multivariate v1 dynamics (D+UV^T, ranks [1,2,4,8], primary rank 2, ridge_per_pair=1.0, operator_norm_cap=0.995, history_fraction=0.5). Exact common history K=4; 8 paired windows per day across 12 MSC01/02 target days. Required controls: local_r2, diagonal, shrink_only_r2.",
+  "audit": "Require all 20 parcel matrices bitwise identical to prior digests. Independently compute direct_dynamics_audit per target day without calling h1.dynamics_scores and require max_abs_diff <= 1e-12 across all 17 arms on all 12 days.",
+  "scored": false,
+  "promotion": "none",
+  "cov_execution_lock_sha256": "d962af2dc3853bb85d8be33a658adc0dd94eb45a418e50a0ce4bf1410cbd33ef",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "nibabel": "5.4.2",
+    "architecture": "arm64"
+  },
+  "sha256": {
+    "experiments/magi_hg_round/h1_dyn.py": "77ad134e763db80d66fcc6caf4e68c70cd99f284ba9edf696ab891eee53b649d",
+    "experiments/magi_hg_round/h1_multivariate.py": "0f7cf6a49dd30ae857f7cdbeab28b1f4017d97b3c356cb19f0c76498685b2aa5",
+    "experiments/magi_hg_round/h0_l_r2c.py": "4cd9c972735715b20118651a822c28a3d2f5482ecb473ad30dcdf7226f7f1ddf",
+    "results/magi_hg/h1_multivariate_v1_protocol.json": "0f13928554bd3c5cf87ac9e4eca2336977884e56d67c7b7674042746f58007bd",
+    "results/magi_hg/h0_l_r2c_v1_protocol.json": "e178094b320875379f801d778921d27cdea458a6fe19cea22f70c1f22f724d88",
+    "results/magi_hg/h0_l_msc_common_history_v1.json": "c562b103def51639ae0ec92e9b3093e66ef63bca223623880606f62b5763d2cd"
+  },
+  "matrix_sha256": {
+    "sub-MSC01_ses-func01": "14d135a594f94540edabaa066954b58f1b66d8b50b9860528245745c95730ab4",
+    "sub-MSC01_ses-func02": "4a20eb7c92b1caa4daaeb05cdffdea2fc093951c89edd39251a9eabbc3d85123",
+    "sub-MSC01_ses-func03": "c465f3953ab8ee0e86b6c000bcdf7d0949c4488057f882638ca0e6db664981a6",
+    "sub-MSC01_ses-func04": "225a0bc4c221b2050f545b80f0d89492e73019d76ff154f832a57e821cf7f361",
+    "sub-MSC01_ses-func05": "22678a7a65f693e72c66aa711f2f89407fed27659875b7b1127990b017cb24bb",
+    "sub-MSC01_ses-func06": "aa914c3a12719a2858fa097ea3956aad5c94777260a5f9688ecc86df44352273",
+    "sub-MSC01_ses-func07": "e2eb86198ed24f0123dd7d3adf114a717e694a491a6cb09e222cdb8c66fe6ab6",
+    "sub-MSC01_ses-func08": "4b2f64c0cd7122d35bb89fa232d18a07d74334b9642cc0d51b83e258f821d934",
+    "sub-MSC01_ses-func09": "9e52c81049a4e4ab41bb72fb6e1fae61630bd7950191186e567db3033abd6153",
+    "sub-MSC01_ses-func10": "b388c0bf627d1c83e8dbf3a1397e97b9e56e8d3dfa46f763d3042ae8121f2a6f",
+    "sub-MSC02_ses-func01": "bb3ba60e28cb03094dcc3578591f387f88539f28d3825678e32c2d8fd065c307",
+    "sub-MSC02_ses-func02": "7bd09b771b473b3b08aff2fa70b9bc361e1f2641a52cad5facae33e22f047c57",
+    "sub-MSC02_ses-func03": "7d20a454d5a5a57f676a899187e48ef66aa8748a5f3acedc4007d08df8fee32c",
+    "sub-MSC02_ses-func04": "7aa57286963c5c819cf22a1ea34682831bdcbaedac6879ca749c229f05190a37",
+    "sub-MSC02_ses-func05": "77662fcd971c4b849eb7511b98538fc215ef5c656f2a77399d9282a81ad81675",
+    "sub-MSC02_ses-func06": "886cc38c6376e9009825bbf1cc04e8b9bc3b4a9e4b6b1ee9c0c72270ccfc8d63",
+    "sub-MSC02_ses-func07": "92353c7faa704d0ae1dc218e8ab270207768f1163d9ae5295bf06e59d300e021",
+    "sub-MSC02_ses-func08": "a558f0ffe238101bd4bf93c5d3783b72de0fbfd576cdd592bc705c885f60a8d9",
+    "sub-MSC02_ses-func09": "8b3791fbf62d209be26bda4e16dc561925d7a3b381a9e4379f99a6518e9715b6",
+    "sub-MSC02_ses-func10": "254e6313b8aa2bd67010b107af0d488047f92f834663c5ec4fbd492c279cfc1b"
+  }
+}

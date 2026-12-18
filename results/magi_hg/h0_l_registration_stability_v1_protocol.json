@@ -1,0 +1,166 @@
+{
+  "schema": "magi_hg.h0_l_r.registration_stability.protocol.v1",
+  "parents": {
+    "design": {
+      "path": "docs/MAGI_HG_H0_L_R_REGISTRATION_DESIGN.zh-CN.md",
+      "sha256": "0ab8c0d6e9ad5c9afa3e176becb71f0c6aeb71d2e4b6e8e047f4263dabca9692",
+      "commit": "fb44b4008e9528635c86b5d78c9bf2b21f29bb3b"
+    },
+    "partial_order_protocol": {
+      "path": "results/magi_hg/h0_l_partial_order_v1_protocol.json",
+      "sha256": "3dfdae5bcc07b48a83c243702e48fc8ed32eb86eb0e12bda1779c4ac333f5584"
+    },
+    "partial_order_results": {
+      "path": "results/magi_hg/h0_l_partial_order_v1_results.json",
+      "sha256": "0649c190f8761320fbf48582545b625a75786aefc4713061186e5135435c26bc"
+    },
+    "inventory": {
+      "path": "results/magi_hg/h0_l_msc_metadata_v1_results.json",
+      "sha256": "143939567b84915074b905943ecaf5a3f679071912614acb27fe35d7b4b67b3c"
+    },
+    "h0_t_protocol": {
+      "path": "results/magi_hg/h0_t_msc_v1_protocol.json",
+      "sha256": "969fc96dfc20c4e4c859ce924783a2c8bce68b3dc6b344cf4b5f94668e99e415"
+    },
+    "h0_t_results": {
+      "path": "results/magi_hg/h0_t_msc_v1_results.json",
+      "sha256": "a9c4069ea5dd446d0b2caa1e978c54670f026e5d8365689ca9bb2c0af5986f4c"
+    },
+    "raw_prefix_protocol": {
+      "path": "results/magi_hg/h0_hcptrt_raw_prefix_v1_protocol.json",
+      "sha256": "1d7e7f0237c099af5510b62502c5d9b4c1904c8846dccc8840bce88d372a4429"
+    }
+  },
+  "scope": {
+    "subjects": [
+      "sub-MSC01",
+      "sub-MSC02"
+    ],
+    "sessions": [
+      "ses-func01",
+      "ses-func02",
+      "ses-func03",
+      "ses-func04",
+      "ses-func05",
+      "ses-func06",
+      "ses-func07",
+      "ses-func08",
+      "ses-func09",
+      "ses-func10"
+    ],
+    "run_count": 20,
+    "authorization": "Requires fresh explicit user approval before any image/template network read. Anonymous access only; no participants, anatomy, task data, signal retention, other animals, scoring, or promotion.",
+    "original_axis": "HOLD",
+    "stage0_amendment": false,
+    "diagnostic_only": true,
+    "promotion": "none"
+  },
+  "causal_window": {
+    "fit_window_half_open": [
+      4,
+      24
+    ],
+    "fit_indices_zero_based": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "deletion_sets": "empty plus each singleton omitted index; exactly 21 variants per run",
+    "rule": "Every fit-window volume must be finite and geometrically valid before diagnostics. No index >=24 may be opened."
+  },
+  "shared_operator": {
+    "mask_q_percentile": 95,
+    "mask_rel_threshold": 0.2,
+    "mask_min_voxels": 10000,
+    "sampling_fraction": 0.2,
+    "seed": 1307,
+    "mattes_bins": 32,
+    "shrink_factors": [
+      4,
+      2,
+      1
+    ],
+    "smoothing_sigmas_mm": [
+      2,
+      1,
+      0
+    ],
+    "step_mm": 2.0,
+    "min_step_mm": 0.01,
+    "iterations_per_level": 60,
+    "dice_min": 0.55,
+    "angle_abs_max_rad": 0.5,
+    "max_translation_delta_mm": 40.0,
+    "atlas_count": 100,
+    "min_voxels_per_group": 10,
+    "min_valid_voxel_fraction": 0.5,
+    "single_threaded": true,
+    "exact_inherited_rule": "Reuse H0-T native foreground, rigid MNI T2 registration and Schaefer100 projection constants without threshold changes."
+  },
+  "seed_rules": {
+    "r0": "zero rotation; translation aligns native foreground physical centroid to template mask physical centroid; exact production initialization",
+    "r1": "r0 seed plus four proper principal-axis seeds Q=V_m D V_f^T where D diagonal signs and det(Q)=+1; center and translation match r0",
+    "select": "choose minimum final Mattes mutual information among successful seeds; ties within 1e-12 use frozen seed order",
+    "forbidden": "atlas support count, Dice, pass/fail, visual inspection, and forecast scores cannot select a seed"
+  },
+  "stability": {
+    "atlas_integrity": "supported_labels == 100 and min_support_voxels >= 10",
+    "deletion_flip": "any singleton deletion variant differs in atlas_integrity from the empty-reference variant",
+    "material_displacement_mm": 2.0,
+    "seed_metric_gap": 0.001,
+    "seed_tie_tolerance": 1e-12,
+    "evaluation_points": "physical centers of foreground-mask voxels; within-reference consensus uses that reference mask, cross-reference displacement uses union of empty and deletion masks",
+    "classifications": {
+      "stable_pass": "all 21 variants have atlas integrity; no deletion flip; r1 seed_consensus true",
+      "stable_fail": "no deletion flip; r1 seed_consensus true; at least one variant lacks atlas integrity",
+      "unstable": "any deletion flip, or r1 competing minimum (metric gap <= seed_metric_gap and displacement > material_displacement_mm)"
+    }
+  },
+  "decision": {
+    "r0_estimator_sensitive": "true if any run R0 unstable",
+    "r0_stable_failure": "true if any run R0 stable_fail and none unstable",
+    "r1_causal_candidate_validated": "true only if all 20 runs R1 stable_pass",
+    "veto": "partial-order stage-0 veto remains unless a later independent frozen admission experiment validates a replacement rule; this experiment cannot score or amend H0-L",
+    "no_exceptions": "no replacement days, subjects, lowered atlas standards, near-pass exemptions, or score-based registration selection"
+  },
+  "transport": {
+    "max_gets": 68,
+    "max_total_bytes": 4294967296,
+    "max_metadata_bytes": 65536,
+    "max_raw_gzip_bytes_each": 178257920,
+    "max_uncompressed_run_bytes": 536870912,
+    "max_frame_voxels": 1300000,
+    "max_frames": 256,
+    "socket_timeout_s": 22,
+    "retry": "at most one exact transport retry under inherited rules"
+  },
+  "result": "results/magi_hg/h0_l_registration_stability_v1_results.json",
+  "runtime": {
+    "python_executable": "/tmp/h0po_msc/bin/python",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "."
+    }
+  }
+}

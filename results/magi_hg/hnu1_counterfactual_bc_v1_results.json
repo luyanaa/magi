@@ -1,0 +1,678 @@
+{
+  "schema": "magi_hg.hnu1_counterfactual_bc.results.v1",
+  "scored": false,
+  "dev_only": true,
+  "retrospective": true,
+  "promotion": "none",
+  "started_at_utc": "2026-12-15T02:31:20.115258+00:00",
+  "finished_at_utc": "2026-12-15T03:13:55.620876+00:00",
+  "total_streamed_bytes": 1008676984,
+  "receipts": [
+    {
+      "role": "atlas",
+      "url": "https://raw.githubusercontent.com/ThomasYeoLab/CBIG/master/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/MNI/Schaefer2018_100Parcels_7Networks_order_FSLMNI152_1mm.nii.gz",
+      "bytes": 233605,
+      "sha256": "23d54226fc7fe5a1b20844a1c8f8d8e23b59888f6442d7590eb983dd8e682e9a"
+    },
+    {
+      "role": "sub-0025427_xfm_h5",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025427/anat/sub-0025427_from-MNI152NLin2009cAsym_to-T1w_mode-image_xfm.h5",
+      "bytes": 102374852,
+      "sha256": "b03f3ca8e5b085bfdf0099c6565bfb7cf1b6011614e1eacb2a1cbc53e3eac552"
+    },
+    {
+      "role": "sub-0025427_t1_mask",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025427/anat/sub-0025427_desc-brain_mask.nii.gz",
+      "bytes": 166942,
+      "sha256": "7a4be802848c2e59d03d1d78f83189da0bd5a718e226aa9b8b240a38d4ee186f"
+    },
+    {
+      "role": "sub-0025427_ses-1_bold",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/RawDataBIDS/HNU_1/sub-0025427/ses-1/func/sub-0025427_ses-1_task-rest_run-1_bold.nii.gz",
+      "bytes": 53611251,
+      "sha256": "7596143672cef0f8eb399cd34d7c5fbccf020b8adc845a071f2bd9528e107a54"
+    },
+    {
+      "role": "sub-0025427_ses-1_aparc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025427/ses-1/func/sub-0025427_ses-1_task-rest_run-1_space-T1w_desc-aparcaseg_dseg.nii.gz",
+      "bytes": 31099,
+      "sha256": "b265481e04d1ef3d3bced644e36199f6ea4c5ebc90d2578da1651acf741b4763"
+    },
+    {
+      "role": "sub-0025427_ses-1_mriqc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/mriqc/mriqc/sub-0025427/ses-1/func/sub-0025427_ses-1_task-rest_run-1_bold.json",
+      "bytes": 3733,
+      "sha256": "4747eabc89c79b9c5e85516893a9bff9ac73e490eed95a460b15dbe931320df2"
+    },
+    {
+      "role": "sub-0025427_ses-2_bold",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/RawDataBIDS/HNU_1/sub-0025427/ses-2/func/sub-0025427_ses-2_task-rest_run-1_bold.nii.gz",
+      "bytes": 53143414,
+      "sha256": "fe26c129fa8c77cc6f84f3e159201220664f2cf032cca744fdf0d336554e7c00"
+    },
+    {
+      "role": "sub-0025427_ses-2_aparc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025427/ses-2/func/sub-0025427_ses-2_task-rest_run-1_space-T1w_desc-aparcaseg_dseg.nii.gz",
+      "bytes": 31099,
+      "sha256": "a608497423cfbe6ee8633a14aa3e2e04b89f5f29a1d408358d8c420ce84e32ff"
+    },
+    {
+      "role": "sub-0025427_ses-2_mriqc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/mriqc/mriqc/sub-0025427/ses-2/func/sub-0025427_ses-2_task-rest_run-1_bold.json",
+      "bytes": 3737,
+      "sha256": "285a3672618df95d627c83fd92f4f2c2a78160916dcbd9bd37dd7a36ce523d90"
+    },
+    {
+      "role": "sub-0025427_ses-3_bold",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/RawDataBIDS/HNU_1/sub-0025427/ses-3/func/sub-0025427_ses-3_task-rest_run-1_bold.nii.gz",
+      "bytes": 53535154,
+      "sha256": "e1c48406b3c2959cd5a2a51ed1d0cd663053ba1ac82d25cd9941f055ba619af1"
+    },
+    {
+      "role": "sub-0025427_ses-3_aparc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025427/ses-3/func/sub-0025427_ses-3_task-rest_run-1_space-T1w_desc-aparcaseg_dseg.nii.gz",
+      "bytes": 31099,
+      "sha256": "32bb8740cd5ec8bd3356899e9c382ccf55a8da7e6c2bf749c0e149b0b34ebd7c"
+    },
+    {
+      "role": "sub-0025427_ses-3_mriqc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/mriqc/mriqc/sub-0025427/ses-3/func/sub-0025427_ses-3_task-rest_run-1_bold.json",
+      "bytes": 3734,
+      "sha256": "11e23518308f0d8a2ad3ca8f185fe73c020fc2f4e3d60e3935316752da2a619a"
+    },
+    {
+      "role": "sub-0025428_xfm_h5",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025428/anat/sub-0025428_from-MNI152NLin2009cAsym_to-T1w_mode-image_xfm.h5",
+      "bytes": 102374852,
+      "sha256": "8e5fdb0a1307e407b6f366f78b14473f0f1a240b1bac91d111f0b7759dd2cb73"
+    },
+    {
+      "role": "sub-0025428_t1_mask",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025428/anat/sub-0025428_desc-brain_mask.nii.gz",
+      "bytes": 159389,
+      "sha256": "ac2da54889ee48117454025661eaee76ca7fafa845b3dc6e4522f25d3ebc2cbf"
+    },
+    {
+      "role": "sub-0025428_ses-1_bold",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/RawDataBIDS/HNU_1/sub-0025428/ses-1/func/sub-0025428_ses-1_task-rest_run-1_bold.nii.gz",
+      "bytes": 51319475,
+      "sha256": "f13b6d9312cb9f071beb946a42417795ab74a3d34cbb8e8d7a082ff3422c7a24"
+    },
+    {
+      "role": "sub-0025428_ses-1_aparc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025428/ses-1/func/sub-0025428_ses-1_task-rest_run-1_space-T1w_desc-aparcaseg_dseg.nii.gz",
+      "bytes": 27196,
+      "sha256": "a79da4605121f8e7972cf24227e7c1b7c3a06b5b2fe37f3cc4d288e41b5db2e5"
+    },
+    {
+      "role": "sub-0025428_ses-1_mriqc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/mriqc/mriqc/sub-0025428/ses-1/func/sub-0025428_ses-1_task-rest_run-1_bold.json",
+      "bytes": 3720,
+      "sha256": "3527ca27ee5f97228782f7a396cf02e73f8360ae02499a88220b0965cf2db55b"
+    },
+    {
+      "role": "sub-0025428_ses-2_bold",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/RawDataBIDS/HNU_1/sub-0025428/ses-2/func/sub-0025428_ses-2_task-rest_run-1_bold.nii.gz",
+      "bytes": 51951157,
+      "sha256": "f5162afaad173ff7b1af8127d3febde73bc103bf4d175df8c81d99d90ea38408"
+    },
+    {
+      "role": "sub-0025428_ses-2_aparc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025428/ses-2/func/sub-0025428_ses-2_task-rest_run-1_space-T1w_desc-aparcaseg_dseg.nii.gz",
+      "bytes": 27196,
+      "sha256": "feb8fcd18eab628a27530b306dec9dca2329b2329cfef6b98e535bae98acb566"
+    },
+    {
+      "role": "sub-0025428_ses-2_mriqc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/mriqc/mriqc/sub-0025428/ses-2/func/sub-0025428_ses-2_task-rest_run-1_bold.json",
+      "bytes": 3721,
+      "sha256": "e7ca1e89e3363bc2e9ecb0953cbc9d149f57d943d9c2ef34e0765a32fea7a39f"
+    },
+    {
+      "role": "sub-0025428_ses-3_bold",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/RawDataBIDS/HNU_1/sub-0025428/ses-3/func/sub-0025428_ses-3_task-rest_run-1_bold.nii.gz",
+      "bytes": 50281555,
+      "sha256": "72c0bb2ef7332cd4b83eedb7b4909352c6330c1c9cde642a3670b47b165dd565"
+    },
+    {
+      "role": "sub-0025428_ses-3_aparc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025428/ses-3/func/sub-0025428_ses-3_task-rest_run-1_space-T1w_desc-aparcaseg_dseg.nii.gz",
+      "bytes": 27196,
+      "sha256": "0226f27133d4a9ce1670a23076eeeeef3a0e4c33921b3e80c86f5d4eef7612b7"
+    },
+    {
+      "role": "sub-0025428_ses-3_mriqc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/mriqc/mriqc/sub-0025428/ses-3/func/sub-0025428_ses-3_task-rest_run-1_bold.json",
+      "bytes": 3726,
+      "sha256": "dc63f9a5359b17883abff0c016f72d8465fbdfd38eec18f77fd7d06d5258e73e"
+    },
+    {
+      "role": "sub-0025429_xfm_h5",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025429/anat/sub-0025429_from-MNI152NLin2009cAsym_to-T1w_mode-image_xfm.h5",
+      "bytes": 102374852,
+      "sha256": "89ebcda30266873d1e118be48bf86f5dd37a6686d19e61e9f065f33ba26e0037"
+    },
+    {
+      "role": "sub-0025429_t1_mask",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025429/anat/sub-0025429_desc-brain_mask.nii.gz",
+      "bytes": 154759,
+      "sha256": "417af08191baf9453507bbfa0ac69fbd39a528de27d7aa313a24a5a7b746fcb8"
+    },
+    {
+      "role": "sub-0025429_ses-1_bold",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/RawDataBIDS/HNU_1/sub-0025429/ses-1/func/sub-0025429_ses-1_task-rest_run-1_bold.nii.gz",
+      "bytes": 48019701,
+      "sha256": "5531494746c7ad2052eec9bf319648083da27d385d8ea6dc113e9f4f56783299"
+    },
+    {
+      "role": "sub-0025429_ses-1_aparc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025429/ses-1/func/sub-0025429_ses-1_task-rest_run-1_space-T1w_desc-aparcaseg_dseg.nii.gz",
+      "bytes": 27176,
+      "sha256": "a9a86a5ebae97f4c43b82cea78808d1cb95d3c9f710500f9425a1b4f0be41a2c"
+    },
+    {
+      "role": "sub-0025429_ses-1_mriqc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/mriqc/mriqc/sub-0025429/ses-1/func/sub-0025429_ses-1_task-rest_run-1_bold.json",
+      "bytes": 3735,
+      "sha256": "24d062ef17037237001e203910a6ac9fd6174028ef3f5fc64efe2f8018cb6503"
+    },
+    {
+      "role": "sub-0025429_ses-2_bold",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/RawDataBIDS/HNU_1/sub-0025429/ses-2/func/sub-0025429_ses-2_task-rest_run-1_bold.nii.gz",
+      "bytes": 47776004,
+      "sha256": "05f49f95af96748792069776cf67968f8de7cddd78c6c162017d1402e6a360d7"
+    },
+    {
+      "role": "sub-0025429_ses-2_aparc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025429/ses-2/func/sub-0025429_ses-2_task-rest_run-1_space-T1w_desc-aparcaseg_dseg.nii.gz",
+      "bytes": 27176,
+      "sha256": "f8bc82a022e95d075ea56b5a096775bae728f8135a059f3542c32e1f59078e22"
+    },
+    {
+      "role": "sub-0025429_ses-2_mriqc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/mriqc/mriqc/sub-0025429/ses-2/func/sub-0025429_ses-2_task-rest_run-1_bold.json",
+      "bytes": 3717,
+      "sha256": "9b43c7be746a80f19ae97b86f753b80aa07cdecd3f7acb202be3be738efce29e"
+    },
+    {
+      "role": "sub-0025429_ses-3_bold",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/RawDataBIDS/HNU_1/sub-0025429/ses-3/func/sub-0025429_ses-3_task-rest_run-1_bold.nii.gz",
+      "bytes": 48393657,
+      "sha256": "4513c681d15440d43ce1a1f617b1d472c3ab2fd5e4e6e63caffb6eef8cc3b494"
+    },
+    {
+      "role": "sub-0025429_ses-3_aparc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025429/ses-3/func/sub-0025429_ses-3_task-rest_run-1_space-T1w_desc-aparcaseg_dseg.nii.gz",
+      "bytes": 27176,
+      "sha256": "e8f4e984d4ef4b58e643f9ac6ce9953b142c6cd1865dffcf134717498f0ac40c"
+    },
+    {
+      "role": "sub-0025429_ses-3_mriqc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/mriqc/mriqc/sub-0025429/ses-3/func/sub-0025429_ses-3_task-rest_run-1_bold.json",
+      "bytes": 3725,
+      "sha256": "7e99d31e7dbedb85b90205f5bc2e85bc0212fd15b1b30cfb2b2489a41204f0b3"
+    },
+    {
+      "role": "sub-0025430_xfm_h5",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025430/anat/sub-0025430_from-MNI152NLin2009cAsym_to-T1w_mode-image_xfm.h5",
+      "bytes": 102374852,
+      "sha256": "f6d99237ae7f67ae3e05d31309df3189da01dd58baf48ef68ff7f31b8650a837"
+    },
+    {
+      "role": "sub-0025430_t1_mask",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025430/anat/sub-0025430_desc-brain_mask.nii.gz",
+      "bytes": 150166,
+      "sha256": "1f0d8bb83b5117654f2f4c323a85ad7b41579c44c48bb00eef8bf871ac25e8bd"
+    },
+    {
+      "role": "sub-0025430_ses-1_bold",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/RawDataBIDS/HNU_1/sub-0025430/ses-1/func/sub-0025430_ses-1_task-rest_run-1_bold.nii.gz",
+      "bytes": 40388849,
+      "sha256": "4a0c582b1cd3688cd99c2cfb34848c405c82f099bf7dbf85a59f07af7282efb0"
+    },
+    {
+      "role": "sub-0025430_ses-1_aparc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025430/ses-1/func/sub-0025430_ses-1_task-rest_run-1_space-T1w_desc-aparcaseg_dseg.nii.gz",
+      "bytes": 25546,
+      "sha256": "fd5688e63eb00f4c0e2ca036cc15232c57df8732d34448f146e84f5e49002baf"
+    },
+    {
+      "role": "sub-0025430_ses-1_mriqc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/mriqc/mriqc/sub-0025430/ses-1/func/sub-0025430_ses-1_task-rest_run-1_bold.json",
+      "bytes": 3711,
+      "sha256": "f1dc0d91a449330cf2fbc175940ddb44a34e22a7ec4bfaec3790522ef6d5dfc4"
+    },
+    {
+      "role": "sub-0025430_ses-2_bold",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/RawDataBIDS/HNU_1/sub-0025430/ses-2/func/sub-0025430_ses-2_task-rest_run-1_bold.nii.gz",
+      "bytes": 49345888,
+      "sha256": "8d322927ce7194fbb89502d91acaeadb8bd8d0139e54823a66b05a77a38f81d9"
+    },
+    {
+      "role": "sub-0025430_ses-2_aparc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025430/ses-2/func/sub-0025430_ses-2_task-rest_run-1_space-T1w_desc-aparcaseg_dseg.nii.gz",
+      "bytes": 25546,
+      "sha256": "fca7cb105083426f8775e3ea027edd75b116a4cbee8609b7bd5cc1bbce3b83e5"
+    },
+    {
+      "role": "sub-0025430_ses-2_mriqc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/mriqc/mriqc/sub-0025430/ses-2/func/sub-0025430_ses-2_task-rest_run-1_bold.json",
+      "bytes": 3730,
+      "sha256": "34c35579ce82a28f973610a6e9dad18e416869ea0d5cb5fb18cc36b478785bbc"
+    },
+    {
+      "role": "sub-0025430_ses-3_bold",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/RawDataBIDS/HNU_1/sub-0025430/ses-3/func/sub-0025430_ses-3_task-rest_run-1_bold.nii.gz",
+      "bytes": 50168851,
+      "sha256": "3cb628d7a26ddfe7eedf93e180a263c5c4b99f521161abe006b8a7018eb2eb0f"
+    },
+    {
+      "role": "sub-0025430_ses-3_aparc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/fmriprep/fmriprep/sub-0025430/ses-3/func/sub-0025430_ses-3_task-rest_run-1_space-T1w_desc-aparcaseg_dseg.nii.gz",
+      "bytes": 25546,
+      "sha256": "758c61bcd1ea97b5ab251dcb5e06e854536b0d520ab4e768dfd263d645c7343b"
+    },
+    {
+      "role": "sub-0025430_ses-3_mriqc",
+      "url": "https://fcp-indi.s3.amazonaws.com/data/Projects/CORR/Outputs/mriqc/mriqc/sub-0025430/ses-3/func/sub-0025430_ses-3_task-rest_run-1_bold.json",
+      "bytes": 3719,
+      "sha256": "e5678a7811dc2962f2c37a825e01527bef4ae8d458ecaddd4cdf3cddec8f12ec"
+    }
+  ],
+  "verdict": "GO_HNU1_R_FREEZE_READY",
+  "counterfactual_summary": {
+    "C0_numpy_rigid": {
+      "n_scans": 12,
+      "n_parcels": 100,
+      "corr_similarity_self_mean": 0.7466136765642176,
+      "corr_similarity_other_mean": 0.49393370772588535,
+      "nll_today_only_mean": 0.6457424464718554,
+      "nll_self_hist_mean": 0.597929452952901,
+      "nll_other_hist_mean": 0.6475616564180473,
+      "self_minus_other_nll": -0.049632203465146275,
+      "self_wins_vs_other": 12
+    },
+    "C1_simpleitk_rigid": {
+      "n_scans": 12,
+      "n_parcels": 100,
+      "corr_similarity_self_mean": 0.7466136765642176,
+      "corr_similarity_other_mean": 0.49393370772588535,
+      "nll_today_only_mean": 0.6457424464718554,
+      "nll_self_hist_mean": 0.597929452952901,
+      "nll_other_hist_mean": 0.6475616564180473,
+      "self_minus_other_nll": -0.049632203465146275,
+      "self_wins_vs_other": 12
+    },
+    "C2_no_rigid": {
+      "n_scans": 12,
+      "n_parcels": 100,
+      "corr_similarity_self_mean": 0.6006396542644771,
+      "corr_similarity_other_mean": 0.5148620310699168,
+      "nll_today_only_mean": 0.7360558673136136,
+      "nll_self_hist_mean": 0.7256619793821947,
+      "nll_other_hist_mean": 0.7315031120332908,
+      "self_minus_other_nll": -0.005841132651095958,
+      "self_wins_vs_other": 7
+    },
+    "C3_perturbed": {
+      "n_scans": 12,
+      "n_parcels": 100,
+      "corr_similarity_self_mean": 0.7424033071457558,
+      "corr_similarity_other_mean": 0.502960638580861,
+      "nll_today_only_mean": 0.685869309529548,
+      "nll_self_hist_mean": 0.6345871878683422,
+      "nll_other_hist_mean": 0.688183219489536,
+      "self_minus_other_nll": -0.053596031621193634,
+      "self_wins_vs_other": 12
+    },
+    "C4_fmriprep_aparcaseg": {
+      "n_scans": 12,
+      "n_parcels": 68,
+      "corr_similarity_self_mean": 0.7019972518585532,
+      "corr_similarity_other_mean": 0.541596173649843,
+      "nll_today_only_mean": 0.7675919211419281,
+      "nll_self_hist_mean": 0.7155373095140388,
+      "nll_other_hist_mean": 0.7375910140853669,
+      "self_minus_other_nll": -0.022053704571328187,
+      "self_wins_vs_other": 10
+    }
+  },
+  "scans": [
+    {
+      "subject": "sub-0025427",
+      "session": "ses-1",
+      "shape": [
+        64,
+        64,
+        43,
+        300
+      ],
+      "dummy_trs_mriqc": 1,
+      "fd_mean": 0.05032370699911115,
+      "rigid_shift_mm": 14.931012438733774,
+      "epi0_t1_dice_before": 0.7723514708709863,
+      "epi0_t1_dice_after": 0.8982093268217946,
+      "c0_covered": 100,
+      "c1_covered": 100,
+      "c2_covered": 100,
+      "c3_covered": 100,
+      "c0_aparc_cortex_dice": 0.5735159817351598,
+      "c2_aparc_cortex_dice": 0.5825367844485018,
+      "c3_aparc_cortex_dice": 0.5725485984319622,
+      "c1_vs_c0_voxel_match_inside_mask": 1.0,
+      "c1_vs_c0_mask_dice": 1.0,
+      "c1_vs_c0_ts_corr_mean": 1.0,
+      "c3_vs_c0_ts_corr_mean": 0.9454722512264507,
+      "level2_max_leak_pre200": 0.0,
+      "elapsed_s": 168.62998095799992
+    },
+    {
+      "subject": "sub-0025427",
+      "session": "ses-2",
+      "shape": [
+        64,
+        64,
+        43,
+        300
+      ],
+      "dummy_trs_mriqc": 1,
+      "fd_mean": 0.06587404815363687,
+      "rigid_shift_mm": 1.2837613389115583,
+      "epi0_t1_dice_before": 0.8882813236541907,
+      "epi0_t1_dice_after": 0.8960756501182033,
+      "c0_covered": 100,
+      "c1_covered": 100,
+      "c2_covered": 100,
+      "c3_covered": 100,
+      "c0_aparc_cortex_dice": 0.5726950354609929,
+      "c2_aparc_cortex_dice": 0.575038223223626,
+      "c3_aparc_cortex_dice": 0.5724879097259538,
+      "c1_vs_c0_voxel_match_inside_mask": 1.0,
+      "c1_vs_c0_mask_dice": 1.0,
+      "c1_vs_c0_ts_corr_mean": 1.0,
+      "c3_vs_c0_ts_corr_mean": 0.9544649090079252,
+      "level2_max_leak_pre200": 0.0,
+      "elapsed_s": 120.94182683300005
+    },
+    {
+      "subject": "sub-0025427",
+      "session": "ses-3",
+      "shape": [
+        64,
+        64,
+        43,
+        300
+      ],
+      "dummy_trs_mriqc": 1,
+      "fd_mean": 0.08883509657514758,
+      "rigid_shift_mm": 7.331847663297859,
+      "epi0_t1_dice_before": 0.8661688684663986,
+      "epi0_t1_dice_after": 0.8999522216913521,
+      "c0_covered": 100,
+      "c1_covered": 100,
+      "c2_covered": 100,
+      "c3_covered": 100,
+      "c0_aparc_cortex_dice": 0.5621427229542953,
+      "c2_aparc_cortex_dice": 0.5817947617003005,
+      "c3_aparc_cortex_dice": 0.5713365539452496,
+      "c1_vs_c0_voxel_match_inside_mask": 1.0,
+      "c1_vs_c0_mask_dice": 1.0,
+      "c1_vs_c0_ts_corr_mean": 1.0,
+      "c3_vs_c0_ts_corr_mean": 0.9650375472706717,
+      "level2_max_leak_pre200": 0.0,
+      "elapsed_s": 56.22672937499988
+    },
+    {
+      "subject": "sub-0025428",
+      "session": "ses-1",
+      "shape": [
+        64,
+        64,
+        43,
+        300
+      ],
+      "dummy_trs_mriqc": 2,
+      "fd_mean": 0.045352195302863094,
+      "rigid_shift_mm": 19.32482372914792,
+      "epi0_t1_dice_before": 0.7848046152171547,
+      "epi0_t1_dice_after": 0.9002830394077944,
+      "c0_covered": 100,
+      "c1_covered": 100,
+      "c2_covered": 100,
+      "c3_covered": 100,
+      "c0_aparc_cortex_dice": 0.558895391783624,
+      "c2_aparc_cortex_dice": 0.561134866520282,
+      "c3_aparc_cortex_dice": 0.5643415257849126,
+      "c1_vs_c0_voxel_match_inside_mask": 1.0,
+      "c1_vs_c0_mask_dice": 1.0,
+      "c1_vs_c0_ts_corr_mean": 1.0,
+      "c3_vs_c0_ts_corr_mean": 0.951296482953685,
+      "level2_max_leak_pre200": 0.0,
+      "elapsed_s": 91.93935191700007
+    },
+    {
+      "subject": "sub-0025428",
+      "session": "ses-2",
+      "shape": [
+        64,
+        64,
+        43,
+        300
+      ],
+      "dummy_trs_mriqc": 1,
+      "fd_mean": 0.03775835842358155,
+      "rigid_shift_mm": 3.4668717343485285,
+      "epi0_t1_dice_before": 0.8748787584869059,
+      "epi0_t1_dice_after": 0.8926406926406927,
+      "c0_covered": 100,
+      "c1_covered": 100,
+      "c2_covered": 100,
+      "c3_covered": 100,
+      "c0_aparc_cortex_dice": 0.5651182673126247,
+      "c2_aparc_cortex_dice": 0.572250056934639,
+      "c3_aparc_cortex_dice": 0.5638776556359287,
+      "c1_vs_c0_voxel_match_inside_mask": 1.0,
+      "c1_vs_c0_mask_dice": 1.0,
+      "c1_vs_c0_ts_corr_mean": 1.0,
+      "c3_vs_c0_ts_corr_mean": 0.9557209216087914,
+      "level2_max_leak_pre200": 0.0,
+      "elapsed_s": 85.65919145899989
+    },
+    {
+      "subject": "sub-0025428",
+      "session": "ses-3",
+      "shape": [
+        64,
+        64,
+        43,
+        300
+      ],
+      "dummy_trs_mriqc": 1,
+      "fd_mean": 0.06292594947777769,
+      "rigid_shift_mm": 13.408432715953085,
+      "epi0_t1_dice_before": 0.8317155633111571,
+      "epi0_t1_dice_after": 0.9027823240589198,
+      "c0_covered": 100,
+      "c1_covered": 100,
+      "c2_covered": 100,
+      "c3_covered": 100,
+      "c0_aparc_cortex_dice": 0.5622075380732253,
+      "c2_aparc_cortex_dice": 0.5647226173541963,
+      "c3_aparc_cortex_dice": 0.5615062999516482,
+      "c1_vs_c0_voxel_match_inside_mask": 1.0,
+      "c1_vs_c0_mask_dice": 1.0,
+      "c1_vs_c0_ts_corr_mean": 1.0,
+      "c3_vs_c0_ts_corr_mean": 0.9529340100010768,
+      "level2_max_leak_pre200": 0.0,
+      "elapsed_s": 53.543976250000014
+    },
+    {
+      "subject": "sub-0025429",
+      "session": "ses-1",
+      "shape": [
+        64,
+        64,
+        43,
+        300
+      ],
+      "dummy_trs_mriqc": 2,
+      "fd_mean": 0.08457841836585796,
+      "rigid_shift_mm": 5.021074212611833,
+      "epi0_t1_dice_before": 0.8807339449541285,
+      "epi0_t1_dice_after": 0.9097191261703076,
+      "c0_covered": 100,
+      "c1_covered": 100,
+      "c2_covered": 100,
+      "c3_covered": 100,
+      "c0_aparc_cortex_dice": 0.711099479484719,
+      "c2_aparc_cortex_dice": 0.6667442401675587,
+      "c3_aparc_cortex_dice": 0.7077182378240149,
+      "c1_vs_c0_voxel_match_inside_mask": 1.0,
+      "c1_vs_c0_mask_dice": 1.0,
+      "c1_vs_c0_ts_corr_mean": 1.0,
+      "c3_vs_c0_ts_corr_mean": 0.973566295384761,
+      "level2_max_leak_pre200": 0.0,
+      "elapsed_s": 116.09085345799986
+    },
+    {
+      "subject": "sub-0025429",
+      "session": "ses-2",
+      "shape": [
+        64,
+        64,
+        43,
+        300
+      ],
+      "dummy_trs_mriqc": 2,
+      "fd_mean": 0.09311748763827903,
+      "rigid_shift_mm": 1.7128217315897376,
+      "epi0_t1_dice_before": 0.9116687296050411,
+      "epi0_t1_dice_after": 0.917660292463442,
+      "c0_covered": 100,
+      "c1_covered": 100,
+      "c2_covered": 100,
+      "c3_covered": 100,
+      "c0_aparc_cortex_dice": 0.7056050288108957,
+      "c2_aparc_cortex_dice": 0.7058378661392128,
+      "c3_aparc_cortex_dice": 0.7068488361930841,
+      "c1_vs_c0_voxel_match_inside_mask": 1.0,
+      "c1_vs_c0_mask_dice": 1.0,
+      "c1_vs_c0_ts_corr_mean": 1.0,
+      "c3_vs_c0_ts_corr_mean": 0.961645588177188,
+      "level2_max_leak_pre200": 0.0,
+      "elapsed_s": 142.760855042
+    },
+    {
+      "subject": "sub-0025429",
+      "session": "ses-3",
+      "shape": [
+        64,
+        64,
+        43,
+        300
+      ],
+      "dummy_trs_mriqc": 2,
+      "fd_mean": 0.07771892013137777,
+      "rigid_shift_mm": 3.8149343978298047,
+      "epi0_t1_dice_before": 0.8830907054871221,
+      "epi0_t1_dice_after": 0.9038827346984447,
+      "c0_covered": 100,
+      "c1_covered": 100,
+      "c2_covered": 100,
+      "c3_covered": 100,
+      "c0_aparc_cortex_dice": 0.7080969421896366,
+      "c2_aparc_cortex_dice": 0.7302186474636313,
+      "c3_aparc_cortex_dice": 0.7000262138467364,
+      "c1_vs_c0_voxel_match_inside_mask": 1.0,
+      "c1_vs_c0_mask_dice": 1.0,
+      "c1_vs_c0_ts_corr_mean": 1.0,
+      "c3_vs_c0_ts_corr_mean": 0.964761125496818,
+      "level2_max_leak_pre200": 0.0,
+      "elapsed_s": 197.04955312499987
+    },
+    {
+      "subject": "sub-0025430",
+      "session": "ses-1",
+      "shape": [
+        64,
+        64,
+        43,
+        300
+      ],
+      "dummy_trs_mriqc": 1,
+      "fd_mean": 0.02911888163701357,
+      "rigid_shift_mm": 14.334273630452463,
+      "epi0_t1_dice_before": 0.8055247256135158,
+      "epi0_t1_dice_after": 0.8893794456708364,
+      "c0_covered": 100,
+      "c1_covered": 100,
+      "c2_covered": 100,
+      "c3_covered": 100,
+      "c0_aparc_cortex_dice": 0.637454231536332,
+      "c2_aparc_cortex_dice": 0.6429342610364683,
+      "c3_aparc_cortex_dice": 0.6372297981301733,
+      "c1_vs_c0_voxel_match_inside_mask": 1.0,
+      "c1_vs_c0_mask_dice": 1.0,
+      "c1_vs_c0_ts_corr_mean": 1.0,
+      "c3_vs_c0_ts_corr_mean": 0.9650105426406798,
+      "level2_max_leak_pre200": 0.0,
+      "elapsed_s": 43.85413775000006
+    },
+    {
+      "subject": "sub-0025430",
+      "session": "ses-2",
+      "shape": [
+        64,
+        64,
+        43,
+        300
+      ],
+      "dummy_trs_mriqc": 2,
+      "fd_mean": 0.03024402420282671,
+      "rigid_shift_mm": 4.814786281660489,
+      "epi0_t1_dice_before": 0.8542701679678258,
+      "epi0_t1_dice_after": 0.8789280208703901,
+      "c0_covered": 100,
+      "c1_covered": 100,
+      "c2_covered": 100,
+      "c3_covered": 100,
+      "c0_aparc_cortex_dice": 0.6346205297422635,
+      "c2_aparc_cortex_dice": 0.6400381542863957,
+      "c3_aparc_cortex_dice": 0.6364827052449842,
+      "c1_vs_c0_voxel_match_inside_mask": 1.0,
+      "c1_vs_c0_mask_dice": 1.0,
+      "c1_vs_c0_ts_corr_mean": 1.0,
+      "c3_vs_c0_ts_corr_mean": 0.96228660192799,
+      "level2_max_leak_pre200": 0.0,
+      "elapsed_s": 197.63278600000012
+    },
+    {
+      "subject": "sub-0025430",
+      "session": "ses-3",
+      "shape": [
+        64,
+        64,
+        43,
+        300
+      ],
+      "dummy_trs_mriqc": 2,
+      "fd_mean": 0.02570543522537535,
+      "rigid_shift_mm": 13.218376873833472,
+      "epi0_t1_dice_before": 0.7699695479034903,
+      "epi0_t1_dice_after": 0.8749118269456854,
+      "c0_covered": 100,
+      "c1_covered": 100,
+      "c2_covered": 100,
+      "c3_covered": 100,
+      "c0_aparc_cortex_dice": 0.6387425203179423,
+      "c2_aparc_cortex_dice": 0.643735668125912,
+      "c3_aparc_cortex_dice": 0.6395334999404975,
+      "c1_vs_c0_voxel_match_inside_mask": 1.0,
+      "c1_vs_c0_mask_dice": 1.0,
+      "c1_vs_c0_ts_corr_mean": 1.0,
+      "c3_vs_c0_ts_corr_mean": 0.942678658891292,
+      "level2_max_leak_pre200": 0.0,
+      "elapsed_s": 535.2898488750002
+    }
+  ]
+}

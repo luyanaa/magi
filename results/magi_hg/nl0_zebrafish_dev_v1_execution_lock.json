@@ -1,0 +1,35 @@
+{
+  "schema": "magi_hg.nl0.zebrafish_dev.execution_lock.v1",
+  "protocol": {"path":"results/magi_hg/nl0_zebrafish_dev_v1_protocol.json","sha256":"6ceda2d2e7479df13d4db1dd055db4fc6963ddc67f918e921ba40c0114359241","commit":"e74d2bdb408b0cd6d2faea05b8a4bf36bce7eaa0"},
+  "implementation_commit": "262ff0c85059ed00e22744102345d3808c0e844a",
+  "lane": "two_fish_nl0_development_only",
+  "blind_6": false,
+  "nl1": false,
+  "result_path": "results/magi_hg/nl0_zebrafish_dev_v1_results.json",
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 HDF5_PLUGIN_PATH='' python -m experiments.magi_hg_round.nl0_zebrafish_dev",
+  "runtime": {
+    "python": "3.12.16", "machine": "arm64",
+    "packages": {"numpy":"2.4.6","h5py":"3.16.0","hdf5plugin":"7.1.0","pytest":"9.1.1","torch":"2.15.0"},
+    "hdf5": "2.0.0",
+    "blas": {"name":"scipy-openblas","version":"0.3.31.188.0"},
+    "threads": {"OPENBLAS_NUM_THREADS":"1","OMP_NUM_THREADS":"1","VECLIB_MAXIMUM_THREADS":"1"}
+  },
+  "synthetic_verification": {
+    "files": ["tests/test_magi_hg_nl0_zebrafish_dev.py","tests/test_magi_hg_nl0.py","tests/test_magi_hg_nl0_quality_timing.py"],
+    "pytest_options": ["-q","-p","no:cacheprovider"],
+    "passed": 26,
+    "exit_code": 0,
+    "real_signal_access": false,
+    "supplemental_codec_check": "Passed: pinned Blosc HDF5, 512+512 interleaved panels, same-file-descriptor hash and exact synthetic slice comparison."
+  },
+  "code_sha256": {
+    "experiments/magi_hg_round/nl0_zebrafish_dev.py": "c200214820e9a3165268d1d3c00d24e54f80650a7d094e1a101984b4ccad9928",
+    "experiments/magi_hg_round/nl0_zebrafish_diagnostics.py": "b53552db24442915a894e561e509f94aae8da363a629d525aa7990dc5e7683ec",
+    "experiments/magi_hg_round/nl0_zebrafish_io.py": "195893af7e46927a99e5b5ad5e621fdae5bd01c791d650c998cf83101b74af01",
+    "experiments/magi_hg_round/nl0_residual_diagnostics.py": "00e30ba583c7047649f0dad3b62458b53150a88e3108a33b530ecd9ab3bf0a14",
+    "experiments/magi_hg_round/launch_contract.py": "5fb6c26d9eb41dbbb6668452336f5d3a944fcecb37a41d97ae75faa533b81243",
+    "tests/test_magi_hg_nl0_zebrafish_dev.py": "2b6f33bab6ccaa7df1e18407ab693c09d0b7bb65a6038856945a76d0c2d3bea4",
+    "tests/test_magi_hg_nl0.py": "01bddffe542831e722ee6da0ad10116e64f2b7dccc769f13978eeb3b16f55037",
+    "tests/test_magi_hg_nl0_quality_timing.py": "3de631949b6617e917e92a1ec0c640eccbee2a049a7e1af70e9955efaa8ed64c"
+  }
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "magi_hg.nl2.zebrafish_dev.execution_lock.v1",
+ "protocol": {
+  "path": "results/magi_hg/nl2_zebrafish_observation_closure_v1_protocol.json",
+  "sha256": "ac1b890817538d9555d1cb8ec31224bdf4d4a863942289758468384db8b47484",
+  "commit": "ef90965150e8e44700227c1a85cbcd586085fdf2"
+ },
+ "implementation_commit": "84075d50e35c66e1882e167160a6deb9c6ee9455",
+ "lane": "two_fish_nl2_development_only",
+ "blind_6": false,
+ "result_path": "results/magi_hg/nl2_zebrafish_observation_closure_v1_results.json",
+ "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 HDF5_PLUGIN_PATH='' /tmp/magi_oblas_env/oblas_venv/bin/python -u -X faulthandler -m experiments.magi_hg_round.nl2_zebrafish_dev",
+ "runtime": {
+  "python": "3.12.16",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "blas": {
+   "name": "scipy-openblas",
+   "version": "0.3.31.188.0"
+  },
+  "threads": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "synthetic_verification": {
+  "files": [
+   "tests/test_magi_hg_nl2_statespace.py",
+   "tests/test_magi_hg_nl2_zebrafish_dev.py"
+  ],
+  "pytest_options": [
+   "-x",
+   "-q"
+  ],
+  "passed": 20,
+  "exit_code": 0,
+  "real_signal_access": false,
+  "notes": "Scale reductions are test-only in the runner tests (latent dim 3, single noise fraction, 25 EM iterations, 1 bootstrap replicate) and the implementation under test is byte-identical to the sealed run. Margin sign tests use identifiability-regime worlds: measured oracle margins are +0.002 in a radius-0.38 m1 world (below the 0.005 decision threshold even with true parameters), so worlds use radius-0.82 rotations / rho-0.92 colored noise where oracle margins of +0.03..+0.16 were measured. The EM spectral cap was removed because the L2 operator-norm cap is not the constrained maximizer (it binds radius-0.7 systems at norm ~1.0 and breaks EM monotonicity); eigenvalue-floor projections and scalar rho clipping are exact constrained maximizers and remain, with revert-and-stop safeguards guaranteeing non-decreasing adopted log-likelihood and boundary flags instead of exceptions."
+ },
+ "code_sha256": {
+  "experiments/magi_hg_round/nl2_zebrafish_dev.py": "f613ae95804485ae1ab723b494a948206d9cc874cdfafb264023fb494aca94cc",
+  "experiments/magi_hg_round/nl2_statespace.py": "e9522b8f7d6964512bc687e9ef59e2ac31e83001d5d85194ce45537d93a90280",
+  "experiments/magi_hg_round/nl2_analysis.py": "3ff3a7bd1f170853f745c8bf7c21446626967a86438a3d1322e8400ca52578f4",
+  "experiments/magi_hg_round/nl1_zebrafish_io.py": "797e42c4df0e952fc969445fb2308ba7afeaf8c6ffe5fbed8016024b15b25503",
+  "experiments/magi_hg_round/nl1_chart.py": "46056742512067eaa50f4e545201d7674455c4690488b90ca7d2ed629382ef0d",
+  "experiments/magi_hg_round/nl1_models.py": "23f12e27d0d70980fe209ac104d129c8da17e038033c7699878ff25305e0d5ec",
+  "experiments/magi_hg_round/nl0_residual_diagnostics.py": "00e30ba583c7047649f0dad3b62458b53150a88e3108a33b530ecd9ab3bf0a14",
+  "experiments/magi_hg_round/nl0_zebrafish_io.py": "195893af7e46927a99e5b5ad5e621fdae5bd01c791d650c998cf83101b74af01",
+  "experiments/magi_hg_round/nl0_zebrafish_diagnostics.py": "b53552db24442915a894e561e509f94aae8da363a629d525aa7990dc5e7683ec",
+  "experiments/magi_hg_round/launch_contract.py": "5fb6c26d9eb41dbbb6668452336f5d3a944fcecb37a41d97ae75faa533b81243",
+  "tests/test_magi_hg_nl2_statespace.py": "4ee906565b711ec2b747a7604e7a26348e220ae2e89e6676a7b7fe520b31ca7c",
+  "tests/test_magi_hg_nl2_zebrafish_dev.py": "e9dbbdd88c2851fc48a47b0826a816e0dcc3f2f777178ad07999bb95f31ac8c9"
+ }
+}

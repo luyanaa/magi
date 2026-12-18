@@ -1,0 +1,30 @@
+{
+  "schema": "magi_hg.m1_ibl.mean_replication.protocol.v1",
+  "scope": "Fixed-method replication in the two formerly eligible M0 mice not used for discovery. No pooled fitting, donor parameters, animal substitution, Blind-6 or raw AP input, mechanism claim, cross-lab conclusion, or default promotion.",
+  "sources": {
+    "m0_results": {"path": "results/magi_hg/m0_ibl_v1_results.json", "sha256": "9a93bf3707520876a0853386c97c28775224799823bae529459e9f31ed233e82"},
+    "discovery_results": {"path": "results/magi_hg/m1_ibl_mean_calibration_v1_results.json", "sha256": "aff0e3efd3d62498ac55986181d5a6a5160ef32b1ede17c74fddf704db7c1ec1", "commit": "30c32553b99f6a3d8242f08cc987f2229c460b69"},
+    "baseline_protocol_sha256": "f20f44c26d5bcb110df7b341afd11ccb441dbe92ebe8a4db6311ad22ff403d73",
+    "baseline_runner_sha256": "59645421059170a4e8db73efc254f66f5ab588f77d9bc281ccbab4a13b462fb1",
+    "temporal_reader_sha256": "13e8dcf9f6b04fec50767600724ab625a8122aa53a02ae847758b12ea8c40525",
+    "rule": "Validate the original M0 intake code, artifacts, local sorted-file and sidecar SHA-256 digests. The discovery M1 archive binds the mean-calibration runner and protocol only; its fit, scores and calibration state are not model inputs in either mouse. All parent artifacts are read-only."
+  },
+  "panel": {"region_order": ["Isocortex", "TH"], "units_per_region": 20, "bin_s": 1, "min_gap_s": 60},
+  "animals": [
+    {"subject": "ZFM-01936", "probe_name": "probe00", "eid": "2c44a360-5a56-4971-8009-f469fb59de98", "pid": "eab03c6e-bf98-48d2-8a0c-1887f34dd554", "excluded_m0_span_s": [40,340], "local_fit_span_s": [40,220],
+     "pairs": [{"calibration_s": [400,580], "evaluation_s": [580,760]}, {"calibration_s": [820,1000], "evaluation_s": [1000,1180]}, {"calibration_s": [1240,1420], "evaluation_s": [1420,1600]}],
+     "row_groups_per_window": [[0],[0],[0],[0],[0],[0]], "projected_column_bytes": 14301702},
+    {"subject": "DY_010", "probe_name": "probe00", "eid": "931a70ae-90ee-448e-bedb-9d41f3eda647", "pid": "eb99c2c8-e614-4240-931b-169bed23e9f5", "excluded_m0_span_s": [10,310], "local_fit_span_s": [10,190],
+     "pairs": [{"calibration_s": [370,550], "evaluation_s": [550,730]}, {"calibration_s": [790,970], "evaluation_s": [970,1150]}, {"calibration_s": [1210,1390], "evaluation_s": [1390,1570]}],
+     "row_groups_per_window": [[0],[0],[0,1],[1],[1],[1]], "projected_column_bytes": 28129468}
+  ],
+  "prelock_scope": "Only reviewed already-existing outcome/identity metadata, decoded no new event rows or behavioral values, and inspected local sorted-object parquet footer metadata for the exactly scheduled windows. Both admitted M0 mice had the seven required source files already cached.",
+  "intake_rule": "Retain the exact admitted M0 subject/EID/PID, regional unit lists and positive M0 source gate. Use the seven original local files per animal only: passingSpikes and six original clock/behavior sidecars, all bound to the M0 recorded URL, size and SHA-256; zero new HTTP requests or raw recording fetches. SHA-256 scans the full archived compressed sorting files for identity; decode only times/samples/clusters in the locked row-group union and clip outside the 180 s phases before binning. Verify each phase against per-window 2,048 AP sample audit, same M0 residual/count thresholds, compatible wheel, Bpod and complete task coverage. Behaviors are audit-only.",
+  "fit_rule": "Per animal use only its original M0 first 180 one-second rate rows over its unchanged units. Apply the original M1 v1 diag_ar1_full_q recipe: fit-only means/std, clipped nonnegative scalar poles, full fitted residual second moment with the original jitter (no cross-mouse data). Verify center and poles reproduce that animal's M0 baseline. Freeze that animal's A, full Q, mean and scale before calculating any new pairs. All previously unused intervals, intervening gaps and other animals' calibration/evaluation rows are excluded from fitting, including any selection.",
+  "analysis_rule": "Use the discovery protocol's exactly archived 60 s half-life, same 180 s independent calibration reset and 180 s evaluation per pair, same 1/5 and 15/30 s common origin groups, and shared prediction covariance. Reuse the exact mean-calibration runner unchanged; only replace the session input and locally fitted baseline. Reuse its 512-path common residual ensemble design and seed per animal for prefix-only open-loop diagnostics; no evaluation observations enter these simulated paths. No parameter or metric selection on replication data.",
+  "acceptance": {
+    "required_animals": 2,
+    "rule": "Require each of the two independently named animals to have all six phase windows pass all checks to count as evaluated. Preserve the original per-animal benefit rule: 30 s joint NLL gain >=0.05 nats/target in at least 2/3 pairs AND no 1 s joint NLL penalty >0.02 in any pair. The replication gate passes only if both animals pass. A missing animal is incomplete, never dropped or replaced. If both are evaluated and only one passes, report mixed, otherwise report nonreplication if neither passes. Report per-animal effects, not pooled p-values. This is replication of a fixed procedure with local fits, not parameter transfer or evidence that the output is deployable."
+  },
+  "output": "results/magi_hg/m1_ibl_mean_replication_v1_results.json"
+}

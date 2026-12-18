@@ -1,0 +1,593 @@
+{
+  "schema": "magi_hg.h0_hcptrt.admission_evidence.result.v1",
+  "protocol": {
+    "path": "results/magi_hg/h0_hcptrt_admission_evidence_v1_protocol.json",
+    "sha256": "2ae722a26aa0f5347e10b721405a393985b3e38a841501c459bc727be403d92b",
+    "commit": "2273604a5bb9ba64b4a58f2b4ef98d7b91385cbf"
+  },
+  "created_at_utc": "2026-12-08T20:28:26.839512+00:00",
+  "parents": {
+    "nomination": {
+      "path": "results/magi_hg/h0_hcptrt_feasibility_v1_protocol.json",
+      "sha256": "e716293ffc42b6c30d47a88b27fef31e22b1a66e8b47f5148a969c7d18f50b8e"
+    },
+    "raw_protocol": {
+      "path": "results/magi_hg/h0_hcptrt_raw_prefix_v1_protocol.json",
+      "sha256": "1d7e7f0237c099af5510b62502c5d9b4c1904c8846dccc8840bce88d372a4429",
+      "commit": "49aaccd644fff1a03119b34073d0ae0169007b07"
+    },
+    "raw_result": {
+      "path": "results/magi_hg/h0_hcptrt_raw_prefix_v1_results.json",
+      "sha256": "857f31a4b3139b7fb61614ed430c729be620258985a010510aaf591dc3e60f12",
+      "commit": "37bdcdaed117402786c0f974f21584888e3bb94b"
+    }
+  },
+  "latest_catalog": {
+    "tag": "2026.12",
+    "matches_primary_gitlink": true
+  },
+  "chronology": {
+    "historic_axes": [
+      {
+        "tag": "2022",
+        "catalog_revision": "09627ffdeaeffc86dbc0447fecbea73d1807c69f",
+        "revision": "9fefca3b8e958bb04518fc7dccbcebe7ed1cbbc4",
+        "catalog_gitlink_verified": true,
+        "runs": [
+          {
+            "session": "ses-001",
+            "exact_timestamp_row": true
+          },
+          {
+            "session": "ses-002",
+            "exact_timestamp_row": false,
+            "issue": {
+              "state": "http_unavailable",
+              "status": 404
+            }
+          }
+        ],
+        "date_rows_attempted": true,
+        "bindings": [
+          {
+            "session": "ses-001",
+            "same_raw_bold_object": true
+          },
+          {
+            "session": "ses-002",
+            "same_raw_bold_object": true
+          }
+        ],
+        "decision": {
+          "pass": false,
+          "reason": "missing_exact_run_time_or_dictionary"
+        }
+      },
+      {
+        "tag": "2020",
+        "catalog_revision": "39b26cabd49f8d81c3c4f5b0c47591b278616d04",
+        "revision": "4576c6f9eca35353f52b884e87daab6d7d3be42e",
+        "catalog_gitlink_verified": true,
+        "runs": [
+          {
+            "session": "ses-001",
+            "exact_timestamp_row": true
+          },
+          {
+            "session": "ses-002",
+            "exact_timestamp_row": false,
+            "issue": {
+              "state": "http_unavailable",
+              "status": 404
+            }
+          }
+        ],
+        "date_rows_attempted": true,
+        "bindings": [
+          {
+            "session": "ses-001",
+            "same_raw_bold_object": true
+          },
+          {
+            "session": "ses-002",
+            "same_raw_bold_object": true
+          }
+        ],
+        "decision": {
+          "pass": false,
+          "reason": "missing_exact_run_time_or_dictionary"
+        }
+      }
+    ],
+    "decision": {
+      "pass": false,
+      "reason": "no_complete_same_release_pair"
+    }
+  },
+  "anatomy": {
+    "candidates": [
+      {
+        "path": "sub-01/ses-001/anat/sub-01_ses-001_T1w.nii.gz",
+        "git_pointer_verified": true,
+        "exact_acquisition_row": true,
+        "compressed_object_bytes": 20286036
+      },
+      {
+        "path": "sub-01/ses-002/anat/sub-01_ses-002_T1w.nii.gz",
+        "git_pointer_verified": true,
+        "exact_acquisition_row": true,
+        "compressed_object_bytes": 21118353
+      }
+    ],
+    "documented_shared_cross_dataset_date_axis": false,
+    "pre_origin_availability_proven": false,
+    "derivative_admitted": false,
+    "published_derivative_input_policy": "average of T1w and T2w of the first two anatomical sessions after coregistration"
+  },
+  "runs": [
+    {
+      "session": "ses-001",
+      "timing": {
+        "tr_matches_frozen_header": true,
+        "slice_timing_entries": 60,
+        "volume_acquisition_onsets_present": false,
+        "volume_acquisition_onsets_valid": false,
+        "scan_time_field_present": true
+      },
+      "bids_timing_artifact_count": 0,
+      "receiver_clock_status": "no_verified_receiver_receipt",
+      "fieldmap_sidecar_count": 9,
+      "fieldmaps": [
+        {
+          "name": "sub-01_ses-001_acq-bold_dir-AP_run-02_epi.json",
+          "links_exact_run": null,
+          "phase_encoding_matches_axis": true,
+          "positive_total_readout_time": true,
+          "acquisition_start_before_bold": null,
+          "opposite_polarity_to_bold": true
+        },
+        {
+          "name": "sub-01_ses-001_acq-sbref_dir-AP_run-01_epi.json",
+          "links_exact_run": null,
+          "phase_encoding_matches_axis": true,
+          "positive_total_readout_time": true,
+          "acquisition_start_before_bold": null,
+          "opposite_polarity_to_bold": true
+        },
+        {
+          "name": "sub-01_ses-001_acq-sbref_dir-PA_run-01_epi.json",
+          "links_exact_run": null,
+          "phase_encoding_matches_axis": true,
+          "positive_total_readout_time": true,
+          "acquisition_start_before_bold": null,
+          "opposite_polarity_to_bold": false
+        },
+        {
+          "name": "sub-01_ses-001_acq-sbref_dir-PA_run-02_epi.json",
+          "links_exact_run": null,
+          "phase_encoding_matches_axis": true,
+          "positive_total_readout_time": true,
+          "acquisition_start_before_bold": null,
+          "opposite_polarity_to_bold": false
+        },
+        {
+          "name": "sub-01_ses-001_acq-sbref_dir-PA_run-03_epi.json",
+          "links_exact_run": null,
+          "phase_encoding_matches_axis": true,
+          "positive_total_readout_time": true,
+          "acquisition_start_before_bold": null,
+          "opposite_polarity_to_bold": false
+        },
+        {
+          "name": "sub-01_ses-001_acq-sbref_dir-PA_run-04_epi.json",
+          "links_exact_run": null,
+          "phase_encoding_matches_axis": true,
+          "positive_total_readout_time": true,
+          "acquisition_start_before_bold": null,
+          "opposite_polarity_to_bold": false
+        },
+        {
+          "name": "sub-01_ses-001_acq-sbref_dir-PA_run-05_epi.json",
+          "links_exact_run": null,
+          "phase_encoding_matches_axis": true,
+          "positive_total_readout_time": true,
+          "acquisition_start_before_bold": null,
+          "opposite_polarity_to_bold": false
+        },
+        {
+          "name": "sub-01_ses-001_acq-sbref_dir-PA_run-06_epi.json",
+          "links_exact_run": null,
+          "phase_encoding_matches_axis": true,
+          "positive_total_readout_time": true,
+          "acquisition_start_before_bold": null,
+          "opposite_polarity_to_bold": false
+        },
+        {
+          "name": "sub-01_ses-001_acq-sbref_dir-PA_run-07_epi.json",
+          "links_exact_run": null,
+          "phase_encoding_matches_axis": true,
+          "positive_total_readout_time": true,
+          "acquisition_start_before_bold": null,
+          "opposite_polarity_to_bold": false
+        }
+      ]
+    },
+    {
+      "session": "ses-002",
+      "timing": {
+        "tr_matches_frozen_header": true,
+        "slice_timing_entries": 60,
+        "volume_acquisition_onsets_present": false,
+        "volume_acquisition_onsets_valid": false,
+        "scan_time_field_present": true
+      },
+      "bids_timing_artifact_count": 0,
+      "receiver_clock_status": "no_verified_receiver_receipt",
+      "fieldmap_sidecar_count": 17,
+      "fieldmaps": [],
+      "fieldmap_catalog_issue": {
+        "state": "inadmissible",
+        "reason": "The session fieldmap catalog exceeds the frozen cap"
+      }
+    }
+  ],
+  "gates": {
+    "confirmed_cross_day": false,
+    "native_raw_prefix_pass_both_prior": true,
+    "schaefer100_pass_both_prior": false,
+    "individual_geometry_validated_this_round": false,
+    "distortion_corrected_this_round": false,
+    "receiver_clock_verified_both": false,
+    "forecast_admission": false,
+    "forecast_scoring_run": false
+  },
+  "transport": {
+    "metadata_gets": 37,
+    "metadata_bytes": 106603,
+    "metadata_receipts": [
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/9fefca3b8e958bb04518fc7dccbcebe7ed1cbbc4/sub-01/ses-001/func/sub-01_ses-001_task-motor_run-01_bold.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 217,
+        "sha256": "0f2d46bc52a18dc55e0ee74b1332dfa5dada74a4f3d196137e7392dd8445b645"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/9fefca3b8e958bb04518fc7dccbcebe7ed1cbbc4/sub-01/ses-002/func/sub-01_ses-002_task-motor_run-01_bold.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 217,
+        "sha256": "8a4b23884612c732d98c9e67f42406d3b9fff188b85900f20b109eaf4f881726"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/9fefca3b8e958bb04518fc7dccbcebe7ed1cbbc4/sub-01/ses-001/sub-01_ses-001_scans.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 339,
+        "sha256": "afc586aaa81b0eca3127cb560c0227cff74adab09ee39404724912d294724c73"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/9fefca3b8e958bb04518fc7dccbcebe7ed1cbbc4/sub-01/ses-001/sub-01_ses-001_scans.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 198,
+        "sha256": "6dddf9c07c1da79454be2fbeebd5bf84d20dbadf4a3b1419d0b995fa8d940d9d"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/378/d47/SHA256E-s4627--41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d.tsv/SHA256E-s4627--41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 4627,
+        "sha256": "41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/9fefca3b8e958bb04518fc7dccbcebe7ed1cbbc4/sub-01/ses-002/sub-01_ses-002_scans.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 339,
+        "sha256": "afc586aaa81b0eca3127cb560c0227cff74adab09ee39404724912d294724c73"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/9fefca3b8e958bb04518fc7dccbcebe7ed1cbbc4/sub-01/ses-002/sub-01_ses-002_scans.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 198,
+        "sha256": "ac30c33e06e804a40c84a50448039b341076d6a62e88f0ef992983929c557b0a"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/73d/2f4/SHA256E-s9216--e216ffa523f4e28fcb3fa664ac5c0fcb3dd215b74987a020e8fb2f2df5b50f6b.tsv/SHA256E-s9216--e216ffa523f4e28fcb3fa664ac5c0fcb3dd215b74987a020e8fb2f2df5b50f6b.tsv",
+        "mode": "whole_object",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/9p/Gx/SHA256E-s9216--e216ffa523f4e28fcb3fa664ac5c0fcb3dd215b74987a020e8fb2f2df5b50f6b.tsv/SHA256E-s9216--e216ffa523f4e28fcb3fa664ac5c0fcb3dd215b74987a020e8fb2f2df5b50f6b.tsv",
+        "mode": "whole_object",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/4576c6f9eca35353f52b884e87daab6d7d3be42e/sub-01/ses-001/func/sub-01_ses-001_task-motor_run-01_bold.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 217,
+        "sha256": "0f2d46bc52a18dc55e0ee74b1332dfa5dada74a4f3d196137e7392dd8445b645"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/4576c6f9eca35353f52b884e87daab6d7d3be42e/sub-01/ses-002/func/sub-01_ses-002_task-motor_run-01_bold.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 217,
+        "sha256": "8a4b23884612c732d98c9e67f42406d3b9fff188b85900f20b109eaf4f881726"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/4576c6f9eca35353f52b884e87daab6d7d3be42e/sub-01/ses-001/sub-01_ses-001_scans.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 339,
+        "sha256": "afc586aaa81b0eca3127cb560c0227cff74adab09ee39404724912d294724c73"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/4576c6f9eca35353f52b884e87daab6d7d3be42e/sub-01/ses-001/sub-01_ses-001_scans.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 198,
+        "sha256": "6dddf9c07c1da79454be2fbeebd5bf84d20dbadf4a3b1419d0b995fa8d940d9d"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/378/d47/SHA256E-s4627--41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d.tsv/SHA256E-s4627--41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 4627,
+        "sha256": "41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/4576c6f9eca35353f52b884e87daab6d7d3be42e/sub-01/ses-002/sub-01_ses-002_scans.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 339,
+        "sha256": "afc586aaa81b0eca3127cb560c0227cff74adab09ee39404724912d294724c73"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/4576c6f9eca35353f52b884e87daab6d7d3be42e/sub-01/ses-002/sub-01_ses-002_scans.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 198,
+        "sha256": "ac30c33e06e804a40c84a50448039b341076d6a62e88f0ef992983929c557b0a"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/73d/2f4/SHA256E-s9216--e216ffa523f4e28fcb3fa664ac5c0fcb3dd215b74987a020e8fb2f2df5b50f6b.tsv/SHA256E-s9216--e216ffa523f4e28fcb3fa664ac5c0fcb3dd215b74987a020e8fb2f2df5b50f6b.tsv",
+        "mode": "whole_object",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/9p/Gx/SHA256E-s9216--e216ffa523f4e28fcb3fa664ac5c0fcb3dd215b74987a020e8fb2f2df5b50f6b.tsv/SHA256E-s9216--e216ffa523f4e28fcb3fa664ac5c0fcb3dd215b74987a020e8fb2f2df5b50f6b.tsv",
+        "mode": "whole_object",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/anat/98c1122f30bdcbc90f236eb92583f42a18281fd8/sub-01/ses-001/anat/sub-01_ses-001_T1w.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 145,
+        "sha256": "dd0418c301ab50c1c66127152daa669ae2775c369efc411369d13b850ed8553e"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/anat/98c1122f30bdcbc90f236eb92583f42a18281fd8/sub-01/ses-001/sub-01_ses-001_scans.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 339,
+        "sha256": "afc586aaa81b0eca3127cb560c0227cff74adab09ee39404724912d294724c73"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/anat/98c1122f30bdcbc90f236eb92583f42a18281fd8/sub-01/ses-001/sub-01_ses-001_scans.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 128,
+        "sha256": "1d14f470beaf0fccc005ce5a80f607199e230ff5520fe27ffd9a762bde994062"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/b37/6774c-889d-11ea-b60e-3ea8d101da1a/annex/objects/4eb/f31/MD5E-s2650--3c7adc52bb210f41b235d191f629e998.tsv/MD5E-s2650--3c7adc52bb210f41b235d191f629e998.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 2650,
+        "sha256": "24752e9936b9d6dbd76c200bf7eecbb403b0e71b742396a05abb3c78a51633b0",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/anat/98c1122f30bdcbc90f236eb92583f42a18281fd8/sub-01/ses-002/anat/sub-01_ses-002_T1w.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 145,
+        "sha256": "a1e6490bc1ea112177063ed7ca74e68d04e1c502fe3fa6fe794d90dccaf58f44"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/anat/98c1122f30bdcbc90f236eb92583f42a18281fd8/sub-01/ses-002/sub-01_ses-002_scans.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 339,
+        "sha256": "afc586aaa81b0eca3127cb560c0227cff74adab09ee39404724912d294724c73"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/anat/98c1122f30bdcbc90f236eb92583f42a18281fd8/sub-01/ses-002/sub-01_ses-002_scans.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 128,
+        "sha256": "c430b68a0fa3ea670e15b143620c9fcbb83c6d5b7fdcbdac95625c89ec2ffeef"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/b37/6774c-889d-11ea-b60e-3ea8d101da1a/annex/objects/e68/3e9/MD5E-s3238--ea9bc855936ebe76ccd602d0bba9e984.tsv/MD5E-s3238--ea9bc855936ebe76ccd602d0bba9e984.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 3238,
+        "sha256": "4a677bed000e99c94cd9ed117ec15d4592871f4667e69dbb9fe4ea183df304e3",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/func/sub-01_ses-001_task-motor_run-01_bold.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 17929,
+        "sha256": "a34da0f3a167fea698e9b44d0699262fe6a97407d4c759fe7135be64c5c1f372"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/fmap/sub-01_ses-001_acq-bold_dir-AP_run-02_epi.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 5960,
+        "sha256": "905412a24dd36cd655fab656271ffc03f36e3f1347fd8797938540b4cd547b1e"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/fmap/sub-01_ses-001_acq-sbref_dir-AP_run-01_epi.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 3080,
+        "sha256": "1c1c2dd14a69baad7b85b8c94792eee134a52ffa15bf7ceeac5f25d364f9f0bb"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/fmap/sub-01_ses-001_acq-sbref_dir-PA_run-01_epi.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 7111,
+        "sha256": "8c3777d078e758d50f09ef31f7d209313169cd2534f4e4cd88fa31f181f56e06"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/fmap/sub-01_ses-001_acq-sbref_dir-PA_run-02_epi.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 5750,
+        "sha256": "5775425a37617be3742e3d89e8bad69a0f2b66d89ad2d805b8e6e548a8907326"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/fmap/sub-01_ses-001_acq-sbref_dir-PA_run-03_epi.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 5746,
+        "sha256": "36e9fe3d4d6eb933f7558ff95670b6c3ad7bf079c3e3e34c695f9a73f51cf00e"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/fmap/sub-01_ses-001_acq-sbref_dir-PA_run-04_epi.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 5721,
+        "sha256": "b557c13017860aacaa2b00a3d33aabff70c2b838775eef434b77887328e750e4"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/fmap/sub-01_ses-001_acq-sbref_dir-PA_run-05_epi.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 6516,
+        "sha256": "98096b9bfdd4889ce6bf4b235ddea2db2949d919b212a2db0213ba2d02e43ad5"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/fmap/sub-01_ses-001_acq-sbref_dir-PA_run-06_epi.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 5723,
+        "sha256": "f72619d0ac8abb84a6dd5d573a45a7c08b26974ac961f6805897ffffe2d50fc0"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/fmap/sub-01_ses-001_acq-sbref_dir-PA_run-07_epi.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 5737,
+        "sha256": "5b742d2e271cffae519ee5fc8169107edf9df0c1033e3d70f84da8e4129010cb"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-002/func/sub-01_ses-002_task-motor_run-01_bold.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 17948,
+        "sha256": "64442cdb432579c23916babca1afff3e7dc3f8381d18d7fc5f2525d9be6ddc14"
+      }
+    ],
+    "catalog_gets": 9,
+    "catalog_decoded_bytes": 227133,
+    "catalog_wire_bytes": 227133,
+    "catalog_receipts": [
+      {
+        "url": "https://api.github.com/repos/courtois-neuromod/cneuromod.all/contents/hcptrt?ref=c7836cd0340c47967351fa32c26bffe2b26cef02",
+        "bytes": 8713,
+        "wire_bytes": 8713,
+        "encoding": "identity",
+        "sha256": "ff7ddfd2f3133944f45ae34a1ca375e562c4f2f6b0e28f7c544341efa8115ce9",
+        "etag": "\"77ee1a6552334e0cebc5f36f3bae00032f616bb3\""
+      },
+      {
+        "url": "https://api.github.com/repos/conpdatasets/cneuromod/contents/hcptrt?ref=09627ffdeaeffc86dbc0447fecbea73d1807c69f",
+        "bytes": 882,
+        "wire_bytes": 882,
+        "encoding": "identity",
+        "sha256": "3ad5ebb6c08eb44d5e656215be3f9f5ea3b801bc68d0d97941ff668398dd7014",
+        "etag": "\"02a461516858f3623a9538b499b27f17bae33a2b\""
+      },
+      {
+        "url": "https://api.github.com/repos/conpdatasets/cneuromod/contents/hcptrt?ref=39b26cabd49f8d81c3c4f5b0c47591b278616d04",
+        "bytes": 882,
+        "wire_bytes": 882,
+        "encoding": "identity",
+        "sha256": "9faf7a3008b57d54bff0e47668d12d6a4894292fde4bd4529c161ab8d609e984",
+        "etag": "\"90d0f38ed039173b49b5b9eef484f44603ebf629\""
+      },
+      {
+        "url": "https://api.github.com/repos/courtois-neuromod/hcptrt/contents/sub-01/ses-001?ref=e5e6a21c93f1dff5dd4955add6a7b1279d721641",
+        "bytes": 4991,
+        "wire_bytes": 4991,
+        "encoding": "identity",
+        "sha256": "fb3c173632665b7638dc2b43a7ce02132f874e3c752b1c0322d29c5b05af60e5",
+        "etag": "\"006418134b12ee2c29669bb8343c3222a0dd8eeb\""
+      },
+      {
+        "url": "https://api.github.com/repos/courtois-neuromod/hcptrt/contents/sub-01/ses-001/func?ref=e5e6a21c93f1dff5dd4955add6a7b1279d721641",
+        "bytes": 37621,
+        "wire_bytes": 37621,
+        "encoding": "identity",
+        "sha256": "48ea3ca0b778cf3ed5f33471b2581345203d4a47446c5f88a3dac346628b656c",
+        "etag": "\"006418134b12ee2c29669bb8343c3222a0dd8eeb\""
+      },
+      {
+        "url": "https://api.github.com/repos/courtois-neuromod/hcptrt/contents/sub-01/ses-001/fmap?ref=e5e6a21c93f1dff5dd4955add6a7b1279d721641",
+        "bytes": 24323,
+        "wire_bytes": 24323,
+        "encoding": "identity",
+        "sha256": "e29a73305968f6997b03e823e035d02542b0ae1465104641ab48a9adfb9e12b9",
+        "etag": "\"006418134b12ee2c29669bb8343c3222a0dd8eeb\""
+      },
+      {
+        "url": "https://api.github.com/repos/courtois-neuromod/hcptrt/contents/sub-01/ses-002?ref=e5e6a21c93f1dff5dd4955add6a7b1279d721641",
+        "bytes": 4991,
+        "wire_bytes": 4991,
+        "encoding": "identity",
+        "sha256": "cd9804ab1a762c2d85ebee46660c343d6bd7806720d5fecd95abebbce642e99d",
+        "etag": "\"006418134b12ee2c29669bb8343c3222a0dd8eeb\""
+      },
+      {
+        "url": "https://api.github.com/repos/courtois-neuromod/hcptrt/contents/sub-01/ses-002/func?ref=e5e6a21c93f1dff5dd4955add6a7b1279d721641",
+        "bytes": 98775,
+        "wire_bytes": 98775,
+        "encoding": "identity",
+        "sha256": "f0aee2467294450ad43586733b120ce0b21c475b817d60cf0fd8a1167a37f956",
+        "etag": "\"006418134b12ee2c29669bb8343c3222a0dd8eeb\""
+      },
+      {
+        "url": "https://api.github.com/repos/courtois-neuromod/hcptrt/contents/sub-01/ses-002/fmap?ref=e5e6a21c93f1dff5dd4955add6a7b1279d721641",
+        "bytes": 45955,
+        "wire_bytes": 45955,
+        "encoding": "identity",
+        "sha256": "89e9def903c3b812d5de6b3f087be26661473e7491dfaa29826fad160c27b8f9",
+        "etag": "\"006418134b12ee2c29669bb8343c3222a0dd8eeb\""
+      }
+    ],
+    "prior_missing_urls_not_retried": [],
+    "image_voxel_bytes": 0
+  },
+  "code_sha256": "1ed24ee3bf8e0e9070e17545f319be71aec5218235b7b464f4fbac977c35fe4f"
+}

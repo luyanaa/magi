@@ -1,0 +1,365 @@
+{
+ "animals": [
+  "CSH_ZAD_025",
+  "DY_009",
+  "DY_016",
+  "KS043",
+  "PL033",
+  "PL050",
+  "UCLA048"
+ ],
+ "branch_rules": {
+  "dimension_shift_left": "n_negative>=5 and cohort median shift_rank<0",
+  "dimension_shift_right": "n_positive>=5 and cohort median shift_rank>0",
+  "otherwise": "saturation_location_unchanged_or_mixed",
+  "primary_shift": "shift_rank(animal)=saturation_rank(d=8)-saturation_rank(d=4); positive = d=8 saturation moves right",
+  "primary_strategy": "task_riccati_probe",
+  "secondary_strategies_descriptive": [
+   "random_nested",
+   "loading_norm_desc"
+  ],
+  "statistics": {
+   "cohort": [
+    "median",
+    "mean",
+    "min",
+    "max",
+    "n_positive",
+    "n_negative",
+    "n_zero"
+   ],
+   "promotion": "none",
+   "scored": false,
+   "unit_of_analysis": "7 animals (same panel; not an independent cohort)",
+   "wilcoxon": "exact one-sided greater and exact two-sided, zero differences removed; p2._wilcoxon_one_sided_greater discipline"
+  }
+ },
+ "design_doc": "docs/MAGI_HG_P1_LATENT_DIM_OBS_SCALING_DESIGN.zh-CN.md",
+ "design_doc_sha256": "1dcc1cd904c24ffb46983a1c86479153c72f64114856ee60f28b8931728a4ca0",
+ "dimension_grid": {
+  "latent_dims": [
+   2,
+   4,
+   8
+  ],
+  "paired_across_d": true,
+  "rule": "all d fit on the same archived subset and fit_seed for each (strategy,rep,k)"
+ },
+ "disclosures": [
+  "7 animals are one panel; different d/k/strategy/endpoints are repeated readings on the same animals, not an independent cohort.",
+  "main grid uses 150-iteration EM config (F-CAP) vs archived P2 obs-scaling 50-iteration config; G-REPRO separately replays archived 50-iteration rows to verify pipeline equivalence.",
+  "probe decoder is an evaluation-time adapter fitted on fit-window filtered means; probes never enter PLDS fitting (G-NLB).",
+  "d=8,k=8 is a square setting (latent dimension equals observed unit count); retained and disclosed.",
+  "Poisson local Fisher is state-dependent linearization at fit-window filtered states, not exact global Bayes risk; state variability is reported separately and a fixed Gaussian proxy is compared.",
+  "unconverged EM rows retained and counted; no promotion/scoring; negative or unchanged results archived equally."
+ ],
+ "endpoints": {
+  "E_BAYES_H": "12-probe mean 1s model predictive pmf entropy, nats/bin",
+  "E_MISMATCH_H": "E_REAL - E_BAYES_H (descriptive, not KL/Bayes-risk mismatch)",
+  "E_REAL": "12-probe mean 1s (first 4 bins) predictive NLL, nats/bin",
+  "E_REAL_2s": "same nll averaged over all 8 horizon bins, nats/bin",
+  "gramian_fields": [
+   "g_L4",
+   "g_L8",
+   "g_gauss_L4",
+   "g_gauss_L8",
+   "gauss_fisher_ratio4",
+   "task_eff_rank4",
+   "gram_eff_rank4",
+   "trace_J",
+   "mean_mu_sum",
+   "local_fisher_cv",
+   "local_fisher_rel_frob",
+   "G_L4",
+   "G_L8"
+  ],
+  "per_row": [
+   "E_REAL",
+   "E_REAL_2s",
+   "E_BAYES_H",
+   "E_BAYES_H_2s",
+   "E_MISMATCH_H",
+   "risk1_per_probe",
+   "ent1_per_probe",
+   "risk2_per_probe",
+   "ent2_per_probe",
+   "gramian",
+   "em_iterations",
+   "em_converged",
+   "fit_loglik_laplace",
+   "spectral_radius_A",
+   "finite"
+  ],
+  "secondary_dimension_endpoints": [
+   "delta_E_d8_minus_d4_by_k",
+   "delta_E_d8_minus_d2_by_k",
+   "delta_E_d4_minus_d2_by_k",
+   "interaction_8_16 = (E_REAL(d8,8)-E_REAL(d8,16)) - (E_REAL(d4,8)-E_REAL(d4,16))",
+   "interaction_16_32 where applicable",
+   "delta_g_L4_d8_minus_d4_by_k",
+   "gramian_risk_gain_spearman"
+  ]
+ },
+ "execution_revisions": [],
+ "frozen_at_utc": "2026-12-17T14:22:55Z",
+ "gates": {
+  "G-CAUSAL": "frozen sampled rows task d in {2,4,8} k=16, random rep0 d=4 k=16, loading d=4 k=16: erasing counts from origin onward leaves filtered mean/cov bitwise unchanged (max_abs_diff=0.0)",
+  "G-DATA": "p2.load_real_assets internal SHA; all frozen reference artifacts SHA verified; heldout/origins/geometry match",
+  "G-FIN": "all NLL/entropy/Gramian/params finite; spectral_radius_A<=0.995+1e-9; converged_false counts recorded",
+  "G-GRAM": "row Gramians symmetric, PSD relative tol 1e-8, G_L8-G_L4 PSD, tr(W_task G_L)=tr(M_task); record max residual",
+  "G-NLB": "permuting probe fit-window counts then refitting task k=16 d=4 with 150-iter config leaves (A,Q,C,b,mu0,V0) bitwise unchanged (max_abs_diff=0.0)",
+  "G-PAIR": "every row subset equals archived P2 obs-scaling cell same (animal,strategy,rep,k) subset bitwise; probes/pool/k_grid match",
+  "G-PROTO": "protocol SHA constant equals recalculated; cell/score/validation embed protocol SHA",
+  "G-REPRO": "archived-config replay rows (2 per animal) match archived P2 risk1_per_probe/E_REAL/E_BAYES_H within 1e-12"
+ },
+ "geometry": {
+  "bin_ms": 250,
+  "decoder_ridge": 1e-06,
+  "dt": 0.25,
+  "endpoint_primary": "1s",
+  "endpoint_secondary": "2s",
+  "eval_bins": 280,
+  "fit_bins": 440,
+  "h1s_bins": 4,
+  "h2s_bins": 8,
+  "heldout_n": 12,
+  "heldout_seed": 4242,
+  "horizon_bins": 8,
+  "lags": 4,
+  "mc_draws": 256,
+  "mc_seed_base": 90601,
+  "mc_seed_stride": 7919,
+  "n_grid": 200,
+  "n_origins": 48,
+  "origins_r0_abs": [
+   480,
+   484,
+   488,
+   492,
+   496,
+   500,
+   504,
+   508,
+   512,
+   516,
+   520,
+   524,
+   528,
+   532,
+   536,
+   540,
+   544,
+   548,
+   552,
+   556,
+   560,
+   564,
+   568,
+   572,
+   576,
+   580,
+   584,
+   588,
+   592,
+   596,
+   600,
+   604,
+   608,
+   612,
+   616,
+   620,
+   624,
+   628,
+   632,
+   636,
+   640,
+   644,
+   648,
+   652,
+   656,
+   660,
+   664,
+   668
+  ],
+  "total_bins": 720
+ },
+ "gramian_and_fisher": {
+  "L_list": [
+   4,
+   8
+  ],
+  "archive_matrices": true,
+  "effective_ranks": {
+   "gram_eff_rank": "(tr G_L)^2 / tr(G_L^2)",
+   "task_eff_rank": "(tr M_task)^2 / tr(M_task^2)"
+  },
+  "eval_window_never_used": true,
+  "fisher_definition": "J_S(z_t) = sum_{i in S} mu_{i,t} c_i c_i^T = C_S^T diag(mu_t) C_S, mu_{i,t}=dt*exp(c_i^T z_t+b_i) using fit-window causal filtered means z_t and frozen m6_plds._safe_exp",
+  "fit_window_only": true,
+  "formula": "G_L = sum_{j=0}^{L-1} (A^j)^T J_S A^j",
+  "gaussian_proxy": {
+   "G_gauss_L": "sum_j (A^j)^T J_gauss A^j",
+   "J_gauss": "C_S^T diag(max(ybar_fit_i,1e-6)) C_S using fit-window observed mean counts",
+   "disclosure": "fixed-precision Gaussian proxy using observed mean counts analogous to P2 effective_noise; diagnostic only",
+   "ratio": "gauss_fisher_ratio = g_L / max(g_L_gauss, 1e-300)"
+  },
+  "observable_matrix": "H = C_S (observed-subset rows of fitted C)",
+  "state_average": "Jbar_S = (1/Tfit) sum_{t=0}^{Tfit-1} J_S(z_t), fit window 440 bins only",
+  "state_dependence": {
+   "disclosure": "local Fisher/Hessian linearization at filtered states; state-dependent; not global exact Bayes risk",
+   "metrics": [
+    "mean",
+    "std",
+    "cv=std/max(abs(mean),1e-12)",
+    "q10",
+    "q90",
+    "relative_frobenius_variation=mean_t ||J_t-Jbar||_F/max(||Jbar||_F,1e-12)"
+   ],
+   "task_scalar": "j_t = tr(W_task J_S(z_t))"
+  },
+  "task_scalar": "g_L = tr(W_task G_L) = tr(W_probe G_L W_probe^T / m) = tr(M_task)",
+  "task_weight": "W_task = W_probe^T W_probe / m, m=12; W_probe is fit-window probe decoder weights"
+ },
+ "k_grid": {
+  "base": [
+   8,
+   16
+  ],
+  "excluded_k": [
+   4
+  ],
+  "exclusion_reason": "fit_plds requires d <= k; k=4 excluded for d=8 compatibility",
+  "extra_32_min_pool": 32,
+  "include_full_pool": true,
+  "pool_sizes": {
+   "CSH_ZAD_025": 44,
+   "DY_009": 58,
+   "DY_016": 101,
+   "KS043": 31,
+   "PL033": 19,
+   "PL050": 22,
+   "UCLA048": 31
+  },
+  "rule": "sorted(unique({8,16} + [32 if pool>=32] + [full_pool]))"
+ },
+ "model": {
+  "calibration_replay": {
+   "compare": [
+    "risk1_per_probe",
+    "E_REAL",
+    "E_BAYES_H"
+   ],
+   "em_config": {
+    "max_iterations": 50,
+    "rel_tol": 1e-05,
+    "spectral_cap": 0.995
+   },
+   "note": "reproduces archived P2 obs-scaling rows under archived 50-iteration config; main grid uses 150-iteration config",
+   "rows_per_animal": [
+    {
+     "d": 4,
+     "k": 16,
+     "rep": 0,
+     "strategy": "task_riccati_probe"
+    },
+    {
+     "d": 4,
+     "k": 16,
+     "rep": 0,
+     "strategy": "random_nested"
+    }
+   ],
+   "tol": 1e-12
+  },
+  "convergence_policy": "record em_iterations/converged/fit_loglik_laplace/spectral_radius_A; converged=False rows retained and counted, not a gate failure",
+  "em_config": {
+   "max_iterations": 150,
+   "rel_tol": 1e-05,
+   "spectral_cap": 0.995
+  },
+  "fit_rule": "for each (d,strategy,rep,k): fit_plds(Yfit[:,subset].astype(float), d, dt, 'poisson', em_config, default_rng(fit_seed))",
+  "init": "fit_plds default jitter with rng_init=default_rng(fit_seed)",
+  "refit_per_row": true,
+  "type": "Poisson PLDS (Laplace-EM, frozen m6_plds.fit_plds)"
+ },
+ "non_goals": [
+  "no bin50",
+  "no independent animal cohort",
+  "no joint stochastic realization / free generation",
+  "no multidimensional drift",
+  "no promotion or model selection",
+  "no edits to frozen archive files; no .npz outputs"
+ ],
+ "probe_and_pool": {
+  "pool_rule": "all non-probe units sorted ascending",
+  "probe_decoder": "fit_poisson_ridge on fit-window filtered means, ridge=1e-6, intercept=True, offset=log(dt); evaluation-time adapter",
+  "probe_rule": "numpy.random.default_rng(4242).permutation(n_units)[:12]",
+  "probes_never_enter_plds_fit": true
+ },
+ "promotion": "none",
+ "question": "When the PLDS latent dimension d and the observed-unit budget k are varied on a paired 2-D grid d x k (d in {2,4,8}), does the observation saturation location shift systematically to the right for d=8 vs d=4, and do task-weighted finite-horizon Gramian / state-dependent Poisson local Fisher information and effective rank explain the empirical saturation location?",
+ "reference_artifacts": {
+  "results/magi_hg/p2_cosmoothing_protocol.json": "70c6081d7cb09dbc3e874a616d22b3fbd0861220471c4a7775d72807b9ad2828",
+  "results/magi_hg/p2_cosmoothing_real_score.json": "0bd6a9c78ed1c138ed91b1727e09938b54be40e71cac8425895bac170a29c61e",
+  "results/magi_hg/p2_fixed_model_cells/CSH_ZAD_025_fixed_model_cell.json": "bc3bfb210500f522f39038c565d4211e92a17995808f48e56cb1f253e61e3911",
+  "results/magi_hg/p2_fixed_model_cells/DY_009_fixed_model_cell.json": "3bd4e372e242926ab7d3381d4ff5688bde043c9ede379d5f331d53a9beacadbe",
+  "results/magi_hg/p2_fixed_model_cells/DY_016_fixed_model_cell.json": "abc9403c3fecc3f6347a80f49a6ec9ebe231e490a6b1ca4d5f72d64ed3a9528c",
+  "results/magi_hg/p2_fixed_model_cells/KS043_fixed_model_cell.json": "a32f63f2219a01439d8b57cfaee85853b930d6bc6d13e88ee3764b3f8b0c6c37",
+  "results/magi_hg/p2_fixed_model_cells/PL033_fixed_model_cell.json": "c2484fd727c1ba976b8d4fe76dbb1e50c10475080a8cea7e5d67bad43386950e",
+  "results/magi_hg/p2_fixed_model_cells/PL050_fixed_model_cell.json": "0087f34572d1e9a00a763f70693889467e0f886f680f5f707ca305fc70cdd582",
+  "results/magi_hg/p2_fixed_model_cells/UCLA048_fixed_model_cell.json": "e4d72424a2bb8fee55d93007a96dbf0749f91d974f8f28e24431f4b12a96aacd",
+  "results/magi_hg/p2_fixed_model_protocol.json": "e42ae066010ae964987fc865991ba8dfbf9097c390b5aa01fb5aeb1793aadf44",
+  "results/magi_hg/p2_fixed_model_score.json": "b965ee0b8ef81b61fc50faf1560429cef3737f1f9e6da27dbd7ce3d067d8910a",
+  "results/magi_hg/p2_obs_scaling_cells/CSH_ZAD_025_obs_scaling_cell.json": "ef383801bb54d66398ebfbc79dd73b2f5f28e461f950f4fec0ab9e1f902e9a87",
+  "results/magi_hg/p2_obs_scaling_cells/DY_009_obs_scaling_cell.json": "3b96a8236f6bd768e17daaf4dc6c03a50af86f0876e1431f9ebede4d91fe57ac",
+  "results/magi_hg/p2_obs_scaling_cells/DY_016_obs_scaling_cell.json": "845ecd50be1529c3ad043db33768e4c11d606b0ea83c984c12c2db5e74cff179",
+  "results/magi_hg/p2_obs_scaling_cells/KS043_obs_scaling_cell.json": "e9f78438205adb078517d54035af326fd591d459461f7b8066c366dc126b5919",
+  "results/magi_hg/p2_obs_scaling_cells/PL033_obs_scaling_cell.json": "72e9dd7f7e092a7f6c312074f14022114f0f66dd8700c48b8d008bf834edbcc5",
+  "results/magi_hg/p2_obs_scaling_cells/PL050_obs_scaling_cell.json": "874b76796fd0d5c25387fbbcc8789a89aad1efe9f9b9e1a421b3e65292974fde",
+  "results/magi_hg/p2_obs_scaling_cells/UCLA048_obs_scaling_cell.json": "99e32a1dbea47cb694815f719ed470bcab42c53438cb2b1f5fed9c35091d7403",
+  "results/magi_hg/p2_obs_scaling_protocol.json": "73061925bf411462d01158db837181e9c41a44274c9b97aa71425ebb28c7681f",
+  "results/magi_hg/p2_obs_scaling_score.json": "350de2a7d5cad4e57458149829997aefc60f6fe7be557aeaad1930bdd2a42d04"
+ },
+ "saturation_rule": {
+  "boot_seed_rule": "sha256('boot|animal|strategy|d|from|to')[:12] % 2**31",
+  "curve": "for each animal/strategy/d: mean over reps first per probe, then mean over 12 probes",
+  "k_star": "argmin E_REAL over k grid",
+  "n_boot": 2000,
+  "onset_k_rule": "from of first saturated/worsening transition; None if none",
+  "relative_improvement": "rel=(r_from-r_to)/max(r_from,1e-12) per probe",
+  "saturated_criterion": "mean(rel)<0.01 and bootstrap 95% CI upper < 0.02",
+  "saturation_rank_rule": "index of first saturated/worsening transition; len(transitions) if none (right-censored)",
+  "transitions_ladder": "if 32 in k_grid: [(8,16),(16,32)] + [(32,full)] if full>32; else [(8,16)] + [(16,full)] if full>16",
+  "u_shape": "risk rises after min k and end value > min value",
+  "worsening_counts_as_saturation": "mean(rel)<0 also terminates ladder as saturation-related"
+ },
+ "schema": "magi_hg.p1_latent_dim_obs_scaling.protocol.v1",
+ "scored": false,
+ "subsets_and_strategies": {
+  "fit_seed_rule": "exact archived P2 obs-scaling row fit_seed for same (animal,strategy,rep,k); same seed across d",
+  "fit_window_rule": "fit counts[:, subset] (440 bins); probes excluded",
+  "paired_with_archived": "results/magi_hg/p2_obs_scaling_cells/*_obs_scaling_cell.json",
+  "random_reps": 5,
+  "strategies": [
+   "random_nested",
+   "task_riccati_probe",
+   "loading_norm_desc"
+  ],
+  "strategy_reps": {
+   "loading_norm_desc": [
+    0
+   ],
+   "random_nested": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "task_riccati_probe": [
+    0
+   ]
+  },
+  "subset_rule": "exact archived P2 obs-scaling row subset for same (animal,strategy,rep,k)"
+ }
+}

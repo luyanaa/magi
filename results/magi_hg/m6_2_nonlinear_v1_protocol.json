@@ -1,0 +1,85 @@
+{
+ "schema": "magi_hg.m6_2_nonlinear_dynamics.protocol.v1",
+ "title": "M6-2 nonlinear latent dynamics control: does nonlinear transition capacity improve causal prediction over the nested linear model",
+ "created_utc": "2026-12-16T00:00:00Z",
+ "status": "frozen-pre-execution",
+ "promotion": "no_promotion",
+ "scored": false,
+ "question": "M6-1 decomposed the linear LDS value: online history freshness is supported at all resolutions while static structure and the linear transition operator carry value only at coarse resolution. M6-2 asks the complementary capacity question: does a NONLINEAR transition \u2014 the minimal smooth bounded augmentation f(z) = A z + D tanh(z), which nests the linear model exactly at D=0 \u2014 improve strictly causal predictive scoring over the linear model on the same animals, windows, origins, units and MC discipline? Warm-started nesting makes D=0 the conservative attractor: any measured improvement must be earned by the data, not by extra capacity in-sample, because scoring is held-out and causal.",
+ "antecedent": {
+  "m6_0_v3": "results/magi_hg/m6_count_lds_v3_results.json (corrected scorer; P-G supported-negative, P-H0 50ms null)",
+  "m6_1": "results/magi_hg/m6_1_decomposition_v1_results.json (E2 online-history supported-negative p=0.0078; resolution-dependent structure value)"
+ },
+ "cohort": {
+  "rule": "the exact M6-1 final cohort, byte-identically: CSH_ZAD_025, PL050, KS043, UCLA048, DY_016, PL033, DY_009. No new animals are enrolled in M6-2. Count panels are reused from sealed artifacts: carried animals from artifacts/magi_hg/m6_count_lds_v2 (SHA-verified against v2 ledger), extension animals from artifacts/magi_hg/m6_1_decomposition_v1 (SHA-verified against M6-1 fit ledger).",
+  "n": 7
+ },
+ "model": {
+  "transition_nonlinear": "z_{t+1} = A z_t + D tanh(z_t) + w_t, w_t ~ N(0,Q); z_0 ~ N(mu0,V0). tanh applied elementwise with input scaling identity (gauge-normalized latent scale makes a global input scale redundant). Linear model is the exact submodel D=0.",
+  "observation": "identical to M6-0: Poisson primary (rate dt*exp(C z + b) per unit); NB secondary with frozen r bounds.",
+  "nested_initialization": "nonlinear EM is warm-started from the animal's own SHA-verified M6-0 linear fit bytes (A,Q,mu0,V0,C,b[,r]) with D initialized exactly to zero. One initialization only (the linear fit is already the fit-window-selected best of two deterministic inits; re-running jitter inits for the nested model would re-ask a question M6-0 already answered).",
+  "why_tanh": "bounded (prevents runaway explosion under rollout, unlike polynomial augmentation), smooth (exact Newton machinery applicable), odd-symmetric around the linearization point, and the minimal single-matrix augmentation that nests linearity exactly."
+ },
+ "estimation": {
+  "e_step": "exact Newton ascent on the nonlinear joint posterior with Gauss-Newton Hessian: the residual Jacobian J_t = A + D diag(sech^2(z_t)) replaces A in all transition prior terms; the second-derivative correction sum_i (Qinv r)_i * D[:,i] * tanh''(z_i) is DROPPED so the path precision remains positive semidefinite and the existing block-tridiagonal Cholesky machinery applies unchanged. This is the standard Gauss-Newton Laplace approximation; it is exact in the limit D -> 0 and is declared as an approximation elsewhere.",
+  "m_step": "augmented regression M = [A D] over x(z) = [z; tanh(z)] solved ridge-regularized exactly as the linear case, with all cross-moments of the NONLINEAR feature evaluated by the unscented transform of the pairwise joint Gaussian N([m_t; m_{t+1}], [[S_t, X_t],[X_t^T, S_{t+1}]]) from the Laplace posterior (UKF alpha=1, beta=2, kappa=1, third-order exact for the moments used). Spectral cap applied to the linear part A only; process noise Q is the exact ridge-floored residual covariance of the sigma-point-implied transition fit, floored as in M6-0. Emission updates (C,b[,r]), gauge normalization, convergence criteria, 50-iteration cap: verbatim M6-0 v2 configuration. Non-convergence recorded and never re-run.",
+  "constants_source": "results/magi_hg/m6_count_lds_v2_protocol.json estimation+scoring sections, injected verbatim at runtime as in M6-1."
+ },
+ "filter_scoring": {
+  "filter": "the M6-0 one-bin Laplace filter with unscented prediction: prediction mean/covariance by sigma-point propagation through f with Q added to the covariance (UKF alpha=1,beta=2,kappa=1); the correction step is unchanged (observation-only). Deterministic.",
+  "linearity_control": "at D=0 the unscented prediction must reproduce the linear propagation mean exactly and covariance within 1e-9 in max abs entry; verified as acceptance test C2.",
+  "scoring": "identical windows/origins/horizon/units/MC seeds/discipline as M6-0 v3 (50ms bins, k=4 primary, origins 120..167 s, horizon 1 s, causal per-origin filtering, memoized-filter equivalence proven by acceptance diff-zero). Base-arm numbers for the linear model are byte-reproduced by the deterministic v3 scorer. MC seeds for paired arms share the same seed schedule (seed = 20000 + arm_offset*5000 + absolute_bin with arm_offset namespace NL=40,41)."
+ },
+ "endpoints": {
+  "primary": {
+   "E1": "delta NLL (NL-P minus LIN-P), negative-support: nonlinear beats linear",
+   "E2": "delta NLL (NL-P minus H0), negative-support: nonlinear beats no-latent"
+  },
+  "secondary": [
+   "NB mirror endpoints NL-NB minus LIN-NB (negative-support)",
+   "carried-forward NL-P minus LIN-NB cross check (descriptive)",
+   "delta fit-window Laplace loglik NL minus LIN per animal (descriptive overfit gauge)"
+  ],
+  "sensitivities": [
+   "bin250 exact block sums, nonlinear refit at that resolution",
+   "k2 latent dimensionality 2 at 50ms, nonlinear refit"
+  ]
+ },
+ "decision": {
+  "rule": "verbatim M6-1 template: supported-in-direction iff one-sided exact Wilcoxon signed-rank p <= 0.05 in the preregistered direction AND at least ceil(5/6*n) of n=7 animals show the directional sign (i.e. 6/7, though p<=0.05 at n=7 is only attainable at 7/7, declared as in M6-1). Minimum exact p = 1/128 = 0.0078125. Mirror directions reported but never promoted.",
+  "negative_results": "archived equally; no_promotion regardless of outcome"
+ },
+ "simulation_gate": {
+  "S1_sensitivity": "simulate counts from a known nonlinear model (A,D nonzero, matched dimensions and count magnitudes) using the exact frozen observation/transition equations with frozen seed 9021001; fit the nonlinear machinery; require (a) D recovery: correlation between flattened true and fitted D >= 0.8 after optimal latent-rotation alignment, and (b) causal predictive NLL of the nonlinear fit beats the linear fit on the same simulated eval window by at least 0.01 nats/bin mean.",
+  "S2_specificity": "simulate counts from a pure linear model (D=0 exactly), frozen seed 9021002; fit BOTH machines; require nonlinear-minus-linear predictive NLL >= -0.01 nats/bin mean (nonlinearity must not fabricate a systematic predictive advantage from noise).",
+  "consequence": "if either gate fails, real-data scoring is NOT executed; the failure is archived as the experiment's result. Gates are executed before any real-data fit and their outputs archived."
+ },
+ "acceptance_tests": {
+  "C1": "Gauss-Newton reduction: with D=0 the nonlinear E-step gradient/Hessian/Newton path and Laplace loglik must be bit-identical (diff 0.0) to the linear machinery on a fixed animal fit-window segment.",
+  "C2": "unscented propagation at D=0 matches linear propagation: mean exact, covariance max-abs diff <= 1e-9.",
+  "C3": "causal filtering: memoized single-pass per-origin states == literal independent refiltering, diff 0.0; future-perturbation invariance diff 0.0.",
+  "C4": "pmf rowsum <= 1e-9 deviation for all scored bins; cap-hits == 0 or recorded.",
+  "C5": "count-panel SHA verification against the v2 ledger and the M6-1 fit ledger before any fit.",
+  "C6": "linear base-arm reproduction: v3 scorer output on the cohort matches M6-1 archived base-arm numbers bit-identically.",
+  "order": "C1-C6 and both simulation gates all pass BEFORE any real-data nonlinear scoring. Failure archives as-is."
+ },
+ "inputs": {
+  "count_panels": "sealed artifacts only",
+  "fits_linear": "v2 byte-reuse SHA-verified (carried) + M6-1 fit ledger (extension)",
+  "registry": "not re-queried; no new transport"
+ },
+ "transport": {
+  "gets_budgeted": 0,
+  "bytes_budgeted": 0,
+  "note": "M6-2 is a pure re-analysis of sealed panels; zero network transport"
+ },
+ "execution_revisions": [],
+ "not_done": [
+  "no joint (cross-unit) likelihood scoring",
+  "no input-driven or switching nonlinearities",
+  "no hyperparameter search over the nonlinearity class",
+  "no refit of the linear model",
+  "no promotion regardless of outcome"
+ ],
+ "isolation": "M6-0 and M6-1 artifacts are read-only inputs; no file in those chains is modified."
+}

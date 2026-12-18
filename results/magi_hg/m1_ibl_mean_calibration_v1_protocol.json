@@ -1,0 +1,53 @@
+{
+  "schema": "magi_hg.m1_ibl.mean_calibration.protocol.v1",
+  "scope": "Paired causal mean-only control within the already qualified single IBL insertion. Keep M0 and both prior M1 archives immutable. No Blind-6, other mice, behavior/model covariates, model fitting or mechanism/transfer claims.",
+  "sources": {
+    "m1_results": {"path": "results/magi_hg/m1_ibl_v1_results.json", "sha256": "eef051c1ceda4ba325dc182e6365d00c7ed131c07bc0216401d1df7ab604238b"},
+    "m0_range_protocol": {"path": "results/magi_hg/m0_ibl_range_v1_protocol.json", "sha256": "42ac2d0589e1f176844211f549a0eb4abdca8614ce5e38912f16852cb102e25b"},
+    "m1_temporal_results": {"path": "results/magi_hg/m1_ibl_temporal_v1_results.json", "sha256": "7bd9ef1388697490698527f90a5cd8d800b4e81a48644253adaeca17277c0dc7", "commit": "4a5f3550a3907c44baf40abea09b30790d3f3f48"},
+    "rule": "Use the original M1 diag_ar1_full_q A, Q, fit mean and fit scaling exactly; bind both M1 artifacts, their protocols and in-use code hashes and inherited M0 clock, same-session insertion, archived panel, and sorting release. No substitutions."
+  },
+  "windows": {
+    "subject": "CSH_ZAD_019",
+    "region_order": ["Isocortex", "TH"],
+    "units_per_region": 20,
+    "bin_s": 1,
+    "excluded_prior_span_s": [43, 343],
+    "excluded_temporal_windows_s": [[403, 583], [643, 823], [883, 1063]],
+    "minimum_gap_s": 60,
+    "pairs": [
+      {"calibration_s": [1123, 1303], "evaluation_s": [1303, 1483]},
+      {"calibration_s": [1543, 1723], "evaluation_s": [1723, 1903]},
+      {"calibration_s": [1963, 2143], "evaluation_s": [2143, 2323]}
+    ],
+    "rule": "Use all six prespecified 180 s half-open intervals. The 60 s gaps and all earlier windows are never calibration or evaluation inputs. Each calibration ends at the start of its paired evaluation and never sees it. Reuse the identical unit IDs; use count / (20 units * 1 s), left-inclusive right-exclusive. Require the inherited task/wheel/Bpod coverage and 2,048 in-window AP checks with original residual thresholds for each interval. No replacement or shortening on failure."
+  },
+  "transport": {
+    "prelock_scope": "Same pinned public S3 footer, manifest/ledger metadata and clock/layout provenance only. No new-window event rows, behavior values or scores viewed for this protocol before lock.",
+    "row_groups_per_window": [[1], [1, 2], [2], [2], [2, 3], [3]],
+    "sorted_projected_bytes": 41459423,
+    "max_sorted_projected_bytes": 50331648,
+    "max_total_bytes": 67108864,
+    "max_http_gets": 22,
+    "rule": "Reuse the M1 temporal bounded transport; require the exact row-group plan and byte count, same ETag/footer, 206 with exact byte ranges and previously recorded M0 SHA-256. Compare overlapping M1 temporal range hashes before scoring. Use only times, samples, clusters; no raw AP, no behavioral values as features, no full-file fallback."
+  },
+  "forecast": {
+    "model_arm": "diag_ar1_full_q",
+    "half_life_s": 60,
+    "primary_horizon_s": 30,
+    "short_guard_horizon_s": 1,
+    "rule": "At the start of each calibration independently set z-score offset b=0. For every completed bin z, update b <- (1-eta)b + eta*z with eta = 1-2^(-bin_s/half_life_s). Carry this only into the adjacent paired evaluation, then update through each origin's just-completed bin (never later rows). At lead h, compare frozen mean A^h z_t against b_t + A^h (z_t-b_t); hold b_t fixed throughout the forecast. Both arms have the exact same known-origin cumulative Gaussian covariance derived from frozen A and Q. Use M1 matched-origin groups (1/5 and 15/30 s), no cross-window targets. Report RMSE and signed predicted-minus-observed mean bias per region, joint NLL and marginal 90 percent coverage. No other initialization, half-life, model fitting or selection on these windows."
+  },
+  "generation": {
+    "draws": 512,
+    "seed": 202612083,
+    "rule": "Generate one shared stationary residual ensemble of 512 180 s paths from frozen A and full Q. Compare the same residual paths translated by the frozen fit mean versus the causal offset at the END OF CALIBRATION ONLY. No evaluation observations or later offsets may enter either generator. Report per-region absolute generating mean error against the observed window, normalized path energy, and invariance of within-path covariance, ACF and low-band PSD under the mean translation; also report negative-rate fraction without clipping. This is calibration-conditioned open-loop generation, not an autonomous model improvement."
+  },
+  "decision": {
+    "min_30s_joint_nll_gain_nats": 0.05,
+    "required_30s_windows": 2,
+    "max_1s_joint_nll_penalty_nats": 0.02,
+    "rule": "Separately record engineering validity and an exploratory holdout gate. Engineering requires all six fixed intervals complete and finite matched forecast/generation outputs, unchanged covariance and numerical translation invariants. For a follow-up on independent animals, calibration must lower 30 s joint NLL by at least 0.05 nats/target bin in at least two of three pairs, and increase 1 s NLL by no more than 0.02 in each of the three pairs. Report effects per pair, not statistical significance. Generation results and other leads are descriptive and do not override the gate. No model promotion, retuning or reuse of these outcomes as validation of a future model."
+  },
+  "output": "results/magi_hg/m1_ibl_mean_calibration_v1_results.json"
+}

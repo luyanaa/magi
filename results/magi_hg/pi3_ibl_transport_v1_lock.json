@@ -1,0 +1,16 @@
+{
+  "schema": "magi_hg.pi3_ibl.transport.v1",
+  "permission": "single anonymous staging of already measured M3 receipts only, before offline PI3; no other object, listing, retry, substitution or retention",
+  "manifest": "results/magi_hg/m3_ibl_causal_context_v1_results.json",
+  "manifest_sha256": "d4602509c0c1ca3fd020b5e6319b11e4ffd16076da851606d3839583c80671c9",
+  "selection": ".animals[].transport.ranges[] in archive order, all and only these entries; zero-based receipt indices",
+  "bucket": "https://ibl-brain-wide-map-public.s3.amazonaws.com/",
+  "gets": 42, "unique_sha256": 36, "maximum_bytes": 113434412, "concurrency": 3,
+  "validation": "If-Match listed_etag, Range [lo,hi), identity, 206, exact Content-Range including object size, length, ETag and SHA-256 before decoding; no redirects; halt scheduling on failure; private temporary files only; delete even after failure",
+  "offline_protocol_sha256": "2067b416c56da5a2ba74264620cbe5646e365ed0dd0d284d2339c3810fb9f55b",
+  "behavior_pilot_sha256": "9f3beb485503c0aff4449a7a9c7179b87d5f4b9fcc8dac68ffe3774018bebd0c",
+  "assay_sha256": "d4ab0d3015c91f02bbb9276a3a0039105ae7f8ddc121b31637cb85d9de6d6f36",
+  "runner_sha256": "fdc11b01b3ecfcf277c29bc6e0687611590a3e30d845cd6b5b3b1a53add8392d",
+  "decision": "v1.1 unchanged. Drop empty wheel windows from all arms; singleton windows have prescribed zero. Use actual paired counts after drops. The prior pilot already lacks 112 valid fit targets for five mice. Descriptive only; no primary decision, no rematching.",
+  "scored": false, "promotion": "none"
+}

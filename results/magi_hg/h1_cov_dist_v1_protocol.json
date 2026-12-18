@@ -1,0 +1,339 @@
+{
+  "schema": "magi_hg.h1_cov_dist.protocol.v1",
+  "lane": "h1_cov_dist_calibration_vs_distribution",
+  "scope": "Preregistered Option A retrospective study on sub-MSC01 and sub-MSC02 (40 pinned OpenNeuro ds000224 objects, 3,085,721,295 bytes, single-pass /tmp extraction with immediate per-scan deletion and zero raw signals stored) testing seven competing distributional and calibration hypotheses (gauss_raw, gauss_cal_q90, student_t_mle, student_t_cov90, hetero_local, dir_spec_mle, dir_spec_cov90) fit strictly causally inside baseline ses-func01..04 and applied symmetrically to local, corr_own, and corr_swap across all 6 metrics (joint_nll, energy, variogram_space, variogram_time, coverage_90, covariance_rmse).",
+  "scored": false,
+  "promotion": "none",
+  "retrospective": true,
+  "prospective_specificity": null,
+  "new_data_access_authorized": false,
+  "parents": {
+    "h1_multivariate_protocol": {
+      "path": "results/magi_hg/h1_multivariate_v1_protocol.json",
+      "sha256": "0f13928554bd3c5cf87ac9e4eca2336977884e56d67c7b7674042746f58007bd"
+    },
+    "h0_l_r2c_protocol": {
+      "path": "results/magi_hg/h0_l_r2c_v1_protocol.json",
+      "sha256": "e178094b320875379f801d778921d27cdea458a6fe19cea22f70c1f22f724d88"
+    },
+    "h1_cov_execution_lock": {
+      "path": "results/magi_hg/h1_cov_v1_execution_lock.json",
+      "sha256": "d962af2dc3853bb85d8be33a658adc0dd94eb45a418e50a0ce4bf1410cbd33ef"
+    },
+    "h1_cov_results": {
+      "path": "results/magi_hg/h1_cov_v1_results.json",
+      "sha256": "1d0d9639ea6b38a3f18ad18f000a7514eacffb66fb8161b845b4b9764f7e6f67"
+    }
+  },
+  "subjects": [
+    "sub-MSC01",
+    "sub-MSC02"
+  ],
+  "baseline_sessions": [
+    "ses-func01",
+    "ses-func02",
+    "ses-func03",
+    "ses-func04"
+  ],
+  "target_sessions": [
+    "ses-func05",
+    "ses-func06",
+    "ses-func07",
+    "ses-func08",
+    "ses-func09",
+    "ses-func10"
+  ],
+  "design": {
+    "parcels": 100,
+    "origins_after_leading_nss": [
+      321,
+      385,
+      449,
+      513,
+      577,
+      641,
+      705,
+      769
+    ],
+    "context_tr": 27,
+    "horizon_tr": 4,
+    "draw_pairs": 128,
+    "seed": 20261213
+  },
+  "dist_arms": {
+    "base_covs": [
+      "local",
+      "corr_own",
+      "corr_swap"
+    ],
+    "families": [
+      "gauss_raw",
+      "gauss_cal_q90",
+      "student_t_mle",
+      "student_t_cov90",
+      "hetero_local",
+      "dir_spec_mle",
+      "dir_spec_cov90"
+    ],
+    "calibration_bounds": {
+      "alpha_q90": [
+        0.5,
+        4.0
+      ],
+      "nu_bounds": [
+        3.0,
+        200.0
+      ],
+      "scale_bounds": [
+        0.25,
+        4.0
+      ],
+      "gamma_bounds": [
+        0.4,
+        1.6
+      ],
+      "hetero_a0_bounds": [
+        -1.2,
+        1.2
+      ],
+      "hetero_a1_bounds": [
+        -1.5,
+        1.5
+      ],
+      "hetero_recent_pairs": 6
+    },
+    "cv": "Causal leave-one-baseline-day-out CV strictly inside receiver ses-func01..04; learned parameters applied identically to local, corr_own, and corr_swap."
+  },
+  "metrics": [
+    "joint_nll",
+    "energy",
+    "variogram_space",
+    "variogram_time",
+    "coverage_90",
+    "covariance_rmse"
+  ],
+  "source": {
+    "bucket_host": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com",
+    "pipeline": {
+      "name": "fMRIPrep",
+      "version": "22.0.2"
+    },
+    "total_bytes": 3085721295,
+    "object_count": 40,
+    "objects": [
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func01/func/sub-MSC01_ses-func01_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4570615,
+        "etag_md5": "3911131bf71c0c217910e566dcd720ca"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func01/func/sub-MSC01_ses-func01_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "4ed72538198b44c5dea0a6b754e39ad3"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func02/func/sub-MSC01_ses-func02_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4858964,
+        "etag_md5": "5f8ff962b39516b4a6e20ada13f1d92d"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func02/func/sub-MSC01_ses-func02_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "fb9bbbeb376f066a63a818413ce19d70"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func03/func/sub-MSC01_ses-func03_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4509018,
+        "etag_md5": "a8e0c73d912715a65c2591d2df69c766"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func03/func/sub-MSC01_ses-func03_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "28c5c7b6d6245a2e7a7c2e82c4c27d8a"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func04/func/sub-MSC01_ses-func04_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4424980,
+        "etag_md5": "85ac40ab2d10a8c826da481186d6d05d"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func04/func/sub-MSC01_ses-func04_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "992b26b64f618cbfa5d9808c4e01cb1d"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func05/func/sub-MSC01_ses-func05_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4564302,
+        "etag_md5": "280605975c254067d7f676b511a472c3"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func05/func/sub-MSC01_ses-func05_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "ce3d399813c5cbef08faf4c514bd0537"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func06/func/sub-MSC01_ses-func06_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 3061179,
+        "etag_md5": "f6ab03f5c0a58e5570a5bdf822c23cdd"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func06/func/sub-MSC01_ses-func06_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "b41e98f64883de5911bdc8f968680ce6"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func07/func/sub-MSC01_ses-func07_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4754289,
+        "etag_md5": "4f7503991102c5579ea729e406740e3d"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func07/func/sub-MSC01_ses-func07_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "10b21372338008cbe1c1036bb082e833"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func08/func/sub-MSC01_ses-func08_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4094439,
+        "etag_md5": "34c0a277694de4694350d5ec259e4c5d"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func08/func/sub-MSC01_ses-func08_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "75a7661b93642e8bb291daafc8c70be7"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func09/func/sub-MSC01_ses-func09_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 3079458,
+        "etag_md5": "f3b75102156305454ad480d041adc5b1"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func09/func/sub-MSC01_ses-func09_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "0bbb6a6a56d2df8050137c9d4aadd7f6"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func10/func/sub-MSC01_ses-func10_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4005366,
+        "etag_md5": "a495e76d3833f6eb77e2ae36bd628f3f"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC01/ses-func10/func/sub-MSC01_ses-func10_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "8d69ba2e15264fe9f0fb886f3ad6296c"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func01/func/sub-MSC02_ses-func01_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 3733663,
+        "etag_md5": "19eaeb01bd6c56282f3f0b78fcbe6241"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func01/func/sub-MSC02_ses-func01_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "68b9c2e89d0c9447af3c7d72d75c4a99"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func02/func/sub-MSC02_ses-func02_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4269522,
+        "etag_md5": "29262510bc62ded83126b85cb8115575"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func02/func/sub-MSC02_ses-func02_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "f4a35434205f77de99ea4297c58f2b8f"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func03/func/sub-MSC02_ses-func03_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4043366,
+        "etag_md5": "421772b0624d283bbc9f7235b0fbda73"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func03/func/sub-MSC02_ses-func03_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "eb9191210c3cfca8f00f4aad2c4eb107"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func04/func/sub-MSC02_ses-func04_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4128341,
+        "etag_md5": "8dfa7decee9fe8d88036cfe9c3702ef0"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func04/func/sub-MSC02_ses-func04_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "ac66ed50c993445a63d91bdba1b5d628"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func05/func/sub-MSC02_ses-func05_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4299801,
+        "etag_md5": "1b31bf18e93b9addea7e61510647e9c7"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func05/func/sub-MSC02_ses-func05_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "9f54a79eaba5ebae8f1e60a421a7a509"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func06/func/sub-MSC02_ses-func06_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4480015,
+        "etag_md5": "c3ba5f5d9637b86c149adea99e897687"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func06/func/sub-MSC02_ses-func06_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "99ee87bb6acb31fbfa198d079d6b7561"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func07/func/sub-MSC02_ses-func07_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 5146563,
+        "etag_md5": "66e739a2129dd9a9c74d1776cb220a47"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func07/func/sub-MSC02_ses-func07_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "d0a28113815131657d113246309af645"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func08/func/sub-MSC02_ses-func08_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4829255,
+        "etag_md5": "c3f6d6a0ff3da7e558d9e2eccc5711ac"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func08/func/sub-MSC02_ses-func08_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "47c490313fdc17de0c6b32f9bd3f40b3"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func09/func/sub-MSC02_ses-func09_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 4539178,
+        "etag_md5": "c59a4535bf3db23f27368b81eed9d282"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func09/func/sub-MSC02_ses-func09_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "553cc2264e290127d32a45ffa3aec2c2"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func10/func/sub-MSC02_ses-func10_task-rest_desc-confounds_timeseries.tsv",
+        "bytes": 5003061,
+        "etag_md5": "22b392a1a99452f3e1c2d800cfd49b06"
+      },
+      {
+        "key": "fmriprep/ds000224-fmriprep/sub-MSC02/ses-func10/func/sub-MSC02_ses-func10_task-rest_space-fsLR_den-91k_bold.dtseries.nii",
+        "bytes": 149966296,
+        "etag_md5": "76dd3639b92f205ec94b10a77ee8babd"
+      }
+    ],
+    "atlas": {
+      "url": "https://raw.githubusercontent.com/ThomasYeoLab/CBIG/master/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/HCP/fslr32k/cifti/Schaefer2018_100Parcels_7Networks_order.dlabel.nii",
+      "bytes": 643520,
+      "sha256": "8b25c527d3d507bdc2d74c6cca57ceca9edc2eb210cbc980a7238db42ed1cae6",
+      "parcels": 100,
+      "networks": 7,
+      "structure": "CIFTI LabelAxis x BrainModelAxis; 64984 cortical vertices (32492+32492); nonzero parcel ids 1..100"
+    }
+  },
+  "artifacts": {
+    "execution_lock": "results/magi_hg/h1_cov_dist_v1_execution_lock.json",
+    "results": "results/magi_hg/h1_cov_dist_v1_results.json",
+    "audit": "results/magi_hg/h1_cov_dist_v1_audit.json"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "magi_hg.pi2_gate.dev.protocol.v1",
+  "parents": {
+    "protocol": {
+      "path": "results/magi_hg/pi2_fixed_y_dev_v1_protocol.json",
+      "sha256": "8a2874bcb975f3bab5e9b78ecede388b5dbeb9b3d675e8d11098c6cf622c837c"
+    },
+    "execution_lock": {
+      "path": "results/magi_hg/pi2_fixed_y_dev_v1_execution_lock.json",
+      "sha256": "90008be1d51a42bbdc17cf934db78b6447bcaa54421872396d835dd56a8030b5"
+    },
+    "results": {
+      "path": "results/magi_hg/pi2_fixed_y_dev_v1_results.json",
+      "sha256": "e3930448cac0638c1f5ebab9bacf982107b544627a8b09ce5b67697f8334e815"
+    }
+  },
+  "scope": "Same two development fish, original fixed Y8 / X8, all five horizons, 540 paired origins. Offline only. No extra fish, tuning, NL3, leaderboard, Blind-6 or promotion. Diagnostic after prior failures, not confirmation.",
+  "rule": "Train an X residual model using first two nested outer folds only [1890,2520),[2520,3150). Both Y and X features for this validation use only the first 3150 training frames for preprocessing. Evaluate on [3150,3780) residuals of prefix-only Y8. Select a single nonnegative weight per fish and lead: split chronological validation origins by numpy.array_split into three, compute mean(e*g)/mean(g*g) across origins and channels per block (zero if denominator zero), clip minimum to [0,1]. No test-time adaptation. Apply that weight to the full-training plus_x correction from frozen fixed-Y. Zero means reject.",
+  "evaluation": "Require h4 strictly positive improvement vs y8 in both fish in all four leave-one-score-span-out comparisons and full mean gain vs unit correction on both. Report all weights, relative gains, anchor hashes and fallback counts. Reproduce complete fixed-Y result and ledger in memory or no score.",
+  "result": "results/magi_hg/pi2_gate_dev_v1_results.json"
+}

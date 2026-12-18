@@ -1,0 +1,166 @@
+{
+ "schema": "magi_hg.m6_2_nonlinear.termination_diagnostics.v1",
+ "generated": "2026-12-16T15:39:29+0900",
+ "protocol_sha256": "afa0561e3301e00dc90d8dd989c28bc5b970c8b76b59fd58d1cd8388ca394045",
+ "numpy": "2.4.6",
+ "mc_samples": 512,
+ "mc_seed": 9021001,
+ "antithetic": true,
+ "sim_seed_truth": 7,
+ "sim_seed_fit": 20261216,
+ "T": 2200,
+ "k": 4,
+ "n": 20,
+ "dt": 0.05,
+ "oracle_path_regression": {
+  "z_std_per_dim": [
+   1.7456,
+   0.879,
+   0.3871,
+   0.7665
+  ],
+  "z_maxabs": 4.391,
+  "D_recovery_corr": 0.8408,
+  "D_maxabs_err": 0.1791,
+  "verdict": "identifiable in principle given the true path"
+ },
+ "oneshot_readout_power": {
+  "ridge_d_sweep": {
+   "0.1": {
+    "D_corr": 0.021,
+    "D_maxabs": 0.0333
+   },
+   "0.01": {
+    "D_corr": 0.0567,
+    "D_maxabs": 0.0776
+   },
+   "0.001": {
+    "D_corr": 0.1412,
+    "D_maxabs": 0.0831
+   },
+   "0.0": {
+    "D_corr": -0.0883,
+    "D_maxabs": 1.4237
+   }
+  },
+  "true_D_entries": {
+   "[0,1]": 0.25,
+   "[1,3]": 0.2,
+   "[2,2]": -0.2,
+   "[3,0]": 0.15
+  },
+  "verdict": "recovery fails at every regularization level"
+ },
+ "oneshot_readout_specificity": {
+  "ridge_d_sweep": {
+   "0.1": {
+    "spurious_D_maxabs": 0.0708,
+    "spurious_D_meanabs": 0.0247
+   },
+   "0.01": {
+    "spurious_D_maxabs": 0.2745,
+    "spurious_D_meanabs": 0.0931
+   },
+   "0.001": {
+    "spurious_D_maxabs": 0.3875,
+    "spurious_D_meanabs": 0.144
+   }
+  },
+  "verdict": "posterior-smoothing artifacts are read out as phantom nonlinearity on purely linear data; fatal"
+ },
+ "power_vs_specificity": {
+  "power_at_1e-2": 0.0567,
+  "spurious_at_1e-2": 0.2745,
+  "verdict": "signal recovery (~0.06 corr) is BELOW the artifact floor (~0.27 phantom magnitude): the two are inseparable"
+ },
+ "iterated_exact_hessian_em": {
+  "variant": "exact Hessian + Levenberg-ascent + fixed Armijo + antithetic MC moments + reparametrized features + relative D-ridge 1e-2 + no gauge normalization (best of 5 prototypes)",
+  "trajectory_first12": [
+   {
+    "iter": 1,
+    "laplace_loglik": -9094.93,
+    "maxabsD": 0.0,
+    "q_diag_mean": 0.0419,
+    "newton_iters": 6
+   },
+   {
+    "iter": 2,
+    "laplace_loglik": -8680.18,
+    "maxabsD": 0.0845,
+    "q_diag_mean": 0.04593,
+    "newton_iters": 2
+   },
+   {
+    "iter": 3,
+    "laplace_loglik": -8500.88,
+    "maxabsD": 0.0871,
+    "q_diag_mean": 0.04914,
+    "newton_iters": 2
+   },
+   {
+    "iter": 4,
+    "laplace_loglik": -8288.0,
+    "maxabsD": 0.0634,
+    "q_diag_mean": 0.05172,
+    "newton_iters": 1
+   },
+   {
+    "iter": 5,
+    "laplace_loglik": -8149.58,
+    "maxabsD": 0.0568,
+    "q_diag_mean": 0.05435,
+    "newton_iters": 2
+   },
+   {
+    "iter": 6,
+    "laplace_loglik": -8011.98,
+    "maxabsD": 0.0554,
+    "q_diag_mean": 0.05714,
+    "newton_iters": 2
+   },
+   {
+    "iter": 7,
+    "laplace_loglik": -7874.15,
+    "maxabsD": 0.0535,
+    "q_diag_mean": 0.06013,
+    "newton_iters": 2
+   },
+   {
+    "iter": 8,
+    "laplace_loglik": -7734.29,
+    "maxabsD": 0.051,
+    "q_diag_mean": 0.06343,
+    "newton_iters": 2
+   },
+   {
+    "iter": 9,
+    "laplace_loglik": -7591.75,
+    "maxabsD": 0.0476,
+    "q_diag_mean": 0.06717,
+    "newton_iters": 2
+   },
+   {
+    "iter": 10,
+    "laplace_loglik": -7444.87,
+    "maxabsD": 0.0449,
+    "q_diag_mean": 0.07122,
+    "newton_iters": 2
+   },
+   {
+    "iter": 11,
+    "laplace_loglik": -7299.79,
+    "maxabsD": 0.0414,
+    "q_diag_mean": 0.07566,
+    "newton_iters": 1
+   },
+   {
+    "iter": 12,
+    "laplace_loglik": -7136.38,
+    "maxabsD": 0.0406,
+    "q_diag_mean": 0.08022,
+    "newton_iters": 1
+   }
+  ],
+  "verdict": "Laplace pseudo-evidence increases monotonically but is driven by Q inflation (q_diag_mean 0.042 -> 0.080, doubling in 12 iterations) while the nonlinear term decays (maxabsD 0.087 -> 0.041): the EM loop maximizes the degenerate widening-posterior direction of the Laplace evidence, not model fit; no convergence in 50 iterations in longer prototypes, with eventual numerical breakdown"
+ }
+}

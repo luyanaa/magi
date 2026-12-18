@@ -1,0 +1,27 @@
+{
+  "schema": "magi_hg.h1_cov_s.protocol.v1",
+  "question": "In this pair, does the source matching the held-out person improve joint density over the swapped, equally sized library?",
+  "scope": "New retrospective, offline two-library crossover. Reuses H1-Cov test outcomes already seen. Not rolling C3 vs C4, not prospective, not an independent replication or a population test.",
+  "scored": false, "promotion": "none", "original_C4": "unscorable_without_predating_evidence",
+  "parent_lock_sha256": "d962af2dc3853bb85d8be33a658adc0dd94eb45a418e50a0ce4bf1410cbd33ef",
+  "parent_results_sha256": "1d0d9639ea6b38a3f18ad18f000a7514eacffb66fb8161b845b4b9764f7e6f67",
+  "calendar_sha256": "2036d383dee885d30e153b283bd665a75118691bcf813126c9e541ea149e3dfc",
+  "libraries": "Only the common_history initialization set of each subject (01..04), frozen before any target. 4 x 8 x 27 TR, 832 within-context lag pairs each. Never update. Both libraries scored on both recipients. No ranking across people, no extraction of dates.",
+  "targets": "Both subjects 05..10; eight original windows and 100 parcels; common target-day mean, standardization, clipped diagonal transition, 4-step truth, shrinkage, ridge and Gaussian draws from H1-Cov v1. No substitutions, tuning or frame exclusions. Require 96 complete paired windows.",
+  "arms": {
+    "local": "C1",
+    "shrink": "(C1 + C0)/2, same off-diagonal attenuation toward zero, no external data",
+    "own": "(C1 + regularized self library innovation covariance)/2",
+    "swap": "(C1 + regularized other library innovation covariance)/2",
+    "corr_own": "(C1 + self library correlation rescaled to C1 diagonal)/2",
+    "corr_swap": "(C1 + other library correlation rescaled to C1 diagonal)/2",
+    "scale_own": "(C1 + C1 correlation rescaled to self library diagonal)/2",
+    "scale_swap": "(C1 + C1 correlation rescaled to other library diagonal)/2"
+  },
+  "primary": "own minus swap, joint Gaussian path NLL per standardized coordinate, lower is better. Average eight paired differences per target day. Median six days within each person, then equal-person average.",
+  "screen": "For a contrast, require both subject medians, all 12 equal-person leave-one-target-out medians aggregated as above, all six leave-one-session-label-pair-out aggregates, and the balanced mean of 12 paired differences strictly negative. The latter cancels an additive library-quality main effect. Paired deletions match labels, not calendar dates. Equality fails. No p-values; there is only one unordered pair.",
+  "interpretation": "Offline source advantage requires primary screen; useful personalized increment additionally requires own vs local and own vs shrink screens. Correlation-only and scale-only screens are diagnostic, not additive decompositions or substitute endpoints. No claim about biological identity, scanner, physiology, motion, recency, real-time availability or other people.",
+  "secondary": "All arms: Energy, space/time Variogram, marginal 90% coverage, daily covariance RMSE as in H1-Cov. Describe mean outcomes, no replacement of primary.",
+  "order_sensitivity": "Conditional only on both published within-person orders and a total chronology: whichever initialization finishes later has all six targets after both libraries; the other contributes an unknown suffix (possibly empty), allowing either MSC02 09/10 order. Enumerate distinct feasible subsets and bound the arithmetic mean daily own-minus-swap contrast over these subsets. No actual dates or eligibility inferred. Not the primary median or original C4.",
+  "checks": "Same 20 matrices and 40 object hashes. Reproduce local NLL for 96 windows and own NLL for 16 session-05 windows against H1-Cov. Check own and swap by direct 400-D joint likelihood, tolerance 1e-9. No signal, covariance matrix or sample path retention."
+}

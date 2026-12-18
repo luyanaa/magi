@@ -1,0 +1,235 @@
+{
+ "schema": "magi_hg.m6_1a.bin50_a2_corrected.gate.v1",
+ "protocol_sha256": "1d60d997c34b823a686df7f60377824c9f6d8a966ccdde32511b95475f417974",
+ "created_utc": "2026-12-17T02:30:09Z",
+ "scored": false,
+ "promotion": "none",
+ "geometry": {
+  "bin_ms": 50,
+  "dt": 0.05,
+  "t_fit_bins": 2200,
+  "t_eval_bins": 1400,
+  "history_lags": 20,
+  "horizon_bins": 40,
+  "horizon_max_s": 2.0,
+  "latent_k": 4,
+  "n_units": 20,
+  "seeds": [
+   101,
+   202,
+   303
+  ],
+  "n_origins": 24,
+  "origin_spacing_bins": 40,
+  "origin_spacing_s": 2.0,
+  "one_second_endpoint_bins": 20,
+  "mc_draws": 256,
+  "n_grid": 200,
+  "ceiling": 0.0002
+ },
+ "n_seeds": 3,
+ "reparameterizations": [
+  {
+   "component": "simulate_glm_panel",
+   "v3_behavior": "Xhist allocated (N_UNITS, LAGS) and shifted along rows with np.vstack([Y[t][None,:], Xhist[:-1]]); runs only because v3 had N_UNITS==LAGS==20, mixing unit and lag axes.",
+   "bin50_corrected": "imported verbatim from m6_1a_bin250_a2.simulate_glm_panel: Xhist kept (N_UNITS, LAGS) and shifted along lag axis; eta_i = a_i + sum_l W[i,l]*log1p(y_i(t-1-l)), matching _glm_truth per-unit kernel layout."
+  }
+ ],
+ "machinery_reuse": {
+  "glm_truth": "v3gate._glm_truth (frozen m6_1a_gate_a2_v3)",
+  "simulate_glm_panel": "bin250.simulate_glm_panel (m6_1a_bin250_a2, sole generator fix)",
+  "gate_score_panel_v3": "v3gate.gate_score_panel_v3 (frozen m6_1a_gate_a2_v3)",
+  "verdict_fn": "v3gate._verdicts_from_cells (frozen m6_1a_gate_a2_v3)",
+  "module_sha256": {
+   "m6_1a_gate_a2_v3.py": "dfe1155c8876b246e5d199c4a4563866bd27ae9506dc1b2ea54ade15d33b5803",
+   "m6_1a_bin250_a2.py": "8dee112d5a1a102c31b677444d37e69565cc208e778822f6e694c891084c6f60",
+   "m6_1a_machinery_v3.py": "952479c7b605539dfb7658484cd8219ae4521d2cbbe247178513c970ab25c261",
+   "m6_count_lds_v3.py": "8c3681d6f685a7a7d902b0007bb85b0e70987bb9ad61c1b6d24af980880045df",
+   "m6_plds.py": "4abd6c4b03a28db178958662c916ca035ca04e241fdef1ad96b96b02f7b6cb4e",
+   "m6_1a_bin50_a2_corrected.py": "1f7c178188dae4f3237bb0359febc3333a83110603e7076350921123d2c021b7"
+  },
+  "geometry_constants_equal_v3gate": true
+ },
+ "verdicts": {
+  "glm": {
+   "criterion": "median_seeds(H3-H4) >= -CEILING (negative = H3 better; misspecified latent must not beat true history)",
+   "H3_minus_H4_median": 0.038517424413596624,
+   "ceiling": 0.0002,
+   "pass": true,
+   "per_seed_endpoints": {
+    "101": {
+     "H3_minus_H1": -0.019531535713394277,
+     "H3_minus_H4": 0.038517424413596624,
+     "H4_minus_H1": -0.0580489601269909,
+     "H5N_minus_H3": -0.03516668845552573
+    },
+    "202": {
+     "H3_minus_H1": -0.07636819472055567,
+     "H3_minus_H4": 0.057736885454732656,
+     "H4_minus_H1": -0.13410508017528833,
+     "H5N_minus_H3": -0.048669125335816465
+    },
+    "303": {
+     "H3_minus_H1": -0.008210058142357868,
+     "H3_minus_H4": 0.021021279582201347,
+     "H4_minus_H1": -0.029231337724559214,
+     "H5N_minus_H3": -0.020712318190932333
+    }
+   }
+  }
+ },
+ "glm_verdict": "PASS",
+ "per_seed": {
+  "101": {
+   "bin50_corrected": {
+    "H3_minus_H4": 0.038517424413596624,
+    "H4_minus_H1": -0.0580489601269909,
+    "H3_minus_H1": -0.019531535713394277,
+    "H5N_minus_H3": -0.03516668845552573
+   },
+   "bin50_archived_v3_buggy": {
+    "H3_minus_H4": -0.022810183262952366,
+    "H4_minus_H1": -0.0019313449049127573,
+    "H3_minus_H1": -0.024741528167865123,
+    "H5N_minus_H3": 0.002850630996112713
+   },
+   "bin250_correct": {
+    "H3_minus_H4": 0.042005067183935374,
+    "H4_minus_H1": -0.0512030231880054,
+    "H3_minus_H1": -0.00919795600407003,
+    "H5N_minus_H3": -0.023055417166558234
+   },
+   "delta_corrected_minus_archived": {
+    "H3_minus_H4": 0.06132760767654899,
+    "H4_minus_H1": -0.05611761522207814,
+    "H3_minus_H1": 0.0052099924544708465,
+    "H5N_minus_H3": -0.03801731945163844
+   },
+   "mean_nll_1s_bin50_corrected": {
+    "H0": 1.766791780490308,
+    "H1": 1.7699703711309147,
+    "H3": 1.7504388354175204,
+    "H4": 1.7119214110039238,
+    "H5N": 1.7152721469619947
+   },
+   "em_iterations": 50,
+   "seconds": 30.9
+  },
+  "202": {
+   "bin50_corrected": {
+    "H3_minus_H4": 0.057736885454732656,
+    "H4_minus_H1": -0.13410508017528833,
+    "H3_minus_H1": -0.07636819472055567,
+    "H5N_minus_H3": -0.048669125335816465
+   },
+   "bin50_archived_v3_buggy": {
+    "H3_minus_H4": -0.03520595237425228,
+    "H4_minus_H1": 2.325205454400958e-05,
+    "H3_minus_H1": -0.03518270031970827,
+    "H5N_minus_H3": 0.0016584204042104922
+   },
+   "bin250_correct": {
+    "H3_minus_H4": 0.0505151340022727,
+    "H4_minus_H1": -0.12685517170632532,
+    "H3_minus_H1": -0.07634003770405262,
+    "H5N_minus_H3": -0.02856663170959628
+   },
+   "delta_corrected_minus_archived": {
+    "H3_minus_H4": 0.09294283782898494,
+    "H4_minus_H1": -0.13412833222983234,
+    "H3_minus_H1": -0.0411854944008474,
+    "H5N_minus_H3": -0.05032754574002696
+   },
+   "mean_nll_1s_bin50_corrected": {
+    "H0": 2.1021819944743383,
+    "H1": 2.105114982940967,
+    "H3": 2.0287467882204115,
+    "H4": 1.971009902765679,
+    "H5N": 1.980077662884595
+   },
+   "em_iterations": 12,
+   "seconds": 21.5
+  },
+  "303": {
+   "bin50_corrected": {
+    "H3_minus_H4": 0.021021279582201347,
+    "H4_minus_H1": -0.029231337724559214,
+    "H3_minus_H1": -0.008210058142357868,
+    "H5N_minus_H3": -0.020712318190932333
+   },
+   "bin50_archived_v3_buggy": {
+    "H3_minus_H4": -0.013706212874222468,
+    "H4_minus_H1": -0.0007776092138902513,
+    "H3_minus_H1": -0.014483822088112719,
+    "H5N_minus_H3": 0.0020049995906603613
+   },
+   "bin250_correct": {
+    "H3_minus_H4": 0.02686007875210228,
+    "H4_minus_H1": -0.02916671522475678,
+    "H3_minus_H1": -0.0023066364726544997,
+    "H5N_minus_H3": -0.017846376356054794
+   },
+   "delta_corrected_minus_archived": {
+    "H3_minus_H4": 0.034727492456423814,
+    "H4_minus_H1": -0.028453728510668963,
+    "H3_minus_H1": 0.006273763945754851,
+    "H5N_minus_H3": -0.022717317781592694
+   },
+   "mean_nll_1s_bin50_corrected": {
+    "H0": 1.7901896258461363,
+    "H1": 1.794416101255956,
+    "H3": 1.7862060431135982,
+    "H4": 1.7651847635313969,
+    "H5N": 1.7654937249226659
+   },
+   "em_iterations": 25,
+   "seconds": 25.8
+  }
+ },
+ "medians": {
+  "H3_minus_H4": {
+   "bin50_corrected": 0.038517424413596624,
+   "bin50_archived_v3_buggy": -0.022810183262952366,
+   "bin250_correct": 0.042005067183935374
+  },
+  "H4_minus_H1": {
+   "bin50_corrected": -0.0580489601269909,
+   "bin50_archived_v3_buggy": -0.0007776092138902513,
+   "bin250_correct": -0.0512030231880054
+  },
+  "H3_minus_H1": {
+   "bin50_corrected": -0.019531535713394277,
+   "bin50_archived_v3_buggy": -0.024741528167865123,
+   "bin250_correct": -0.00919795600407003
+  },
+  "H5N_minus_H3": {
+   "bin50_corrected": -0.03516668845552573,
+   "bin50_archived_v3_buggy": 0.0020049995906603613,
+   "bin250_correct": -0.023055417166558234
+  }
+ },
+ "archived_v3_comparison": {
+  "source_path": "results/magi_hg/m6_1a_horizon_v3_gate_a2.json",
+  "source_sha256": "199d5d5997df59d6ba6ebebf1a183f2255a32487c145e45f2c419d1a99f05900",
+  "archived_glm_verdict": "FAIL",
+  "archived_glm_H3_minus_H4_median": -0.022810183262952366
+ },
+ "bin250_comparison": {
+  "source_path": "results/magi_hg/m6_1a_bin250_a2_gate.json",
+  "source_sha256": "20a669074c5ba4c0bfdf922c56dffbc5a28fcae183b5f78172620649d1227b4b",
+  "bin250_glm_verdict": "PASS",
+  "bin250_glm_H3_minus_H4_median": 0.042005067183935374
+ },
+ "cross_geometry_consistency": {
+  "bin50_corrected_glm_pass": true,
+  "bin250_glm_pass": true,
+  "same_type": true,
+  "relationship": "both PASS: consistent simulation attribution across geometries"
+ },
+ "corrected_cell_sha256": {
+  "results/magi_hg/m6_1a_bin50_a2_corrected_cells/a2_glm_s101.json": "6bcc933779fd5a915a6a288669fca9915795a66ee7017c19ebfbfee56fadd558",
+  "results/magi_hg/m6_1a_bin50_a2_corrected_cells/a2_glm_s202.json": "6374b65a84355d8475cc425f27b45900b01f5f68bc23c86e579d55986de68c66",
+  "results/magi_hg/m6_1a_bin50_a2_corrected_cells/a2_glm_s303.json": "97ccfb4fcf2f509baa12b55c4c358fb41735becd44b203fb183e5c141f14b92d"
+ },
+ "note": "Frozen-protocol correction rerun of bin50 GLM-truth only (seeds 101/202/303). v3 bin50 geometry constants unchanged; only simulate_glm_panel replaced by the bin250 sibling's lag-axis implementation. Scoring machinery and criteria are called verbatim from frozen m6_1a_gate_a2_v3. PLDS-truth not rerun; bin250 not rerun; real data not rerun. scored=false, promotion=none."
+}

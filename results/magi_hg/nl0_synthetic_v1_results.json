@@ -1,0 +1,5806 @@
+{
+  "schema": "magi_hg.nl0.synthetic.result.v1",
+  "protocol": {
+    "path": "results/magi_hg/nl0_synthetic_v1_protocol.json",
+    "sha256": "15af3f2333c8d03906e87dd44ac51ca0b6485437e76f139e45af5a1cb981cf70",
+    "commit": "ea5211daac7270bc27a113f1d227bfb86f235888"
+  },
+  "started_at_utc": "2026-12-09T09:18:04.180133+00:00",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.4.6"
+  },
+  "code_sha256": {
+    "experiments/magi_hg_round/nl0_synthetic.py": "6e9ebfc9488ef15fea1fc2745d9acd72f1bc0572b96b690f2a196457162d19a8",
+    "experiments/magi_hg_round/nl0_residual_diagnostics.py": "00e30ba583c7047649f0dad3b62458b53150a88e3108a33b530ecd9ab3bf0a14"
+  },
+  "replicas": [
+    {
+      "seed": 62001,
+      "worlds": {
+        "affine_null": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.3655856065566827,
+            "linear": 0.36584534330193486,
+            "quality": 0.36603033806373575,
+            "curvature": 0.36630908151014907,
+            "history": 0.36727905634422253,
+            "full": 0.3675321567469157
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9155030984599406,
+            "state": 0.9160473142586573,
+            "quality": 0.9155118035792641,
+            "quality_state": 0.9165671126080969
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              777,
+              757,
+              757,
+              777
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0005056638418059478,
+            "curvature_mse_gain": -0.00076153099190579,
+            "history_mse_gain": -0.0034115157970029397,
+            "cov_state_gain": -0.0005442157987166629,
+            "cov_quality_gain": -8.705119323493271e-06,
+            "cov_state_given_quality_gain": -0.0010553090288327738,
+            "raw_repeat_excess": 0.01325826593151791,
+            "quality_repeat_excess": 0.016300062604085674
+          },
+          "quality_repeat_excess_by_half": [
+            0.026610618730460445,
+            0.006417629391015867
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "projection_full": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.7351215022455878,
+            "linear": 0.7353084452003819,
+            "quality": 0.7359999021350875,
+            "curvature": 0.7377604171780826,
+            "history": 0.7401225802472438,
+            "full": 0.7418577340294124
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.1867631505502045,
+            "state": 1.1872542069649807,
+            "quality": 1.1869585938611438,
+            "quality_state": 1.1878724045995817
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              841,
+              693,
+              693,
+              841
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0009403631077802288,
+            "curvature_mse_gain": -0.0023920044525658213,
+            "history_mse_gain": -0.0056014655711185135,
+            "cov_state_gain": -0.0004910564147762031,
+            "cov_quality_gain": -0.00019544331093923617,
+            "cov_state_given_quality_gain": -0.0009138107384378813,
+            "raw_repeat_excess": 0.010944334593800509,
+            "quality_repeat_excess": 0.011953475077799758
+          },
+          "quality_repeat_excess_by_half": [
+            0.028738317084611942,
+            -0.004406964039211814
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "projection_reduced": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.9811653632735364,
+            "linear": 0.9813887972816371,
+            "quality": 0.982973130789021,
+            "curvature": 0.9800157941369172,
+            "history": 0.8912627541714154,
+            "full": 0.8899360819362313
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.243463441000696,
+            "state": 1.2439457898371031,
+            "quality": 1.2435726518563215,
+            "quality_state": 1.2444232939976256
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              841,
+              693,
+              693,
+              841
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0016143790430178662,
+            "curvature_mse_gain": 0.003008563061871361,
+            "history_mse_gain": 0.09329896590763453,
+            "cov_state_gain": -0.00048234883640718706,
+            "cov_quality_gain": -0.00010921085562554111,
+            "cov_state_given_quality_gain": -0.0008506421413041476,
+            "raw_repeat_excess": -0.04465422682995962,
+            "quality_repeat_excess": -0.04403609234545863
+          },
+          "quality_repeat_excess_by_half": [
+            -0.03044968492221628,
+            -0.060239380454145564
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "smooth_mean": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.6338303728651112,
+            "linear": 0.6339443807096712,
+            "quality": 0.6339760428487916,
+            "curvature": 0.36593076609782677,
+            "history": 0.6345073530806894,
+            "full": 0.3665640184426538
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9141953018011567,
+            "state": 0.9142532369475308,
+            "quality": 0.914179215408745,
+            "quality_state": 0.9146399879981432
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              753,
+              781,
+              781,
+              753
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -4.994466404917297e-05,
+            "curvature_mse_gain": 0.4228003246723564,
+            "history_mse_gain": -0.0008380604249811352,
+            "cov_state_gain": -5.7935146374088475e-05,
+            "cov_quality_gain": 1.608639241168497e-05,
+            "cov_state_given_quality_gain": -0.0004607725893981396,
+            "raw_repeat_excess": -0.0038439339803620354,
+            "quality_repeat_excess": -0.002883669246299958
+          },
+          "quality_repeat_excess_by_half": [
+            0.009072935542634997,
+            -0.014356687812547675
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "state_noise": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.41731538708823807,
+            "linear": 0.41758134996472707,
+            "quality": 0.4176865847926041,
+            "curvature": 0.41780910375598357,
+            "history": 0.4188755302953659,
+            "full": 0.41903731952936474
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9749375158295286,
+            "state": 0.8937531901263178,
+            "quality": 0.9749181011682211,
+            "quality_state": 0.8940205236850506
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              771,
+              763,
+              763,
+              771
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0002520103636953763,
+            "curvature_mse_gain": -0.0002933275040191141,
+            "history_mse_gain": -0.0028465015302134855,
+            "cov_state_gain": 0.08118432570321077,
+            "cov_quality_gain": 1.9414661307504133e-05,
+            "cov_state_given_quality_gain": 0.0808975774831705,
+            "raw_repeat_excess": 0.006925981270525017,
+            "quality_repeat_excess": 0.0030566510671564684
+          },
+          "quality_repeat_excess_by_half": [
+            0.008777475176053096,
+            -0.0027243748087422137
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "sensor_drift": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 1.2821547042502994,
+            "linear": 1.2833716349389093,
+            "quality": 0.3883712135153228,
+            "curvature": 0.38890900890280455,
+            "history": 0.3893938357203516,
+            "full": 0.38989930420650465
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9450039554859665,
+            "state": 0.9454282738240983,
+            "quality": 0.9449539435871903,
+            "quality_state": 0.9459514659151927
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              777,
+              757,
+              757,
+              777
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.697382112131682,
+            "curvature_mse_gain": -0.0013847457503710636,
+            "history_mse_gain": -0.002633105053725826,
+            "cov_state_gain": -0.00042431833813183495,
+            "cov_quality_gain": 5.001189877618106e-05,
+            "cov_state_given_quality_gain": -0.0009975223280024315,
+            "raw_repeat_excess": 0.3050862645007043,
+            "quality_repeat_excess": -0.0036273473237772302
+          },
+          "quality_repeat_excess_by_half": [
+            0.011586267232390202,
+            -0.01839528568043658
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "quality_noise": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.9418359694920884,
+            "linear": 0.9429015893110593,
+            "quality": 0.942054712847432,
+            "curvature": 0.9436253668211456,
+            "history": 0.9427850152924182,
+            "full": 0.9443034090560717
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.3904654924789457,
+            "state": 1.3886113266693094,
+            "quality": 1.351003151190796,
+            "quality_state": 1.349775856224902
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              1088,
+              446,
+              446,
+              1088
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.0008981599704864784,
+            "curvature_mse_gain": -0.0016672640689479046,
+            "history_mse_gain": -0.000775222962134281,
+            "cov_state_gain": 0.0018541658096362656,
+            "cov_quality_gain": 0.03946234128814963,
+            "cov_state_given_quality_gain": 0.0012272949658940213,
+            "raw_repeat_excess": -0.0038899346861853146,
+            "quality_repeat_excess": -0.0001221893748432068
+          },
+          "quality_repeat_excess_by_half": [
+            -0.015927999762096856,
+            0.016125612864421046
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "iid_offset": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.892278700278022,
+            "linear": 0.8927069662409269,
+            "quality": 0.8932470766725773,
+            "curvature": 0.8942491459312378,
+            "history": 0.8943219314749403,
+            "full": 0.8953886914114685
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.2535404152450194,
+            "state": 1.2535665144779076,
+            "quality": 1.2536027822145996,
+            "quality_state": 1.2540818531776323
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              777,
+              757,
+              757,
+              777
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0006050254474037065,
+            "curvature_mse_gain": -0.0011218276385447368,
+            "history_mse_gain": -0.001203311861223133,
+            "cov_state_gain": -2.6099232888210366e-05,
+            "cov_quality_gain": -6.236696958028531e-05,
+            "cov_state_given_quality_gain": -0.0004790709630326795,
+            "raw_repeat_excess": -0.019683510352195288,
+            "quality_repeat_excess": -0.018566555713922572
+          },
+          "quality_repeat_excess_by_half": [
+            -0.015193185993260083,
+            -0.022658356683975422
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "sticky_offset": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.9066907433166496,
+            "linear": 0.9085568634058464,
+            "quality": 0.9164214101367394,
+            "curvature": 0.9171350147679551,
+            "history": 0.923013391391771,
+            "full": 0.9237266125188026
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.2647654700530555,
+            "state": 1.2649120073789732,
+            "quality": 1.2653471276014756,
+            "quality_state": 1.2667668697172294
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              777,
+              757,
+              757,
+              777
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.008656086424147169,
+            "curvature_mse_gain": -0.0007786861189866823,
+            "history_mse_gain": -0.0071931768312221145,
+            "cov_state_gain": -0.00014653732591773938,
+            "cov_quality_gain": -0.0005816575484201003,
+            "cov_state_given_quality_gain": -0.001419742115753797,
+            "raw_repeat_excess": 0.38097784562881887,
+            "quality_repeat_excess": 0.3804013992839702
+          },
+          "quality_repeat_excess_by_half": [
+            0.38125706874537746,
+            0.376180522446834
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 62002,
+      "worlds": {
+        "affine_null": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.3611386809427795,
+            "linear": 0.3612686178925119,
+            "quality": 0.3611731570221212,
+            "curvature": 0.3613075164802543,
+            "history": 0.3624185775555539,
+            "full": 0.36261773707127887
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9095682225559064,
+            "state": 0.9099779890100789,
+            "quality": 0.9090894365947126,
+            "quality_state": 0.9100397997904062
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              770,
+              764,
+              764,
+              770
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.00026423792619345576,
+            "curvature_mse_gain": -0.0003720084273173274,
+            "history_mse_gain": -0.0034482643829381043,
+            "cov_state_gain": -0.0004097664541724555,
+            "cov_quality_gain": 0.0004787859611937728,
+            "cov_state_given_quality_gain": -0.0009503631956935266,
+            "raw_repeat_excess": -0.01526552589707969,
+            "quality_repeat_excess": -0.01526552589707969
+          },
+          "quality_repeat_excess_by_half": [
+            -0.026938694851794953,
+            -0.004579635682019412
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "projection_full": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.7273888838875298,
+            "linear": 0.7279177489373326,
+            "quality": 0.7276812622704124,
+            "curvature": 0.7308408123873298,
+            "history": 0.7310694828561678,
+            "full": 0.7342648490746168
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.1820907682717545,
+            "state": 1.182132167961113,
+            "quality": 1.1817485587284817,
+            "quality_state": 1.1818996548625729
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              732,
+              802,
+              802,
+              732
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.0003248810284753878,
+            "curvature_mse_gain": -0.004341942387054765,
+            "history_mse_gain": -0.004656187758887542,
+            "cov_state_gain": -4.1399689358456726e-05,
+            "cov_quality_gain": 0.00034220954327279784,
+            "cov_state_given_quality_gain": -0.0001510961340911443,
+            "raw_repeat_excess": -0.017900503827522285,
+            "quality_repeat_excess": -0.017909128959864185
+          },
+          "quality_repeat_excess_by_half": [
+            -0.011371386965785102,
+            -0.02498750528806909
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "projection_reduced": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 1.0053550254031536,
+            "linear": 1.0057157914777435,
+            "quality": 1.0008069751065625,
+            "curvature": 1.0052829297838028,
+            "history": 0.893045628778051,
+            "full": 0.8959779274859416
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.244036484082876,
+            "state": 1.2439924378913783,
+            "quality": 1.2433779347852247,
+            "quality_state": 1.2436462534293315
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              732,
+              802,
+              802,
+              732
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.0048809180613225145,
+            "curvature_mse_gain": -0.0044723456056685595,
+            "history_mse_gain": 0.10767445572313017,
+            "cov_state_gain": 4.404619149767086e-05,
+            "cov_quality_gain": 0.0006585492976511897,
+            "cov_state_given_quality_gain": -0.00026831864410681305,
+            "raw_repeat_excess": -0.027462421376528046,
+            "quality_repeat_excess": -0.02840303997581123
+          },
+          "quality_repeat_excess_by_half": [
+            -0.030426662036508567,
+            -0.03110008144345816
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "smooth_mean": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.621050129585547,
+            "linear": 0.6210853118947509,
+            "quality": 0.621218729433985,
+            "curvature": 0.36056661758617525,
+            "history": 0.6224186498753943,
+            "full": 0.36136528388087524
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9078742315503783,
+            "state": 0.9081342972386093,
+            "quality": 0.9074250651859836,
+            "quality_state": 0.9077967152457174
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              762,
+              772,
+              772,
+              762
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.00021481354763830396,
+            "curvature_mse_gain": 0.4195818630344571,
+            "history_mse_gain": -0.0019315586999486545,
+            "cov_state_gain": -0.00026006568823100373,
+            "cov_quality_gain": 0.00044916636439462643,
+            "cov_state_given_quality_gain": -0.0003716500597337191,
+            "raw_repeat_excess": -0.019824866687798204,
+            "quality_repeat_excess": -0.01982678338387428
+          },
+          "quality_repeat_excess_by_half": [
+            -0.027042297837479523,
+            -0.013395482334251974
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "state_noise": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.40700798121553083,
+            "linear": 0.4070948602959907,
+            "quality": 0.4071014377959043,
+            "curvature": 0.40685171791470465,
+            "history": 0.40834699621092274,
+            "full": 0.40811878899622095
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9628329528887224,
+            "state": 0.8755614541520568,
+            "quality": 0.9623058834529459,
+            "quality_state": 0.8750985632644992
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              765,
+              769,
+              769,
+              765
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -1.6157167665564742e-05,
+            "curvature_mse_gain": 0.0006134094798379008,
+            "history_mse_gain": -0.003059577538615521,
+            "cov_state_gain": 0.08727149873666562,
+            "cov_quality_gain": 0.0005270694357765171,
+            "cov_state_given_quality_gain": 0.08720732018844668,
+            "raw_repeat_excess": -0.008680237354058595,
+            "quality_repeat_excess": -0.006792291719226129
+          },
+          "quality_repeat_excess_by_half": [
+            -0.0031387867514803824,
+            -0.01140208414672872
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "sensor_drift": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 1.0722412960206509,
+            "linear": 1.0708341781764616,
+            "quality": 0.38686545902766883,
+            "curvature": 0.3872206232062232,
+            "history": 0.3878708838790368,
+            "full": 0.38827058524984964
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9429630124572904,
+            "state": 0.9433748140475176,
+            "quality": 0.9429206640583072,
+            "quality_state": 0.9435053060538166
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              770,
+              764,
+              764,
+              770
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.638725148195711,
+            "curvature_mse_gain": -0.0009180560586798947,
+            "history_mse_gain": -0.002598900542568394,
+            "cov_state_gain": -0.00041180159022713436,
+            "cov_quality_gain": 4.234839898320519e-05,
+            "cov_state_given_quality_gain": -0.0005846419955093385,
+            "raw_repeat_excess": 0.2713979350954,
+            "quality_repeat_excess": -0.019823908339760166
+          },
+          "quality_repeat_excess_by_half": [
+            -0.02891674444884651,
+            -0.01128696971819032
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "quality_noise": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.9625010068450709,
+            "linear": 0.963021332820116,
+            "quality": 0.9631933261369131,
+            "curvature": 0.9664486171499047,
+            "history": 0.96605419365167,
+            "full": 0.9695921746331299
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.4054274769351234,
+            "state": 1.4041916674680983,
+            "quality": 1.3745302276783444,
+            "quality_state": 1.371867241708378
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              1160,
+              374,
+              374,
+              1160
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.00017859761869809532,
+            "curvature_mse_gain": -0.0033796860138635143,
+            "history_mse_gain": -0.0029701903419856457,
+            "cov_state_gain": 0.001235809467025062,
+            "cov_quality_gain": 0.030897249256778947,
+            "cov_state_given_quality_gain": 0.0026629859699665026,
+            "raw_repeat_excess": -0.009142640282386816,
+            "quality_repeat_excess": -0.009142640282386816
+          },
+          "quality_repeat_excess_by_half": [
+            -0.020453915377464993,
+            0.00244810018024999
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "iid_offset": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.9009146883702507,
+            "linear": 0.9011912815732374,
+            "quality": 0.9014055841488157,
+            "curvature": 0.9018144571760972,
+            "history": 0.9042160080672511,
+            "full": 0.9046530623034444
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.253830803870672,
+            "state": 1.254103892795594,
+            "quality": 1.2532994198310232,
+            "quality_state": 1.2543776056986204
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              770,
+              764,
+              764,
+              770
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0002377992108448801,
+            "curvature_mse_gain": -0.00045359495711094766,
+            "history_mse_gain": -0.003117823949459142,
+            "cov_state_gain": -0.00027308892492206027,
+            "cov_quality_gain": 0.0005313840396488079,
+            "cov_state_given_quality_gain": -0.0010781858675972256,
+            "raw_repeat_excess": 0.006320305310517971,
+            "quality_repeat_excess": 0.006365347668303323
+          },
+          "quality_repeat_excess_by_half": [
+            0.00802539424293558,
+            0.004234292396404271
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "sticky_offset": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.903060912062176,
+            "linear": 0.9045730619748499,
+            "quality": 0.9146063556740278,
+            "curvature": 0.9141918812969014,
+            "history": 0.9178110102382269,
+            "full": 0.917438471625928
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.2577438117359563,
+            "state": 1.2581140336286003,
+            "quality": 1.2571392829475898,
+            "quality_state": 1.2577960049203785
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              770,
+              764,
+              764,
+              770
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.011091744957862693,
+            "curvature_mse_gain": 0.00045317242172560057,
+            "history_mse_gain": -0.003503862119826895,
+            "cov_state_gain": -0.00037022189264401817,
+            "cov_quality_gain": 0.0006045287883664763,
+            "cov_state_given_quality_gain": -0.0006567219727886542,
+            "raw_repeat_excess": 0.36783553980989725,
+            "quality_repeat_excess": 0.3668613790292845
+          },
+          "quality_repeat_excess_by_half": [
+            0.37317603586198167,
+            0.33269220991883475
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 62003,
+      "worlds": {
+        "affine_null": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.3646079182223674,
+            "linear": 0.3646523759291308,
+            "quality": 0.364644977908527,
+            "curvature": 0.36485469490502886,
+            "history": 0.3659974520545493,
+            "full": 0.3662408667939909
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9139194944329535,
+            "state": 0.9142446981607157,
+            "quality": 0.9137890025862097,
+            "quality_state": 0.9145359439276871
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              779,
+              755,
+              755,
+              779
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 2.028787166119539e-05,
+            "curvature_mse_gain": -0.0005751265181401788,
+            "history_mse_gain": -0.0037090162430855056,
+            "cov_state_gain": -0.0003252037277622355,
+            "cov_quality_gain": 0.00013049184674385206,
+            "cov_state_given_quality_gain": -0.0007469413414774584,
+            "raw_repeat_excess": 0.013811711923454872,
+            "quality_repeat_excess": 0.0158390971978144
+          },
+          "quality_repeat_excess_by_half": [
+            0.0201335135513665,
+            0.008612477828481402
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "projection_full": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.726862638120565,
+            "linear": 0.7269216688287645,
+            "quality": 0.7267449190807633,
+            "curvature": 0.7272238230177216,
+            "history": 0.7289603227532481,
+            "full": 0.7293930690553411
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.1826808057658376,
+            "state": 1.1827718748592404,
+            "quality": 1.1825176509512025,
+            "quality_state": 1.1831016476876859
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              770,
+              764,
+              764,
+              770
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.0002431482724761791,
+            "curvature_mse_gain": -0.0006589711525799569,
+            "history_mse_gain": -0.00304839237856247,
+            "cov_state_gain": -9.10690934028402e-05,
+            "cov_quality_gain": 0.0001631548146350248,
+            "cov_state_given_quality_gain": -0.0005839967364833498,
+            "raw_repeat_excess": 0.009940465024010248,
+            "quality_repeat_excess": 0.011923287114603331
+          },
+          "quality_repeat_excess_by_half": [
+            -0.00023982172612169173,
+            0.022923119869613817
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "projection_reduced": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 1.014049963890171,
+            "linear": 1.01358883500697,
+            "quality": 1.020736784222075,
+            "curvature": 1.0191277049732328,
+            "history": 0.8935952821428401,
+            "full": 0.8927951944560264
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.247558826339792,
+            "state": 1.247813466916042,
+            "quality": 1.247454411399606,
+            "quality_state": 1.248421903920391
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              770,
+              764,
+              764,
+              770
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.007052119131773837,
+            "curvature_mse_gain": 0.001576389989774385,
+            "history_mse_gain": 0.12455855813615269,
+            "cov_state_gain": -0.0002546405762497983,
+            "cov_quality_gain": 0.00010441494018609276,
+            "cov_state_given_quality_gain": -0.0009674925207849849,
+            "raw_repeat_excess": -0.03271416862469145,
+            "quality_repeat_excess": -0.02979551967500499
+          },
+          "quality_repeat_excess_by_half": [
+            -0.05241159931353434,
+            -0.007933302700104894
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "smooth_mean": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.6049266822806469,
+            "linear": 0.6049927403575236,
+            "quality": 0.6037463341198281,
+            "curvature": 0.36513418034359046,
+            "history": 0.6057053461415302,
+            "full": 0.36682688328448365
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9147724650452017,
+            "state": 0.9148662439230539,
+            "quality": 0.9146572075288139,
+            "quality_state": 0.9150877112464079
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              786,
+              748,
+              748,
+              786
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.002060200320682992,
+            "curvature_mse_gain": 0.39521921756112777,
+            "history_mse_gain": -0.0032447601103167134,
+            "cov_state_gain": -9.377887785222416e-05,
+            "cov_quality_gain": 0.00011525751638785664,
+            "cov_state_given_quality_gain": -0.00043050371759401074,
+            "raw_repeat_excess": -0.024252434623293795,
+            "quality_repeat_excess": -0.01835955253771754
+          },
+          "quality_repeat_excess_by_half": [
+            -0.027234155218376854,
+            -0.010715234723116307
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "state_noise": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.4147619686402128,
+            "linear": 0.4148869209581358,
+            "quality": 0.4150387694331944,
+            "curvature": 0.4163687981624859,
+            "history": 0.41599132916279746,
+            "full": 0.41737415524177923
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9742063970272712,
+            "state": 0.8794950619136148,
+            "quality": 0.974434156089916,
+            "quality_state": 0.8797309353573602
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              774,
+              760,
+              760,
+              774
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.00036599966735018086,
+            "curvature_mse_gain": -0.0032045891305718666,
+            "history_mse_gain": -0.0022951102397106293,
+            "cov_state_gain": 0.09471133511365637,
+            "cov_quality_gain": -0.00022775906264482781,
+            "cov_state_given_quality_gain": 0.09470322073255577,
+            "raw_repeat_excess": -0.0007647617343128355,
+            "quality_repeat_excess": 0.007039545513026435
+          },
+          "quality_repeat_excess_by_half": [
+            0.005479446798427823,
+            0.007154361733661685
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "sensor_drift": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 1.6786385273740025,
+            "linear": 1.6791750442335436,
+            "quality": 0.38646291796850646,
+            "curvature": 0.38664165841642884,
+            "history": 0.3882641770694741,
+            "full": 0.38847994212284787
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9444509314375124,
+            "state": 0.9448521110028228,
+            "quality": 0.944280695533093,
+            "quality_state": 0.9447874053434094
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              779,
+              755,
+              755,
+              779
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.7698495345701694,
+            "curvature_mse_gain": -0.0004625034889813584,
+            "history_mse_gain": -0.0046608846986826435,
+            "cov_state_gain": -0.00040117956531049437,
+            "cov_quality_gain": 0.00017023590441933578,
+            "cov_state_given_quality_gain": -0.0005067098103164192,
+            "raw_repeat_excess": 0.3369796080308607,
+            "quality_repeat_excess": 0.010284511969647192
+          },
+          "quality_repeat_excess_by_half": [
+            0.00792179125725101,
+            0.012023702060836139
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "quality_noise": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.978735477152357,
+            "linear": 0.9807686639224614,
+            "quality": 0.9816721189322791,
+            "curvature": 0.9829571215554184,
+            "history": 0.9847725634019793,
+            "full": 0.9859353708356848
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.415220791112069,
+            "state": 1.4099166832120664,
+            "quality": 1.3787528502101982,
+            "quality_state": 1.3786950622826093
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              1167,
+              367,
+              367,
+              1167
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.000921170346332767,
+            "curvature_mse_gain": -0.0013089937040657862,
+            "history_mse_gain": -0.0031583299656838815,
+            "cov_state_gain": 0.005304107900002686,
+            "cov_quality_gain": 0.03646794090187089,
+            "cov_state_given_quality_gain": 5.7787927588925925e-05,
+            "raw_repeat_excess": -0.013360329997563425,
+            "quality_repeat_excess": -0.017303932173875936
+          },
+          "quality_repeat_excess_by_half": [
+            -0.012796887305852378,
+            -0.02135756364149144
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "iid_offset": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.8795680785440746,
+            "linear": 0.8785898364643131,
+            "quality": 0.8785682952574049,
+            "curvature": 0.8790589718541115,
+            "history": 0.88139342849745,
+            "full": 0.8820014803652158
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.2528550597902164,
+            "state": 1.2531642084721948,
+            "quality": 1.253322894791377,
+            "quality_state": 1.2539064588432838
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              779,
+              755,
+              755,
+              779
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 2.4517933185919105e-05,
+            "curvature_mse_gain": -0.0005584956791127027,
+            "history_mse_gain": -0.0032156102778753137,
+            "cov_state_gain": -0.0003091486819783995,
+            "cov_quality_gain": -0.0004678350011606547,
+            "cov_state_given_quality_gain": -0.0005835640519067375,
+            "raw_repeat_excess": 0.007080275304640837,
+            "quality_repeat_excess": 0.0050917031258198575
+          },
+          "quality_repeat_excess_by_half": [
+            0.0036011630394430227,
+            0.00515520782471135
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "sticky_offset": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.9171049080290616,
+            "linear": 0.9174549458457342,
+            "quality": 0.9034489559793442,
+            "curvature": 0.9062647690750507,
+            "history": 0.906100459057518,
+            "full": 0.908829188542111
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.2625696883625115,
+            "state": 1.2627862428474477,
+            "quality": 1.262414616140895,
+            "quality_state": 1.2626925260762487
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              779,
+              755,
+              755,
+              779
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.015266133699327278,
+            "curvature_mse_gain": -0.0031167373398026665,
+            "history_mse_gain": -0.002934867609979852,
+            "cov_state_gain": -0.00021655448493618223,
+            "cov_quality_gain": 0.0001550722216165923,
+            "cov_state_given_quality_gain": -0.00027790993535381503,
+            "raw_repeat_excess": 0.38993504556585545,
+            "quality_repeat_excess": 0.3750413587075143
+          },
+          "quality_repeat_excess_by_half": [
+            0.38560263842270215,
+            0.3636388054575751
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 62004,
+      "worlds": {
+        "affine_null": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.34967664476460797,
+            "linear": 0.3495177131283456,
+            "quality": 0.34935958395773337,
+            "curvature": 0.3502461793012247,
+            "history": 0.34982065458172273,
+            "full": 0.35063493957661984
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.8930584832611683,
+            "state": 0.8929505232750969,
+            "quality": 0.8931535782757953,
+            "quality_state": 0.8932249163643213
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              737,
+              797,
+              797,
+              737
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.00045242104955689477,
+            "curvature_mse_gain": -0.0025377730687892175,
+            "history_mse_gain": -0.0013197594832410342,
+            "cov_state_gain": 0.00010795998607138202,
+            "cov_quality_gain": -9.509501462701131e-05,
+            "cov_state_given_quality_gain": -7.133808852599621e-05,
+            "raw_repeat_excess": 0.005614481980541153,
+            "quality_repeat_excess": 0.005614481980541153
+          },
+          "quality_repeat_excess_by_half": [
+            -0.011993004879892522,
+            0.021633838269983552
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "projection_full": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.6920142735720402,
+            "linear": 0.6918856489498711,
+            "quality": 0.6915262778688528,
+            "curvature": 0.6935631227745854,
+            "history": 0.6920044852731362,
+            "full": 0.693936788603363
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.1614418046917678,
+            "state": 1.1624785641458448,
+            "quality": 1.1616655225734855,
+            "quality_state": 1.1627957655598895
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              691,
+              843,
+              843,
+              691
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.0005194082021556801,
+            "curvature_mse_gain": -0.002945433848168033,
+            "history_mse_gain": -0.0006915245589178554,
+            "cov_state_gain": -0.0010367594540769964,
+            "cov_quality_gain": -0.000223717881717711,
+            "cov_state_given_quality_gain": -0.001130242986403962,
+            "raw_repeat_excess": -0.017996338631320774,
+            "quality_repeat_excess": -0.018153507709550598
+          },
+          "quality_repeat_excess_by_half": [
+            -0.0250834339785177,
+            -0.013289960774758525
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "projection_reduced": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.9382440200408863,
+            "linear": 0.9384116445657439,
+            "quality": 0.9451084273529804,
+            "curvature": 0.9454677012401933,
+            "history": 0.853802011721149,
+            "full": 0.8543250599464041
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.2284569717939964,
+            "state": 1.2294439120080234,
+            "quality": 1.2286294106309095,
+            "quality_state": 1.2295241394660605
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              691,
+              843,
+              843,
+              691
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.007136295490381972,
+            "curvature_mse_gain": -0.000380140391107453,
+            "history_mse_gain": 0.09660946087165734,
+            "cov_state_gain": -0.00098694021402701,
+            "cov_quality_gain": -0.00017243883691309136,
+            "cov_state_given_quality_gain": -0.0008947288351510707,
+            "raw_repeat_excess": -0.062961070225588,
+            "quality_repeat_excess": -0.05469244335384432
+          },
+          "quality_repeat_excess_by_half": [
+            -0.07585081553776185,
+            -0.034158288094961686
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "smooth_mean": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.5641130642909746,
+            "linear": 0.5635760417753855,
+            "quality": 0.5633485405547239,
+            "curvature": 0.34971919562522413,
+            "history": 0.5651878648182509,
+            "full": 0.35063705296652337
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.8929703729106175,
+            "state": 0.8927782064310655,
+            "quality": 0.8930643095938383,
+            "quality_state": 0.8926803544349428
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              739,
+              795,
+              795,
+              739
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.00040367440025457224,
+            "curvature_mse_gain": 0.37921345233119985,
+            "history_mse_gain": -0.003264984518670744,
+            "cov_state_gain": 0.00019216647955200283,
+            "cov_quality_gain": -9.393668322077442e-05,
+            "cov_state_given_quality_gain": 0.00038395515889555476,
+            "raw_repeat_excess": -0.00027169166876900297,
+            "quality_repeat_excess": 0.0005520084698800165
+          },
+          "quality_repeat_excess_by_half": [
+            0.006308270683904382,
+            -0.005790255755481699
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "state_noise": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.3901198434174783,
+            "linear": 0.38989539655505534,
+            "quality": 0.3897374090277212,
+            "curvature": 0.3904352520271283,
+            "history": 0.39059624635171797,
+            "full": 0.3912429656281776
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9440205814418879,
+            "state": 0.8671099108539461,
+            "quality": 0.9443772026192829,
+            "quality_state": 0.8674537654203976
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              745,
+              789,
+              789,
+              745
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.00040520490554663,
+            "curvature_mse_gain": -0.0017905466173955276,
+            "history_mse_gain": -0.002203630711610005,
+            "cov_state_gain": 0.07691067058794188,
+            "cov_quality_gain": -0.000356621177394989,
+            "cov_state_given_quality_gain": 0.07692343719888528,
+            "raw_repeat_excess": 0.0036680771153916325,
+            "quality_repeat_excess": 0.00464032119992841
+          },
+          "quality_repeat_excess_by_half": [
+            -0.011920099075151458,
+            0.019018822168353045
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "sensor_drift": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 1.5217269930745974,
+            "linear": 1.5201551503751365,
+            "quality": 0.3736358071059563,
+            "curvature": 0.3743084138843803,
+            "history": 0.3741011828971265,
+            "full": 0.3747097437352625
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9266650160847241,
+            "state": 0.9267950749425737,
+            "quality": 0.9271010916903697,
+            "quality_state": 0.9275162124970671
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              737,
+              797,
+              797,
+              737
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.754212057227348,
+            "curvature_mse_gain": -0.0018001668085128042,
+            "history_mse_gain": -0.0012455331697860395,
+            "cov_state_gain": -0.00013005885784966864,
+            "cov_quality_gain": -0.000436075605645625,
+            "cov_state_given_quality_gain": -0.0004151208066973666,
+            "raw_repeat_excess": 0.3582889558294994,
+            "quality_repeat_excess": -0.003256466633076549
+          },
+          "quality_repeat_excess_by_half": [
+            -0.0034860486109045685,
+            -0.00408464363930422
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "quality_noise": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.9940786031216079,
+            "linear": 0.9930850912278842,
+            "quality": 0.9938823375865994,
+            "curvature": 0.9951546663768808,
+            "history": 0.994203027376846,
+            "full": 0.9953579863638653
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.4166624740654143,
+            "state": 1.414815839792747,
+            "quality": 1.3645215181316728,
+            "quality_state": 1.3640767289498876
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              1095,
+              439,
+              439,
+              1095
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0008027976310966967,
+            "curvature_mse_gain": -0.001280160379317108,
+            "history_mse_gain": -0.00032266373806910664,
+            "cov_state_gain": 0.0018466342726672913,
+            "cov_quality_gain": 0.05214095593374157,
+            "cov_state_given_quality_gain": 0.0004447891817851435,
+            "raw_repeat_excess": 0.01931981727177956,
+            "quality_repeat_excess": 0.015415507365024395
+          },
+          "quality_repeat_excess_by_half": [
+            -0.0006446407998150772,
+            0.031577806321892554
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "iid_offset": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.8777207068457276,
+            "linear": 0.8775773400151399,
+            "quality": 0.8784802860819863,
+            "curvature": 0.8793216437100894,
+            "history": 0.8786803821216577,
+            "full": 0.8794250553205261
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.2461093123593463,
+            "state": 1.246461989519173,
+            "quality": 1.2459142087800699,
+            "quality_state": 1.2466410051610572
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              737,
+              797,
+              797,
+              737
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.001028907682177449,
+            "curvature_mse_gain": -0.000957742184352961,
+            "history_mse_gain": -0.00022777521913885934,
+            "cov_state_gain": -0.0003526771598267864,
+            "cov_quality_gain": 0.0001951035792764344,
+            "cov_state_given_quality_gain": -0.0007267963809873823,
+            "raw_repeat_excess": 0.002247805323096319,
+            "quality_repeat_excess": 0.0020868028527146754
+          },
+          "quality_repeat_excess_by_half": [
+            -0.003253901180018781,
+            0.007906442666779201
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "sticky_offset": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.90459288172363,
+            "linear": 0.9045454229506914,
+            "quality": 0.8972754289546603,
+            "curvature": 0.8978810253484143,
+            "history": 0.898148133015822,
+            "full": 0.8987380868835214
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.2517835786864517,
+            "state": 1.2516983564394335,
+            "quality": 1.2512125674317554,
+            "quality_state": 1.2513106158639087
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              737,
+              797,
+              797,
+              737
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.00803717957282446,
+            "curvature_mse_gain": -0.0006749280925473222,
+            "history_mse_gain": -0.0009726155793414737,
+            "cov_state_gain": 8.522224701823511e-05,
+            "cov_quality_gain": 0.0005710112546963853,
+            "cov_state_given_quality_gain": -9.804843215333037e-05,
+            "raw_repeat_excess": 0.3577676144968349,
+            "quality_repeat_excess": 0.35163658292381916
+          },
+          "quality_repeat_excess_by_half": [
+            0.34032237795712184,
+            0.35358164155093674
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 62005,
+      "worlds": {
+        "affine_null": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.3629655599294429,
+            "linear": 0.3629448770218964,
+            "quality": 0.36306995649412727,
+            "curvature": 0.363168567165097,
+            "history": 0.36403671641185287,
+            "full": 0.3641333042854027
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9118634921283169,
+            "state": 0.913389380175663,
+            "quality": 0.9118516145718742,
+            "quality_state": 0.9135694390473169
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              777,
+              757,
+              757,
+              777
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.00034462388133760236,
+            "curvature_mse_gain": -0.000271602398397075,
+            "history_mse_gain": -0.002662737305672014,
+            "cov_state_gain": -0.0015258880473461023,
+            "cov_quality_gain": 1.1877556442607684e-05,
+            "cov_state_given_quality_gain": -0.0017178244754426641,
+            "raw_repeat_excess": 0.011987496433148448,
+            "quality_repeat_excess": 0.01412509173187626
+          },
+          "quality_repeat_excess_by_half": [
+            0.0016729963614247056,
+            0.026380389873383647
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "projection_full": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.7262477617601609,
+            "linear": 0.7263262935042676,
+            "quality": 0.7270440743554677,
+            "curvature": 0.7281107677189758,
+            "history": 0.7274434862279027,
+            "full": 0.728669961966305
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.1755490054845146,
+            "state": 1.1760285188836719,
+            "quality": 1.1758964699912318,
+            "quality_state": 1.1762741467063549
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              806,
+              728,
+              728,
+              806
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0009882347061085373,
+            "curvature_mse_gain": -0.0014671646481043688,
+            "history_mse_gain": -0.0005493640434235392,
+            "cov_state_gain": -0.0004795133991573053,
+            "cov_quality_gain": -0.00034746450671718776,
+            "cov_state_given_quality_gain": -0.00037767671512312084,
+            "raw_repeat_excess": -0.004549757310338742,
+            "quality_repeat_excess": -0.0026483948029744075
+          },
+          "quality_repeat_excess_by_half": [
+            0.004581554255828402,
+            -0.010283555616097229
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "projection_reduced": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.977769271693432,
+            "linear": 0.9779777494175056,
+            "quality": 0.9964689094603759,
+            "curvature": 0.999624503645168,
+            "history": 0.8779097571500104,
+            "full": 0.8796707002745836
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.2350330134851948,
+            "state": 1.2354021989885549,
+            "quality": 1.2353730685439952,
+            "quality_state": 1.2360942500837744
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              806,
+              728,
+              728,
+              806
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.01890754677586881,
+            "curvature_mse_gain": -0.0031667763588338893,
+            "history_mse_gain": 0.11897927891655902,
+            "cov_state_gain": -0.00036918550336006994,
+            "cov_quality_gain": -0.00034005505880041476,
+            "cov_state_given_quality_gain": -0.000721181539779181,
+            "raw_repeat_excess": -0.05031470951632411,
+            "quality_repeat_excess": -0.03559304613080155
+          },
+          "quality_repeat_excess_by_half": [
+            -0.03338126570232752,
+            -0.04358424121844784
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "smooth_mean": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.6120343775087183,
+            "linear": 0.6120336667807932,
+            "quality": 0.6119929611547942,
+            "curvature": 0.36326638151596125,
+            "history": 0.6112824479228235,
+            "full": 0.3637172884457868
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9111629976236156,
+            "state": 0.9118075172602126,
+            "quality": 0.911125304639874,
+            "quality_state": 0.9122438551736816
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              749,
+              785,
+              785,
+              749
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 6.65088020617155e-05,
+            "curvature_mse_gain": 0.4064206542008273,
+            "history_mse_gain": 0.0011609826861896932,
+            "cov_state_gain": -0.0006445196365969519,
+            "cov_quality_gain": 3.769298374167729e-05,
+            "cov_state_given_quality_gain": -0.0011185505338076052,
+            "raw_repeat_excess": 0.012428815704640939,
+            "quality_repeat_excess": 0.010517869716896833
+          },
+          "quality_repeat_excess_by_half": [
+            -0.0014926504233813143,
+            0.022923119869613706
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "state_noise": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.41745615461865404,
+            "linear": 0.4175597196592569,
+            "quality": 0.41771119036801824,
+            "curvature": 0.4179098285007925,
+            "history": 0.41838591866943003,
+            "full": 0.4185768266261876
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.974239039783803,
+            "state": 0.887002976070968,
+            "quality": 0.9742756700073967,
+            "quality_state": 0.8873832917944786
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              780,
+              754,
+              754,
+              780
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.00036275220436721156,
+            "curvature_mse_gain": -0.00047553940941647,
+            "history_mse_gain": -0.0016152986009718706,
+            "cov_state_gain": 0.08723606371283499,
+            "cov_quality_gain": -3.6630223593681066e-05,
+            "cov_state_given_quality_gain": 0.08689237821291806,
+            "raw_repeat_excess": 0.02387340797427029,
+            "quality_repeat_excess": 0.023913179417846653
+          },
+          "quality_repeat_excess_by_half": [
+            0.028887965841711938,
+            0.018943997789802935
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "sensor_drift": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 1.1557932394119466,
+            "linear": 1.1568861252303675,
+            "quality": 0.38620947482834445,
+            "curvature": 0.38626772902587886,
+            "history": 0.3870191053741727,
+            "full": 0.38708048362339265
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9407885176398453,
+            "state": 0.9423222802466317,
+            "quality": 0.9408542016269362,
+            "quality_state": 0.9426697764499345
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              777,
+              757,
+              757,
+              777
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.6661646583829159,
+            "curvature_mse_gain": -0.00015083575450947073,
+            "history_mse_gain": -0.002096350811144898,
+            "cov_state_gain": -0.001533762606786393,
+            "cov_quality_gain": -6.568398709094758e-05,
+            "cov_state_given_quality_gain": -0.0018155748229983226,
+            "raw_repeat_excess": 0.25503462152080736,
+            "quality_repeat_excess": -0.0014250635324852268
+          },
+          "quality_repeat_excess_by_half": [
+            0.0020451996803656503,
+            -0.004476032696334842
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "quality_noise": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.8994136437747546,
+            "linear": 0.9008175053043509,
+            "quality": 0.9019813885883228,
+            "curvature": 0.9022266688348687,
+            "history": 0.9017029319694685,
+            "full": 0.9019340559285887
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.3703587857192887,
+            "state": 1.3656385218984575,
+            "quality": 1.3199887207005234,
+            "quality_state": 1.3210100371186821
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              1141,
+              393,
+              393,
+              1141
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.001292030047283177,
+            "curvature_mse_gain": -0.0002719349308635266,
+            "history_mse_gain": 0.00030871659036124655,
+            "cov_state_gain": 0.004720263820831239,
+            "cov_quality_gain": 0.050370065018765287,
+            "cov_state_given_quality_gain": -0.0010213164181587242,
+            "raw_repeat_excess": -0.01677300736083165,
+            "quality_repeat_excess": -0.014930104083784534
+          },
+          "quality_repeat_excess_by_half": [
+            -0.0024653673445308444,
+            -0.02756798706113822
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "iid_offset": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.9016351114138308,
+            "linear": 0.9022040184042326,
+            "quality": 0.9021275741980971,
+            "curvature": 0.9024691159196563,
+            "history": 0.9053058793977333,
+            "full": 0.9057884209130065
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.2483090274265058,
+            "state": 1.2492635523392512,
+            "quality": 1.248011945604616,
+            "quality_state": 1.2495279034110485
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              777,
+              757,
+              757,
+              777
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 8.473050948132332e-05,
+            "curvature_mse_gain": -0.00037859581208654625,
+            "history_mse_gain": -0.003523121663209894,
+            "cov_state_gain": -0.0009545249127453914,
+            "cov_quality_gain": 0.0002970818218899218,
+            "cov_state_given_quality_gain": -0.001515957806432544,
+            "raw_repeat_excess": 0.002029781144454401,
+            "quality_repeat_excess": 0.002029781144454401
+          },
+          "quality_repeat_excess_by_half": [
+            -0.002198685585083515,
+            0.006365827898173526
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "sticky_offset": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.9087443805228507,
+            "linear": 0.9085039627561673,
+            "quality": 0.9059606773404146,
+            "curvature": 0.9060450526025852,
+            "history": 0.9066267286986293,
+            "full": 0.9067191793343041
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.249056623911588,
+            "state": 1.2495632059639394,
+            "quality": 1.2487895751718665,
+            "quality_state": 1.2494910191827953
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              777,
+              757,
+              757,
+              777
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.002799421378457123,
+            "curvature_mse_gain": -9.313347066930433e-05,
+            "history_mse_gain": -0.0007351879335093514,
+            "cov_state_gain": -0.0005065820523515452,
+            "cov_quality_gain": 0.0002670487397213872,
+            "cov_state_given_quality_gain": -0.0007014440109287534,
+            "raw_repeat_excess": 0.3758770381966382,
+            "quality_repeat_excess": 0.3740887607577562
+          },
+          "quality_repeat_excess_by_half": [
+            0.3726561023597498,
+            0.36715555124942323
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 62006,
+      "worlds": {
+        "affine_null": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.3527611912684448,
+            "linear": 0.35273308737903136,
+            "quality": 0.35295933394909357,
+            "curvature": 0.3531461357221181,
+            "history": 0.35417717008068555,
+            "full": 0.3543699969244925
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.8969550546176687,
+            "state": 0.8969366461031668,
+            "quality": 0.8968603362058462,
+            "quality_state": 0.8967615018999335
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              776,
+              758,
+              758,
+              776
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0006414101147791396,
+            "curvature_mse_gain": -0.0005292444626254778,
+            "history_mse_gain": -0.0034503581983968967,
+            "cov_state_gain": 1.8408514501855322e-05,
+            "cov_quality_gain": 9.471841182251417e-05,
+            "cov_state_given_quality_gain": 9.883430591262066e-05,
+            "raw_repeat_excess": 0.020110933577137113,
+            "quality_repeat_excess": 0.020181851331948053
+          },
+          "quality_repeat_excess_by_half": [
+            0.006417629391015867,
+            0.03344074149040566
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "projection_full": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.7154818748649207,
+            "linear": 0.715341969401811,
+            "quality": 0.7161088475514611,
+            "curvature": 0.7159271301134748,
+            "history": 0.7200166083366125,
+            "full": 0.7198405529110214
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.1652432939776538,
+            "state": 1.165644488561464,
+            "quality": 1.165127026645421,
+            "quality_state": 1.1661334104372483
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              790,
+              744,
+              744,
+              790
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0010720441165941175,
+            "curvature_mse_gain": 0.0002537567279159436,
+            "history_mse_gain": -0.005456936886777619,
+            "cov_state_gain": -0.0004011945838102715,
+            "cov_quality_gain": 0.00011626733223280006,
+            "cov_state_given_quality_gain": -0.00100638379182727,
+            "raw_repeat_excess": 0.008584881724278959,
+            "quality_repeat_excess": 0.00589959052184208
+          },
+          "quality_repeat_excess_by_half": [
+            -0.0006196993402983741,
+            0.011720567399018167
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "projection_reduced": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.9466445739803387,
+            "linear": 0.9466425366879541,
+            "quality": 0.9473109620237372,
+            "curvature": 0.948566824045364,
+            "history": 0.8530586733689935,
+            "full": 0.853652085579744
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.2187023037008702,
+            "state": 1.2192713301951161,
+            "quality": 1.2185237172062096,
+            "quality_state": 1.2192672649924388
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              790,
+              744,
+              744,
+              790
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0007061010992828187,
+            "curvature_mse_gain": -0.001325712539991919,
+            "history_mse_gain": 0.0994945613775996,
+            "cov_state_gain": -0.00056902649424595,
+            "cov_quality_gain": 0.00017858649466062637,
+            "cov_state_given_quality_gain": -0.0007435477862292039,
+            "raw_repeat_excess": -0.03738659448389242,
+            "quality_repeat_excess": -0.03336344942042707
+          },
+          "quality_repeat_excess_by_half": [
+            -0.05347257062989652,
+            -0.01537545050511252
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "smooth_mean": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.5525980676474345,
+            "linear": 0.5522644241591396,
+            "quality": 0.5533588956251498,
+            "curvature": 0.353326059563244,
+            "history": 0.5542876499781498,
+            "full": 0.3547527173100527
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.8975023276987917,
+            "state": 0.8975516285878481,
+            "quality": 0.8973976285532653,
+            "quality_state": 0.8974409908150437
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              798,
+              736,
+              736,
+              798
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0019817888281987717,
+            "curvature_mse_gain": 0.3614884257637557,
+            "history_mse_gain": -0.0016783941856590712,
+            "cov_state_gain": -4.9300889056413943e-05,
+            "cov_quality_gain": 0.00010469914552635462,
+            "cov_state_given_quality_gain": -4.3362261778367994e-05,
+            "raw_repeat_excess": -0.02914096796506055,
+            "quality_repeat_excess": -0.026280778245691194
+          },
+          "quality_repeat_excess_by_half": [
+            -0.030800783929258335,
+            -0.023155267300499494
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "state_noise": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.401144437703503,
+            "linear": 0.401115021426009,
+            "quality": 0.40146101837301806,
+            "curvature": 0.40161182518729716,
+            "history": 0.4021436111598618,
+            "full": 0.40233382635176496
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9539253300491765,
+            "state": 0.8708943632606049,
+            "quality": 0.9540026799236141,
+            "quality_state": 0.8708698552088415
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              779,
+              755,
+              755,
+              779
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0008625878576649093,
+            "curvature_mse_gain": -0.0003756449751715074,
+            "history_mse_gain": -0.0017002716468215162,
+            "cov_state_gain": 0.08303096678857158,
+            "cov_quality_gain": -7.734987443763774e-05,
+            "cov_state_given_quality_gain": 0.08313282471477257,
+            "raw_repeat_excess": 0.012947761167210414,
+            "quality_repeat_excess": 0.01192328711460322
+          },
+          "quality_repeat_excess_by_half": [
+            0.0034208171013995203,
+            0.019905203268098637
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "sensor_drift": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 1.0960571115531603,
+            "linear": 1.0968313974598456,
+            "quality": 0.38117832612720093,
+            "curvature": 0.38134825110214415,
+            "history": 0.38254841739850226,
+            "full": 0.3827276853494563
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 0.9340882907144609,
+            "state": 0.9340832923607937,
+            "quality": 0.934096058934867,
+            "quality_state": 0.9338986176339369
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              776,
+              758,
+              758,
+              776
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": 0.6524731813750293,
+            "curvature_mse_gain": -0.00044578865925992694,
+            "history_mse_gain": -0.003594357751715682,
+            "cov_state_gain": 4.998353667184929e-06,
+            "cov_quality_gain": -7.768220406156878e-06,
+            "cov_state_given_quality_gain": 0.00019744130093013457,
+            "raw_repeat_excess": 0.30040713020523735,
+            "quality_repeat_excess": 0.023528402680595306
+          },
+          "quality_repeat_excess_by_half": [
+            0.02833925373234547,
+            0.0180959881662367
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "quality_noise": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.9016202276927715,
+            "linear": 0.9010080837603001,
+            "quality": 0.9015436372786619,
+            "curvature": 0.900136687957668,
+            "history": 0.9069778319872056,
+            "full": 0.905548610182579
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.368622360593594,
+            "state": 1.3641449718129461,
+            "quality": 1.333899214855262,
+            "quality_state": 1.3326932004272083
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              1080,
+              454,
+              454,
+              1080
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.0005943936885968171,
+            "curvature_mse_gain": 0.0015606003556754011,
+            "history_mse_gain": -0.006027655771546403,
+            "cov_state_gain": 0.004477388780647962,
+            "cov_quality_gain": 0.03472314573833213,
+            "cov_state_given_quality_gain": 0.001206014428053681,
+            "raw_repeat_excess": 0.01295399042945733,
+            "quality_repeat_excess": 0.013949714040924821
+          },
+          "quality_repeat_excess_by_half": [
+            0.012846770224885562,
+            0.013740825619867225
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "iid_offset": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.895348500038485,
+            "linear": 0.8957932723459311,
+            "quality": 0.8958130409677786,
+            "curvature": 0.8960312844432319,
+            "history": 0.9020936093820187,
+            "full": 0.9023452102454983
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.243641230483224,
+            "state": 1.2434949620345872,
+            "quality": 1.2437087687047617,
+            "quality_state": 1.2435050347516003
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              776,
+              758,
+              758,
+              776
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -2.2068285683518596e-05,
+            "curvature_mse_gain": -0.00024362614236728142,
+            "history_mse_gain": -0.007011025880417021,
+            "cov_state_gain": 0.00014626844863685484,
+            "cov_quality_gain": -6.75382215375997e-05,
+            "cov_state_given_quality_gain": 0.00020373395316131138,
+            "raw_repeat_excess": -0.007586762242716483,
+            "quality_repeat_excess": -0.009556646634796773
+          },
+          "quality_repeat_excess_by_half": [
+            -0.0006810937021854979,
+            -0.019502302768214297
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        },
+        "sticky_offset": {
+          "fit_origins": 3068,
+          "calibration_origins": 2044,
+          "mse": {
+            "backbone": 0.904188453558555,
+            "linear": 0.9029248245733891,
+            "quality": 0.9262097858617538,
+            "curvature": 0.9267556808853346,
+            "history": 0.9263925158321763,
+            "full": 0.9269030556427897
+          },
+          "gaussian_nll_per_probe": {
+            "pooled": 1.252092032614442,
+            "state": 1.252094299335993,
+            "quality": 1.252124552146499,
+            "quality_state": 1.252130773678265
+          },
+          "covariance_fit_counts": {
+            "pooled": [
+              3068
+            ],
+            "state": [
+              1534,
+              1534
+            ],
+            "quality": [
+              1534,
+              1534
+            ],
+            "quality_state": [
+              776,
+              758,
+              758,
+              776
+            ]
+          },
+          "metrics": {
+            "quality_mse_gain": -0.025788372026836592,
+            "curvature_mse_gain": -0.0005893859381682631,
+            "history_mse_gain": -0.00019728788575945622,
+            "cov_state_gain": -2.266721550903128e-06,
+            "cov_quality_gain": -3.2519532056962674e-05,
+            "cov_state_given_quality_gain": -6.221531765993049e-06,
+            "raw_repeat_excess": 0.3878928058969071,
+            "quality_repeat_excess": 0.38690043650357264
+          },
+          "quality_repeat_excess_by_half": [
+            0.3901304726118793,
+            0.38344040573998905
+          ],
+          "prefix": {
+            "pass": true,
+            "max_abs_mean_delta": 0.0,
+            "covariance_bin_changes": 0,
+            "checks": [
+              {
+                "condition": "truncated",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 128
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 512
+              },
+              {
+                "condition": "truncated",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_nan",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "future_large",
+                "cut_exclusive": 1536
+              },
+              {
+                "condition": "hidden_probe_nan",
+                "cut_exclusive": 2048
+              },
+              {
+                "condition": "hidden_probe_large",
+                "cut_exclusive": 2048
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "gates": {
+    "per_world": {
+      "affine_null": {
+        "passes": 6,
+        "passed": true,
+        "passes_by_seed": {
+          "62001": true,
+          "62002": true,
+          "62003": true,
+          "62004": true,
+          "62005": true,
+          "62006": true
+        },
+        "all_engineering_checks_pass": true,
+        "median_metrics": {
+          "quality_mse_gain": -0.00016216800483820348,
+          "curvature_mse_gain": -0.0005521854903828283,
+          "history_mse_gain": -0.003429890089970522,
+          "cov_state_gain": -0.0003674850909673455,
+          "cov_quality_gain": 5.329798413256093e-05,
+          "cov_state_given_quality_gain": -0.0008486522685854925,
+          "raw_repeat_excess": 0.012622881182333179,
+          "quality_repeat_excess": 0.01498209446484533
+        }
+      },
+      "projection_full": {
+        "passes": 6,
+        "passed": true,
+        "passes_by_seed": {
+          "62001": true,
+          "62002": true,
+          "62003": true,
+          "62004": true,
+          "62005": true,
+          "62006": true
+        },
+        "all_engineering_checks_pass": true,
+        "median_metrics": {
+          "quality_mse_gain": -0.00034860741765202485,
+          "curvature_mse_gain": -0.001929584550335095,
+          "history_mse_gain": -0.003852290068725006,
+          "cov_state_gain": -0.0004403539914837884,
+          "cov_quality_gain": -3.9587989353218056e-05,
+          "cov_state_given_quality_gain": -0.0007489037374606156,
+          "raw_repeat_excess": 0.0020175622069701082,
+          "quality_repeat_excess": 0.001625597859433836
+        }
+      },
+      "projection_reduced": {
+        "passes": 6,
+        "passed": true,
+        "passes_by_seed": {
+          "62001": true,
+          "62002": true,
+          "62003": true,
+          "62004": true,
+          "62005": true,
+          "62006": true
+        },
+        "all_engineering_checks_pass": true,
+        "median_metrics": {
+          "quality_mse_gain": -0.004333249087395852,
+          "curvature_mse_gain": -0.000852926465549686,
+          "history_mse_gain": 0.10358450855036488,
+          "cov_state_gain": -0.0004257671698836285,
+          "cov_quality_gain": -2.3979577197241753e-06,
+          "cov_state_given_quality_gain": -0.0007970949637666758,
+          "raw_repeat_excess": -0.04102041065692602,
+          "quality_repeat_excess": -0.03447824777561431
+        }
+      },
+      "smooth_mean": {
+        "passes": 6,
+        "passed": true,
+        "passes_by_seed": {
+          "62001": true,
+          "62002": true,
+          "62003": true,
+          "62004": true,
+          "62005": true,
+          "62006": true
+        },
+        "all_engineering_checks_pass": true,
+        "median_metrics": {
+          "quality_mse_gain": 8.282069006271264e-06,
+          "curvature_mse_gain": 0.40081993588097753,
+          "history_mse_gain": -0.0018049764428038628,
+          "cov_state_gain": -7.585701211315632e-05,
+          "cov_quality_gain": 7.119606463401595e-05,
+          "cov_state_given_quality_gain": -0.00040107688866386493,
+          "raw_repeat_excess": -0.01183440033408012,
+          "quality_repeat_excess": -0.010621610892008748
+        }
+      },
+      "state_noise": {
+        "passes": 6,
+        "passed": true,
+        "passes_by_seed": {
+          "62001": true,
+          "62002": true,
+          "62003": true,
+          "62004": true,
+          "62005": true,
+          "62006": true
+        },
+        "all_engineering_checks_pass": true,
+        "median_metrics": {
+          "quality_mse_gain": -0.00030738128403129394,
+          "curvature_mse_gain": -0.0004255921922939887,
+          "history_mse_gain": -0.0022493704756603172,
+          "cov_state_gain": 0.08513351525070328,
+          "cov_quality_gain": -5.6990049015659405e-05,
+          "cov_state_given_quality_gain": 0.08501260146384532,
+          "raw_repeat_excess": 0.005297029192958325,
+          "quality_repeat_excess": 0.0058399333564774225
+        }
+      },
+      "sensor_drift": {
+        "passes": 6,
+        "passed": true,
+        "passes_by_seed": {
+          "62001": true,
+          "62002": true,
+          "62003": true,
+          "62004": true,
+          "62005": true,
+          "62006": true
+        },
+        "all_engineering_checks_pass": true,
+        "median_metrics": {
+          "quality_mse_gain": 0.6817733852572989,
+          "curvature_mse_gain": -0.0006902797738306266,
+          "history_mse_gain": -0.00261600279814711,
+          "cov_state_gain": -0.00040649057776881437,
+          "cov_quality_gain": 1.7290089288524157e-05,
+          "cov_state_given_quality_gain": -0.0005456759029128788,
+          "raw_repeat_excess": 0.30274669735297083,
+          "quality_repeat_excess": -0.002340765082780888
+        }
+      },
+      "quality_noise": {
+        "passes": 0,
+        "passed": false,
+        "passes_by_seed": {
+          "62001": false,
+          "62002": false,
+          "62003": false,
+          "62004": false,
+          "62005": false,
+          "62006": false
+        },
+        "all_engineering_checks_pass": true,
+        "median_metrics": {
+          "quality_mse_gain": -0.0006985956598467569,
+          "curvature_mse_gain": -0.001294577041691447,
+          "history_mse_gain": -0.0018727066520599633,
+          "cov_state_gain": 0.0031657772951421137,
+          "cov_quality_gain": 0.03796514109501026,
+          "cov_state_given_quality_gain": 0.0008254018049194123,
+          "raw_repeat_excess": -0.006516287484286065,
+          "quality_repeat_excess": -0.004632414828615011
+        }
+      },
+      "iid_offset": {
+        "passes": 6,
+        "passed": true,
+        "passes_by_seed": {
+          "62001": true,
+          "62002": true,
+          "62003": true,
+          "62004": true,
+          "62005": true,
+          "62006": true
+        },
+        "all_engineering_checks_pass": true,
+        "median_metrics": {
+          "quality_mse_gain": -0.00012993374826419934,
+          "curvature_mse_gain": -0.0005060453181118252,
+          "history_mse_gain": -0.003166717113667228,
+          "cov_state_gain": -0.0002911188034502299,
+          "cov_quality_gain": 6.636830484807454e-05,
+          "cov_state_given_quality_gain": -0.0006551802164470599,
+          "raw_repeat_excess": 0.00213879323377536,
+          "quality_repeat_excess": 0.0020582919985845383
+        }
+      },
+      "sticky_offset": {
+        "passes": 6,
+        "passed": true,
+        "passes_by_seed": {
+          "62001": true,
+          "62002": true,
+          "62003": true,
+          "62004": true,
+          "62005": true,
+          "62006": true
+        },
+        "all_engineering_checks_pass": true,
+        "median_metrics": {
+          "quality_mse_gain": -0.002928332522845023,
+          "curvature_mse_gain": -0.0006321570153577927,
+          "history_mse_gain": -0.001953741594660663,
+          "cov_state_gain": -0.0001815459054269608,
+          "cov_quality_gain": 0.00021106048066898975,
+          "cov_state_given_quality_gain": -0.0004673159540712346,
+          "raw_repeat_excess": 0.37842744191272853,
+          "quality_repeat_excess": 0.37456505973263526
+        }
+      }
+    },
+    "paired": [
+      {
+        "world": "projection_reduced",
+        "reference": "projection_full",
+        "metric": "history_mse_gain",
+        "at_least": 0.03,
+        "per_seed_delta": {
+          "62001": 0.09890043147875305,
+          "62002": 0.11233064348201771,
+          "62003": 0.12760695051471516,
+          "62004": 0.0973009854305752,
+          "62005": 0.11952864295998256,
+          "62006": 0.10495149826437722
+        },
+        "passes": 6,
+        "passed": true
+      },
+      {
+        "world": "sticky_offset",
+        "reference": "iid_offset",
+        "metric": "quality_repeat_excess",
+        "at_least": 0.12,
+        "per_seed_delta": {
+          "62001": 0.3989679549978928,
+          "62002": 0.3604960313609812,
+          "62003": 0.36994965558169446,
+          "62004": 0.3495497800711045,
+          "62005": 0.3720589796133018,
+          "62006": 0.3964570831383694
+        },
+        "passes": 6,
+        "passed": true
+      }
+    ],
+    "engineering_complete": true,
+    "synthetic_gate_pass": false
+  },
+  "scope": "synthetic_diagnostics_only",
+  "promotion": "none"
+}

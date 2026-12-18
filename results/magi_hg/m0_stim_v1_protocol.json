@@ -1,0 +1,39 @@
+{
+  "schema":"magi_hg.m0_stim.protocol.v1",
+  "scope":"Research-only offline conditional response to previously delivered pulses in a single public mouse session. No live stimulation, causal circuit/clinical claim, second asset, Palieri, ZAPBench, Blind-6 or retuning from held-out responses.",
+  "source":{
+    "dandiset":"000458", "version":"0.230317.0039", "doi":"10.48324/dandi.000458/0.230317.0039", "license":"CC BY 4.0", "associated_paper":"10.7554/eLife.84630",
+    "asset_id":"942c7978-09e1-41f6-a2eb-00f0a70ddfde", "path":"sub-551399/sub-551399_ses-20210128_behavior+ecephys.nwb",
+    "url":"https://dandiarchive.s3.amazonaws.com/blobs/ed8/a98/ed8a984b-15bf-434a-a6ce-76c9e76cceb0", "size_bytes":11687836529,
+    "dandi_etag":"49098a096fb6c2475982a3d25be53006-175", "published_sha256":"a949ca38d1b2c55b32c694bff8c9ce73195ec6c84a9d58f61cc9ce456ba14029",
+    "roster_rule":"Single smallest immutable release asset with schema-confirmed concurrent EEG, stimulus trial metadata and sorted Neuropixels units. The six smaller NWBs structurally lack the Units table. Preflight inspected only headers and trial/QC metadata, no EEG or spike response values. Pin the verified asset; no replacement after lock. The version lists 24 assets.",
+    "transport":{"block_bytes":2097152,"max_bytes":201326592,"max_requests":96,"timeout_s":16,"rule":"HTTPS GET ranges to the literal public S3 object only. Exact 206, Content-Range, length, identity encoding and matching ETag with If-Match. Keep SHA-256 of every fetched range. Never download the full 11.69 GB; the archive-published whole SHA-256 is a provenance pin, not recomputed from the projection. No raw LFP/AP or behavior field access; cache only compact binned excerpts and audit ledger."}
+  },
+  "schema_contract":{
+    "trials":"/intervals/trials", "trial_rows":1440,
+    "eeg":"/acquisition/ElectricalSeriesEEG", "eeg_shape":[17173504,30], "electrodes":"/general/extracellular_ephys/electrodes", "electrode_rows":798,
+    "units":"/units", "unit_rows":593, "flat_spike_times":19228639,
+    "probe_clock_series":["/acquisition/LFPprobeB","/acquisition/LFPprobeF"],
+    "clock_rule":"Use NWB timestamps_reference_time as the documented common session time basis; EEG timestamps in seconds, Units spike_times in seconds, and electrical onset from trials/start_time. Check that both released probe LFP time bases (clock metadata only, not LFP values) cover the observed span, using explicit timestamp endpoints or the NWB starting_time and rate contract. Never choose an offset using outcome alignment. Check strict increasing EEG timestamps in snippets, nondecreasing spike times in each selected interval and shape/index consistency. Do not infer hardware synchronization precision or verify the original TTL wiring from these arrays."
+  },
+  "selection":{
+    "trial":{"behavioral_epoch":"awake","stimulus_type":"electrical","stimulus_description":"biphasic","estim_target_region":"MOs","estim_target_depth":"deep","estim_current_uA":60,"use_release_is_valid":true,"min_pulse_duration_s":0.00035,"max_pulse_duration_s":0.00045},
+    "n_pulses":48,"max_true_span_s":600,"n_fit":28,"n_embargo":4,"n_test":16,
+    "baseline_ms":[-200,-20],"post_ms":[20,300],"bin_ms":10,"pseudo_shift_s":1.0,"pulse_protected_s":[-0.2,0.6],
+    "eeg_channels":8,"unit_seed":20261458,"units_per_region":16,"min_units_per_region":12,"unit_locations":["MOs","VAL"],"min_presence_ratio":0.9,"max_amplitude_cutoff_strict":0.1,"max_isi_violations_strict":0.5,
+    "rule":"Use exactly the first 48 release-valid awake 60 uA deep MOs pulses in time order. No is_running split (its released definition crosses onset), no outcome screening or pseudo-trial reselection. Require nonoverlap of all true/pseudo observation windows and no pseudo overlap with the protected interval of any released pulse, including other doses or invalid trials. Pseudo-centers are the same pulses plus 1 s, not sham. Chronological first 28 fit, discard next 4, last 16 test; require fully supported EEG and spike times. Select exactly eight equally spaced indices floor(linspace(0,n_valid-1,8)) among series channel order after mapping its DynamicTableRegion rows to published is_data_valid. Preserve release reference and use only signed int16 nonrailed selected windows, with NWB conversion and optional channel conversion yielding uV. Choose up to 16 per exact published CCF acronym (minimum 12), using published acquisition-level unit QC thresholds above, from stable ascending unit ID via seed [unit_seed, region_index]; sort chosen rows for readout. No resampling EEG through the artifact guard, no zero-phase filter. Mean native EEG in each half-open bin; count sorted spikes in identical bins and divide by bin width and number of included units, reported as spikes/s/unit. Only true/pseudo pre and post bins are extracted."
+  },
+  "clock_gate":{
+    "median_step_s":[0.00008,0.002],"max_gap_steps":1.5,"max_edge_age_steps":1.5,"max_rate_relative_error":0.01,"min_native_samples_per_bin":3,
+    "rule":"Compute a single reference median EEG step on the first selected true prestimulus interval from release timestamps. Check every pre/post snippet against that median: monotone, at most 1.5 steps between consecutive acquired samples, both support brackets within 1.5 steps from endpoints, native median step relative difference <=1%. No shifted re-alignment, no gaps imputed. Require native timestamps support each bin and exact epoch/pulse checks. Record all summary departures; gate failure cannot be repaired by dropping trials or channels."
+  },
+  "analysis":{
+    "arms":["pre_pulse_persistence","fit_constant","pulse_fir","shifted_fir"],"subwindows_ms":{"early":[20,60],"late":[150,300]},
+    "rule":"For each EEG channel and regional population independently the input is the known delivered unit pulse at a single fixed dose. Per trial readout baseline is its prestim mean. Minimal linear FIR is mean of training-only (post bins minus trial prestim) by lag; compare persistence (zero response), fit-constant (mean true training prestim, no trial-specific response) and a FIR fitted only at shifted pseudo-centers, both FIRs added onto the same true-test causal baseline. Fit only first 28 matched windows. Evaluate waveform RMSE and mean squared error on 16 untouched true trials pooled across matched bins and within each readout, never across unlike units. Report single-trial and ensemble-mean errors, learned and held-out Δ waveforms, early/late mean Δ. Falsification: apply the true-fitted FIR and persistence to held-out pseudo-centers, comparing the same pre-only baselines. No prediction-conditioned channel selection. No amplitude law, latent/feedback inference, recovery or anesthesia contrast."
+  },
+  "acceptance":{
+    "min_true_relative_mse_gain":0.02,"max_pseudo_relative_mse_gain_vs_persistence":0.02,
+    "rule":"Engineering pass requires all 48 synchronized true/pseudo windows, 8 EEG channels, two selected sorted-unit populations, all split and integrity gates, no saturation in the scored bins, and valid guard intervals. EEG arm is evaluated across the registered eight channels in uV, MOs and VAL separately. For each readout FIR must lower true held-out MSE by at least 2% vs each of the three comparators and not lower pseudo held-out MSE by more than 2% vs persistence. Report outcomes separately; classification is within-session descriptive. Trial, channel, lag and neuron counts are not independent animal replicates."
+  },
+  "out":"results/magi_hg/m0_stim_v1_results.json", "local_excerpt":"sub-551399-m0-stim-v1.npz"
+}
