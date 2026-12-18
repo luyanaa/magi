@@ -1,0 +1,482 @@
+{
+ "common": {
+  "animals": [
+   "ZM_2240",
+   "ZFM-02373",
+   "UCLA034",
+   "ZM_2241",
+   "CSH_ZAD_029",
+   "KS094"
+  ],
+  "bin_ms": 250,
+  "dt": 0.25,
+  "eta_clip": 40.0,
+  "eval_bins": 280,
+  "fit_bins": 440,
+  "h1s": 4,
+  "h2s": 8,
+  "horizon": 8,
+  "n_grid": 200,
+  "nll_floor": 1e-300,
+  "origins": [
+   480,
+   484,
+   488,
+   492,
+   496,
+   500,
+   504,
+   508,
+   512,
+   516,
+   520,
+   524,
+   528,
+   532,
+   536,
+   540,
+   544,
+   548,
+   552,
+   556,
+   560,
+   564,
+   568,
+   572,
+   576,
+   580,
+   584,
+   588,
+   592,
+   596,
+   600,
+   604,
+   608,
+   612,
+   616,
+   620,
+   624,
+   628,
+   632,
+   636,
+   640,
+   644,
+   648,
+   652,
+   656,
+   660,
+   664,
+   668
+  ],
+  "priority_animals": [
+   "CSH_ZAD_029",
+   "KS094"
+  ],
+  "probes": [
+   12,
+   30,
+   26,
+   4,
+   35,
+   22,
+   0,
+   10,
+   11,
+   19,
+   6,
+   8
+  ],
+  "seed_prefix": "magi_hg.p0defg.v1|",
+  "tail_thresholds": [
+   10,
+   20,
+   50,
+   100,
+   200
+  ],
+  "total_bins": 720
+ },
+ "created_utc": "2026-12-18T02:12:14Z",
+ "design_doc": "docs/MAGI_HG_P0HIJ_STATIONARY_CALIBRATION_LAPLACE_MISMATCH_DESIGN.zh-CN.md",
+ "design_doc_sha256": "b1bfb309de3825e5fa6d5646360e48ba786821dfb530b80d3aaa7025df234583",
+ "fix_ledger": {
+  "3.1_tail_direction": {
+   "bug": "gammaincc(k, lambda)=P(Y<=k-1) used where P(Y>=k) required",
+   "fix": "new modules use gammainc(k, lambda)=P(Y>=k); unit check against direct Poisson sum",
+   "old_p0d_archive": "read_only_not_rewritten",
+   "tolerances": [
+    10,
+    20,
+    50,
+    100,
+    200
+   ],
+   "unit_check_max_abs": 1e-12
+  },
+  "6.1_convergence_gates": {
+   "line_search_exhausted_passes": false,
+   "mono_tol": 1e-08,
+   "old_p0g_G_CONV": "converged or line_search_exhausted",
+   "projected_grad_tol": 0.0001,
+   "recovery_cov_rel_tol": 0.5,
+   "recovery_lag1_rel_tol": 0.5,
+   "recovery_mean_rel_tol": 0.25,
+   "recovery_var_rel_tol": 0.5,
+   "reference_tol_sim": 0.001,
+   "replacement": [
+    "G-TERMINATE",
+    "G-MONO",
+    "G-STATIONARY",
+    "G-REFERENCE",
+    "G-RECOVERY"
+   ]
+  },
+  "6.2_lambda_selection": {
+   "old_issue": "maximizing penalized objective biases lambda to grid minimum 0.01",
+   "p0h_variance_calibration_uses_lambda": false,
+   "rule": "no penalized-objective lambda maximization; use held-out train-window predictive risk, generated-moment error, or explicit variance constraint"
+  },
+  "6.3_variance_calibration": {
+   "cond_var_nmae_tol": 0.25,
+   "free_fano_abs_err_tol": 0.5,
+   "new_metrics": [
+    "cond_var_abs_err",
+    "cond_var_nmae",
+    "cond_var_rel_floor"
+   ],
+   "old_issue": "S-VAR relative to huge E0 error permitted 3617/2188 relative errors",
+   "old_relative_metric_kept_for_reporting": "cond_var_rel_err",
+   "rel_floor_const": 0.05,
+   "rel_floor_eps_mean": 0.05
+  }
+ },
+ "frozen_sha256": {
+  "docs/MAGI_HG_P0A_MOMENT_AUDIT_ERRATUM.zh-CN.md": "fd57b87690c2aacf8d1da6a6fe89ad707fd987872f20a60b265e449b9066555c",
+  "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_DESIGN.zh-CN.md": "ffefc0be6e1ec28c8fbd71f88dc4489d1f5b09640177ddff721cf77184b8c2c6",
+  "docs/MAGI_HG_P0_STOCHASTIC_CONSISTENCY_DESIGN.zh-CN.md": "71446a8e6e1a756cc483cf21ba2a3a771b603b8ee01616a48b6ccc33245102cc",
+  "experiments/magi_hg_round/m6_plds.py": "4abd6c4b03a28db178958662c916ca035ca04e241fdef1ad96b96b02f7b6cb4e",
+  "results/magi_hg/p0defg_protocol.json": "5ef6eed3c667826720f9f70322404afd704bab67cb8277eb3bbd58fe194d90a2",
+  "results/magi_hg/p0e_emission_ablation_sim.json": "968e05185497fa01623a59bf475d5f2e077f95699199d9ea07134791af9dfba4"
+ },
+ "gates": {
+  "G-ALL-ARCHIVE-READONLY": true,
+  "no_nll_only_promotion": true,
+  "promotion_requires_all_gates_and_explicit_policy": true,
+  "real_panel_joint_fit_authorized": false
+ },
+ "p0h": {
+  "arm_spec": {
+   "H0": {
+    "mean_cal": false,
+    "model": "E1",
+    "var_cal": false
+   },
+   "H1": {
+    "mean_cal": true,
+    "model": "E1",
+    "var_cal": false
+   },
+   "H2": {
+    "mean_cal": true,
+    "model": "E1",
+    "var_cal": true
+   },
+   "H3": {
+    "mean_cal": true,
+    "model": "E3",
+    "var_cal": false
+   },
+   "H4": {
+    "mean_cal": true,
+    "model": "E3",
+    "var_cal": true
+   }
+  },
+  "arms": [
+   "H0",
+   "H1",
+   "H2",
+   "H3",
+   "H4"
+  ],
+  "b_bounds": [
+   -60.0,
+   60.0
+  ],
+  "calibration_ddof_var": 0,
+  "feasible_fraction_min": 0.75,
+  "filter_max_newton": 25,
+  "filter_n_steps": 668,
+  "filter_tol": 1e-08,
+  "fit_columns": "probes",
+  "free_generation": {
+   "draws": 16,
+   "seed_prefix": "p0e_free|",
+   "steps": 280
+  },
+  "gates": [
+   "H-PROTO",
+   "H-DATA",
+   "H-REPRO",
+   "H-CAL",
+   "H-CAUSAL",
+   "H-FINITE",
+   "H-VAR-ABS"
+  ],
+  "gh_order": 128,
+  "latent_dim": 4,
+  "lmax": 500.0,
+  "mean_cal_rel_tol": 1e-06,
+  "models_base": [
+   "E1",
+   "E3"
+  ],
+  "pit": {
+   "seed_prefix": "p0e_pit|"
+  },
+  "reference_frozen_arm": {
+   "mean_cal": false,
+   "model": "E3",
+   "name": "E3_frozen",
+   "var_cal": false
+  },
+  "repro": {
+   "metric_max_abs_diff": 1e-08,
+   "p0e_cell_pattern": "results/magi_hg/p0e_emission_ablation_cells/{animal}_p0e_emission_ablation_cell.json",
+   "param_max_abs_diff": 1e-12
+  },
+  "root_tol_mean": 1e-12,
+  "root_tol_var": 1e-10,
+  "s_grid_points": 81,
+  "s_log_bounds": [
+   -9.210340371976184,
+   4.605170185988092
+  ],
+  "var_abs_gate": {
+   "cond_var_nmae_tol": 0.25,
+   "free_fano_abs_err_tol": 0.5
+  },
+  "var_cal_rel_tol": 1e-05,
+  "var_grid_point_selection": "closest_to_s_1_among_sign_change_brackets"
+ },
+ "p0i": {
+  "arms": [
+   "I0",
+   "I1",
+   "I2",
+   "I3"
+  ],
+  "direct": {
+   "c_frobenius_fixed_from_init": true,
+   "chol_floor": 1e-06,
+   "ftol": 1e-14,
+   "grad_fd_eps": 1e-05,
+   "grad_fd_tol": 0.0001,
+   "gtol": 1e-05,
+   "jitter_scale": 0.1,
+   "jitter_seed_prefix": "p0i_jitter_v1",
+   "maxiter_real": 200,
+   "maxiter_ref": 500,
+   "maxiter_sim": 200,
+   "maxls": 30,
+   "method": "L-BFGS-B",
+   "mono_tol": 1e-08,
+   "projected_grad_tol": 0.0001,
+   "raw_bounds": [
+    -40.0,
+    40.0
+   ],
+   "raw_diag_bounds": [
+    -20.0,
+    10.0
+   ],
+   "ref_ftol": 1e-15,
+   "ref_gtol": 1e-07,
+   "reference_starts": [
+    "common_init",
+    "truth",
+    "jitter_a",
+    "jitter_b"
+   ],
+   "reference_tol_real": 1e-06,
+   "reference_tol_sim": 0.001,
+   "spectral_cap": 0.995
+  },
+  "fit_cfg": {
+   "alpha_max_halvings": 12,
+   "lmax": 500.0,
+   "m_inner": 25,
+   "m_tol": 1e-08,
+   "max_iterations": 35,
+   "max_newton": 500,
+   "newton_tol": 1e-09,
+   "rel_tol": 1e-08,
+   "ridge": 1e-06,
+   "spectral_cap": 0.995
+  },
+  "gates_arm": [
+   "G-TERMINATE",
+   "G-MONO",
+   "G-STATIONARY",
+   "G-REFERENCE",
+   "G-RECOVERY"
+  ],
+  "gates_core": [
+   "I-PROTO",
+   "I-DATA",
+   "I-GRAD-FD",
+   "I-FINITE"
+  ],
+  "latent_dim_real": 4,
+  "real_animals": [
+   "ZM_2240",
+   "ZFM-02373",
+   "UCLA034",
+   "ZM_2241",
+   "CSH_ZAD_029",
+   "KS094"
+  ],
+  "real_init_seed_prefix": "p0i_real_init_v1",
+  "real_model": "E1",
+  "recovery": {
+   "lag1_cov_rel_tol": 0.5,
+   "mean_rel_tol": 0.25,
+   "proj_cov_rel_tol": 0.5,
+   "var_rel_tol": 0.5
+  },
+  "reference_inference": {
+   "d1_grid": {
+    "grid_diff_tol": 0.001,
+    "grid_points_check": [
+     301,
+     401,
+     501
+    ],
+    "state_sd_span": 8.0
+   },
+   "d2_particle": {
+    "ess_min_fraction": 0.05,
+    "n_particles": 20000,
+    "seed_prefix": "p0i_pf_v1",
+    "seeds": 3
+   }
+  },
+  "sim_T": 240,
+  "sim_dims": [
+   1,
+   2
+  ],
+  "sim_init_seed_prefix": "p0i_sim_init_v1",
+  "sim_model": "E0",
+  "sim_n_units": 8,
+  "sim_seed_label": "p0i_sim_v1",
+  "sim_truth_internal_prefix": "p0g_sim_v1"
+ },
+ "p0j": {
+  "arms": [
+   "H0",
+   "H1",
+   "H2",
+   "E3_frozen",
+   "H3",
+   "H4"
+  ],
+  "classification": {
+   "majority_animals_B_gt_A_min": 5,
+   "ratio_B_over_A_median_min": 2.0,
+   "relA_median_max": 0.1,
+   "relB_median_min": 0.1
+  },
+  "eval_window": [
+   440,
+   720
+  ],
+  "fit_bins": 440,
+  "gates": [
+   "J-PROTO",
+   "J-DATA",
+   "J-FINITE",
+   "J-IDENTITY",
+   "J-FIT-CONSISTENT"
+  ],
+  "identity_tol": 1e-12,
+  "primary_arms": [
+   "H0",
+   "E3_frozen"
+  ]
+ },
+ "promotion": "none",
+ "references": {
+  "p0_design": {
+   "path": "docs/MAGI_HG_P0_STOCHASTIC_CONSISTENCY_DESIGN.zh-CN.md",
+   "sha256": "71446a8e6e1a756cc483cf21ba2a3a771b603b8ee01616a48b6ccc33245102cc"
+  },
+  "p0a_errata": {
+   "path": "docs/MAGI_HG_P0A_MOMENT_AUDIT_ERRATUM.zh-CN.md",
+   "sha256": "fd57b87690c2aacf8d1da6a6fe89ad707fd987872f20a60b265e449b9066555c"
+  },
+  "p0a_report": {
+   "path": "docs/MAGI_HG_P0A_MOMENT_AUDIT_RESULTS.zh-CN.md",
+   "sha256": "667f7bbac34ec32a72936cd540c229c1b3a6ba12eaa64243ab865129fa257361"
+  },
+  "p0b_protocol": {
+   "path": "results/magi_hg/p0b_distribution_ablation_protocol.json",
+   "sha256": "cf9e1ea926edcef853ee285572745e8cdaec7a4417cded02fbfaa96786adcebc"
+  },
+  "p0b_report": {
+   "path": "docs/MAGI_HG_P0B_DISTRIBUTION_ABLATION_RESULTS.zh-CN.md",
+   "sha256": "b2ab8036cfe4d0a29f65eecb2d83ca3d5603615ba5836289b12e80dae0f096db"
+  },
+  "p0c_report": {
+   "path": "docs/MAGI_HG_P0C_HIGH_DIM_REPAIR_RESULTS.zh-CN.md",
+   "sha256": "a5df643e8631ba9f75473da697b946fa30d910e9f86e6f7b2d47e150bd2be1df"
+  },
+  "p0defg_common_module": {
+   "path": "experiments/magi_hg_round/p0defg_common.py",
+   "sha256": "8842ab473b5d2d6f6d9f5ec084aaaf461d089ab90f16d1ff7f7fbe09b3bed560"
+  },
+  "p0defg_design": {
+   "path": "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_DESIGN.zh-CN.md",
+   "sha256": "ffefc0be6e1ec28c8fbd71f88dc4489d1f5b09640177ddff721cf77184b8c2c6"
+  },
+  "p0defg_protocol": {
+   "path": "results/magi_hg/p0defg_protocol.json",
+   "sha256": "5ef6eed3c667826720f9f70322404afd704bab67cb8277eb3bbd58fe194d90a2"
+  },
+  "p0defg_results": {
+   "path": "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_RESULTS.zh-CN.md",
+   "sha256": "9a0f0306bc15619539229fcd0ea0ea9188444c44569dc47850007b8ef5cf3695"
+  },
+  "p0e_module": {
+   "path": "experiments/magi_hg_round/p0e_emission_ablation.py",
+   "sha256": "c5cad296f9b6666098a6358c4bd30dec5eacb34eeb5f9d624dac33b25a4d6708"
+  },
+  "p0g_module": {
+   "path": "experiments/magi_hg_round/p0g_optimizer_audit.py",
+   "sha256": "9d6a22f2d2d301628818b9be725d16758d8b287cc59bb17df93b35d979ba04fa"
+  },
+  "p1_protocol": {
+   "path": "results/magi_hg/p1_external_mouse_replication_protocol.json",
+   "sha256": "d00094db6258491e9ff31af6d2b7678409faa9a968780ba1a120fa22b48e8941"
+  },
+  "p1_report": {
+   "path": "docs/MAGI_HG_P1_JOINT_DRIFT_IDENTIFIABILITY_RESULTS.zh-CN.md",
+   "sha256": "eb6a3e86922faf2a16a1fd9834842e83e20f71c710ad87c0df30bcd7956c3243"
+  }
+ },
+ "schema": "magi_hg.p0hij.protocol.v1",
+ "scope": {
+  "frozen_archive_read_only": true,
+  "new_modules_use_correct_upper_tail": true,
+  "no_latent_dimension_expansion": true,
+  "no_new_random_seeds_for_p0a": true,
+  "p0_a_gradient_quadrature_decoder_not_substitute": true,
+  "p0a_errata_std_resid_count": "10/12 (not 12/12)",
+  "p0d_tail_archive_kept_read_only": true,
+  "real_panel_joint_fit_authorized": false,
+  "real_panel_joint_fit_executed": false,
+  "same_animals_different_endpoint_not_independent_replication": true,
+  "thresholds_pre_registered_no_post_hoc_adjustment": true
+ },
+ "scored": false
+}
