@@ -7,7 +7,7 @@ from pathlib import Path
 from experiments.magi_hg_round import amei_v1_common as A
 from experiments.magi_hg_round import nrc_bridge_common as B
 
-DESIGN_SHA256 = "b357de226961257966f2b2a1c0bc71aa8ca91da36035c9fa5a712a208432cb0e"
+DESIGN_SHA256 = "c2f01434196bba73395b5ef9bc498c75d9940514bc4b0d0065feaa76989e2afc"
 STCA_DESIGN_SHA = "43bbf4ac9baedc25d3716a353ef3374959ab892e189df258191581dda8cde822"
 STCA_PROTOCOL_SHA = "ff9906290b8d143463fefc868919d0eb2689cf0456beb5e56bac83cbbabbac3c"
 STCA_SCORE_SHA = "97d7b91a40d3e1b08fa04144e9d559a85260898a06e7f537cd7db355faa6c1e1"
