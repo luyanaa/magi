@@ -174,7 +174,7 @@ PYTHONPATH="$(pwd)" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 
 ### C2 拟合结果（12 个）
 
-全部拟合均使用冻结设置 `C2_FIT_MAXITER=200`、`C2_KKT_TOL=1e-4`、`C2_FIT_GTOL=1e-4`，`gauge_mode="free"`；所有拟合 `final_eval_ok=true`、`mode_converged=true`、`gauge_ok=true`、`C_rank=4`、`mode_max_grad<=1e-8`、`all_finite_result=true`、`params_finite=true`。失败项均因外层优化器未达到投影梯度门或线搜索失败：
+全部拟合均使用冻结设置 `C2_FIT_MAXITER=200`、`C2_KKT_TOL=1e-4`、`C2_FIT_GTOL=1e-4`，`gauge_mode="free"`；所有拟合 `final_eval_ok=true`、`mode_converged=true`、`gauge_ok=true`、`C_rank=4`、`all_finite_result=true`、`params_finite=true`。`mode_max_grad` 除 `ZM_2240 selected` 为 `3.367878065319019e-08` 外均 `<=1e-8`（全部拟合的 `mode_max_grad` 最大值为 `3.367878065319019e-08`；冻结 C2 门本身不单独施加 `mode_max_grad<=1e-8` 科学门，而以 `fit_ok` 的 KKT/gtol 组合门裁决）。失败项均因外层优化器未达到投影梯度门或线搜索失败：
 
 | 动物 | 模型 | family/link | fit_ok | optimizer reason | nit | nfev | projected_grad_inf | `optimizer_gtol_reached` | mode_max_grad | objective |
 |---|---|---|---:|---|---:|---:|---:|---:|---:|---:|
@@ -192,6 +192,8 @@ PYTHONPATH="$(pwd)" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 | KS094 | baseline_exp_poisson | poisson/exp | false | max_iter | 200 | 210 | 0.2195635255847609 | false | 9.742064932538597e-10 | 5355.232287967477 |
 
 失败原因与冻结诊断一致：`C2_FIT_MAXITER=200` 不足以让 7 个拟合达到 `C2_KKT_TOL=1e-4`/gtol 门；ZFM-02373 selected 还触发 `line_search_failed`（且 `projected_grad_inf` 极大）。未尝试提高迭代上限、改变初值/优化器或放宽阈值；C2 失败显式保留，C 门为 `false`。
+
+实现范围提示（rationale 35）：Laplace 引擎在 mode/fit/预测观测项中对 `exp_linear` 使用 `EXP_LINEAR_SMOOTH_WIDTH=0.05` 的 C∞ softplus 平滑替代，而 C1 解析矩与一致性以及 D/G 生成/预测使用精确 `C.link_eval`。因此 C2 的 exp-linear-NB 拟合目标属于平滑链接路径，不等同于 C1 的精确 exp-linear 发射；本轮门失败的直接表现是外层优化器未达冻结 KKT/gtol，但下一轮定位必须先用独立方向导数/一致性检查区分优化器行为与该已知概率律差异，不能把训练目标降低单独解释为精确 exp-linear-NB 的泛化优势。
 
 ## 7. 阶段 D–G 显式 blocked 归档
 
