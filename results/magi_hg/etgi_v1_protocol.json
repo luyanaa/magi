@@ -1,0 +1,613 @@
+{
+ "all_finite": true,
+ "amei_p1_freegen": false,
+ "amei_p1_status": "HOLD",
+ "baseline_commit": "7f3d0b4c4c2f218d54f75bbbae8759eb5794a372",
+ "bridge_protocol_checks": {
+  "all_ok": true,
+  "design_sha256": "e308b6c965626c067728427e01e138b95f606a343ed89626a013ba57ace56b1e",
+  "design_sha_ok": true,
+  "frozen_all_ok": true,
+  "protocol_path": "results/magi_hg/nrc_bridge_v1_protocol.json",
+  "protocol_sha256": "09834e817324f207cb16deba19504b3b1cf2cd47830c45f874f5a11b5ecb3e88",
+  "protocol_sha_expected": "09834e817324f207cb16deba19504b3b1cf2cd47830c45f874f5a11b5ecb3e88",
+  "protocol_sha_ok": true,
+  "readonly_all_ok": true,
+  "readonly_count": 24
+ },
+ "compliance": {
+  "historical_unchanged": true,
+  "new_files_only": true,
+  "no_promotion_this_round": true,
+  "no_silent_clip_reinterpretation": true,
+  "no_silent_hessian_jitter": true,
+  "no_threshold_change_after_final_results": true
+ },
+ "constants": {
+  "a_alpha_tol": 1e-09,
+  "a_boot_b": 200,
+  "a_boot_block": 20,
+  "a_boot_ci": 0.95,
+  "a_boot_seed_prefix": "magi_hg.etgi_v1.a.boot|",
+  "a_bound_tol": 1e-08,
+  "a_eval_obs_full": [
+   440,
+   720
+  ],
+  "a_eval_window": [
+   440,
+   668
+  ],
+  "a_gh_moment_order": 128,
+  "a_gh_order_cross": [
+   64,
+   128,
+   256
+  ],
+  "a_gh_var_tol": 1e-08,
+  "a_identity_abs_tol": 1e-09,
+  "a_identity_rel_tol": 1e-09,
+  "a_lags": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "a_match_abs_tol": 1e-09,
+  "a_match_max_iter": 60,
+  "a_match_order": 128,
+  "a_match_rel_tol": 1e-09,
+  "a_match_tol": 1e-12,
+  "a_nb_r": 1.0,
+  "a_train_window": [
+   0,
+   440
+  ],
+  "a_zero_var_tol": 1e-300,
+  "animals": [
+   "UCLA034",
+   "ZFM-02373",
+   "ZM_2241",
+   "ZM_2240",
+   "CSH_ZAD_029",
+   "KS094"
+  ],
+  "b_archive_abs_tol": 1e-08,
+  "b_archive_count_tol": 0,
+  "b_archive_order": 512,
+  "b_archive_rel_tol": 1e-08,
+  "b_eval_order_repro": 256,
+  "b_eval_order_scan": 64,
+  "b_match_max_iter": 100,
+  "b_match_order": 512,
+  "b_match_tol": 1e-12,
+  "b_pit_illegal_tol": 1e-09,
+  "b_pit_seed_prefix": "magi_hg.etgi_v1.b.pit|",
+  "b_r4_bounds": [
+   0.05,
+   1000000.0
+  ],
+  "b_r_poisson_limit": 10000000.0,
+  "b_rmin_grid": [
+   0.001,
+   0.01,
+   0.05,
+   0.1,
+   0.5,
+   1.0,
+   2.0,
+   5.0,
+   10.0,
+   100.0
+  ],
+  "b_tail_thresholds": [
+   10,
+   20,
+   50,
+   100,
+   200
+  ],
+  "c2_fit_gtol": 0.0001,
+  "c2_fit_maxiter": 200,
+  "c2_kkt_tol": 0.0001,
+  "c_consistency_abs_tol": 1e-08,
+  "c_consistency_horizon_indices": [
+   0,
+   3
+  ],
+  "c_consistency_origin_indices": [
+   0,
+   59
+  ],
+  "c_consistency_rel_tol": 1e-08,
+  "c_consistency_ymax": 1000,
+  "c_consistency_zbound": 40.0,
+  "c_families": [
+   "poisson",
+   "nb"
+  ],
+  "c_fit_maxiter": 40,
+  "c_gain_grid": [
+   0.25,
+   1.0,
+   4.0,
+   16.0
+  ],
+  "c_gh_consistency_order": 128,
+  "c_gh_eval_order": 128,
+  "c_gh_fit_order": 64,
+  "c_j3": {
+   "a": [
+    1.8,
+    1.5
+   ],
+   "draws": 200000,
+   "ess_min_historical": 20000,
+   "k": [
+    25.0,
+    20.0
+   ],
+   "rho": 0.6,
+   "seed": 20261423,
+   "v": [
+    1.5,
+    2.0
+   ]
+  },
+  "c_link_configs_raw": [
+   {
+    "gain_or_tau": null,
+    "link": "exp"
+   },
+   {
+    "gain_or_tau": null,
+    "link": "softplus"
+   },
+   {
+    "gain_or_tau": 0.25,
+    "link": "gain_softplus"
+   },
+   {
+    "gain_or_tau": 1.0,
+    "link": "gain_softplus"
+   },
+   {
+    "gain_or_tau": 4.0,
+    "link": "gain_softplus"
+   },
+   {
+    "gain_or_tau": 16.0,
+    "link": "gain_softplus"
+   },
+   {
+    "gain_or_tau": -2.0,
+    "link": "exp_linear"
+   },
+   {
+    "gain_or_tau": 0.0,
+    "link": "exp_linear"
+   },
+   {
+    "gain_or_tau": 2.0,
+    "link": "exp_linear"
+   },
+   {
+    "gain_or_tau": 4.0,
+    "link": "exp_linear"
+   }
+  ],
+  "c_pit_illegal_tol": 1e-09,
+  "c_pit_seed_prefix": "magi_hg.etgi_v1.c.pit|",
+  "c_profile_golden_maxiter": 60,
+  "c_profile_intercept_bounds": [
+   -30.0,
+   30.0
+  ],
+  "c_profile_intercept_tol": 0.0001,
+  "c_profile_r_tie_tol": 1e-12,
+  "c_r_profile_grid": [
+   0.05,
+   0.1,
+   0.25,
+   0.5,
+   1.0,
+   2.0,
+   5.0,
+   20.0,
+   100.0,
+   10000.0
+  ],
+  "c_tau_grid": [
+   -2.0,
+   0.0,
+   2.0,
+   4.0
+  ],
+  "d_base_seed": 20261221,
+  "d_fd_dirs": 3,
+  "d_fd_eps": [
+   0.0001,
+   1e-05,
+   1e-06
+  ],
+  "d_fd_seed_prefix": "magi_hg.etgi_v1.d.fd|",
+  "d_fd_tol": 0.0001,
+  "d_gh_match_order": 128,
+  "d_init_seed_prefix": "magi_hg.etgi_v1.d.init|",
+  "d_kkt_tol": 0.001,
+  "d_lbfgs_ftol": 0.0,
+  "d_lbfgs_gtol": 0.0001,
+  "d_lbfgs_maxiter": 2000,
+  "d_m": 3,
+  "d_mode_grad_tol": 1e-07,
+  "d_mode_tol": 1e-09,
+  "d_rec_tols": {
+   "cov_frob": 0.35,
+   "mean_rel": 0.1,
+   "min_seed_frac": 0.8,
+   "nll_gap": 0.03,
+   "var_rel": 0.25
+  },
+  "d_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "d_synth_seed_prefix": "magi_hg.etgi_v1.d.synth|",
+  "d_t": 200,
+  "d_test_seed_prefix": "magi_hg.etgi_v1.d.test|",
+  "d_test_t": 100,
+  "dt": 0.25,
+  "e_fit_ftol": 0.0,
+  "e_fit_gtol": 0.0001,
+  "e_fit_maxiter": 2000,
+  "e_full_split": [
+   0,
+   440
+  ],
+  "e_kkt_tol": 0.001,
+  "e_restart_perturb": 0.05,
+  "e_restart_seed_prefix": "magi_hg.etgi_v1.e.restart|",
+  "e_restarts": 2,
+  "e_select_split": [
+   0,
+   330
+  ],
+  "e_val_gh_order": 128,
+  "e_val_split": [
+   330,
+   440
+  ],
+  "exp_linear_smooth_width": 0.05,
+  "f_fit_ftol": 0.0,
+  "f_fit_gtol": 0.0001,
+  "f_fit_maxiter": 2000,
+  "f_kkt_tol": 0.001,
+  "g": {
+   "boot_b": 200,
+   "boot_block": 20,
+   "boot_seed_prefix": "magi_hg.etgi_v1.g.boot|",
+   "cov_gh_order": 32,
+   "cov_rel_frob_tol": 0.25,
+   "dev_caveat": "historical six-animal test repeatedly used; development evaluation only, not independent confirmation",
+   "eval_seed_prefix": "magi_hg.etgi_v1.g.eval|",
+   "freegen_draws": 16,
+   "freegen_seed_prefix": "magi_hg.etgi_v1.g.freegen|",
+   "freegen_steps": 280,
+   "lag1_abs_tol": 0.1,
+   "lags": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "mc_ci": 0.95,
+   "nll_improve_tol": 0.01,
+   "pit_ks_tol": 0.05,
+   "pit_mean_tol": 0.05,
+   "pit_order": 128,
+   "pit_seed_prefix": "magi_hg.etgi_v1.g.pit|",
+   "pit_var_target": 0.08333333333333333,
+   "pit_var_tol": 0.02,
+   "tail_abs_tol": 0.05
+  },
+  "gauge": {
+   "c_fix_norm": false,
+   "c_norm_target_default": 1.0,
+   "gauge_default": "canonical",
+   "hidden_sign": "argmax(abs(vh[-1])) positive; tie-break first index",
+   "pivot_rule": "min cond(C[comb,:]) over combinations; strict improvement 1e-12",
+   "q_hidden_var": 1.0
+  },
+  "k_dim": 4,
+  "n_obs": 12,
+  "optimizer": {
+   "armijo_c1": 0.0001,
+   "ftol_require_gtol": true,
+   "ftol_streak": 3,
+   "ls_max_backtracks": 40,
+   "memory": 50,
+   "step_cap_raw": 10.0
+  },
+  "param_bounds": {
+   "A": [
+    -2.5,
+    2.5
+   ],
+   "C": [
+    -50.0,
+    50.0
+   ],
+   "b": [
+    -30.0,
+    30.0
+   ],
+   "corr_chol_max": 2.0,
+   "corr_raw": [
+    -4.0,
+    4.0
+   ],
+   "gain": [
+    0.05,
+    64.0
+   ],
+   "mu0": [
+    -10.0,
+    10.0
+   ],
+   "q_log_scale": [
+    -4.605170185988091,
+    1.6094379124341003
+   ],
+   "r": [
+    0.02,
+    100000.0
+   ],
+   "tau": [
+    -6.0,
+    8.0
+   ],
+   "v0_log_scale": [
+    -4.605170185988091,
+    1.6094379124341003
+   ]
+  },
+  "probes": [
+   12,
+   30,
+   26,
+   4,
+   35,
+   22,
+   0,
+   10,
+   11,
+   19,
+   6,
+   8
+  ],
+  "t_fit": 440,
+  "total_bins": 720
+ },
+ "design_doc": "docs/MAGI_HG_ETGI_V1_DESIGN.zh-CN.md",
+ "design_sha256": "05c4a6eed0d4c0615b845e5e4cdb94d7eec501ffc67ee5575c16604238fa2e62",
+ "frozen_checks": {
+  "all_ok": true,
+  "bridge_frozen_all_ok": true,
+  "bridge_frozen_counts": {
+   "frozen": 27,
+   "nrc_v1": 3,
+   "old_readonly": 20
+  },
+  "bridge_protocol_all_ok": true,
+  "bridge_readonly_all_ok": true,
+  "count_cache_path": "/tmp/magi_p0_counts_cache.npz",
+  "count_cache_sha256": "66feca13407f5ebab9b45bf06b6e12aec0bcfca88680072a80030d8b536046d5",
+  "design_sha256": "05c4a6eed0d4c0615b845e5e4cdb94d7eec501ffc67ee5575c16604238fa2e62",
+  "design_sha_ok": true,
+  "etgi_core_code_sha256": {
+   "experiments/magi_hg_round/etgi_v1_a_transfer.py": "2089cb3df70187d09444dd0e3117655e3af1fdc3ab4f555fb62e43213a7bd26d",
+   "experiments/magi_hg_round/etgi_v1_b_clamp.py": "b4658550732cd005ee248f1661c24fb40ac354a78ed50cc8e1fff262ee09ab2e",
+   "experiments/magi_hg_round/etgi_v1_c_emission.py": "1ac38546d35ed38ebb9703d14ff4df160f3b70cb9069e972212dd6a93b8b5740",
+   "experiments/magi_hg_round/etgi_v1_common.py": "796b8065363776c5e9573872004955a829d65aa8bd0f299767359eb5dad26c5b",
+   "experiments/magi_hg_round/etgi_v1_d_synthetic.py": "05ee60684cf0ce4380a1040bf47bbdb5f372d373bc7884ac02338c55f6f31212",
+   "experiments/magi_hg_round/etgi_v1_e_fit.py": "103121959ab081c0398bb414eb81b8c092a6368a0ce6c5161c4329cee09f5c81",
+   "experiments/magi_hg_round/etgi_v1_f_fit.py": "ab0d0e33e92d4d202df43841ec477450d24dbc08c6f57665f4117804b8eae25c",
+   "experiments/magi_hg_round/etgi_v1_g_eval.py": "971b3c3b089ebb4670c53445f1c31e90ff118cc8775511541839068574e6063b",
+   "experiments/magi_hg_round/etgi_v1_laplace.py": "24640a3d7b61cc7f41b788f48045d83e0d752dd4117f92faa2a123efd6d8c8bb",
+   "experiments/magi_hg_round/etgi_v1_score.py": "c3b42d593a12cab9d1624c6e176c4fad9b373ff086ec7d08290dc923fe18d1f3",
+   "scripts/magi_hg_etgi_v1_freeze_protocol.py": "264423a9c6313cc6fb7dc3950f59e1506a7e19d61aa848c1b146891077fe254c"
+  },
+  "historical_all_ok": true,
+  "historical_count": 19,
+  "historical_fails_checked": 11,
+  "historical_fails_ok": true
+ },
+ "gates": {
+  "A": "72 animal-probe transfer audit complete finite; analytic identities and bounds within preregistered tolerances",
+  "B": "matched clamp independent audit complete finite; clamp attribution explicit; repro errors in tolerance",
+  "C": "C1 numerical consistency and C2 all fits converged KKT<=C2_KKT_TOL finite",
+  "D": "all numerical gates (FD/mode/KKT) and >=0.8 seeds recovery per truth x d; else stop E",
+  "E": "all E candidate/baseline fits converged KKT<=E_KKT_TOL finite; else stop F",
+  "F": "all F candidate/baseline fits converged KKT<=F_KKT_TOL finite; research-only single-animal shared latent",
+  "G": "development evaluation reported with fixed thresholds; no promotion this round regardless of outcome"
+ },
+ "historical_amei_thresholds": {
+  "note": "AMEI thresholds are recorded for historical comparison only and do not define ETGI gates.",
+  "source": "results/magi_hg/amei_v1_protocol.json (historical comparison only)"
+ },
+ "historical_fails": {
+  "results/magi_hg/nrc_bridge_b2_score.json": [
+   "B2-GH"
+  ],
+  "results/magi_hg/nrc_bridge_b4_score.json": [
+   "B4-MARGINAL"
+  ],
+  "results/magi_hg/p0d_quadrature_tail_audit_score.json": [
+   "G-ARCHIVE",
+   "G-QUAD",
+   "G-QUAD-XCHECK",
+   "G-TAIL"
+  ],
+  "results/magi_hg/p0d_v2_quadrature_tail_audit_score.json": [
+   "D2-ARCHIVE",
+   "D2-GH",
+   "D2-QUAD",
+   "D2-TAIL"
+  ],
+  "results/magi_hg/p0h_stationary_calibration_score.json": [
+   "H-CAL",
+   "H-VAR-ABS"
+  ],
+  "results/magi_hg/p0i_laplace_direct_score.json": [
+   "I-DATA",
+   "I-GRAD-FD"
+  ],
+  "results/magi_hg/p0k_nb_joint_r_score.json": [
+   "K-JOINT-GAIN"
+  ],
+  "results/magi_hg/p0l_variance_decomposition_score.json": [
+   "L-GH"
+  ],
+  "results/magi_hg/p0m_stationary_generation_audit_score.json": [
+   "M-GH",
+   "M-MC",
+   "M-SLOW"
+  ],
+  "results/magi_hg/p0n_gauge_whitening_score.json": [
+   "N-EQUIV",
+   "N-WHITEN-GAIN"
+  ],
+  "results/magi_hg/p0o_gradient_mode_audit_score.json": [
+   "O-PROFILE"
+  ]
+ },
+ "historical_fails_verified": {
+  "results/magi_hg/nrc_bridge_b2_score.json": {
+   "B2-GH": false
+  },
+  "results/magi_hg/nrc_bridge_b4_score.json": {
+   "B4-MARGINAL": false
+  },
+  "results/magi_hg/p0d_quadrature_tail_audit_score.json": {
+   "G-ARCHIVE": false,
+   "G-QUAD": false,
+   "G-QUAD-XCHECK": false,
+   "G-TAIL": false
+  },
+  "results/magi_hg/p0d_v2_quadrature_tail_audit_score.json": {
+   "D2-ARCHIVE": false,
+   "D2-GH": false,
+   "D2-QUAD": false,
+   "D2-TAIL": false
+  },
+  "results/magi_hg/p0h_stationary_calibration_score.json": {
+   "H-CAL": false,
+   "H-VAR-ABS": false
+  },
+  "results/magi_hg/p0i_laplace_direct_score.json": {
+   "I-DATA": false,
+   "I-GRAD-FD": false
+  },
+  "results/magi_hg/p0k_nb_joint_r_score.json": {
+   "K-JOINT-GAIN": false
+  },
+  "results/magi_hg/p0l_variance_decomposition_score.json": {
+   "L-GH": false
+  },
+  "results/magi_hg/p0m_stationary_generation_audit_score.json": {
+   "M-GH": false,
+   "M-MC": false,
+   "M-SLOW": false
+  },
+  "results/magi_hg/p0n_gauge_whitening_score.json": {
+   "N-EQUIV": false,
+   "N-WHITEN-GAIN": false
+  },
+  "results/magi_hg/p0o_gradient_mode_audit_score.json": {
+   "O-PROFILE": false
+  }
+ },
+ "historical_frozen": {
+  "docs/MAGI_HG_ANALYTIC_MOMENT_EMISSION_IDENTIFICATION_DESIGN.zh-CN.md": "c2f01434196bba73395b5ef9bc498c75d9940514bc4b0d0065feaa76989e2afc",
+  "docs/MAGI_HG_STOCHASTIC_TAIL_COVARIANCE_AUDIT_DESIGN.zh-CN.md": "43bbf4ac9baedc25d3716a353ef3374959ab892e189df258191581dda8cde822",
+  "results/magi_hg/amei_v1_protocol.json": "3884293c8258f133272f311eed3c5e57b3bab6e8843c66b7ca0fbf9b745f722c",
+  "results/magi_hg/amei_v1_score.json": "61b72539845e0123d5b378a61477652ee292fe0c8d7faa54c62a1cb2864c09a1",
+  "results/magi_hg/amei_v1_validation.json": "2fe4500d25225b9ccafbc4d7e4d6adae1cd3e04d44af2e6fb1e1fcf269a2ef70",
+  "results/magi_hg/nrc_bridge_b2_score.json": "d0f74d8664cb3b6f39403f3e28f5337b4bb2dce6991dca9fe2e2073af6211ae7",
+  "results/magi_hg/nrc_bridge_b4_score.json": "3fb35e52fc53f202d87b0de6505b877e721d65b5d48a9cfa641a4a99bedb5576",
+  "results/magi_hg/p0d_quadrature_tail_audit_score.json": "4d88a4da99d2f2ce48c5772952102241f669f0b937e55ae42189ca33d25c1e36",
+  "results/magi_hg/p0d_v2_quadrature_tail_audit_score.json": "986dab7c4a7470aa2f13d784c898fe8024aa39ab38bd94ab902909a3aaf44b67",
+  "results/magi_hg/p0h_stationary_calibration_score.json": "799945f404ddd0b2377528c05fc0b798ea2fc415f2e1d728408fc5145705d628",
+  "results/magi_hg/p0i_laplace_direct_score.json": "805009e2d2243ff5a8933559bb5d0e6bf847321f00cce9392fa5eb5a81c21ef3",
+  "results/magi_hg/p0k_nb_joint_r_score.json": "83f73aa2c9180d5e04b47e99cae5dd894b529837a96e288a70578939f9cfbf1b",
+  "results/magi_hg/p0l_variance_decomposition_score.json": "d216fe9206d8534c032cc328ca181605e54bca7a3c2e0767c6623c54c2187c9f",
+  "results/magi_hg/p0m_stationary_generation_audit_score.json": "52226ff07b10eefb2c240a6685abd9aa18a66e19a55a0f488c46077ab63d5633",
+  "results/magi_hg/p0n_gauge_whitening_score.json": "c15aa507272f24298dfd6f8f1d9d1066d6fc67d100b71d78dbff0f3f712166e1",
+  "results/magi_hg/p0o_gradient_mode_audit_score.json": "10854c10fde12bff3a57219a9b353ddd6b99f60a3e78b0e8df066afb59b874f0",
+  "results/magi_hg/stca_v1_protocol.json": "ff9906290b8d143463fefc868919d0eb2689cf0456beb5e56bac83cbbabbac3c",
+  "results/magi_hg/stca_v1_score.json": "97d7b91a40d3e1b08fa04144e9d559a85260898a06e7f537cd7db355faa6c1e1",
+  "results/magi_hg/stca_v1_validation.json": "a0ef1fb6913a63fe1df69a056aaf37b6c779af48afc67c2f769e2589c45cf200"
+ },
+ "historical_verified": {
+  "actual": {
+   "docs/MAGI_HG_ANALYTIC_MOMENT_EMISSION_IDENTIFICATION_DESIGN.zh-CN.md": "c2f01434196bba73395b5ef9bc498c75d9940514bc4b0d0065feaa76989e2afc",
+   "docs/MAGI_HG_STOCHASTIC_TAIL_COVARIANCE_AUDIT_DESIGN.zh-CN.md": "43bbf4ac9baedc25d3716a353ef3374959ab892e189df258191581dda8cde822",
+   "results/magi_hg/amei_v1_protocol.json": "3884293c8258f133272f311eed3c5e57b3bab6e8843c66b7ca0fbf9b745f722c",
+   "results/magi_hg/amei_v1_score.json": "61b72539845e0123d5b378a61477652ee292fe0c8d7faa54c62a1cb2864c09a1",
+   "results/magi_hg/amei_v1_validation.json": "2fe4500d25225b9ccafbc4d7e4d6adae1cd3e04d44af2e6fb1e1fcf269a2ef70",
+   "results/magi_hg/nrc_bridge_b2_score.json": "d0f74d8664cb3b6f39403f3e28f5337b4bb2dce6991dca9fe2e2073af6211ae7",
+   "results/magi_hg/nrc_bridge_b4_score.json": "3fb35e52fc53f202d87b0de6505b877e721d65b5d48a9cfa641a4a99bedb5576",
+   "results/magi_hg/p0d_quadrature_tail_audit_score.json": "4d88a4da99d2f2ce48c5772952102241f669f0b937e55ae42189ca33d25c1e36",
+   "results/magi_hg/p0d_v2_quadrature_tail_audit_score.json": "986dab7c4a7470aa2f13d784c898fe8024aa39ab38bd94ab902909a3aaf44b67",
+   "results/magi_hg/p0h_stationary_calibration_score.json": "799945f404ddd0b2377528c05fc0b798ea2fc415f2e1d728408fc5145705d628",
+   "results/magi_hg/p0i_laplace_direct_score.json": "805009e2d2243ff5a8933559bb5d0e6bf847321f00cce9392fa5eb5a81c21ef3",
+   "results/magi_hg/p0k_nb_joint_r_score.json": "83f73aa2c9180d5e04b47e99cae5dd894b529837a96e288a70578939f9cfbf1b",
+   "results/magi_hg/p0l_variance_decomposition_score.json": "d216fe9206d8534c032cc328ca181605e54bca7a3c2e0767c6623c54c2187c9f",
+   "results/magi_hg/p0m_stationary_generation_audit_score.json": "52226ff07b10eefb2c240a6685abd9aa18a66e19a55a0f488c46077ab63d5633",
+   "results/magi_hg/p0n_gauge_whitening_score.json": "c15aa507272f24298dfd6f8f1d9d1066d6fc67d100b71d78dbff0f3f712166e1",
+   "results/magi_hg/p0o_gradient_mode_audit_score.json": "10854c10fde12bff3a57219a9b353ddd6b99f60a3e78b0e8df066afb59b874f0",
+   "results/magi_hg/stca_v1_protocol.json": "ff9906290b8d143463fefc868919d0eb2689cf0456beb5e56bac83cbbabbac3c",
+   "results/magi_hg/stca_v1_score.json": "97d7b91a40d3e1b08fa04144e9d559a85260898a06e7f537cd7db355faa6c1e1",
+   "results/magi_hg/stca_v1_validation.json": "a0ef1fb6913a63fe1df69a056aaf37b6c779af48afc67c2f769e2589c45cf200"
+  },
+  "all_ok": true,
+  "count": 19,
+  "name": "historical_frozen"
+ },
+ "hold_note": "AMEI P1 continues HOLD (P1-FREEGEN=false); HNU1, high-dimensional nonlinearity, and real joint drift remain HOLD; no promotion this round.",
+ "outputs": {
+  "a_path": "results/magi_hg/etgi_v1_a_transfer.json",
+  "b_path": "results/magi_hg/etgi_v1_b_clamp.json",
+  "c2_cells_dir": "results/magi_hg/etgi_v1_c2_cells",
+  "c_path": "results/magi_hg/etgi_v1_c_emission.json",
+  "d_path": "results/magi_hg/etgi_v1_d_synthetic.json",
+  "e_path": "results/magi_hg/etgi_v1_e_fit.json",
+  "f_path": "results/magi_hg/etgi_v1_f_fit.json",
+  "g_path": "results/magi_hg/etgi_v1_g_eval.json",
+  "protocol_path": "results/magi_hg/etgi_v1_protocol.json",
+  "results_report_path": "docs/MAGI_HG_ETGI_V1_RESULTS.zh-CN.md",
+  "score_path": "results/magi_hg/etgi_v1_score.json",
+  "validation_path": "results/magi_hg/etgi_v1_validation.json"
+ },
+ "promotion": "none",
+ "protocol_path": "results/magi_hg/etgi_v1_protocol.json",
+ "protocol_semantics": {
+  "derived_artifacts": "protocol_sha256 equals canonical body SHA of frozen protocol",
+  "protocol_file_sha256": "raw file bytes SHA stored separately",
+  "protocol_sha256": "canonical body SHA excluding protocol_sha256 field"
+ },
+ "protocol_sha256": "96a6dc6a76e5766ac08a52834d2f638c66dc93c7a86214425bff2197d8294346",
+ "real_panel_joint_fit_authorized": false,
+ "real_panel_joint_fit_executed": false,
+ "same_mice_caveat": "All six animals are the same historical mice across endpoints/dimensions; this is not independent cohort replication.",
+ "schema": "magi_hg.etgi_v1.protocol.v1",
+ "scored": false,
+ "status_text": "\u5f85\u5b9e\u73b0\u53ca\u51bb\u7ed3\uff1b\u975e\u6b63\u5f0f score"
+}

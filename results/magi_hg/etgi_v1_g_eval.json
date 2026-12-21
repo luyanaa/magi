@@ -1,0 +1,93 @@
+{
+ "all_finite": true,
+ "amei_p1_freegen": false,
+ "amei_p1_status": "HOLD",
+ "animals": {},
+ "baseline_commit": "7f3d0b4c4c2f218d54f75bbbae8759eb5794a372",
+ "blocked_by": [
+  "F"
+ ],
+ "blocked_by_f_gate": true,
+ "blocked_reasons": [
+  "f_gate_not_passed"
+ ],
+ "bootstrap": {},
+ "command": "formal",
+ "created_utc": "2026-12-21T04:36:12Z",
+ "design_sha256": "05c4a6eed0d4c0615b845e5e4cdb94d7eec501ffc67ee5575c16604238fa2e62",
+ "dev_caveat": "historical six-animal test repeatedly used; development evaluation only, not independent confirmation",
+ "fits": [],
+ "freegen": {},
+ "frozen_checks": {
+  "all_ok": true,
+  "design_sha256": "05c4a6eed0d4c0615b845e5e4cdb94d7eec501ffc67ee5575c16604238fa2e62",
+  "design_sha_ok": true,
+  "file_sha256": "103c7284dc34f468108a5ea0d3441803372c0d79681e64c84c62aa4c9dbedc9a",
+  "protocol_body_sha256": "96a6dc6a76e5766ac08a52834d2f638c66dc93c7a86214425bff2197d8294346",
+  "protocol_canonical_body_sha_ok": true,
+  "protocol_file_sha256": "103c7284dc34f468108a5ea0d3441803372c0d79681e64c84c62aa4c9dbedc9a",
+  "protocol_present": true,
+  "protocol_sha_equals_canonical_body_sha": true
+ },
+ "g_gate": {
+  "blocked_by": [
+   "F"
+  ],
+  "blocked_by_f_gate": true,
+  "gates": {
+   "all_ok": false,
+   "blocked_by_f_gate": true
+  },
+  "pass": false
+ },
+ "gate_c_fixed": {
+  "passed": false,
+  "reason": "promotion fixed not passed this round"
+ },
+ "gates": {
+  "all_ok": false,
+  "blocked_by_f_gate": true
+ },
+ "module": "etgi_v1_g_eval",
+ "no_promotion_note": "ETGI v1 formal protocol explicitly forbids any promotion in this round.",
+ "promotion": "none",
+ "promotion_gate": {
+  "passed": false,
+  "promotion": "none",
+  "scored": false
+ },
+ "protocol_body_sha256": "96a6dc6a76e5766ac08a52834d2f638c66dc93c7a86214425bff2197d8294346",
+ "protocol_file_sha256": "103c7284dc34f468108a5ea0d3441803372c0d79681e64c84c62aa4c9dbedc9a",
+ "protocol_sha256": "96a6dc6a76e5766ac08a52834d2f638c66dc93c7a86214425bff2197d8294346",
+ "real_panel_joint_fit_authorized": false,
+ "real_panel_joint_fit_executed": false,
+ "runtime_seconds": 0.0,
+ "same_mice_caveat": "All six animals are the same historical mice across endpoints/dimensions; this is not independent cohort replication.",
+ "schema": "magi_hg.etgi_v1.g_eval.v1",
+ "scored": false,
+ "status_text": "\u5f85\u5b9e\u73b0\u53ca\u51bb\u7ed3\uff1b\u975e\u6b63\u5f0f score",
+ "thresholds": {
+  "G_BOOT_B": 200,
+  "G_BOOT_BLOCK": 20,
+  "G_COV_GH_ORDER": 32,
+  "G_COV_REL_FROB_TOL": 0.25,
+  "G_CUM_H": 8,
+  "G_FREEGEN_DRAWS": 16,
+  "G_FREEGEN_STEPS": 280,
+  "G_LAG1_ABS_TOL": 0.1,
+  "G_LAGS": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "G_NLL_IMPROVE_TOL": 0.01,
+  "G_PIT_KS_TOL": 0.05,
+  "G_PIT_MEAN_TOL": 0.05,
+  "G_PIT_ORDER": 128,
+  "G_PIT_VAR_TOL": 0.02,
+  "G_TAIL_ABS_TOL": 0.05
+ }
+}
