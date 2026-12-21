@@ -1,0 +1,288 @@
+{
+ "all_finite": true,
+ "all_pass": true,
+ "baseline_commit": "7f3d0b4c4c2f218d54f75bbbae8759eb5794a372",
+ "checks": {
+  "complete_546_ok": true,
+  "concave_mode_certs_ok": true,
+  "preserve_7layer_and_m8_ok": true,
+  "protocol_ok": true,
+  "r0_oracle_ok": true,
+  "result_protocol_sha_match": true,
+  "smc_stability_ok": true,
+  "spot_replay_ok": true,
+  "strict_finite_raw_ok": true
+ },
+ "clock_and_covariate_note": "All 7/7 mice pass AP clock verification and have gcons_status='no_overlap_all_windows'. 3/7 mice (PL033, PL050, UCLA048) pass all wheel coverage gates; the other 4 fail wheel_max_gap (no behavioral covariates are used in this pure neural count model). Primary summaries report both all 7/7 mice and the 3/7 wheel-complete subset separately.",
+ "cohort_caveat": "7 sealed IBL Neuropixels mice (CSH_ZAD_025, DY_009, DY_016, KS043, PL033, PL050, UCLA048) are disjoint from the historical 6 ETGI v1 mice, but were previously used in M6/M7/M8 development; this is a strictly future out-of-sample evaluation (+60 s gap) on a sealed development cohort, not an untouched external confirmation cohort.",
+ "concave_certs": {
+  "failures": [],
+  "ok": 308,
+  "total": 308
+ },
+ "d1_preserved_failed": true,
+ "d1r_phase1_preserved": true,
+ "d1r_phase2_preserved": true,
+ "d1r_phase3_preserved": true,
+ "design_sha256": "a450e36491112bf51d0b5a0f3a091f9ba3f1eac7e693b0c0d99a8e8741cc19d6",
+ "diagnostic_phantom_audit_only": true,
+ "fit_counts": {
+  "R1_A": 378,
+  "R1_B": 56,
+  "R1_C": 112,
+  "total": 546
+ },
+ "m8_manifest_sha256": "c62018da862aac99c929d1212d45ab0e87b521f62b6903ce22b015db0fab83e3",
+ "nonlogconcave_nb_deployment_authorized": false,
+ "plan_sha256": "66b3b6e6ba3fff77dd06678726c80b0ac7844bdb8252f6c39ece6d15d490a7ef",
+ "prerequisite_errors": [],
+ "promotion": "none",
+ "protocol_errors": [],
+ "protocol_file_sha256": "0c45f4d60f0411ff52634373b2f1c882ad6f062638ce25999f999e4940f6f942",
+ "protocol_path": "results/magi_hg/etgi_v2_real1_protocol.json",
+ "protocol_sha256": "6032701aa0b810970126d1b2d8e6ce9c197ecaa473a2006650efd209fee43919",
+ "raw_nonfinite_tokens": {
+  "protocol": 0,
+  "results": 0
+ },
+ "real_panel_joint_fit_authorized": true,
+ "real_panel_joint_fit_executed": true,
+ "schema": "magi_hg.etgi_v2.real1.validation.v1",
+ "schema_protocol": "magi_hg.etgi_v2.real1.protocol.v1",
+ "scored": false,
+ "smc_stability": {
+  "max_abs_diff_4096_vs_2048": 0.000780740336517205,
+  "n_models": 28,
+  "tol": 0.01,
+  "violations": []
+ },
+ "spot_replay": {
+  "checks": [
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_50ms_M3:H0_Pois"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_50ms_M3:H0_NB"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_50ms_M3:poisson:grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_50ms_M3:poisson:lap2"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_50ms_M3:nb:grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_50ms_M3:nb:lap2"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_250ms_M3:H0_Pois"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_250ms_M3:H0_NB"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_250ms_M3:poisson:grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_250ms_M3:poisson:lap2"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_250ms_M3:nb:grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_250ms_M3:nb:lap2"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:pop_250ms_M8:H0_Pois"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:pop_250ms_M8:H0_NB"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:pop_250ms_M8:poisson:grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:pop_250ms_M8:poisson:lap2"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:pop_250ms_M8:nb:grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:pop_250ms_M8:nb:lap2"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_50ms_M3:softplus_nb:exact_grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:sparse_50ms_M3:exp_linear_nb:exact_grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:pop_250ms_M8:softplus_nb:exact_grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "DY_009:pop_250ms_M8:exp_linear_nb:exact_grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_50ms_M3:H0_Pois"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_50ms_M3:H0_NB"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_50ms_M3:poisson:grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_50ms_M3:poisson:lap2"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_50ms_M3:nb:grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_50ms_M3:nb:lap2"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_250ms_M3:H0_Pois"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_250ms_M3:H0_NB"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_250ms_M3:poisson:grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_250ms_M3:poisson:lap2"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_250ms_M3:nb:grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_250ms_M3:nb:lap2"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:pop_250ms_M8:H0_Pois"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:pop_250ms_M8:H0_NB"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:pop_250ms_M8:poisson:grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:pop_250ms_M8:poisson:lap2"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:pop_250ms_M8:nb:grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:pop_250ms_M8:nb:lap2"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_50ms_M3:softplus_nb:exact_grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:sparse_50ms_M3:exp_linear_nb:exact_grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:pop_250ms_M8:softplus_nb:exact_grid"
+   },
+   {
+    "abs_diff": 0.0,
+    "ok": true,
+    "tag": "UCLA048:pop_250ms_M8:exp_linear_nb:exact_grid"
+   }
+  ],
+  "max_abs_diff": 0.0,
+  "n_checks": 44,
+  "tol": 1e-10
+ },
+ "status_text": "ETGI v2 Real-Mouse Phase 1 (7 只封存 IBL 小鼠：Exp-Poisson/Exp-NB Laplace-1/2 vs Grid，d=2 P_inf=I_2 Sym^3 Laplace-2，以及非对数凹 NB 幻象峰护栏审计)；scored=false；promotion=none；非对数凹 NB 禁止部署",
+ "v1_preserved_failed": true
+}
