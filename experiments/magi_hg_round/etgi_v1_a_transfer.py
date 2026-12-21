@@ -386,6 +386,108 @@ def _boot_indices(T, block, B, animal, window, stat):
         idx[b] = seq[:T]
     return idx
 
+_BAYES_WEIGHT_FLOOR = float(C.A_BAYES_BOOT_WEIGHT_FLOOR)
+
+
+def _bayes_block_weights(T, block, B, animal, window, stat):
+    """Positive exponential block weights on the original circular time order."""
+    blocks = int(math.ceil(float(T) / float(block)))
+    out = np.empty((B, T), dtype=np.float64)
+    for b in range(B):
+        rng = np.random.default_rng(
+            C.etgi_seed(C.A_BOOT_SEED_PREFIX, animal, window, stat, b))
+        shift = int(rng.integers(0, T))
+        block_w = rng.exponential(scale=1.0, size=blocks) + _BAYES_WEIGHT_FLOOR
+        seq_w = np.repeat(block_w, block)[:T]
+        w = np.empty(T, dtype=np.float64)
+        w[(shift + np.arange(T, dtype=np.int64)) % T] = seq_w
+        out[b] = w
+    return out
+
+
+def _weighted_mean_var(X, w):
+    X = np.asarray(X, dtype=np.float64)
+    w = np.asarray(w, dtype=np.float64)
+    T, m = X.shape
+    mu_out = np.full(m, np.nan, dtype=np.float64)
+    var_out = np.full(m, np.nan, dtype=np.float64)
+    if T < 2 or w.shape[0] != T:
+        return mu_out, var_out
+    sw = float(np.sum(w))
+    if (not math.isfinite(sw)) or sw <= 0.0:
+        return mu_out, var_out
+    p = w / sw
+    den = 1.0 - float(np.sum(p * p))
+    if (not math.isfinite(den)) or den <= TOL_ZERO:
+        return mu_out, var_out
+    mu = np.sum(p[:, None] * X, axis=0)
+    Xc = X - mu
+    var = np.sum(p[:, None] * Xc * Xc, axis=0) / den
+    mu_out[:] = mu
+    var_out[:] = var
+    return mu_out, var_out
+
+
+def _weighted_corr_matrix(X, w):
+    X = np.asarray(X, dtype=np.float64)
+    w = np.asarray(w, dtype=np.float64)
+    T, m = X.shape
+    out = np.full((m, m), np.nan, dtype=np.float64)
+    if T < 2 or w.shape[0] != T:
+        return out
+    sw = float(np.sum(w))
+    if (not math.isfinite(sw)) or sw <= 0.0:
+        return out
+    p = w / sw
+    den = 1.0 - float(np.sum(p * p))
+    if (not math.isfinite(den)) or den <= TOL_ZERO:
+        return out
+    mu = np.sum(p[:, None] * X, axis=0)
+    Xc = X - mu
+    var = np.sum(p[:, None] * Xc * Xc, axis=0) / den
+    ok = np.isfinite(var) & (var > TOL_ZERO)
+    cov = ((Xc * p[:, None]).T @ Xc) / den
+    sd = np.sqrt(np.where(ok, var, 1.0))
+    rho = cov / np.outer(sd, sd)
+    valid = np.isfinite(rho) & np.outer(ok, ok)
+    out[valid] = rho[valid]
+    for i in range(m):
+        if ok[i]:
+            out[i, i] = 1.0
+    return out
+
+
+def _weighted_corr(x, y, w):
+    x = np.asarray(x, dtype=np.float64)
+    y = np.asarray(y, dtype=np.float64)
+    w = np.asarray(w, dtype=np.float64)
+    n = x.shape[0]
+    if n < 2 or y.shape[0] != n or w.shape[0] != n:
+        return None
+    sw = float(np.sum(w))
+    if (not math.isfinite(sw)) or sw <= 0.0:
+        return None
+    p = w / sw
+    den = 1.0 - float(np.sum(p * p))
+    if (not math.isfinite(den)) or den <= TOL_ZERO:
+        return None
+    mx = float(np.sum(p * x))
+    my = float(np.sum(p * y))
+    xc = x - mx
+    yc = y - my
+    vx = float(np.sum(p * xc * xc)) / den
+    vy = float(np.sum(p * yc * yc)) / den
+    if (not math.isfinite(vx)) or (not math.isfinite(vy)):
+        return None
+    if vx <= TOL_ZERO or vy <= TOL_ZERO:
+        return None
+    cov = float(np.sum(p * xc * yc)) / den
+    den_r = math.sqrt(vx) * math.sqrt(vy)
+    if (not math.isfinite(den_r)) or den_r <= 0.0:
+        return None
+    r = cov / den_r
+    return r if math.isfinite(r) else None
+
 
 def _percentile_ci(vals):
     a = np.asarray(vals, dtype=np.float64)
@@ -677,6 +779,7 @@ def build_results():
             "A_BOOT_B": int(C.A_BOOT_B),
             "A_BOOT_BLOCK": int(C.A_BOOT_BLOCK),
             "A_BOOT_CI": float(C.A_BOOT_CI),
+            "A_BAYES_BOOT_WEIGHT_FLOOR": float(C.A_BAYES_BOOT_WEIGHT_FLOOR),
             "A_BOOT_SEED_PREFIX": C.A_BOOT_SEED_PREFIX,
             "LAGS_A": [int(x) for x in C.LAGS_A],
         },
@@ -1142,7 +1245,7 @@ def _run_obs_only_bootstrap(obs, animal):
     T = obs.shape[0]
     Bn = int(C.A_BOOT_B)
     block = int(C.A_BOOT_BLOCK)
-    idx = _boot_indices(T, block, Bn, animal, "eval_obs", "obs")
+    weights = _bayes_block_weights(T, block, Bn, animal, "eval_obs", "obs")
     samples = {
         "mean": np.full((Bn, M), np.nan),
         "var_ddof1": np.full((Bn, M), np.nan),
@@ -1150,20 +1253,22 @@ def _run_obs_only_bootstrap(obs, animal):
         "lag": np.full((Bn, M, len(C.LAGS_A)), np.nan),
     }
     for b in range(Bn):
-        o = obs[idx[b]]
-        samples["mean"][b] = np.mean(o, axis=0)
-        samples["var_ddof1"][b] = np.var(o, axis=0, ddof=1)
-        samples["rho"][b] = _corr_matrix(o)
+        w = weights[b]
+        samples["mean"][b], samples["var_ddof1"][b] = _weighted_mean_var(obs, w)
+        samples["rho"][b] = _weighted_corr_matrix(obs, w)
         for ki, k in enumerate(C.LAGS_A):
-            x, y = _lag_series(o, k)
+            x, y = _lag_series(obs, k)
+            wk = w[:x.shape[0]]
             for i in range(M):
-                r = _corr(x[:, i], y[:, i])
+                r = _weighted_corr(x[:, i], y[:, i], wk)
                 if r is not None:
                     samples["lag"][b, i, ki] = r
     point = _compute_obs_stats(obs)
     out = {
         "B": Bn, "block": block, "ci": float(C.A_BOOT_CI),
         "seed_prefix": C.A_BOOT_SEED_PREFIX,
+        "method": "positive_weight_bayesian_circular_block",
+        "weight_floor": float(C.A_BAYES_BOOT_WEIGHT_FLOOR),
         "latent_length": None, "obs_length": int(T), "paired_obs": False,
         "mean": {}, "var_ddof1": {},
         "rho": _matrix_with_ci(point["rho"], samples["rho"]),

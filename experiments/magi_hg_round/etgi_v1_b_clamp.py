@@ -1340,13 +1340,13 @@ def build_document(protocol_ctx=None):
         scan["_raw_eval"] = raw_eval
         animal_scans.append(scan)
     selection, aggregate = _best_rmin_from_scan(animal_scans)
-    for scan, sel in zip(animal_scans, selection):
+    for scan in animal_scans:
         sel_fresh = {}
         raw_eval = scan.get("_raw_eval")
         for model in REPRO_MODELS:
             sel_fresh[model] = {}
             for mode in MODES:
-                rmin = sel[model][mode]["selected_rmin"]
+                rmin = selection[model][mode]["selected_rmin"]
                 if rmin is None or raw_eval is None:
                     sel_fresh[model][mode] = None
                     continue

@@ -25,6 +25,7 @@
  },
  "constants": {
   "a_alpha_tol": 1e-09,
+  "a_bayes_boot_weight_floor": 1e-12,
   "a_boot_b": 200,
   "a_boot_block": 20,
   "a_boot_ci": 0.95,
@@ -396,7 +397,7 @@
   "total_bins": 720
  },
  "design_doc": "docs/MAGI_HG_ETGI_V1_DESIGN.zh-CN.md",
- "design_sha256": "05c4a6eed0d4c0615b845e5e4cdb94d7eec501ffc67ee5575c16604238fa2e62",
+ "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
  "frozen_checks": {
   "all_ok": true,
   "bridge_frozen_all_ok": true,
@@ -409,20 +410,20 @@
   "bridge_readonly_all_ok": true,
   "count_cache_path": "/tmp/magi_p0_counts_cache.npz",
   "count_cache_sha256": "66feca13407f5ebab9b45bf06b6e12aec0bcfca88680072a80030d8b536046d5",
-  "design_sha256": "05c4a6eed0d4c0615b845e5e4cdb94d7eec501ffc67ee5575c16604238fa2e62",
+  "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
   "design_sha_ok": true,
   "etgi_core_code_sha256": {
-   "experiments/magi_hg_round/etgi_v1_a_transfer.py": "2089cb3df70187d09444dd0e3117655e3af1fdc3ab4f555fb62e43213a7bd26d",
-   "experiments/magi_hg_round/etgi_v1_b_clamp.py": "b4658550732cd005ee248f1661c24fb40ac354a78ed50cc8e1fff262ee09ab2e",
+   "experiments/magi_hg_round/etgi_v1_a_transfer.py": "f13954d1010681815540cd21b965f238a2292c84de1a41c3f9b435c85df6a517",
+   "experiments/magi_hg_round/etgi_v1_b_clamp.py": "a3ff9627bc261d133a91c0374627f2be755bc8a2b2b6efe2e74d17de717b0a26",
    "experiments/magi_hg_round/etgi_v1_c_emission.py": "1ac38546d35ed38ebb9703d14ff4df160f3b70cb9069e972212dd6a93b8b5740",
-   "experiments/magi_hg_round/etgi_v1_common.py": "796b8065363776c5e9573872004955a829d65aa8bd0f299767359eb5dad26c5b",
+   "experiments/magi_hg_round/etgi_v1_common.py": "d7e395ec9388df1d3aceb15c46f99685fd8e2022e3303216c9b9f108807dca3d",
    "experiments/magi_hg_round/etgi_v1_d_synthetic.py": "05ee60684cf0ce4380a1040bf47bbdb5f372d373bc7884ac02338c55f6f31212",
    "experiments/magi_hg_round/etgi_v1_e_fit.py": "103121959ab081c0398bb414eb81b8c092a6368a0ce6c5161c4329cee09f5c81",
    "experiments/magi_hg_round/etgi_v1_f_fit.py": "ab0d0e33e92d4d202df43841ec477450d24dbc08c6f57665f4117804b8eae25c",
    "experiments/magi_hg_round/etgi_v1_g_eval.py": "971b3c3b089ebb4670c53445f1c31e90ff118cc8775511541839068574e6063b",
    "experiments/magi_hg_round/etgi_v1_laplace.py": "24640a3d7b61cc7f41b788f48045d83e0d752dd4117f92faa2a123efd6d8c8bb",
    "experiments/magi_hg_round/etgi_v1_score.py": "c3b42d593a12cab9d1624c6e176c4fad9b373ff086ec7d08290dc923fe18d1f3",
-   "scripts/magi_hg_etgi_v1_freeze_protocol.py": "264423a9c6313cc6fb7dc3950f59e1506a7e19d61aa848c1b146891077fe254c"
+   "scripts/magi_hg_etgi_v1_freeze_protocol.py": "b4ee8c9e74e487f30c0e307abcd8e35de37c1ec205bc5942f2a7cd64a54de37f"
   },
   "historical_all_ok": true,
   "historical_count": 19,
@@ -603,7 +604,7 @@
   "protocol_file_sha256": "raw file bytes SHA stored separately",
   "protocol_sha256": "canonical body SHA excluding protocol_sha256 field"
  },
- "protocol_sha256": "96a6dc6a76e5766ac08a52834d2f638c66dc93c7a86214425bff2197d8294346",
+ "protocol_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
  "real_panel_joint_fit_authorized": false,
  "real_panel_joint_fit_executed": false,
  "same_mice_caveat": "All six animals are the same historical mice across endpoints/dimensions; this is not independent cohort replication.",

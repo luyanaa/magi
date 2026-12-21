@@ -15,7 +15,7 @@ from experiments.magi_hg_round import nrc_bridge_common as B
 from experiments.magi_hg_round import etgi_v1_laplace as L
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_DESIGN_SHA = "05c4a6eed0d4c0615b845e5e4cdb94d7eec501ffc67ee5575c16604238fa2e62"
+EXPECTED_DESIGN_SHA = "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196"
 SCHEMA = "magi_hg.etgi_v1.protocol.v1"
 DESIGN_DOC = "docs/MAGI_HG_ETGI_V1_DESIGN.zh-CN.md"
 
@@ -290,6 +290,7 @@ def main() -> dict:
         "a_nb_r": float(C.A_NB_R),
         "a_boot_seed_prefix": C.A_BOOT_SEED_PREFIX,
         "a_boot_ci": float(C.A_BOOT_CI),
+        "a_bayes_boot_weight_floor": float(C.A_BAYES_BOOT_WEIGHT_FLOOR),
         "b_archive_order": int(C.B_ARCHIVE_ORDER),
         "b_archive_abs_tol": float(C.B_ARCHIVE_ABS_TOL),
         "b_archive_rel_tol": float(C.B_ARCHIVE_REL_TOL),

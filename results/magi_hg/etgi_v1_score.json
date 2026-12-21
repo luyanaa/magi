@@ -21,12 +21,12 @@
    "errors": [],
    "exists": true,
    "finite_ok": true,
-   "gate_ok": false,
+   "gate_ok": true,
    "gates": {
     "all_numeric_finite": true,
-    "all_ok": false,
+    "all_ok": true,
     "alpha_unit_ok": true,
-    "bootstrap_complete": false,
+    "bootstrap_complete": true,
     "complete_72": true,
     "correlations_complete_finite": true,
     "gh_cross_ok": true,
@@ -39,43 +39,49 @@
    "raw_nonfinite_tokens": [],
    "raw_parse_error": null,
    "schema": "magi_hg.etgi_v1.a_transfer.v1",
-   "sha256": "a2e2ee39a77abbd449bbbd11c7b2656ec261d2da6ed2a40c2bef2d32e32ef210",
+   "sha256": "88f01aa352cc2c154902fd0e5312deecefb2e3d24f0100b9ac83bd8f15c8adf1",
    "stage": "A"
   },
   "B": {
    "all_finite": true,
-   "blocked": true,
-   "blocked_by": [
-    "A"
-   ],
+   "blocked": false,
+   "blocked_by": [],
    "blocked_flags": {
-    "blocked_by_a_gate": true
+    "blocked_by_a_gate": false
    },
    "errors": [],
    "exists": true,
    "finite_ok": true,
-   "gate_ok": false,
+   "gate_ok": true,
    "gates": {
-    "all_ok": false,
-    "blocked_by_a_gate": true
+    "all_finite": true,
+    "all_ok": true,
+    "archive_sha_ok": true,
+    "clamp_attribution_reported": true,
+    "fresh_covariance_lag_finite": true,
+    "pit_illegal_zero": true,
+    "protocol_frozen": true,
+    "reproduction_all_finite": true,
+    "reproduction_counts_exact": true,
+    "reproduction_fields_complete_tol": true,
+    "scan_all_finite": true,
+    "scan_complete": true,
+    "sensitivity_order_repro_finite": true
    },
    "path": "results/magi_hg/etgi_v1_b_clamp.json",
    "raw_nonfinite_tokens": [],
    "raw_parse_error": null,
    "schema": "magi_hg.etgi_v1.b_clamp.v1",
-   "sha256": "9dd0783d6af81c762c40dd3ff1dc30e5070afab8b7aafc6cef7dea9c013455fe",
+   "sha256": "3ccd9af5702a3999c8a3bce9e057abdf275a0f6bb751858e6a67fb49e6cf42d5",
    "stage": "B"
   },
   "C": {
-   "all_finite": true,
-   "blocked": true,
-   "blocked_by": [
-    "A",
-    "B"
-   ],
+   "all_finite": false,
+   "blocked": false,
+   "blocked_by": [],
    "blocked_flags": {
-    "blocked_by_a_gate": true,
-    "blocked_by_b_gate": true
+    "blocked_by_a_gate": false,
+    "blocked_by_b_gate": false
    },
    "errors": [],
    "exists": true,
@@ -83,27 +89,29 @@
    "gate_ok": false,
    "gates": {
     "all_ok": false,
-    "blocked_by_a_gate": true,
-    "blocked_by_b_gate": true
+    "c1_conditional_mean_finite": true,
+    "c1_consistency_all_ok": true,
+    "c1_profile_complete": true,
+    "c2_all_finite": false,
+    "c2_all_fits_converged_kkt": false,
+    "j3_complete": true
    },
    "path": "results/magi_hg/etgi_v1_c_emission.json",
    "raw_nonfinite_tokens": [],
    "raw_parse_error": null,
    "schema": "magi_hg.etgi_v1.c_emission.v1",
-   "sha256": "fff352efaa7132c1bc3367dd59c7b256c5430fc0bdc4652dc3106d1e10299b5c",
+   "sha256": "c138ecc6e5ae4c1aad2449e0e7db393064892f639bb7b6e9a91da9f127bb0569",
    "stage": "C"
   },
   "D": {
    "all_finite": true,
    "blocked": true,
    "blocked_by": [
-    "A",
-    "B",
     "C"
    ],
    "blocked_flags": {
-    "blocked_by_a_gate": true,
-    "blocked_by_b_gate": true,
+    "blocked_by_a_gate": false,
+    "blocked_by_b_gate": false,
     "blocked_by_c_gate": true
    },
    "errors": [],
@@ -112,15 +120,13 @@
    "gate_ok": false,
    "gates": {
     "all_ok": false,
-    "blocked_by_a_gate": true,
-    "blocked_by_b_gate": true,
     "blocked_by_c_gate": true
    },
    "path": "results/magi_hg/etgi_v1_d_synthetic.json",
    "raw_nonfinite_tokens": [],
    "raw_parse_error": null,
    "schema": "magi_hg.etgi_v1.d_synthetic.v1",
-   "sha256": "6d24f00cf95d5459d776c8b31ed589aac40eb47dadf93ac3fc9e7c04fbd6412e",
+   "sha256": "4dbe8d589d3dfff5c1b4b75fec0423e992606f28c96a9dd3645ec8708e1db815",
    "stage": "D"
   },
   "E": {
@@ -145,7 +151,7 @@
    "raw_nonfinite_tokens": [],
    "raw_parse_error": null,
    "schema": "magi_hg.etgi_v1.e_fit.v1",
-   "sha256": "be6007dfbb18c33c2c4a28fa08bb19b11231f982516d6babe749d43ac4941b66",
+   "sha256": "473a1f886b26563937929d6081169bd3d3ba92389a1b97779c59e204789b3ce5",
    "stage": "E"
   },
   "F": {
@@ -175,7 +181,7 @@
    "raw_nonfinite_tokens": [],
    "raw_parse_error": null,
    "schema": "magi_hg.etgi_v1.f_fit.v1",
-   "sha256": "09143e37beecf82ab12ed0748bdf635628977814b26c8f008219e69f36a1f776",
+   "sha256": "4d738c2a17a61abb186da16cc2439fd2f56f4ac495aa6d4373c9ec1169521e56",
    "stage": "F"
   },
   "G": {
@@ -199,7 +205,7 @@
    "raw_nonfinite_tokens": [],
    "raw_parse_error": null,
    "schema": "magi_hg.etgi_v1.g_eval.v1",
-   "sha256": "efa6bc8ce1a582671944205bc86ae5e09a7ff7296f685725c8aedc654cbf5b0b",
+   "sha256": "99df45b1324c16ab0f1d152f578003dd2cbe80379f81f4f4eafa8dc989937f0e",
    "stage": "G"
   }
  },
@@ -209,92 +215,104 @@
   "c2_cells_ok": true,
   "cells": {
    "CSH_ZAD_029": {
-    "all_finite": null,
+    "all_finite": false,
     "animal": "CSH_ZAD_029",
     "errors": [],
-    "exists": false,
-    "finite_ok": false,
-    "models_bad": [],
-    "models_ok": null,
+    "exists": true,
+    "finite_ok": true,
+    "models_bad": [
+     "baseline_exp_poisson",
+     "selected"
+    ],
+    "models_ok": false,
     "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_CSH_ZAD_029.json",
     "raw_nonfinite_tokens": [],
     "raw_parse_error": null,
-    "schema": null,
-    "sha256": null
+    "schema": "magi_hg.etgi_v1.c2_cell.v1",
+    "sha256": "f6f356760d97aaff80d42d04b74462bb8f21ff368293f139d5189cfaa35b69a3"
    },
    "KS094": {
-    "all_finite": null,
+    "all_finite": false,
     "animal": "KS094",
     "errors": [],
-    "exists": false,
-    "finite_ok": false,
-    "models_bad": [],
-    "models_ok": null,
+    "exists": true,
+    "finite_ok": true,
+    "models_bad": [
+     "baseline_exp_poisson",
+     "selected"
+    ],
+    "models_ok": false,
     "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_KS094.json",
     "raw_nonfinite_tokens": [],
     "raw_parse_error": null,
-    "schema": null,
-    "sha256": null
+    "schema": "magi_hg.etgi_v1.c2_cell.v1",
+    "sha256": "ec4a097f7d0f7e4146c3c5f2f66f2552a9dd2b9cc171db29545eb1105254b1c1"
    },
    "UCLA034": {
-    "all_finite": null,
+    "all_finite": false,
     "animal": "UCLA034",
     "errors": [],
-    "exists": false,
-    "finite_ok": false,
-    "models_bad": [],
-    "models_ok": null,
+    "exists": true,
+    "finite_ok": true,
+    "models_bad": [
+     "selected"
+    ],
+    "models_ok": false,
     "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_UCLA034.json",
     "raw_nonfinite_tokens": [],
     "raw_parse_error": null,
-    "schema": null,
-    "sha256": null
+    "schema": "magi_hg.etgi_v1.c2_cell.v1",
+    "sha256": "5eb550969dba47646997b877ee8aa1449c888bd2b284ea1a800f76f79e5c071f"
    },
    "ZFM-02373": {
-    "all_finite": null,
+    "all_finite": false,
     "animal": "ZFM-02373",
     "errors": [],
-    "exists": false,
-    "finite_ok": false,
-    "models_bad": [],
-    "models_ok": null,
+    "exists": true,
+    "finite_ok": true,
+    "models_bad": [
+     "selected"
+    ],
+    "models_ok": false,
     "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_ZFM-02373.json",
     "raw_nonfinite_tokens": [],
     "raw_parse_error": null,
-    "schema": null,
-    "sha256": null
+    "schema": "magi_hg.etgi_v1.c2_cell.v1",
+    "sha256": "ff1a9511398a9b1a194763ca5e614c3889ac0c12523bde6fab515e3b4fd5af63"
    },
    "ZM_2240": {
-    "all_finite": null,
+    "all_finite": true,
     "animal": "ZM_2240",
     "errors": [],
-    "exists": false,
-    "finite_ok": false,
+    "exists": true,
+    "finite_ok": true,
     "models_bad": [],
-    "models_ok": null,
+    "models_ok": true,
     "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_ZM_2240.json",
     "raw_nonfinite_tokens": [],
     "raw_parse_error": null,
-    "schema": null,
-    "sha256": null
+    "schema": "magi_hg.etgi_v1.c2_cell.v1",
+    "sha256": "3af304d44217d48f081cd71f44863d38946a18a5cb53d80733086a2b887764a9"
    },
    "ZM_2241": {
-    "all_finite": null,
+    "all_finite": false,
     "animal": "ZM_2241",
     "errors": [],
-    "exists": false,
-    "finite_ok": false,
-    "models_bad": [],
-    "models_ok": null,
+    "exists": true,
+    "finite_ok": true,
+    "models_bad": [
+     "selected"
+    ],
+    "models_ok": false,
     "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_ZM_2241.json",
     "raw_nonfinite_tokens": [],
     "raw_parse_error": null,
-    "schema": null,
-    "sha256": null
+    "schema": "magi_hg.etgi_v1.c2_cell.v1",
+    "sha256": "99b4e7e72553d43870c20d3dd80b70a3c1c760cbe836ea9567e5cb6bdba511f1"
    }
   },
   "errors": [],
-  "note": "C artifact blocked by upstream gate; no C2 cells required",
+  "note": null,
   "raw_nonfinite_count": 0,
   "raw_nonfinite_tokens": {}
  },
@@ -302,15 +320,15 @@
   "all_ok": true,
   "entries": {
    "experiments/magi_hg_round/etgi_v1_a_transfer.py": {
-    "actual_sha256": "2089cb3df70187d09444dd0e3117655e3af1fdc3ab4f555fb62e43213a7bd26d",
+    "actual_sha256": "f13954d1010681815540cd21b965f238a2292c84de1a41c3f9b435c85df6a517",
     "exists": true,
-    "expected_sha256": "2089cb3df70187d09444dd0e3117655e3af1fdc3ab4f555fb62e43213a7bd26d",
+    "expected_sha256": "f13954d1010681815540cd21b965f238a2292c84de1a41c3f9b435c85df6a517",
     "sha_ok": true
    },
    "experiments/magi_hg_round/etgi_v1_b_clamp.py": {
-    "actual_sha256": "b4658550732cd005ee248f1661c24fb40ac354a78ed50cc8e1fff262ee09ab2e",
+    "actual_sha256": "a3ff9627bc261d133a91c0374627f2be755bc8a2b2b6efe2e74d17de717b0a26",
     "exists": true,
-    "expected_sha256": "b4658550732cd005ee248f1661c24fb40ac354a78ed50cc8e1fff262ee09ab2e",
+    "expected_sha256": "a3ff9627bc261d133a91c0374627f2be755bc8a2b2b6efe2e74d17de717b0a26",
     "sha_ok": true
    },
    "experiments/magi_hg_round/etgi_v1_c_emission.py": {
@@ -320,9 +338,9 @@
     "sha_ok": true
    },
    "experiments/magi_hg_round/etgi_v1_common.py": {
-    "actual_sha256": "796b8065363776c5e9573872004955a829d65aa8bd0f299767359eb5dad26c5b",
+    "actual_sha256": "d7e395ec9388df1d3aceb15c46f99685fd8e2022e3303216c9b9f108807dca3d",
     "exists": true,
-    "expected_sha256": "796b8065363776c5e9573872004955a829d65aa8bd0f299767359eb5dad26c5b",
+    "expected_sha256": "d7e395ec9388df1d3aceb15c46f99685fd8e2022e3303216c9b9f108807dca3d",
     "sha_ok": true
    },
    "experiments/magi_hg_round/etgi_v1_d_synthetic.py": {
@@ -362,31 +380,31 @@
     "sha_ok": true
    },
    "scripts/magi_hg_etgi_v1_freeze_protocol.py": {
-    "actual_sha256": "264423a9c6313cc6fb7dc3950f59e1506a7e19d61aa848c1b146891077fe254c",
+    "actual_sha256": "b4ee8c9e74e487f30c0e307abcd8e35de37c1ec205bc5942f2a7cd64a54de37f",
     "exists": true,
-    "expected_sha256": "264423a9c6313cc6fb7dc3950f59e1506a7e19d61aa848c1b146891077fe254c",
+    "expected_sha256": "b4ee8c9e74e487f30c0e307abcd8e35de37c1ec205bc5942f2a7cd64a54de37f",
     "sha_ok": true
    }
   },
   "errors": []
  },
  "core_files_ok": true,
- "created_utc": "2026-12-21T04:38:03Z",
+ "created_utc": "2026-12-21T05:04:39Z",
  "design_path": "docs/MAGI_HG_ETGI_V1_DESIGN.zh-CN.md",
- "design_sha256": "05c4a6eed0d4c0615b845e5e4cdb94d7eec501ffc67ee5575c16604238fa2e62",
- "design_sha256_after": "05c4a6eed0d4c0615b845e5e4cdb94d7eec501ffc67ee5575c16604238fa2e62",
+ "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+ "design_sha256_after": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
  "expected_blocked_flags": {
   "A": {},
   "B": {
-   "blocked_by_a_gate": true
+   "blocked_by_a_gate": false
   },
   "C": {
-   "blocked_by_a_gate": true,
-   "blocked_by_b_gate": true
+   "blocked_by_a_gate": false,
+   "blocked_by_b_gate": false
   },
   "D": {
-   "blocked_by_a_gate": true,
-   "blocked_by_b_gate": true,
+   "blocked_by_a_gate": false,
+   "blocked_by_b_gate": false,
    "blocked_by_c_gate": true
   },
   "E": {
@@ -405,31 +423,31 @@
  "explicit_none_sentinel_count": 7,
  "frozen_checks": {
   "all_ok": true,
-  "design_sha256": "05c4a6eed0d4c0615b845e5e4cdb94d7eec501ffc67ee5575c16604238fa2e62",
+  "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
   "design_sha_ok": true,
-  "file_sha256": "103c7284dc34f468108a5ea0d3441803372c0d79681e64c84c62aa4c9dbedc9a",
-  "protocol_body_sha256": "96a6dc6a76e5766ac08a52834d2f638c66dc93c7a86214425bff2197d8294346",
+  "file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+  "protocol_body_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
   "protocol_canonical_body_sha_ok": true,
-  "protocol_file_sha256": "103c7284dc34f468108a5ea0d3441803372c0d79681e64c84c62aa4c9dbedc9a",
+  "protocol_file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
   "protocol_present": true,
   "protocol_sha_equals_canonical_body_sha": true
  },
  "frozen_checks_after": {
   "all_ok": true,
-  "design_sha256": "05c4a6eed0d4c0615b845e5e4cdb94d7eec501ffc67ee5575c16604238fa2e62",
+  "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
   "design_sha_ok": true,
-  "file_sha256": "103c7284dc34f468108a5ea0d3441803372c0d79681e64c84c62aa4c9dbedc9a",
-  "protocol_body_sha256": "96a6dc6a76e5766ac08a52834d2f638c66dc93c7a86214425bff2197d8294346",
+  "file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+  "protocol_body_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
   "protocol_canonical_body_sha_ok": true,
-  "protocol_file_sha256": "103c7284dc34f468108a5ea0d3441803372c0d79681e64c84c62aa4c9dbedc9a",
+  "protocol_file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
   "protocol_present": true,
   "protocol_sha_equals_canonical_body_sha": true
  },
  "frozen_ok": true,
  "gate_pass": false,
  "gates": {
-  "A": false,
-  "B": false,
+  "A": true,
+  "B": true,
   "C": false,
   "D": false,
   "E": false,
@@ -763,7 +781,7 @@
  "no_promotion_note": "ETGI v1 formal protocol explicitly forbids any promotion in this round.",
  "nonfinite_raw_count": 0,
  "promotion": "none",
- "protocol_body_sha256": "96a6dc6a76e5766ac08a52834d2f638c66dc93c7a86214425bff2197d8294346",
+ "protocol_body_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
  "protocol_compliance": {
   "historical_unchanged": true,
   "new_files_only": true,
@@ -773,12 +791,12 @@
   "no_threshold_change_after_final_results": true
  },
  "protocol_errors": [],
- "protocol_file_sha256": "103c7284dc34f468108a5ea0d3441803372c0d79681e64c84c62aa4c9dbedc9a",
- "protocol_file_sha256_after": "103c7284dc34f468108a5ea0d3441803372c0d79681e64c84c62aa4c9dbedc9a",
+ "protocol_file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+ "protocol_file_sha256_after": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
  "protocol_ok": true,
  "protocol_path": "results/magi_hg/etgi_v1_protocol.json",
- "protocol_sha256": "96a6dc6a76e5766ac08a52834d2f638c66dc93c7a86214425bff2197d8294346",
- "protocol_sha256_after": "96a6dc6a76e5766ac08a52834d2f638c66dc93c7a86214425bff2197d8294346",
+ "protocol_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+ "protocol_sha256_after": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
  "quick": false,
  "raw_nonfinite_count": 0,
  "raw_nonfinite_paths": [],
@@ -787,10 +805,10 @@
  "same_mice_caveat": "All six animals are the same historical mice across endpoints/dimensions; this is not independent cohort replication.",
  "schema": "magi_hg.etgi_v1.score.v1",
  "scored": false,
- "seconds": 0.5443031787872314,
+ "seconds": 0.584542989730835,
  "stage_gates": {
-  "A": false,
-  "B": false,
+  "A": true,
+  "B": true,
   "C": false,
   "D": false,
   "E": false,
@@ -799,8 +817,8 @@
  },
  "status_text": "\u5f85\u5b9e\u73b0\u53ca\u51bb\u7ed3\uff1b\u975e\u6b63\u5f0f score",
  "upstream_gate_pass_for_chain": {
-  "A": false,
-  "B": false,
+  "A": true,
+  "B": true,
   "C": false,
   "D": false,
   "E": false,
