@@ -1,0 +1,132 @@
+{
+ "all_finite": true,
+ "all_pass": true,
+ "baseline_commit": "399595c",
+ "cert_failures": [],
+ "checks": {
+  "complete_300_fits_and_150_evals": true,
+  "constrained_feasibility_and_r_ok": true,
+  "count_ll_sanity_and_certs_ok": true,
+  "def_smc_1step_stability_ok": true,
+  "def_smc_h8seq_stability_ok": true,
+  "fitted_endpoint_torch_ad_ok": true,
+  "mceg_oracle_engine_ok": true,
+  "mceg_oracle_smc_ok": true,
+  "preserve_12layer_and_data_pins_ok": true,
+  "protocol_ok": true,
+  "result_protocol_sha_match": true,
+  "strict_finite_raw_ok": true,
+  "unified_cap_20_ok": true
+ },
+ "design_sha256": "635e3c582c0b4e5364201539f03e8d8e031a75bf53501be7b516f6b0c577052c",
+ "ext1_manifest_sha256": "ab3b0082904863693d85606e3c605dddacbf65b19f4c7b8ee7f063dfb811508d",
+ "ext1_preserved": true,
+ "ext6_dev7_strictly_separated": true,
+ "feasibility": {
+  "al_violations": [],
+  "max_al_violation_constrained": 9.984639596161138e-05,
+  "r_infeasible_final_violations": [],
+  "tol": 0.001
+ },
+ "fit_counts": {
+  "by_slice": {
+   "dev7_M8_d2": {
+    "fits": 84,
+    "winners_evals": 42
+   },
+   "ext6_M16_d2": {
+    "fits": 72,
+    "winners_evals": 36
+   },
+   "ext6_M8_d2_d8": {
+    "fits": 144,
+    "winners_evals": 72
+   }
+  },
+  "total_evals": 150,
+  "total_fits": 300
+ },
+ "fitted_endpoint_spot": {
+  "checks": [
+   {
+    "al_max_violation": 4.337862635761525e-06,
+    "al_rho": 80.0,
+    "ok": true,
+    "rel_err_vs_torch": 7.632783294297951e-17,
+    "tag": "ext6_M8_d2_d8:CSH_ZAD_029:d2:M1_K_Hard:T24"
+   },
+   {
+    "al_max_violation": 8.929337173624319e-05,
+    "al_rho": 80.0,
+    "ok": true,
+    "rel_err_vs_torch": 3.0531133177191805e-16,
+    "tag": "ext6_M8_d2_d8:CSH_ZAD_029:d8:M2_Fano_Hard:T24"
+   },
+   {
+    "al_max_violation": 0.0,
+    "al_rho": 20.0,
+    "ok": true,
+    "rel_err_vs_torch": 3.0531133177191805e-16,
+    "tag": "ext6_M8_d2_d8:ZM_2240:d2:M3_Var_Soft:T24"
+   },
+   {
+    "al_max_violation": 8.126838925370805e-06,
+    "al_rho": 80.0,
+    "ok": true,
+    "rel_err_vs_torch": 4.466912950640278e-17,
+    "tag": "ext6_M16_d2:CSH_ZAD_029:d2:M4_MeanFano_Hard:T24"
+   },
+   {
+    "al_max_violation": 6.134578625793807e-05,
+    "al_rho": 20.0,
+    "ok": true,
+    "rel_err_vs_torch": 3.677613769070831e-16,
+    "tag": "ext6_M16_d2:KS094:d2:M5_MultiObj:T24"
+   },
+   {
+    "al_max_violation": 0.0,
+    "al_rho": 20.0,
+    "ok": true,
+    "rel_err_vs_torch": 1.7694179454963432e-16,
+    "tag": "dev7_M8_d2:DY_009:d2:M5_MultiObj:T24"
+   }
+  ],
+  "max_rel_err": 3.677613769070831e-16,
+  "tol": 1e-10
+ },
+ "hnu1_deferred": true,
+ "m8_manifest_sha256": "c62018da862aac99c929d1212d45ab0e87b521f62b6903ce22b015db0fab83e3",
+ "nonlogconcave_nb_deployment_authorized": false,
+ "plan_sha256": "6b097a5236af6311e787486a132b07cae0d3310dfb622fd0ed89f984ae34128c",
+ "positive_count_ll_anomalies": 0,
+ "prerequisite_errors": [],
+ "promotion": "none",
+ "protocol_errors": [],
+ "protocol_file_sha256": "7060263ddc6763f3176712e06e003788cd1e01331a5ae497319f101d7a1c8b77",
+ "protocol_path": "results/magi_hg/etgi_v2_mceg1_protocol.json",
+ "protocol_sha256": "11501e088770ac9e501e56005eb1e9404fda4ff0473af00c8f2a3591cf301c4a",
+ "raw_nonfinite_tokens": {
+  "protocol": 0,
+  "results": 0
+ },
+ "schema": "magi_hg.etgi_v2.mceg1.validation.v1",
+ "schema_protocol": "magi_hg.etgi_v2.mceg1.protocol.v1",
+ "scope_caveat": "ext6（6 只未见 IBL 小鼠）与 dev7（7 只开发小鼠）严格分离评价、绝不混池；二者均来自同一公开 IBL Brain-Wide Map release，不声称新实验室外部队列。HNU1-R 按指令暂缓；Z-P0-C1..C5/D1/E2 已归档不重跑。",
+ "scored": false,
+ "smc_stability": {
+  "cap_hit_lik_total": 0,
+  "cap_hit_mom_total": 0,
+  "cap_unified_val": 20.0,
+  "h8_seq_ess_med_min_across_all": 905.7439179233495,
+  "h8_seq_ess_min_across_all": 1.2759741951379724,
+  "max_abs_diff_1step": 0.0038228262064126106,
+  "max_abs_diff_h8_seq": 0.0036862140576188196,
+  "min_ess_across_all": 1.6767490562850629,
+  "n_models": 150,
+  "tol_1step": 0.01,
+  "tol_h8_seq": 0.01,
+  "violations_1step": [],
+  "violations_h8_seq": []
+ },
+ "status_text": "ETGI v2 Moment-Constrained Emission Geometry (etgi_v2_mceg1: independent branched sequential conditional H=8 Defensive-Mixture SMC + gauge-invariant M0-M5 analytical moment constraints across strictly separated ext6 and dev7 slices)；scored=false；promotion=none"
+}
