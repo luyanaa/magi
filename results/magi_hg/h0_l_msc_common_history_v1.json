@@ -1,0 +1,407 @@
+{
+  "schema": "magi_hg.h0_l.msc.common_history.v1",
+  "status": "design_only",
+  "image_access": false,
+  "scoring_authorized": false,
+  "original_day_axis": "HOLD",
+  "promotion": "none",
+  "parents": [
+    {
+      "path": "results/magi_hg/h0_l_msc_chronology_v1_results.json",
+      "sha256": "2036d383dee885d30e153b283bd665a75118691bcf813126c9e541ea149e3dfc"
+    },
+    {
+      "path": "results/magi_hg/h0_l_msc_provenance_v1_results.json",
+      "sha256": "7f233ed93df6c69434622fc366e7fc1ef59c562b8c93002ba80ddd7d4d0d9eaf"
+    },
+    {
+      "path": "results/magi_hg/h0_l_msc_original_v1_results.json",
+      "sha256": "4adb00ed6b873a0236516ca7d084f08718eda05fa7615f7bf209435b3474e14d"
+    }
+  ],
+  "estimand": "Last K records strictly prior under BOTH candidate calendars, not the latest K according to a selected calendar. All training information, preprocessing, state, normalization and selection restricted to named same-subject histories. Eligible only after immutable completion of scoring for every predecessor target; ranks 1-4 are initialization-only. No carryover between incomparable targets. Cross-person time is not established.",
+  "initialization": {
+    "sub-MSC01": [
+      "ses-func01",
+      "ses-func02",
+      "ses-func03",
+      "ses-func04"
+    ],
+    "sub-MSC02": [
+      "ses-func01",
+      "ses-func02",
+      "ses-func03",
+      "ses-func04"
+    ]
+  },
+  "prefix": {
+    "registration": [
+      0,
+      24
+    ],
+    "cut_exclusive": 297,
+    "adaptation_tr_by_minutes": {
+      "1": 27,
+      "2": 54,
+      "5": 136,
+      "10": 272
+    },
+    "primary_endpoint_exclusive": 301
+  },
+  "targets": [
+    {
+      "subject": "sub-MSC01",
+      "target": "ses-func05",
+      "candidate_ranks": [
+        5,
+        5
+      ],
+      "recent_k_invariant": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "history": {
+        "0": [],
+        "1": [
+          "ses-func04"
+        ],
+        "2": [
+          "ses-func03",
+          "ses-func04"
+        ],
+        "4": [
+          "ses-func01",
+          "ses-func02",
+          "ses-func03",
+          "ses-func04"
+        ]
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "target": "ses-func06",
+      "candidate_ranks": [
+        6,
+        6
+      ],
+      "recent_k_invariant": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "history": {
+        "0": [],
+        "1": [
+          "ses-func05"
+        ],
+        "2": [
+          "ses-func04",
+          "ses-func05"
+        ],
+        "4": [
+          "ses-func02",
+          "ses-func03",
+          "ses-func04",
+          "ses-func05"
+        ]
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "target": "ses-func07",
+      "candidate_ranks": [
+        7,
+        7
+      ],
+      "recent_k_invariant": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "history": {
+        "0": [],
+        "1": [
+          "ses-func06"
+        ],
+        "2": [
+          "ses-func05",
+          "ses-func06"
+        ],
+        "4": [
+          "ses-func03",
+          "ses-func04",
+          "ses-func05",
+          "ses-func06"
+        ]
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "target": "ses-func08",
+      "candidate_ranks": [
+        8,
+        8
+      ],
+      "recent_k_invariant": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "history": {
+        "0": [],
+        "1": [
+          "ses-func07"
+        ],
+        "2": [
+          "ses-func06",
+          "ses-func07"
+        ],
+        "4": [
+          "ses-func04",
+          "ses-func05",
+          "ses-func06",
+          "ses-func07"
+        ]
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "target": "ses-func09",
+      "candidate_ranks": [
+        9,
+        9
+      ],
+      "recent_k_invariant": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "history": {
+        "0": [],
+        "1": [
+          "ses-func08"
+        ],
+        "2": [
+          "ses-func07",
+          "ses-func08"
+        ],
+        "4": [
+          "ses-func05",
+          "ses-func06",
+          "ses-func07",
+          "ses-func08"
+        ]
+      }
+    },
+    {
+      "subject": "sub-MSC01",
+      "target": "ses-func10",
+      "candidate_ranks": [
+        10,
+        10
+      ],
+      "recent_k_invariant": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "history": {
+        "0": [],
+        "1": [
+          "ses-func09"
+        ],
+        "2": [
+          "ses-func08",
+          "ses-func09"
+        ],
+        "4": [
+          "ses-func06",
+          "ses-func07",
+          "ses-func08",
+          "ses-func09"
+        ]
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "target": "ses-func05",
+      "candidate_ranks": [
+        5,
+        5
+      ],
+      "recent_k_invariant": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "history": {
+        "0": [],
+        "1": [
+          "ses-func04"
+        ],
+        "2": [
+          "ses-func03",
+          "ses-func04"
+        ],
+        "4": [
+          "ses-func01",
+          "ses-func02",
+          "ses-func03",
+          "ses-func04"
+        ]
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "target": "ses-func06",
+      "candidate_ranks": [
+        6,
+        6
+      ],
+      "recent_k_invariant": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "history": {
+        "0": [],
+        "1": [
+          "ses-func05"
+        ],
+        "2": [
+          "ses-func04",
+          "ses-func05"
+        ],
+        "4": [
+          "ses-func02",
+          "ses-func03",
+          "ses-func04",
+          "ses-func05"
+        ]
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "target": "ses-func07",
+      "candidate_ranks": [
+        7,
+        7
+      ],
+      "recent_k_invariant": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "history": {
+        "0": [],
+        "1": [
+          "ses-func06"
+        ],
+        "2": [
+          "ses-func05",
+          "ses-func06"
+        ],
+        "4": [
+          "ses-func03",
+          "ses-func04",
+          "ses-func05",
+          "ses-func06"
+        ]
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "target": "ses-func08",
+      "candidate_ranks": [
+        8,
+        8
+      ],
+      "recent_k_invariant": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "history": {
+        "0": [],
+        "1": [
+          "ses-func07"
+        ],
+        "2": [
+          "ses-func06",
+          "ses-func07"
+        ],
+        "4": [
+          "ses-func04",
+          "ses-func05",
+          "ses-func06",
+          "ses-func07"
+        ]
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "target": "ses-func09",
+      "candidate_ranks": [
+        9,
+        10
+      ],
+      "recent_k_invariant": [
+        0
+      ],
+      "history": {
+        "0": [],
+        "1": [
+          "ses-func08"
+        ],
+        "2": [
+          "ses-func07",
+          "ses-func08"
+        ],
+        "4": [
+          "ses-func05",
+          "ses-func06",
+          "ses-func07",
+          "ses-func08"
+        ]
+      }
+    },
+    {
+      "subject": "sub-MSC02",
+      "target": "ses-func10",
+      "candidate_ranks": [
+        10,
+        9
+      ],
+      "recent_k_invariant": [
+        0
+      ],
+      "history": {
+        "0": [],
+        "1": [
+          "ses-func08"
+        ],
+        "2": [
+          "ses-func07",
+          "ses-func08"
+        ],
+        "4": [
+          "ses-func05",
+          "ses-func06",
+          "ses-func07",
+          "ses-func08"
+        ]
+      }
+    }
+  ]
+}

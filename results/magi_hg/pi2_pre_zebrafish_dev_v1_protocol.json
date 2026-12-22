@@ -1,0 +1,30 @@
+{
+  "schema": "magi_hg.pi2_pre.zebrafish_dev.protocol.v1",
+  "fish": ["5112020_f0_ok", "5112020_f1_ok"],
+  "blind_6": false,
+  "promotion": "none",
+  "scope": "PI2 prerequisite only. Reused development fish, original two ordered disjoint 512 panels. No channel expansion, no new animals, no calibration, no network, no NL3, no leaderboard. Offline diagnostic association conditional on a fixed model, not causation or population inference.",
+  "parents": {
+    "protocol": {"path": "results/magi_hg/pi01_zebrafish_dev_v1_protocol.json", "sha256": "5824099921defab8cc028554f8488d8a4dbef54e32ec8a1a19657c0a21fed36c"},
+    "execution_lock": {"path": "results/magi_hg/pi01_zebrafish_dev_v1_execution_lock.json", "sha256": "e65cb71a6e2a6bd8ae372e367702dc9417450f47f4c3738fb56eb7c0ddbc1099"},
+    "result": {"path": "results/magi_hg/pi01_zebrafish_dev_v1_results.json", "sha256": "c94834ae568ad1246e3399046f9db939004488e8d1b3720aba1e2d0291fb887b"}
+  },
+  "artifacts": {"execution_lock": "results/magi_hg/pi2_pre_zebrafish_dev_v1_execution_lock.json", "result": "results/magi_hg/pi2_pre_zebrafish_dev_v1_results.json"},
+  "admission": "Use PI01 ancestry, raw hash and layout, panel hashes, training [0,3780), score [5040,7560), skip all else. Admit both files before decoding. Freeze both fit-only model sets, context features including past shifts, time grids and X-only corrections before either target release. Decode each allowed phase/role once. Diagnostic Y features only through t after global release. No score-time fitting. Prefix checks at first/middle/last origins with 1e-9 tolerance. Reproduce PI01 four anchor MSE series by per-origin hash, or stop. Exclusive output, no rerun after failure; in-memory replay audit only.",
+  "estimation": {
+    "inherit": "PI01 common origins 5220:7380:4, h=1,4,16,55,180; same fit scales, independent X and Y PCA, levels and changes over 4/16 frames, each direct diagonal AR with fold starts 1260,1890,2520,3150, both endpoints within next 630 rows. Same forward errors for every correction; full-fit AR at score. Same rank 4, penalty 0.01 and preprocessing. Shift X only backward by 120 frames in both fit and score, never wrap or cross phase boundaries. First p PCs before feature construction. All forecasts are in standardized Y units.",
+    "shift": 120,
+    "arms_y_x_shifted": {"y8": [8,0,false], "x8": [0,8,false], "x8_past": [0,8,true], "y4_x4": [4,4,false], "y4_past4": [4,4,true], "y8_x8": [8,8,false], "y8_past8": [8,8,true]},
+    "baselines": ["ar", "persistence", "local_mean"],
+    "anchors": {"x8": "ar_x", "persistence": "persistence", "ar": "ar", "local_mean": "local_mean"},
+    "controls": "Synthetic HDF5 plus null, Y-only dependence and incremental X worlds. Check AR forecast cutoffs, no cross-phase lookback, exact response pairing, Y and future-X suffix perturbations, ranking and lock rejection. No effect size or population power claim."
+  },
+  "evaluation": {
+    "pairs": {"matched_vs_y": ["y8","y4_x4"], "matched_vs_past": ["y4_past4","y4_x4"], "nested_vs_y": ["y8","y8_x8"], "nested_vs_past": ["y8_past8","y8_x8"], "x_vs_past": ["x8_past","x8"], "x_vs_y": ["y8","x8"], "nested_vs_ar": ["ar","y8_x8"], "nested_vs_local": ["local_mean","y8_x8"], "nested_vs_persistence": ["persistence","y8_x8"]},
+    "loss": "PI01 exact endpoint MSE; per fish archive four consecutive 135-origin means and per-origin loss SHA-256, risk, baseline minus candidate, relative percent gain, all four leave-one-span-out deltas, pre-rank ridge df. No IID test; two repeatedly used animals, not independent confirmation.",
+    "primary_horizon": 4,
+    "required": ["matched_vs_y", "matched_vs_past", "nested_vs_y", "nested_vs_past"],
+    "guard": ["nested_vs_ar", "nested_vs_local", "nested_vs_persistence"],
+    "rule": "Require each primary difference strictly positive on every leave-one-span-out mean and each guard positive on full means, on each fish. Report matched and nested evidence separately. All other comparisons descriptive. Failure means no stable incremental evidence for this design, not absence of information. Passing does not authorize expanded panel access."
+  }
+}

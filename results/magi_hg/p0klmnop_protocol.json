@@ -1,0 +1,708 @@
+{
+ "common": {
+  "animals": [
+   "ZM_2240",
+   "ZFM-02373",
+   "UCLA034",
+   "ZM_2241",
+   "CSH_ZAD_029",
+   "KS094"
+  ],
+  "counts_cache": "/tmp/magi_p0_counts_cache.npz",
+  "dt": 0.25,
+  "eval_bins": 280,
+  "fit_bins": 440,
+  "gh_order_grid": [
+   16,
+   32,
+   64,
+   128,
+   256,
+   512,
+   1024
+  ],
+  "gh_order_max": 1024,
+  "gh_stable_method": "roots_hermitenorm; standard normal nodes z directly (unscaled; E[z]=0,E[z^2]=1); w_norm=w/sqrt(2*pi); eta=m+sqrt(max(v,0))*z",
+  "horizon": 8,
+  "nb_tail_upper": "betainc(k, r, lambda/(lambda+r))",
+  "new_seed_prefixes": {
+   "p0d_v2": "p0d2_quad_v1",
+   "p0k": "p0k_nb_sim_v1/p0k_init_v1/p0k_nb_joint_v1",
+   "p0l": "p0l_long_v1",
+   "p0m": "p0m_stationary_v1",
+   "p0n": "p0n_gauge_v1",
+   "p0o": "p0o_dir_v1"
+  },
+  "origins": [
+   480,
+   484,
+   488,
+   492,
+   496,
+   500,
+   504,
+   508,
+   512,
+   516,
+   520,
+   524,
+   528,
+   532,
+   536,
+   540,
+   544,
+   548,
+   552,
+   556,
+   560,
+   564,
+   568,
+   572,
+   576,
+   580,
+   584,
+   588,
+   592,
+   596,
+   600,
+   604,
+   608,
+   612,
+   616,
+   620,
+   624,
+   628,
+   632,
+   636,
+   640,
+   644,
+   648,
+   652,
+   656,
+   660,
+   664,
+   668
+  ],
+  "poisson_tail_upper": "gammainc(k, lambda)",
+  "priority_animals": [
+   "CSH_ZAD_029",
+   "KS094"
+  ],
+  "probes": [
+   12,
+   30,
+   26,
+   4,
+   35,
+   22,
+   0,
+   10,
+   11,
+   19,
+   6,
+   8
+  ],
+  "total_bins": 720
+ },
+ "created_utc": "2026-12-18T09:44:06.760674+00:00",
+ "design_doc": "docs/MAGI_HG_P0KLMNOP_DEFECT_FEEDBACK_DESIGN.zh-CN.md",
+ "design_sha256": "da6bbbe49ac781bcf1968e9035f882c417c65b4e4d6a03e83d2d7e4616ac3c20",
+ "fix_ledger": {
+  "5.1_nb_joint_r": {
+   "fix": "K1_joint E-step + latent M-step + posterior-predictive GH M-step for r_i; K0_frozen read-only-style copy",
+   "problem": "init_general marginal-moment r_i and mstep_general frozen r_i",
+   "real_hold": true
+  },
+  "5.2_variance_decomposition": {
+   "fix": "separate latent var, GH mixture cond var, stationary analytic unconditional var, total variance law, horizon vs pooled empirical var",
+   "old_fail_kept": "H-VAR-ABS",
+   "problem": "condition/ unconditional variance comparison outside identical estimand"
+  },
+  "5.3_stationary_generation": {
+   "fix": "multi-draw>=128, multi-seed=3, steps>=1024, stationary Lyapunov initial state, per-draw SE, z<=3, slow-mode check; no dynamics enhancement",
+   "problem": "free-generation mean/variance mismatch attribution"
+  },
+  "5.4_gauge_whitening": {
+   "fix": "candidate whitening Pinf'=I and Q'=I-A'A'^T; falsifiable equivalence/flatness/Hessian/optimization test; real data transform audit only",
+   "problem": "latent coordinate gauge freedom"
+  },
+  "5.5_gradient_mode": {
+   "fix": "strict exact-Hessian mode, dense-vs-block, fixed-z vs warm/cold profile FD, multi-scale eps, random directions, three positions; P0-I archive read-only",
+   "problem": "P0-I gradient/mode errors"
+  },
+  "5.6_p0d_v2": {
+   "fix": "independent stable GH up to 1024, scipy quad crosscheck, correct upper tail gammainc/betainc, S3 training-only window; old P0-D verdict read-only",
+   "problem": "old GH256 non-convergence and independent quadrature/tail mismatch"
+  }
+ },
+ "frozen_sha256": {
+  "docs/MAGI_HG_P0A_MOMENT_AUDIT_ERRATUM.zh-CN.md": "fd57b87690c2aacf8d1da6a6fe89ad707fd987872f20a60b265e449b9066555c",
+  "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_DESIGN.zh-CN.md": "ffefc0be6e1ec28c8fbd71f88dc4489d1f5b09640177ddff721cf77184b8c2c6",
+  "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_RESULTS.zh-CN.md": "9a0f0306bc15619539229fcd0ea0ea9188444c44569dc47850007b8ef5cf3695",
+  "docs/MAGI_HG_P0HIJ_STATIONARY_CALIBRATION_LAPLACE_MISMATCH_DESIGN.zh-CN.md": "b1bfb309de3825e5fa6d5646360e48ba786821dfb530b80d3aaa7025df234583",
+  "docs/MAGI_HG_P0HIJ_STATIONARY_CALIBRATION_LAPLACE_MISMATCH_RESULTS.zh-CN.md": "9afdd05de1ccc165c8222cab9802790fb6fb3958bc7c49d50bbb7122cc4d43da",
+  "docs/MAGI_HG_P0_STOCHASTIC_CONSISTENCY_DESIGN.zh-CN.md": "71446a8e6e1a756cc483cf21ba2a3a771b603b8ee01616a48b6ccc33245102cc",
+  "experiments/magi_hg_round/m6_plds.py": "4abd6c4b03a28db178958662c916ca035ca04e241fdef1ad96b96b02f7b6cb4e",
+  "experiments/magi_hg_round/p0d_quadrature_tail_audit.py": "071a917cea56226d3b0f28a0898313dadd236da228cc7a2163c1dc8a48a18bcf",
+  "experiments/magi_hg_round/p0defg_common.py": "8842ab473b5d2d6f6d9f5ec084aaaf461d089ab90f16d1ff7f7fbe09b3bed560",
+  "experiments/magi_hg_round/p0e_emission_ablation.py": "c5cad296f9b6666098a6358c4bd30dec5eacb34eeb5f9d624dac33b25a4d6708",
+  "experiments/magi_hg_round/p0g_optimizer_audit.py": "9d6a22f2d2d301628818b9be725d16758d8b287cc59bb17df93b35d979ba04fa",
+  "experiments/magi_hg_round/p0h_stationary_calibration.py": "38612a720818dbcd92bc430ee2e695b8e14310448b173c78dc2f4df83c0ee675",
+  "experiments/magi_hg_round/p0hij_common.py": "5ad1b085cf3a2f198a8d347737d9381545afe91558f28b3acac7a6bc01939212",
+  "experiments/magi_hg_round/p0i_laplace_direct.py": "4da5d0d3e166a53f52189e1c9a6950ae628ef528616bc776b857e4a31d86f161",
+  "experiments/magi_hg_round/p0j_mismatch_decomposition.py": "0a6c90a7f15b56b48411bf778c3c681d028538b8878045dc543cbdf489ee25b3",
+  "results/magi_hg/p0d_quadrature_tail_audit_score.json": "4d88a4da99d2f2ce48c5772952102241f669f0b937e55ae42189ca33d25c1e36",
+  "results/magi_hg/p0d_quadrature_tail_audit_validation.json": "d3db6c75a5746fc33820896b781f3ba4cd0dd65c787f48b1cc6c4019dde6d230",
+  "results/magi_hg/p0defg_protocol.json": "5ef6eed3c667826720f9f70322404afd704bab67cb8277eb3bbd58fe194d90a2",
+  "results/magi_hg/p0e_emission_ablation_sim.json": "968e05185497fa01623a59bf475d5f2e077f95699199d9ea07134791af9dfba4",
+  "results/magi_hg/p0h_stationary_calibration_score.json": "799945f404ddd0b2377528c05fc0b798ea2fc415f2e1d728408fc5145705d628",
+  "results/magi_hg/p0h_stationary_calibration_validation.json": "aeecaefddcc91acf118ea87a280e8ef07346808c987c458d181003fd3b9a234f",
+  "results/magi_hg/p0hij_protocol.json": "40f404958a53d09865303a5922ec3702c35fe32f53f041d584230d2a2291bacb",
+  "results/magi_hg/p0i_laplace_direct_score.json": "805009e2d2243ff5a8933559bb5d0e6bf847321f00cce9392fa5eb5a81c21ef3",
+  "results/magi_hg/p0i_laplace_direct_validation.json": "3e3e0477ab6c565400ac6bfb62e0e8f7d9f1956ddf78dae0da6f57875eb4e53e",
+  "results/magi_hg/p0j_mismatch_decomposition_score.json": "6b3503af48d140e20b1d8e27cabeefecc0255228f8775cd3379788ce4080b862",
+  "results/magi_hg/p0j_mismatch_decomposition_validation.json": "efc3967677b43619fbb5f9a920002f92a824e5e8c95b8abee0d02095ca1a296f",
+  "scripts/magi_hg_p0hij_freeze_protocol.py": "0c93074e0d4328be616ec9ffce166fbc0a7b205430b4eb2bafa40a7058b8a6ed"
+ },
+ "gates": {
+  "G-ALL-ARCHIVE-READONLY": true,
+  "no_nll_only_promotion": true,
+  "promotion_requires_all_gates_and_explicit_policy": true,
+  "real_panel_joint_fit_authorized": false,
+  "real_panel_joint_fit_executed": false
+ },
+ "p0d_v2": {
+  "archive_nll_tol": 0.005,
+  "arms": [
+   "S0",
+   "S1",
+   "S2",
+   "S3",
+   "S4_uncal"
+  ],
+  "gate_thresholds": {
+   "archive_nll_tol": 0.005,
+   "gh_lp_tol": 1e-05,
+   "gh_tail_tol": 1e-05,
+   "mean_preserve_tol": 1e-06,
+   "moment_tol": 1e-05,
+   "quad_tol": 1e-06,
+   "unit_tail_tol": 1e-12
+  },
+  "gates": [
+   "D2-PROTO",
+   "D2-DATA",
+   "D2-UNIT",
+   "D2-GH",
+   "D2-QUAD",
+   "D2-TAIL",
+   "D2-MOMENT",
+   "D2-REPRO",
+   "D2-ARCHIVE"
+  ],
+  "gh_lp_tol": 1e-05,
+  "gh_orders": [
+   16,
+   32,
+   64,
+   128,
+   256,
+   512,
+   1024
+  ],
+  "gh_tail_tol": 1e-05,
+  "mean_preserve_tol": 1e-06,
+  "moment_tol": 1e-05,
+  "quad_nworst": 20,
+  "quad_tol": 1e-06,
+  "s3_s_grid": [
+   0.0,
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.75,
+   1.0,
+   1.5,
+   2.0,
+   3.0
+  ],
+  "s3_tie_tol": 1e-12,
+  "s3_train_horizon": 4,
+  "s3_train_origins": [
+   200,
+   204,
+   208,
+   212,
+   216,
+   220,
+   224,
+   228,
+   232,
+   236,
+   240,
+   244,
+   248,
+   252,
+   256,
+   260,
+   264,
+   268,
+   272,
+   276,
+   280,
+   284,
+   288,
+   292,
+   296,
+   300,
+   304,
+   308,
+   312,
+   316,
+   320,
+   324,
+   328,
+   332,
+   336,
+   340,
+   344,
+   348,
+   352,
+   356,
+   360,
+   364,
+   368,
+   372,
+   376,
+   380,
+   384,
+   388,
+   392,
+   396,
+   400,
+   404,
+   408,
+   412,
+   416,
+   420,
+   424,
+   428,
+   432,
+   436
+  ],
+  "seed_prefix": "p0d2_quad_v1",
+  "tail_thresholds": [
+   10,
+   20,
+   50,
+   100,
+   200
+  ],
+  "tail_unit_tol": 1e-12,
+  "unit_tail_tol": 1e-12
+ },
+ "p0k": {
+  "T_eval": 240,
+  "T_train": 240,
+  "eval_horizon": 8,
+  "eval_origins": [
+   96,
+   100,
+   104,
+   108,
+   112,
+   116,
+   120,
+   124,
+   128,
+   132,
+   136,
+   140,
+   144,
+   148,
+   152,
+   156,
+   160,
+   164,
+   168,
+   172,
+   176,
+   180,
+   184,
+   188
+  ],
+  "gate_thresholds": {
+   "F_final_minus_initial_min": -1e-06,
+   "cov0_frobenius_allow_increase": 0.02,
+   "e_step_converged_fraction_min": 0.95,
+   "eval_nll_allow_increase": 0.02,
+   "joint_r_error_rel_reduction_min": 0.1,
+   "lag_cov_mean_frobenius_allow_increase": 0.02
+  },
+  "gates": [
+   "K-PROTO",
+   "K-DATA",
+   "K-SOLVER",
+   "K-FINITE",
+   "K-JOINT-GAIN"
+  ],
+  "init_seed_prefix": "p0k_init_v1",
+  "latent_dim": 2,
+  "max_em_iter": 25,
+  "model": "E3",
+  "n_units": 8,
+  "panels": [
+   "k_sim_a",
+   "k_sim_b"
+  ],
+  "predictive_gh_order": 64,
+  "r_bounds": [
+   0.05,
+   200.0
+  ],
+  "r_gh_order": 16,
+  "r_true": [
+   0.8,
+   1.2,
+   2.0,
+   3.5,
+   6.0,
+   10.0,
+   18.0,
+   30.0
+  ],
+  "sim_seed_prefix": "p0k_nb_sim_v1"
+ },
+ "p0l": {
+  "arms": [
+   "H0",
+   "H1",
+   "H2",
+   "H3",
+   "H4",
+   "E3_frozen"
+  ],
+  "gates": [
+   "L-PROTO",
+   "L-DATA",
+   "L-GH",
+   "L-IDENTITY",
+   "L-DIAG"
+  ],
+  "gh_order_grid": [
+   64,
+   128,
+   256,
+   512,
+   1024
+  ],
+  "gh_predictive_rel_tol": 1e-05,
+  "gh_stationary_rel_tol": 1e-06,
+  "identity_tol": 1e-08,
+  "lags": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "long_seed_prefix": "p0l_long_v1",
+  "long_steps": 2048,
+  "pair_gh_order": 32,
+  "repro_diff_tol": 1e-08
+ },
+ "p0m": {
+  "arms": [
+   "H0",
+   "E3_frozen"
+  ],
+  "draws": 128,
+  "gates": [
+   "M-PROTO",
+   "M-DATA",
+   "M-GH",
+   "M-MC",
+   "M-SLOW",
+   "M-OLD",
+   "M-FINITE"
+  ],
+  "gh_order_grid": [
+   128,
+   256,
+   512,
+   1024
+  ],
+  "gh_rel_tol": 1e-06,
+  "half_window_z_tol": 3.0,
+  "old_draws": 16,
+  "old_steps": 280,
+  "seed_prefix": "p0m_stationary_v1",
+  "seeds": 3,
+  "spectral_radius_max": 0.999,
+  "steps": 1024,
+  "z_tol": 3.0
+ },
+ "p0n": {
+  "cap_orig": 0.995,
+  "cap_white": 0.9,
+  "chol_floor": 1e-06,
+  "cond_ratio_max": 0.8,
+  "equiv_abs_tol_laplace": 1e-06,
+  "equiv_abs_tol_logjoint": 1e-08,
+  "equiv_abs_tol_obs": 1e-10,
+  "equiv_abs_tol_pinf": 1e-08,
+  "equiv_abs_tol_q_identity": 1e-08,
+  "flat_tol": 1e-08,
+  "gates": [
+   "N-PROTO",
+   "N-DATA",
+   "N-FINITE",
+   "N-EQUIV",
+   "N-HESSIAN",
+   "N-WHITEN-GAIN"
+  ],
+  "hessian_zero_tol_rel": 1e-08,
+  "opt_f_allow_drop": 0.0001,
+  "opt_gtol": 1e-06,
+  "opt_maxiter": 200,
+  "real_arms": [
+   "H0",
+   "E3_frozen"
+  ],
+  "seed_prefix": "p0n_gauge_v1",
+  "synthetic_T": 120,
+  "synthetic_key": "n_synth_e1",
+  "synthetic_latent_dim": 2,
+  "synthetic_model": "E1",
+  "synthetic_n_units": 4
+ },
+ "p0o": {
+  "block_tol": 1e-08,
+  "eps_grid": [
+   0.001,
+   0.0001,
+   1e-05,
+   1e-06,
+   1e-07
+  ],
+  "extra_positions": [
+   "I3"
+  ],
+  "fixedz_tol": 0.0001,
+  "floor_safe_min_eig": 1e-08,
+  "gates": [
+   "O-PROTO",
+   "O-DATA",
+   "O-MODE",
+   "O-BLOCK",
+   "O-FIXEDZ",
+   "O-PROFILE",
+   "O-BOUNDARY",
+   "O-FINITE"
+  ],
+  "init_animals": [
+   "ZM_2240",
+   "ZFM-02373",
+   "UCLA034",
+   "ZM_2241",
+   "CSH_ZAD_029",
+   "KS094"
+  ],
+  "keys": [
+   "ZM_2241",
+   "sim_d2"
+  ],
+  "line_search_c": 0.0001,
+  "line_search_f_tol": 2e-12,
+  "n_random_directions": 8,
+  "positions": [
+   "init",
+   "I0",
+   "I1",
+   "I2"
+  ],
+  "profile_eps_grid": [
+   0.001,
+   0.0001,
+   1e-05,
+   1e-06
+  ],
+  "profile_tol": 0.001,
+  "seed_prefix": "p0o_dir_v1",
+  "strict_mode_gz_tol": 1e-10,
+  "strict_mode_maxiter": 200,
+  "strict_mode_tol": 1e-13
+ },
+ "promotion": "none",
+ "references": {
+  "p0_design": {
+   "path": "docs/MAGI_HG_P0_STOCHASTIC_CONSISTENCY_DESIGN.zh-CN.md",
+   "sha256": "71446a8e6e1a756cc483cf21ba2a3a771b603b8ee01616a48b6ccc33245102cc"
+  },
+  "p0a_errata": {
+   "path": "docs/MAGI_HG_P0A_MOMENT_AUDIT_ERRATUM.zh-CN.md",
+   "sha256": "fd57b87690c2aacf8d1da6a6fe89ad707fd987872f20a60b265e449b9066555c"
+  },
+  "p0a_report": {
+   "path": "docs/MAGI_HG_P0A_MOMENT_AUDIT_RESULTS.zh-CN.md",
+   "sha256": "667f7bbac34ec32a72936cd540c229c1b3a6ba12eaa64243ab865129fa257361"
+  },
+  "p0b_protocol": {
+   "path": "results/magi_hg/p0b_distribution_ablation_protocol.json",
+   "sha256": "cf9e1ea926edcef853ee285572745e8cdaec7a4417cded02fbfaa96786adcebc"
+  },
+  "p0b_report": {
+   "path": "docs/MAGI_HG_P0B_DISTRIBUTION_ABLATION_RESULTS.zh-CN.md",
+   "sha256": "b2ab8036cfe4d0a29f65eecb2d83ca3d5603615ba5836289b12e80dae0f096db"
+  },
+  "p0c_report": {
+   "path": "docs/MAGI_HG_P0C_HIGH_DIM_REPAIR_RESULTS.zh-CN.md",
+   "sha256": "a5df643e8631ba9f75473da697b946fa30d910e9f86e6f7b2d47e150bd2be1df"
+  },
+  "p0d_module": {
+   "path": "experiments/magi_hg_round/p0d_quadrature_tail_audit.py",
+   "sha256": "071a917cea56226d3b0f28a0898313dadd236da228cc7a2163c1dc8a48a18bcf"
+  },
+  "p0d_score": {
+   "path": "results/magi_hg/p0d_quadrature_tail_audit_score.json",
+   "sha256": "4d88a4da99d2f2ce48c5772952102241f669f0b937e55ae42189ca33d25c1e36"
+  },
+  "p0d_v2_module": {
+   "path": "experiments/magi_hg_round/p0d_v2_quadrature_tail_audit.py",
+   "sha256": "91d578b8ba6646f6596a3618803b9099fa3cee9f1b1fd788452bee2752fa4989"
+  },
+  "p0d_validation": {
+   "path": "results/magi_hg/p0d_quadrature_tail_audit_validation.json",
+   "sha256": "d3db6c75a5746fc33820896b781f3ba4cd0dd65c787f48b1cc6c4019dde6d230"
+  },
+  "p0defg_common_module": {
+   "path": "experiments/magi_hg_round/p0defg_common.py",
+   "sha256": "8842ab473b5d2d6f6d9f5ec084aaaf461d089ab90f16d1ff7f7fbe09b3bed560"
+  },
+  "p0defg_design": {
+   "path": "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_DESIGN.zh-CN.md",
+   "sha256": "ffefc0be6e1ec28c8fbd71f88dc4489d1f5b09640177ddff721cf77184b8c2c6"
+  },
+  "p0defg_protocol": {
+   "path": "results/magi_hg/p0defg_protocol.json",
+   "sha256": "5ef6eed3c667826720f9f70322404afd704bab67cb8277eb3bbd58fe194d90a2"
+  },
+  "p0defg_results": {
+   "path": "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_RESULTS.zh-CN.md",
+   "sha256": "9a0f0306bc15619539229fcd0ea0ea9188444c44569dc47850007b8ef5cf3695"
+  },
+  "p0e_module": {
+   "path": "experiments/magi_hg_round/p0e_emission_ablation.py",
+   "sha256": "c5cad296f9b6666098a6358c4bd30dec5eacb34eeb5f9d624dac33b25a4d6708"
+  },
+  "p0g_module": {
+   "path": "experiments/magi_hg_round/p0g_optimizer_audit.py",
+   "sha256": "9d6a22f2d2d301628818b9be725d16758d8b287cc59bb17df93b35d979ba04fa"
+  },
+  "p0h_module": {
+   "path": "experiments/magi_hg_round/p0h_stationary_calibration.py",
+   "sha256": "38612a720818dbcd92bc430ee2e695b8e14310448b173c78dc2f4df83c0ee675"
+  },
+  "p0h_score": {
+   "path": "results/magi_hg/p0h_stationary_calibration_score.json",
+   "sha256": "799945f404ddd0b2377528c05fc0b798ea2fc415f2e1d728408fc5145705d628"
+  },
+  "p0h_validation": {
+   "path": "results/magi_hg/p0h_stationary_calibration_validation.json",
+   "sha256": "aeecaefddcc91acf118ea87a280e8ef07346808c987c458d181003fd3b9a234f"
+  },
+  "p0hij_common_module": {
+   "path": "experiments/magi_hg_round/p0hij_common.py",
+   "sha256": "5ad1b085cf3a2f198a8d347737d9381545afe91558f28b3acac7a6bc01939212"
+  },
+  "p0hij_results": {
+   "path": "docs/MAGI_HG_P0HIJ_STATIONARY_CALIBRATION_LAPLACE_MISMATCH_RESULTS.zh-CN.md",
+   "sha256": "9afdd05de1ccc165c8222cab9802790fb6fb3958bc7c49d50bbb7122cc4d43da"
+  },
+  "p0i_module": {
+   "path": "experiments/magi_hg_round/p0i_laplace_direct.py",
+   "sha256": "4da5d0d3e166a53f52189e1c9a6950ae628ef528616bc776b857e4a31d86f161"
+  },
+  "p0i_score": {
+   "path": "results/magi_hg/p0i_laplace_direct_score.json",
+   "sha256": "805009e2d2243ff5a8933559bb5d0e6bf847321f00cce9392fa5eb5a81c21ef3"
+  },
+  "p0i_validation": {
+   "path": "results/magi_hg/p0i_laplace_direct_validation.json",
+   "sha256": "3e3e0477ab6c565400ac6bfb62e0e8f7d9f1956ddf78dae0da6f57875eb4e53e"
+  },
+  "p0j_module": {
+   "path": "experiments/magi_hg_round/p0j_mismatch_decomposition.py",
+   "sha256": "0a6c90a7f15b56b48411bf778c3c681d028538b8878045dc543cbdf489ee25b3"
+  },
+  "p0j_score": {
+   "path": "results/magi_hg/p0j_mismatch_decomposition_score.json",
+   "sha256": "6b3503af48d140e20b1d8e27cabeefecc0255228f8775cd3379788ce4080b862"
+  },
+  "p0j_validation": {
+   "path": "results/magi_hg/p0j_mismatch_decomposition_validation.json",
+   "sha256": "efc3967677b43619fbb5f9a920002f92a824e5e8c95b8abee0d02095ca1a296f"
+  },
+  "p0k_module": {
+   "path": "experiments/magi_hg_round/p0k_nb_joint_r.py",
+   "sha256": "0626b339a51bb95af628128b47df53ee44ed1f3b140c615a1d21b065b381e934"
+  },
+  "p0klmnop_common_module": {
+   "path": "experiments/magi_hg_round/p0klmnop_common.py",
+   "sha256": "bdacb4eb57ee2d11cb527f204979f47d84d68f65f29f6092d862045f9edc6891"
+  },
+  "p0klmnop_design": {
+   "path": "docs/MAGI_HG_P0KLMNOP_DEFECT_FEEDBACK_DESIGN.zh-CN.md",
+   "sha256": "da6bbbe49ac781bcf1968e9035f882c417c65b4e4d6a03e83d2d7e4616ac3c20"
+  },
+  "p0klmnop_freeze_script": {
+   "path": "scripts/magi_hg_p0klmnop_freeze_protocol.py",
+   "sha256": "fc8defc6ff15ce573ed127c99d8314066f8ae80c6c884e2e319456d363f1caa2"
+  },
+  "p0l_module": {
+   "path": "experiments/magi_hg_round/p0l_variance_decomposition.py",
+   "sha256": "4e288af593d8ee3775c2ade77c07dde9f5c8dff84df720a949279eeae451c8de"
+  },
+  "p0m_module": {
+   "path": "experiments/magi_hg_round/p0m_stationary_generation_audit.py",
+   "sha256": "3db2efc1ed1ba02ddb8bb66db1e9b822ec182845ad8065370d865ed1232d17d3"
+  },
+  "p0n_module": {
+   "path": "experiments/magi_hg_round/p0n_gauge_whitening.py",
+   "sha256": "f3e388d462369ff85e0b9de965f9098868f5f2eabc9a2b84000a64de0990310b"
+  },
+  "p0o_module": {
+   "path": "experiments/magi_hg_round/p0o_gradient_mode_audit.py",
+   "sha256": "72f9414b54cca295457571d72fac37450367f6e6efbab94a49c949689966ed58"
+  },
+  "p1_protocol": {
+   "path": "results/magi_hg/p1_external_mouse_replication_protocol.json",
+   "sha256": "d00094db6258491e9ff31af6d2b7678409faa9a968780ba1a120fa22b48e8941"
+  },
+  "p1_report": {
+   "path": "docs/MAGI_HG_P1_JOINT_DRIFT_IDENTIFIABILITY_RESULTS.zh-CN.md",
+   "sha256": "eb6a3e86922faf2a16a1fd9834842e83e20f71c710ad87c0df30bcd7956c3243"
+  }
+ },
+ "schema": "magi_hg.p0klmnop.protocol.v1",
+ "scope": {
+  "frozen_archive_read_only": true,
+  "new_modules_use_correct_upper_tail": true,
+  "no_latent_dimension_expansion": true,
+  "no_new_random_seeds_for_p0a": true,
+  "old_fail_and_thresholds_unchanged": true,
+  "p0_a_gradient_quadrature_decoder_not_substitute": true,
+  "p0d_tail_archive_kept_read_only": true,
+  "p0d_v2_independent_verdict": true,
+  "p0e_tail_fix_does_not_close_p0d": true,
+  "real_panel_eval_only_no_joint_fit": true,
+  "real_panel_joint_fit_authorized": false,
+  "real_panel_joint_fit_executed": false,
+  "same_animals_different_endpoint_not_independent_replication": true,
+  "thresholds_pre_registered_no_post_hoc_adjustment": true
+ },
+ "scored": false
+}

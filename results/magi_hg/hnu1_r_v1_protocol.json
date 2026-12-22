@@ -1,0 +1,103 @@
+{
+  "schema": "magi_hg.hnu1_r.protocol.v1",
+  "lane": "hnu1_r_external_human_confirmation",
+  "scope": "Formal external retrospective confirmation on HNU1 (26 unseen primary subjects sub-0025431..sub-0025456 strictly separated from 4 dev subjects sub-0025427..sub-0025430) testing cross-session individual probabilistic covariance transport across K in {1,2,4,8} history sessions, local budget in {60,120,300}s, base cov in {local, corr_own, corr_swap}, and frozen MSC01-02 distribution families (H0, H1, H2, H3, H3-corr).",
+  "retrospective": true,
+  "scored": true,
+  "promotion": "none",
+  "parents": {
+    "h1_cov_dist_rep_protocol": {
+      "path": "results/magi_hg/h1_cov_dist_rep_v1_protocol.json",
+      "sha256": "5033d58ff891556c6f2f0bd7424d833776981956b990c27d3a3f85ab8db95903"
+    },
+    "h1_cov_dist_rep_results": {
+      "path": "results/magi_hg/h1_cov_dist_rep_v1_results.json",
+      "sha256": "926c716ed8ad066a8d042904e1f0a6b7037503080fbba274c0e1df88407d514c"
+    },
+    "hnu1_counterfactual_bc_results": {
+      "path": "results/magi_hg/hnu1_counterfactual_bc_v1_results.json",
+      "sha256": "aef98569562caf66e7ff5c770d49a81b203965143c62a10f5f7fa1f837361e77"
+    },
+    "hnu1_r_manifest": {
+      "path": "results/magi_hg/hnu1_r_v1_manifest.json",
+      "sha256": "710fc6e1660609c929f75926ca8af3f5866a29dd35856e0e0b2026c097965ec0"
+    }
+  },
+  "cohort": {
+    "unseen_primary_subjects": [
+      "sub-0025431", "sub-0025432", "sub-0025433", "sub-0025434", "sub-0025435", "sub-0025436",
+      "sub-0025437", "sub-0025438", "sub-0025439", "sub-0025440", "sub-0025441", "sub-0025442",
+      "sub-0025443", "sub-0025444", "sub-0025445", "sub-0025446", "sub-0025447", "sub-0025448",
+      "sub-0025449", "sub-0025450", "sub-0025451", "sub-0025452", "sub-0025453", "sub-0025454",
+      "sub-0025455", "sub-0025456"
+    ],
+    "dev_subjects_excluded_from_primary": ["sub-0025427", "sub-0025428", "sub-0025429", "sub-0025430"],
+    "history_sessions_ordered": ["ses-1", "ses-2", "ses-3", "ses-4", "ses-5", "ses-6", "ses-7", "ses-8"],
+    "target_sessions": ["ses-9", "ses-10"],
+    "k_history_grid": [1, 2, 4, 8],
+    "k_history_slices": {
+      "1": ["ses-8"],
+      "2": ["ses-7", "ses-8"],
+      "4": ["ses-5", "ses-6", "ses-7", "ses-8"],
+      "8": ["ses-1", "ses-2", "ses-3", "ses-4", "ses-5", "ses-6", "ses-7", "ses-8"]
+    }
+  },
+  "extraction": {
+    "cache_dir_name": "hnu1-r-schaefer100-v1",
+    "atlas_parcels": 100,
+    "tr_s": 2.0,
+    "projection_engine": "C0_numpy_rigid (verified 1.0 parity vs SimpleITK C1 in HNU1-B/C)"
+  },
+  "design": {
+    "parcels": 100,
+    "tr_s": 2.0,
+    "budget_s_grid": [60, 120, 300],
+    "budget_tr_map": {"60": 30, "120": 60, "300": 150},
+    "shared_eval_origins": [150, 175, 200, 225, 250, 275],
+    "horizon_tr": 4,
+    "history_context_tr": 27,
+    "ar_ridge": 1e-4,
+    "corr_shrinkage": 0.1,
+    "draw_pairs": 64,
+    "seed": 20261290
+  },
+  "families": [
+    "H0_gauss",
+    "H1_student_t_cv",
+    "H2_frozen_student_t",
+    "H3_frozen_dir_spec",
+    "H3_corr_frozen_spec",
+    "H3_corr_trace_matched"
+  ],
+  "base_covs": ["local", "corr_own", "corr_swap"],
+  "frozen_from_msc01_02": {
+    "H2_frozen_student_t": {
+      "local": {"nu": 14.052075893098515, "scale": 1.5085213799436545},
+      "corr_own": {"nu": 16.860191096015065, "scale": 1.5495277670212073},
+      "corr_swap": {"nu": 16.860191096015065, "scale": 1.5495277670212073}
+    },
+    "H3_frozen_dir_spec": {
+      "local": {"gamma": 1.2211520005051804, "scale": 1.5948682349991765},
+      "corr_own": {"gamma": 1.6, "scale": 1.2907641986944627},
+      "corr_swap": {"gamma": 1.6, "scale": 1.2907641986944627}
+    },
+    "H3_corr_frozen_spec": {
+      "local": {"gamma": 1.2211520005051804, "scale": 1.5948682349991765},
+      "corr_own": {"gamma": 1.6, "scale": 1.2907641986944627},
+      "corr_swap": {"gamma": 1.6, "scale": 1.2907641986944627}
+    }
+  },
+  "h1_cv_bounds": {
+    "nu_grid": [4.0, 6.0, 10.0, 16.0, 30.0, 60.0],
+    "scale_bounds": [0.25, 4.0]
+  },
+  "evaluation": {
+    "no_p_values": true,
+    "no_promotion": true,
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261291
+  },
+  "artifacts": {
+    "results": "results/magi_hg/hnu1_r_v1_results.json"
+  }
+}

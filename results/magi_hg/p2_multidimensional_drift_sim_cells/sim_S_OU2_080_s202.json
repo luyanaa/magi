@@ -1,0 +1,282 @@
+{
+  "a_hat_ou": 0.8615989772009799,
+  "abs_a_err_ou": 0.06159897720097984,
+  "created_utc": "2026-12-17T16:47:53Z",
+  "data": {
+    "counts_sum": 5012,
+    "eval_bins": 280,
+    "eval_counts_sum": 2214,
+    "fit_bins": 440,
+    "fit_counts_sum": 2798,
+    "sha256": "4d854b3fe909745c780cd17bc25705fe2e3f7f6683bfef53e2bdbe7fa5a787a7",
+    "sha_rule": "sha256(ascontiguousarray(Y.astype(int64)).tobytes())",
+    "shape": [
+      720,
+      2
+    ]
+  },
+  "delta_ll": 20.425719077478334,
+  "delta_nll": 0.04068310013769505,
+  "fit": {
+    "OU2": {
+      "a_fallback": null,
+      "a_starts_requested": [
+        0.95
+      ],
+      "best": {
+        "Q": [
+          [
+            0.09239536453702456,
+            0.026951115470494977
+          ],
+          [
+            0.026951115470494977,
+            0.045207024256426746
+          ]
+        ],
+        "V0": [
+          [
+            0.35861194550313175,
+            0.10460472774563069
+          ],
+          [
+            0.10460472774563069,
+            0.1754609552139177
+          ]
+        ],
+        "a": 0.8615989772009799,
+        "a_init": 0.95,
+        "b": [
+          2.3560995517285774,
+          2.5053946296062946
+        ],
+        "ll": -1817.8564738949349,
+        "ll_obj": -1817.8564738948603,
+        "logdet": 2793.185939005979,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nc_false": 0,
+        "newton_converged": true,
+        "newton_iters": 6,
+        "nfev": 497,
+        "nit": 35,
+        "success": true,
+        "wall_s": 47.06516933441162
+      },
+      "fallback_attempted": false,
+      "mode": "OU2",
+      "n_params": 6,
+      "starts": [
+        {
+          "Q": [
+            [
+              0.09239536453702456,
+              0.026951115470494977
+            ],
+            [
+              0.026951115470494977,
+              0.045207024256426746
+            ]
+          ],
+          "V0": [
+            [
+              0.35861194550313175,
+              0.10460472774563069
+            ],
+            [
+              0.10460472774563069,
+              0.1754609552139177
+            ]
+          ],
+          "a": 0.8615989772009799,
+          "a_init": 0.95,
+          "b": [
+            2.3560995517285774,
+            2.5053946296062946
+          ],
+          "ll": -1817.8564738949349,
+          "ll_obj": -1817.8564738948603,
+          "logdet": 2793.185939005979,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "nc_false": 0,
+          "newton_converged": true,
+          "newton_iters": 6,
+          "nfev": 497,
+          "nit": 35,
+          "success": true,
+          "wall_s": 47.06516933441162
+        }
+      ]
+    },
+    "RW2": {
+      "a_fallback": null,
+      "a_starts_requested": [],
+      "best": {
+        "Q": [
+          [
+            0.05982996499681013,
+            0.020343818555163682
+          ],
+          [
+            0.020343818555163682,
+            0.025587813708791925
+          ]
+        ],
+        "V0": [
+          [
+            1e-08,
+            0.0
+          ],
+          [
+            0.0,
+            1e-08
+          ]
+        ],
+        "a": 1.0,
+        "a_init": null,
+        "b": [
+          3.28994094074044,
+          2.6138945507829088
+        ],
+        "ll": -1838.2821929724132,
+        "ll_obj": -1838.2821929584247,
+        "logdet": 3314.587319555271,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nc_false": 0,
+        "newton_converged": true,
+        "newton_iters": 17,
+        "nfev": 246,
+        "nit": 18,
+        "success": true,
+        "wall_s": 25.05283284187317
+      },
+      "fallback_attempted": false,
+      "mode": "RW2",
+      "n_params": 5,
+      "starts": [
+        {
+          "Q": [
+            [
+              0.05982996499681013,
+              0.020343818555163682
+            ],
+            [
+              0.020343818555163682,
+              0.025587813708791925
+            ]
+          ],
+          "V0": [
+            [
+              1e-08,
+              0.0
+            ],
+            [
+              0.0,
+              1e-08
+            ]
+          ],
+          "a": 1.0,
+          "a_init": null,
+          "b": [
+            3.28994094074044,
+            2.6138945507829088
+          ],
+          "ll": -1838.2821929724132,
+          "ll_obj": -1838.2821929584247,
+          "logdet": 3314.587319555271,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "nc_false": 0,
+          "newton_converged": true,
+          "newton_iters": 17,
+          "nfev": 246,
+          "nit": 18,
+          "success": true,
+          "wall_s": 25.05283284187317
+        }
+      ]
+    }
+  },
+  "flags": {
+    "promotion": "none",
+    "real_cohort_evidence": false,
+    "scored": false,
+    "simulation_only": true
+  },
+  "latent_C": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "ll_ou": -1817.8564738949349,
+  "ll_rw": -1838.2821929724132,
+  "nll_ou": 2.2224302360518364,
+  "nll_rw": 2.2631133361895315,
+  "pmf_rowsum_max_err": 6.661338147750939e-16,
+  "pred": {
+    "OU2": {
+      "finite": true,
+      "mean_nll": 2.2224302360518364,
+      "mean_nll_per_unit": [
+        2.312478283973569,
+        2.1323821881301
+      ],
+      "pmf_rowsum_max_err": 6.661338147750939e-16
+    },
+    "RW2": {
+      "finite": true,
+      "mean_nll": 2.2631133361895315,
+      "mean_nll_per_unit": [
+        2.3607480487227,
+        2.165478623656364
+      ],
+      "pmf_rowsum_max_err": 4.440892098500626e-16
+    }
+  },
+  "prediction_endpoint": "j=440..719 one-step predictive pmf; full 720-bin filter",
+  "prediction_seed_prefix": "magi_hg.p2_multidimensional_drift.v1|",
+  "promotion": "none",
+  "protocol_sha256": "17b17f6e1611f09bd72b26de3d6150dc2f1955640c89da047304a7a762fcd31d",
+  "schema": "magi_hg.p2_multidimensional_drift.sim_cell.v1",
+  "scored": false,
+  "task": "MAGI-HG P2 Multidimensional Drift",
+  "truth": {
+    "Q_true": [
+      [
+        0.14849999999999997,
+        0.05455960043841962
+      ],
+      [
+        0.054559600438419606,
+        0.08549999999999996
+      ]
+    ],
+    "T": 720,
+    "Vss_true": [
+      [
+        0.41250000000000003,
+        0.15155444566227677
+      ],
+      [
+        0.15155444566227674,
+        0.2375
+      ]
+    ],
+    "a_true": 0.8,
+    "a_true_used": 0.8,
+    "b_true": [
+      2.4849066497880004,
+      2.4849066497880004
+    ],
+    "dt": 0.25,
+    "kind": "S_OU2",
+    "label": "S_OU2_080",
+    "primary": false,
+    "role": "boundary_fast_mean_reversion",
+    "seed": 202
+  },
+  "wall_s": 73.45153212547302
+}

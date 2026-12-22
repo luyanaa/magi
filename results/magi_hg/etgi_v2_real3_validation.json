@@ -1,0 +1,130 @@
+{
+ "all_finite": true,
+ "all_pass": false,
+ "baseline_commit": "8a8f733",
+ "cert_failures": [],
+ "checks": {
+  "complete_224_fits": true,
+  "count_ll_sanity_and_certs_ok": true,
+  "fitted_endpoint_torch_spot_ok": true,
+  "p3_oracle_grad_and_high_r_ok": true,
+  "p3_oracle_smc_ok": true,
+  "preserve_9layer_and_m8_35_ok": true,
+  "protocol_ok": true,
+  "result_protocol_sha_match": true,
+  "smc_stability_ok": false,
+  "strict_finite_raw_ok": true
+ },
+ "clock_and_covariate_note": "All 7/7 mice pass AP clock verification and have gcons_status='no_overlap_all_windows'. 3/7 mice (PL033, PL050, UCLA048) pass all wheel coverage gates; the other 4 fail wheel_max_gap (no behavioral covariates are used in this pure neural count model). Primary summaries report both all 7/7 mice and the 3/7 wheel-complete subset separately.",
+ "cohort_caveat": "7 sealed IBL Neuropixels mice (CSH_ZAD_025, DY_009, DY_016, KS043, PL033, PL050, UCLA048) are disjoint from the historical 6 ETGI v1 mice, but were previously used in M6/M7/M8 development; this is a strictly future out-of-sample evaluation (+60 s gap) on a sealed development cohort, not an untouched external confirmation cohort.",
+ "d1_preserved_failed": true,
+ "d1r_phase1_preserved": true,
+ "d1r_phase2_preserved": true,
+ "d1r_phase3_preserved": true,
+ "design_sha256": "7c941095054f63278d64775fabf1350563dfd45716383f254cc3692b9211df04",
+ "fit_counts": {
+  "P2_A": 112,
+  "P2_B": 56,
+  "P2_C": 56,
+  "total": 224,
+  "winners": 112
+ },
+ "fitted_endpoint_spot": {
+  "checks": [
+   {
+    "max_r": 100000.00000000001,
+    "ok": true,
+    "rel_err_vs_torch": 2.5923707624997405e-14,
+    "tag": "CSH_ZAD_025:P2_A_Unreg:d1:T24_slice"
+   },
+   {
+    "max_r": 100000.00000000001,
+    "ok": true,
+    "rel_err_vs_torch": 1.4314938123760612e-14,
+    "tag": "CSH_ZAD_025:P2_A_Unreg:d2:T24_slice"
+   },
+   {
+    "max_r": 100000.00000000001,
+    "ok": true,
+    "rel_err_vs_torch": 5.23192600354605e-14,
+    "tag": "CSH_ZAD_025:P2_A_Unreg:d4:T24_slice"
+   },
+   {
+    "max_r": 37053.86771636993,
+    "ok": true,
+    "rel_err_vs_torch": 1.13464793116691e-13,
+    "tag": "CSH_ZAD_025:P2_A_Unreg:d8:T24_slice"
+   },
+   {
+    "max_r": 391.9945556495178,
+    "ok": true,
+    "rel_err_vs_torch": 2.2926105458509483e-14,
+    "tag": "PL050:P2_C_T880_RegTscaled:d2:T24_slice"
+   },
+   {
+    "max_r": 519.8989808335194,
+    "ok": true,
+    "rel_err_vs_torch": 3.852473895449293e-14,
+    "tag": "PL050:P2_C_T880_RegTscaled:d4:T24_slice"
+   },
+   {
+    "max_r": 2140.7276769109694,
+    "ok": true,
+    "rel_err_vs_torch": 1.0611594671907821e-13,
+    "tag": "PL050:P2_C_T880_RegTscaled:d8:T24_slice"
+   }
+  ],
+  "max_rel_err": 1.13464793116691e-13,
+  "tol": 1e-10
+ },
+ "m8_manifest_sha256": "c62018da862aac99c929d1212d45ab0e87b521f62b6903ce22b015db0fab83e3",
+ "nonlogconcave_nb_deployment_authorized": false,
+ "p2_dim_scaling_executed": true,
+ "plan_sha256": "06ab5bf9c37e083bd614d9a5e905b87974bd3f9efb959e0694881a9416460425",
+ "positive_count_ll_anomalies": 0,
+ "prerequisite_errors": [],
+ "promotion": "none",
+ "protocol_errors": [],
+ "protocol_file_sha256": "255dc4a9d8ffbac68169181251406932c3b313abda580abf9c995e07d1818509",
+ "protocol_path": "results/magi_hg/etgi_v2_real3_protocol.json",
+ "protocol_sha256": "127c04ac5e0045d2f090f2d8d71ca40b6caa295d51ea4c74dbae73a6c8cae8bf",
+ "raw_nonfinite_tokens": {
+  "protocol": 0,
+  "results": 0
+ },
+ "real1_preserved": true,
+ "real2_preserved": true,
+ "real_panel_joint_fit_authorized": true,
+ "real_panel_joint_fit_executed": true,
+ "schema": "magi_hg.etgi_v2.real3.validation.v1",
+ "schema_protocol": "magi_hg.etgi_v2.real3.protocol.v1",
+ "scored": false,
+ "smc_stability": {
+  "max_abs_diff": 0.0339880744338692,
+  "min_ess_across_all": 1.0000000000096017,
+  "n_models": 112,
+  "tol": 0.01,
+  "violations": [
+   {
+    "animal": "DY_009",
+    "cond": "P2_B_M16_Reg",
+    "d": "1",
+    "diff": 0.011985356324663021
+   },
+   {
+    "animal": "DY_009",
+    "cond": "P2_B_M16_Reg",
+    "d": "2",
+    "diff": 0.02434386678793876
+   },
+   {
+    "animal": "DY_009",
+    "cond": "P2_B_M16_Reg",
+    "d": "4",
+    "diff": 0.0339880744338692
+   }
+  ]
+ },
+ "status_text": "ETGI v2 Real-Mouse Phase 3 (无抵消 NB log_r 修复 + 统一一般维数 d in {1,2,4,8} 精确 O(T d^4) Laplace-2 反向梯度引擎 + 共享 Hessian Laplace-Proposal SMC + P2 预测/生成双 Scaling 曲线)；scored=false；promotion=none",
+ "v1_preserved_failed": true
+}

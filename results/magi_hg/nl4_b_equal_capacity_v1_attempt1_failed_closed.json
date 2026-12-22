@@ -1,0 +1,71 @@
+{
+  "schema": "magi_hg.nl4_b.zebrafish_dev.result.v1",
+  "protocol": {
+    "path": "results/magi_hg/nl4_b_equal_capacity_v1_protocol.json",
+    "sha256": "240798592191063c57fe025fac06a672c96873f89021a1d96c49489eedb144d4",
+    "commit": "cb86e8f7aa35eefce52c6974862a0396edf17767"
+  },
+  "execution_lock_sha256": "7f3131f3e482639fc83049954d250110d3dac6cd072ea344f0ea99280bc8aaed",
+  "scope": "Offline historical development replay of the same two registered traces used by NL4-A (5112020_f0_ok, 5112020_f1_ok), answering whether the NL4-A twelve-state gain is attributable to the explicit eight-core-plus-four-memory structure or merely to twelve free latent dimensions at equal observed information. No new animals, corpus, stimulus, behavior or metadata; no calibration decode; no NL3 execution or revision; no Blind-6 access; no independent biological confirmation and no promotion.",
+  "promotion": "none",
+  "blind_6": false,
+  "nl3_executed": false,
+  "ledger": [
+    {
+      "event": "trace_admitted",
+      "fish": "5112020_f0_ok",
+      "file": "5112020_f0_ok/traces.h5",
+      "sha256": "7c69efb5058cefc9859ea57f6cd81e75eed974f01f41f4da0f996bd62dc05ba7",
+      "shape": [
+        21268,
+        7560
+      ],
+      "dtype": "float32",
+      "panel_sha256": {
+        "context": "b34d248cf0119677de83ccc98ca5c29f356f530f365a34f22579a9e2fd06f6ca",
+        "probe": "6f4b791c788f82d1599a5b20c67dc98b2f410e857bcf6431dae3fd9d27ea662a"
+      }
+    },
+    {
+      "event": "trace_admitted",
+      "fish": "5112020_f1_ok",
+      "file": "5112020_f1_ok/traces.h5",
+      "sha256": "ebde842adaafd07b218a4dde465ccb8cdd34880a53a3d23d5d9ffbf1f01d6be0",
+      "shape": [
+        17812,
+        7560
+      ],
+      "dtype": "float32",
+      "panel_sha256": {
+        "context": "006f2a6d2d3e43c7098afcfbbc43607b5a2d001497436727d0b664ccb7a9b3b7",
+        "probe": "97787da0ce237ddb9f71b8d3fa51e6e4453909ada93530ba31414223f42a4732"
+      }
+    },
+    {
+      "event": "decode_slice",
+      "fish": "5112020_f0_ok",
+      "phase": "fit",
+      "role": "context",
+      "frames_half_open": [
+        0,
+        3780
+      ],
+      "roi_count": 512,
+      "complete": true
+    },
+    {
+      "event": "decode_slice",
+      "fish": "5112020_f0_ok",
+      "phase": "fit",
+      "role": "probe",
+      "frames_half_open": [
+        0,
+        3780
+      ],
+      "roi_count": 512,
+      "complete": true
+    }
+  ],
+  "status": "failed_closed",
+  "failure": "5112020_f0_ok: fit or causal replay failed: Stationary solve requires a stable transition (spectral radius 1.342698)"
+}

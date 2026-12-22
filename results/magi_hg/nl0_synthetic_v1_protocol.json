@@ -1,0 +1,69 @@
+{
+  "schema": "magi_hg.nl0.synthetic.protocol.v1",
+  "scope": "NL0 phase A: controlled synthetic verification of one-step residual diagnostics. No empirical data, animal caches, network, Blind-6, external holdout, latent smoothing, new generator fitting or model promotion. Positive controls are calibration of the diagnostics, not biological mechanism identification or a prerequisite for fitting an rSLDS.",
+  "parents": {
+    "r1": {"path": "results/magi_hg/r1_g3_v1_results.json", "sha256": "f112dbac6db8ec542b2ebf5bc05d85356c27a2f8b5eceac4388f8fd1056f0b1f"},
+    "m4": {"path": "results/magi_hg/m4_ibl_support_v1_results.json", "sha256": "b099f1bbd4d63ca4d176409d2ae421405bc4cac1f1ad1c26e85e89b310afc687"}
+  },
+  "seeds": [62001, 62002, 62003, 62004, 62005, 62006],
+  "worlds": ["affine_null", "projection_full", "projection_reduced", "smooth_mean", "state_noise", "sensor_drift", "quality_noise", "iid_offset", "sticky_offset"],
+  "generator": {
+    "burn_in": 256,
+    "rng": "NumPy PCG64 via default_rng seeded once per replica; same context shocks, measurement shocks, quality shocks and mode uniforms across paired worlds. The projection worlds use the same realized three-state affine process and probe stream, with or without delivery of coordinate 2.",
+    "x0_pole": 0.40,
+    "x1_pole": 0.45,
+    "x1_to_x0": 0.12,
+    "process_sd": [0.55, 0.60],
+    "probe_map_rows": [[1.0, -0.20], [0.25, 0.85]],
+    "probe_sd": 0.25,
+    "quality_pole": 0.985,
+    "projection": {"hidden_pole": 0.96, "hidden_to_x0": 1.0, "x0_pole": 0.0, "x0_sd": 1.0},
+    "smooth": {"x1_squared_to_x0": 1.10, "square_center": 0.4},
+    "state_noise": {"x0_sd_relative": [0.50, 1.65]},
+    "drift_probe_loadings": [1.10, -0.65],
+    "quality_noise": {"quality_slow_weight": 0.65, "quality_x0_weight": 0.90, "probe_sd_by_sign": [0.14, 1.15]},
+    "offset": {"probe_loadings": [0.95, -0.40], "sticky_flip_probability": 0.04},
+    "rule": "Common affine transition plus iid Gaussian innovations. The smooth world adds the centered x1 square only to the x0 conditional mean. State_noise multiplies the x0 process innovation by the low or high factor according to whether current x0 is nonpositive or positive. The projection state follows a unit-stationary-variance affine AR(1); its current value drives x0, without feedback. Quality is an independent unit-variance AR(1), except quality_noise where its delivered proxy combines the AR value and current x0; only observation noise changes according to the sign at the observation frame. Sensor_drift adds the delivered quality to the observation via the declared loadings. Offset worlds add the same symmetric hidden offset to the probe (no change to delivered context or quality); one is iid per frame, the other starts with equal-probability signs and flips at the fixed rate. Signs and generator labels are never predictor features. Initialize the continuous trajectories to zero before burn-in. Readout uses the first two current coordinates; all worlds have the same physical probe dimension."
+  },
+  "information": {
+    "fit_frames": [0, 3072],
+    "embargo_frames": [3072, 3200],
+    "development_calibration_frames": [3200, 5248],
+    "lookback_frames": 3,
+    "primary_horizon_frames": 1,
+    "prefix_perturbation_offsets": [128, 512, 1536],
+    "poison_constant": 100000.0,
+    "rule": "After the simulated burn-in use three half-open phases. No observation from the embargo is delivered. At an origin t use only delivered context and quality up through t; scoring labels are the two probes at t+1 in the same phase. Use common origins with all 3 history frames inside the corresponding phase. Only training may access probes for fitting. Calibration probes never enter feature building, predictors, gates, or initialization; use them only for residual scores and descriptive persistence. Fit a common affine transition on adjacent training context and a common affine readout on same-frame training context/probes, then freeze both. Diagnostics are train-only residual heads, not fitted nonlinear or switching transition laws. Fit-only feature scaling. Audit exact prefix equivalence under truncation, future context/quality NaN and finite poisoning, and calibration-probe poisoning. Compare prediction means and covariance class assignments, including predictions from the last released origin even if its target is withheld."
+  },
+  "diagnostics": {
+    "ridge_relative": 0.001,
+    "scale_floor": 1e-8,
+    "covariance_floor": 1e-6,
+    "covariance_shrinkage": 0.08,
+    "min_fit_bin_count": 64,
+    "mean_rule": "Use the frozen one-step forecast as an offset. Common linear residual features are current context plus unpenalized intercept. Add delivered quality for the drift contrast; then separately add upper-triangle quadratic products of current fit-standardized state or the three past context vectors to that same quality-adjusted reference. For covariance diagnostics use residuals after the mean head containing all these features, preventing a known omitted smooth mean from counting as covariance gain. Each reported MSE is the joint average over paired calibration origins and probe channels; relative gain is 1-candidate/reference.",
+    "covariance_rule": "On mean-controlled training residuals compare one pooled covariance, two bins of the first current state coordinate, two bins of the current quality proxy, and four joint bins. Split each variable at the median of its matched fit origins; never use calibration values to define bins. Each bin's zero-center second moment shrinks to pooled covariance; use the fixed eigenvalue floor. Report Gaussian NLL differences in nats per probe per origin (positive gain), including state given quality. Insufficient fit support is an engineering failure, not a fallback or claim of no heteroskedasticity.",
+    "persistence_rule": "Use the first PCA direction of linear training residuals, fixed across the quality contrast; fit separate median sign cuts on linear and quality-adjusted training residuals. On adjacent calibration residuals compute same-sign frequency minus the agreement expected from the two empirical endpoint marginals under independence. Report raw and quality-adjusted values and half-segment adjusted values with the same fitted direction/cut. This is a persistence diagnostic, not latent-regime inference."
+  },
+  "decision": {
+    "minimum_seed_passes": 5,
+    "per_world": {
+      "affine_null": {"quality_mse_gain": {"at_most": 0.02}, "curvature_mse_gain": {"at_most": 0.02}, "history_mse_gain": {"at_most": 0.02}, "cov_state_given_quality_gain": {"at_most": 0.02}, "quality_repeat_excess": {"abs_at_most": 0.06}},
+      "projection_full": {"history_mse_gain": {"at_most": 0.02}},
+      "projection_reduced": {"history_mse_gain": {"at_least": 0.04}},
+      "smooth_mean": {"curvature_mse_gain": {"at_least": 0.10}, "cov_state_given_quality_gain": {"at_most": 0.02}},
+      "state_noise": {"cov_state_given_quality_gain": {"at_least": 0.04}, "curvature_mse_gain": {"at_most": 0.02}},
+      "sensor_drift": {"quality_mse_gain": {"at_least": 0.25}, "raw_repeat_excess": {"at_least": 0.12}, "quality_repeat_excess": {"abs_at_most": 0.07}},
+      "quality_noise": {"cov_quality_gain": {"at_least": 0.06}, "cov_state_given_quality_gain": {"at_most": 0.02}},
+      "iid_offset": {"quality_repeat_excess": {"abs_at_most": 0.06}},
+      "sticky_offset": {"quality_repeat_excess": {"at_least": 0.15}}
+    },
+    "paired": [
+      {"world": "projection_reduced", "reference": "projection_full", "metric": "history_mse_gain", "at_least": 0.03},
+      {"world": "sticky_offset", "reference": "iid_offset", "metric": "quality_repeat_excess", "at_least": 0.12}
+    ],
+    "rule": "For each world and each paired check independently require at least five of six seeds to meet every registered bound for that check. Every seed/world must pass all bitwise prefix and data/finite contracts. Save every sign and failure; no retuning or dropping seeds after opening this run. Origin rows are dependent, not biological replicates; thresholds validate synthetic instrumentation only. No progression to NL1 scoring from this result alone."
+  },
+  "real_data_boundary": "The next independently locked stage must bind actual source authority, non-overlapping fit/calibration/embargo/score ranges and panel selection provenance before access. A panel, scaler or H fitted on earlier full training must not be carried into a newly carved calibration portion of that training window. Primary prospective development lane: existing two zebrafish with independent hidden probes; mouse small-rank diagnostics use the existing six mice only; processed worm signals cannot validate raw as-of delivery; MSC stays on hold for motion/drift separation. No reuse of score data to choose NL1 thresholds and no partial-observation synchronization until its separate gate.",
+  "artifacts": {"results": "results/magi_hg/nl0_synthetic_v1_results.json"}
+}

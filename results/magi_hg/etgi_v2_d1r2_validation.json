@@ -1,0 +1,211 @@
+{
+ "all_checks_pass": true,
+ "all_finite": true,
+ "baseline_commit": "7f3d0b4c4c2f218d54f75bbbae8759eb5794a372",
+ "checks": {
+  "d1_preserve_ok": {
+   "detail": null,
+   "ok": true
+  },
+  "d1r1_preserve_ok": {
+   "detail": null,
+   "ok": true
+  },
+  "gates_match_saved": {
+   "detail": {
+    "recomputed": {
+     "complete_all_records": true,
+     "concave_numeric_all_ok": true,
+     "d1_preserve_ok": true,
+     "d1r1_preserve_ok": true,
+     "p0_preserve_ok": true,
+     "protocol_ok": true,
+     "r0_oracle_ok": true,
+     "v1_preserve_ok": true
+    },
+    "saved": {
+     "complete_all_records": true,
+     "concave_numeric_all_ok": true,
+     "d1_preserve_ok": true,
+     "d1r1_preserve_ok": true,
+     "p0_preserve_ok": true,
+     "protocol_ok": true,
+     "r0_oracle_ok": true,
+     "v1_preserve_ok": true
+    }
+   },
+   "ok": true
+  },
+  "governance_flags": {
+   "detail": null,
+   "ok": true
+  },
+  "inputs_unchanged": {
+   "detail": null,
+   "ok": true
+  },
+  "p0_preserve_ok": {
+   "detail": null,
+   "ok": true
+  },
+  "protocol_integrity": {
+   "detail": {
+    "all_finite_ok": true,
+    "canonical_body_sha_ok": true,
+    "constants_ok": true,
+    "d1_pin_map_ok": true,
+    "d1r1_pin_map_ok": true,
+    "design_sha_ok": true,
+    "flags_ok": true,
+    "gate_order_ok": true,
+    "outputs_ok": true,
+    "p0_pin_map_ok": true,
+    "plan_sha_ok": true,
+    "schema_ok": true,
+    "v1_pin_map_ok": true
+   },
+   "ok": true
+  },
+  "protocol_strict_finite": {
+   "detail": {
+    "raw_nf": 0
+   },
+   "ok": true
+  },
+  "r0_recomputed_ok": {
+   "detail": null,
+   "ok": true
+  },
+  "r5_no_silent_fisher_fallback": {
+   "detail": {
+    "leak": 0
+   },
+   "ok": true
+  },
+  "records_complete_unique": {
+   "detail": {
+    "counts": {
+     "P2_A": 130,
+     "P2_B": 120,
+     "P2_C": 50,
+     "P2_D": 180
+    },
+    "n": 480,
+    "unique": 480
+   },
+   "ok": true
+  },
+  "result_binds_protocol": {
+   "detail": null,
+   "ok": true
+  },
+  "result_mode_formal": {
+   "detail": null,
+   "ok": true
+  },
+  "result_schema": {
+   "detail": null,
+   "ok": true
+  },
+  "result_strict_finite": {
+   "detail": {
+    "bytes": 553018,
+    "raw_nf": 0
+   },
+   "ok": true
+  },
+  "v1_preserve_ok": {
+   "detail": null,
+   "ok": true
+  }
+ },
+ "d1_frozen_file_sha256": {
+  "results/magi_hg/etgi_v2_d1_protocol.json": "ce951e416e172b7478d863fc916a9ee4205c96ec6316df344c9d9ce714c13914",
+  "results/magi_hg/etgi_v2_d1_score.json": "c6c103bbb5171d3cc1398a5b2e342a33768ebe3286ea06033ec96a727000d497",
+  "results/magi_hg/etgi_v2_d1_synthetic.json": "088ed67733179bb0a0f1b8b0cf2de7341be9af31b1ea7e5ec10776ae45fccdf0",
+  "results/magi_hg/etgi_v2_d1_validation.json": "07013d6bc30bb18627073fd8412a67b74ece229d5161adb9b90b56f38931839e"
+ },
+ "d1_preserved_failed": true,
+ "d1r1_frozen_file_sha256": {
+  "results/magi_hg/etgi_v2_d1r_protocol.json": "9b3c013dce1e9524024d2dc1920f637efd7b0fb582786f3d916cf4a03e7ba7c2",
+  "results/magi_hg/etgi_v2_d1r_results.json": "47b58ea7e97b5d7a923f6f1becb0ae927385266d8ec6ebda6c35af69bfbc3311",
+  "results/magi_hg/etgi_v2_d1r_score.json": "3788fd303948662dae59686d6ae9ef0dba9a0a7b34c384851274b665611e08ff",
+  "results/magi_hg/etgi_v2_d1r_validation.json": "42a4496dd489d0f4365408c259192cb5a6598d69822a2ce8537cf3067aaf90e3"
+ },
+ "d1r_phase1_preserved": true,
+ "design_sha256": "cc17e3788ff5888056904b0124813c1a6fa37056643ca8cac1fbfdf0ab6292ab",
+ "errors": [],
+ "g_dev_caveat": "historical six-animal test repeatedly used; development evaluation only, not independent confirmation",
+ "mode": "formal",
+ "n_checks": 16,
+ "n_checks_passed": 16,
+ "p0_frozen_file_sha256": {
+  "docs/MAGI_HG_ETGI_V2_DESIGN.zh-CN.md": "06d08410131485bdf0a45de5089426bf412ad10abd1f61dcf72be3845ae33c0e",
+  "docs/MAGI_HG_ETGI_V2_EXPERIMENT_PLAN.zh-CN.md": "47018edd0b1301d51360288231a862df0bb9b15df6c2e40309109e2ee6243def",
+  "experiments/magi_hg_round/etgi_v2_common.py": "d9bf6b82f6aab656110d70b57a365a3e9a1e672f45f1658556d7cbd4f24eb631",
+  "experiments/magi_hg_round/etgi_v2_g_eval.py": "f4c6598442af0a436f0ba504c1dfe59f9caeffb52ebcd57d75e5a18122d6d0ee",
+  "experiments/magi_hg_round/etgi_v2_laplace.py": "bc7a97bbe91bbeba8e19d791240137c0a4ff2d2d840ab0218a297fa0a616557a",
+  "experiments/magi_hg_round/etgi_v2_p0_grad.py": "9b37866bf6436c25d49408bf4b50496dc410bd765ec1aeef48c61fff76912ef3",
+  "experiments/magi_hg_round/etgi_v2_p0_link.py": "ddf9ebc7fd402f60c7554b4b5e31c946e7079d421e3d2918fa61d681aead671c",
+  "experiments/magi_hg_round/etgi_v2_score.py": "13ea2608b55474ed9ceee4a0126312091d34b500786192a72361cecf79aad953",
+  "results/magi_hg/etgi_v2_g_eval.json": "a9838b0453c821e6dd6ebc7015fb6f98cf74ecdd8d09872c2fb7eff3e14ce451",
+  "results/magi_hg/etgi_v2_p0_grad.json": "fee692ce849b7d1b7787edf287bae20dbae90bc09485001ebdc81c7acc5f0247",
+  "results/magi_hg/etgi_v2_p0_link.json": "a4c4c4ccba272c51890ac2cf4d85057cacf2f07af4dec69ca6320f2c54e0a0b2",
+  "results/magi_hg/etgi_v2_p0_score.json": "ad9fdfd317f78ccffac162d22dc088c05664e4be4f8c42f15cec02f363f613c1",
+  "results/magi_hg/etgi_v2_protocol.json": "78fce6e966b4902ff72c96793532657ffb7a598df7e3ddfd3b0f78fe2b3dc131",
+  "results/magi_hg/etgi_v2_validation.json": "e4ada136dd927a52870ae82646822fb5f548cdba21c29e62b932aa16bd839c6b",
+  "scripts/magi_hg_etgi_v2_freeze_protocol.py": "1d68d84d19b08dce3a3ad1c0599e1ffaf4a608d6e97738d20aa9e148782256a4"
+ },
+ "p1_authorized": false,
+ "p1_p2_executed": false,
+ "p2_authorized": false,
+ "plan_sha256": "234e5f74e4a7fb700f14044350b4a894cbbfc5bc340748b355121e8cfb66d94e",
+ "promotion": "none",
+ "protocol_file_sha256": "cde45440413ea1e643d7157663de0b14bb1bdcc0f43bf1965ffd1e90daee2456",
+ "protocol_path": "results/magi_hg/etgi_v2_d1r2_protocol.json",
+ "protocol_sha256": "0d831bf587f6d507bc6e1f44144571ce6388bc2d9e735ccf02da59df160e660c",
+ "real_panel_joint_fit_authorized": false,
+ "real_panel_joint_fit_executed": false,
+ "recomputed_gates": {
+  "complete_all_records": true,
+  "concave_numeric_all_ok": true,
+  "d1_preserve_ok": true,
+  "d1r1_preserve_ok": true,
+  "p0_preserve_ok": true,
+  "protocol_ok": true,
+  "r0_oracle_ok": true,
+  "v1_preserve_ok": true
+ },
+ "result_file_sha256": "238c773a9327efb80e01108f9d4a387c7dbae900c9c51b60d352e8656a55739a",
+ "result_path": "results/magi_hg/etgi_v2_d1r2_results.json",
+ "runtime_seconds": 0.02954745799070224,
+ "same_mice_caveat": "All six animals are the same historical mice across endpoints/dimensions; this is not independent cohort replication.",
+ "saved_gates": {
+  "complete_all_records": true,
+  "concave_numeric_all_ok": true,
+  "d1_preserve_ok": true,
+  "d1r1_preserve_ok": true,
+  "p0_preserve_ok": true,
+  "protocol_ok": true,
+  "r0_oracle_ok": true,
+  "v1_preserve_ok": true
+ },
+ "schema": "magi_hg.etgi_v2.d1r2.validation.v1",
+ "schema_protocol": "magi_hg.etgi_v2.d1r2.protocol.v1",
+ "scored": false,
+ "status_text": "ETGI v2 D1-R Phase 2 (Laplace-2/IS, Exp-NB, d=2 Exp-Poisson, R5 \u975e\u5bf9\u6570\u51f9 NB \u5ba1\u8ba1)\uff1b\u975e\u6b63\u5f0f score\uff1b\u4e0d promotion\uff1b\u4e0d\u8fd0\u884c P1 / P2",
+ "v1_pinned_sha256": {
+  "docs/MAGI_HG_ETGI_V1_DESIGN.zh-CN.md": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+  "docs/MAGI_HG_ETGI_V1_EXPERIMENT_PLAN.zh-CN.md": "b01d24e71a9dced42501e98065a98a0a6ab9d8c3dde5f356a62f732045515838",
+  "docs/MAGI_HG_ETGI_V1_RESULTS.zh-CN.md": "9c9908e56e59e104fa5d634b032d72e09593e46bebbcfc04f54270f00ef01e12",
+  "experiments/magi_hg_round/etgi_v1_common.py": "d7e395ec9388df1d3aceb15c46f99685fd8e2022e3303216c9b9f108807dca3d",
+  "experiments/magi_hg_round/etgi_v1_d_synthetic.py": "05ee60684cf0ce4380a1040bf47bbdb5f372d373bc7884ac02338c55f6f31212",
+  "experiments/magi_hg_round/etgi_v1_laplace.py": "24640a3d7b61cc7f41b788f48045d83e0d752dd4117f92faa2a123efd6d8c8bb",
+  "results/magi_hg/etgi_v1_d_synthetic.json": "4dbe8d589d3dfff5c1b4b75fec0423e992606f28c96a9dd3645ec8708e1db815",
+  "results/magi_hg/etgi_v1_protocol.json": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+  "results/magi_hg/etgi_v1_score.json": "4dd0363cb0a7dda9cc9d5eac4449ca622feac44bbcdf4f91bfbc79d2198da1c0",
+  "results/magi_hg/etgi_v1_validation.json": "24e08fc9b52928564d6ed60b09ff8049a0ca3a8466645e61f55770a167b0ce8b",
+  "scripts/magi_hg_etgi_v1_freeze_protocol.py": "b4ee8c9e74e487f30c0e307abcd8e35de37c1ec205bc5942f2a7cd64a54de37f"
+ },
+ "v1_preserved_failed": true
+}

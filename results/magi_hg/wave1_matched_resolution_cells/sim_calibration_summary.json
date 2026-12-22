@@ -1,0 +1,151 @@
+{
+ "schema": "magi_hg.wave1.matched_resolution.sim_calibration.v1",
+ "protocol_sha256": "93afee99ddee88ff2e61b477e72e03e3212fb7db29dc8c4f658985a56369917c",
+ "created_utc": "2026-12-17T08:31:08Z",
+ "scored": false,
+ "promotion": "none",
+ "truth": "S_PLDS",
+ "seeds": [
+  101,
+  202,
+  303
+ ],
+ "variants": {
+  "p2_panel_split50": {
+   "cell_key": "calibration_p2_panel_split50",
+   "per_seed_heldout": {
+    "101": {
+     "heldout": {
+      "E_MR_literal_C4_minus_Bagg_mean": -0.004101771788949872,
+      "E_MR_literal_C4_minus_Bagg_median": -0.0019161194050220098,
+      "native_advantage_Bagg_minus_C4_mean": 0.004101771788949872,
+      "native_advantage_Bagg_minus_C4_median": 0.0019161194050220098,
+      "C0_minus_Bagg_mean": 0.006873536076267779,
+      "C0_minus_Bagg_median": 0.0017634086639271018,
+      "risk_C4_mean": 1.1249711972154548,
+      "risk_C0_mean": 1.1359465050806723,
+      "risk_Bagg_mean": 1.1290729690044046
+     },
+     "all_units": {
+      "E_MR_literal_C4_minus_Bagg_mean": -0.004413703325575636,
+      "native_advantage_Bagg_minus_C4_mean": 0.004413703325575636,
+      "C0_minus_Bagg_mean": 0.014188045817288528
+     }
+    },
+    "202": {
+     "heldout": {
+      "E_MR_literal_C4_minus_Bagg_mean": -0.009083410203303282,
+      "E_MR_literal_C4_minus_Bagg_median": -0.0009452086409357519,
+      "native_advantage_Bagg_minus_C4_mean": 0.009083410203303282,
+      "native_advantage_Bagg_minus_C4_median": 0.0009452086409357519,
+      "C0_minus_Bagg_mean": 0.031170467820317887,
+      "C0_minus_Bagg_median": 0.0048691835430301755,
+      "risk_C4_mean": 1.6567665646522942,
+      "risk_C0_mean": 1.6970204426759155,
+      "risk_Bagg_mean": 1.6658499748555975
+     },
+     "all_units": {
+      "E_MR_literal_C4_minus_Bagg_mean": -0.009583412434683974,
+      "native_advantage_Bagg_minus_C4_mean": 0.009583412434683974,
+      "C0_minus_Bagg_mean": 0.035003983996005815
+     }
+    },
+    "303": {
+     "heldout": {
+      "E_MR_literal_C4_minus_Bagg_mean": -0.015795597146392018,
+      "E_MR_literal_C4_minus_Bagg_median": -0.005838110501721561,
+      "native_advantage_Bagg_minus_C4_mean": 0.015795597146392018,
+      "native_advantage_Bagg_minus_C4_median": 0.005838110501721561,
+      "C0_minus_Bagg_mean": 0.010500892132961459,
+      "C0_minus_Bagg_median": 0.0016797328209015583,
+      "risk_C4_mean": 1.375246297155163,
+      "risk_C0_mean": 1.401542786434517,
+      "risk_Bagg_mean": 1.3910418943015552
+     },
+     "all_units": {
+      "E_MR_literal_C4_minus_Bagg_mean": -0.010630075108793689,
+      "native_advantage_Bagg_minus_C4_mean": 0.010630075108793689,
+      "C0_minus_Bagg_mean": 0.00519446330035207
+     }
+    }
+   },
+   "median_seeds_native_advantage_mean": 0.009083410203303282,
+   "mean_seeds_native_advantage_mean": 0.009660259712881725,
+   "median_seeds_native_advantage_median": 0.0019161194050220098,
+   "median_seeds_E_MR_literal_mean": -0.009083410203303282,
+   "median_seeds_C0_minus_Bagg_mean": 0.010500892132961459,
+   "aggregation_loss_floor_nats_per_bin_abs": 0.009083410203303282
+  },
+  "time_consistent_refinement": {
+   "cell_key": "calibration_time_consistent_refinement",
+   "per_seed_heldout": {
+    "101": {
+     "heldout": {
+      "E_MR_literal_C4_minus_Bagg_mean": 0.004381754408812892,
+      "E_MR_literal_C4_minus_Bagg_median": 0.0031685677946243773,
+      "native_advantage_Bagg_minus_C4_mean": -0.004381754408812892,
+      "native_advantage_Bagg_minus_C4_median": -0.0031685677946243773,
+      "C0_minus_Bagg_mean": 0.0006339254090123267,
+      "C0_minus_Bagg_median": -0.0018285474647811162,
+      "risk_C4_mean": 1.1483982238847827,
+      "risk_C0_mean": 1.1446503948849822,
+      "risk_Bagg_mean": 1.14401646947597
+     },
+     "all_units": {
+      "E_MR_literal_C4_minus_Bagg_mean": -0.003337857700924021,
+      "native_advantage_Bagg_minus_C4_mean": 0.003337857700924021,
+      "C0_minus_Bagg_mean": 0.02607589403951017
+     }
+    },
+    "202": {
+     "heldout": {
+      "E_MR_literal_C4_minus_Bagg_mean": -0.005805892090041513,
+      "E_MR_literal_C4_minus_Bagg_median": 0.003715339103730786,
+      "native_advantage_Bagg_minus_C4_mean": 0.005805892090041513,
+      "native_advantage_Bagg_minus_C4_median": -0.003715339103730786,
+      "C0_minus_Bagg_mean": 0.05657467548274623,
+      "C0_minus_Bagg_median": 0.022425698658872673,
+      "risk_C4_mean": 1.7114180165287671,
+      "risk_C0_mean": 1.7737985841015549,
+      "risk_Bagg_mean": 1.7172239086188086
+     },
+     "all_units": {
+      "E_MR_literal_C4_minus_Bagg_mean": -0.010156075060579509,
+      "native_advantage_Bagg_minus_C4_mean": 0.010156075060579509,
+      "C0_minus_Bagg_mean": 0.06846092424654494
+     }
+    },
+    "303": {
+     "heldout": {
+      "E_MR_literal_C4_minus_Bagg_mean": -0.0077267532523543625,
+      "E_MR_literal_C4_minus_Bagg_median": 0.0033294908039708804,
+      "native_advantage_Bagg_minus_C4_mean": 0.0077267532523543625,
+      "native_advantage_Bagg_minus_C4_median": -0.0033294908039708804,
+      "C0_minus_Bagg_mean": 0.08669095140213501,
+      "C0_minus_Bagg_median": 0.004099856642028721,
+      "risk_C4_mean": 1.3909602189865125,
+      "risk_C0_mean": 1.4853779236410019,
+      "risk_Bagg_mean": 1.3986869722388668
+     },
+     "all_units": {
+      "E_MR_literal_C4_minus_Bagg_mean": -0.003478637164543419,
+      "native_advantage_Bagg_minus_C4_mean": 0.003478637164543419,
+      "C0_minus_Bagg_mean": 0.06139363010408742
+     }
+    }
+   },
+   "median_seeds_native_advantage_mean": 0.005805892090041513,
+   "mean_seeds_native_advantage_mean": 0.0030502969778609945,
+   "median_seeds_native_advantage_median": -0.0033294908039708804,
+   "median_seeds_E_MR_literal_mean": -0.005805892090041513,
+   "median_seeds_C0_minus_Bagg_mean": 0.05657467548274623,
+   "aggregation_loss_floor_nats_per_bin_abs": 0.005805892090041513
+  }
+ },
+ "primary_floor_reference": "p2_panel_split50",
+ "cell_files": {
+  "results/magi_hg/wave1_matched_resolution_cells/sim_S_PLDS_s101_matched_resolution_cell.json": "3a124f8c50ab341408625f66d14be527dc8b9d15c57cf07a3243c3f517fad768",
+  "results/magi_hg/wave1_matched_resolution_cells/sim_S_PLDS_s202_matched_resolution_cell.json": "8749a6b1d391e1b7205255f41583aad58a2411db736feebabe92ad07ef6b1a60",
+  "results/magi_hg/wave1_matched_resolution_cells/sim_S_PLDS_s303_matched_resolution_cell.json": "43ae4fc28e1b43518b879685e49a603dd995f23307b2bee67bd2e86ae559466c"
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "magi_hg.m0_ibl.protocol.v1",
+  "scope": "Bounded public IBL Neuropixels/behavior/CCF intake and offline time-forward smoke baseline, not a transfer test, selection on performance, real-time system, or stimulation experiment. No Blind-6 or zebrafish assets are inputs.",
+  "preflight_scope": "Read official documentation, immutable cohort/atlas metadata, public object listings and parquet schemas only. No cohort selection, spike/behavior values, trial scores or forecast outputs before the lock.",
+  "inherited_source_revision": "7b1c3173e9df104c56d1b0e13666e533257ea5b0",
+  "sources": {
+    "paper": "https://doi.org/10.1038/s41586-025-09235-0",
+    "registry": "https://registry.opendata.aws/ibl-brain-wide-map/",
+    "license": "CC-BY-4.0",
+    "bucket": "https://ibl-brain-wide-map-public.s3.amazonaws.com/",
+    "freeze": {"url": "https://raw.githubusercontent.com/int-brain-lab/paper-brain-wide-map/118fc36cb3602934466ad2c6087c2b3b441f9f1f/brainwidemap/fixtures/2023_12_bwm_release.csv", "sha256": "db9edfc6f5d92a4df81d488bfb1068f43526a13717bb8fc7da2aecdd28876ac4"},
+    "atlas": {"url": "https://raw.githubusercontent.com/int-brain-lab/iblatlas/b6e23a17a4e5b4740a64f75d698a83dd73cc6f7b/iblatlas/allen_structure_tree.csv", "sha256": "63654b8d35c7c1b5665636b645da774776ee8263658192f5dca1e815095e9147"},
+    "clusters": {"key": "aggregates/2026_Q2_IBL_et_al_BWM/clusters.pqt", "published_md5": "ac22196fbd77687d6ee3a0c6b1b1fc15", "bytes": 112325731, "rows": 621733},
+    "sort_revision": "alf/{probe}/pykilosort/#2024-05-06#",
+    "trials_revision": "alf/#2025-03-03#"
+  },
+  "budget": {"manifest_per_session_key_limit": 500, "candidate_mouse_limit": 12, "max_trace_sessions": 3, "max_http_gets": 90, "max_total_bytes": 536870912, "max_small_object_bytes": 1048576, "max_passing_spikes_bytes": 100663296, "max_wheel_array_bytes": 16777216, "http_timeout_s": 30},
+  "sampling": {
+    "parent_regions": ["Isocortex", "TH"],
+    "atlas_rule": "Map abs(CCF region ID) by the pinned Allen ancestry. Coarse parent coverage regardless of hemisphere; both target regions must be sampled on the same single resolved insertion. Do not assemble pairs from different probes or sessions.",
+    "good_unit_label_min": 1.0,
+    "ap_snr_proxy_min": 3.0,
+    "ap_snr_rule": "Per-unit published amp_median in V divided by the same raw channel's positive finite median destriped AP RMS in V (row 1 of _iblqc_ephysChannels.apRMS.npy indexed by rawInd). This is a defined engineering amplitude/noise proxy, not SpikeInterface waveform SNR and not noise_cutoff or task modulation. Missing compatible RMS or mapping is an unchecked gate, not measured low SNR.",
+    "tiers_units_per_region": [20, 10, 5],
+    "target_distinct_mice": 3,
+    "min_fit_spikes_per_unit": 10,
+    "shortlist_rule": "Among resolved freeze insertions with at least five official label>=1 units in each parent, order by descending minimum of the two counts, then lab, subject, date, session number, eid and pid ascending. Take the first insertion per distinct mouse and at most 12 mice. Read their key manifests and bounded AP RMS QC only. Among inserts with required keys, fitting file budget and complete AP ratio audit, select the highest tier with at least three mice; if none, report coverage not demonstrated and run the highest tier that supports at least one smoke session. Keep the first up to three in original order. After trace access do not replace sessions or lower the selected tier. Within each region, choose ascending cluster IDs from qualified units with at least ten events in the fit interval, then freeze exactly the tier count. This is a purposive coverage pilot, not a coverage prevalence estimate."
+  },
+  "clock_gate": {
+    "ap_map_checks": 2048,
+    "min_ap_map_checks": 100,
+    "max_ap_map_p99_error_s": 0.002,
+    "max_ap_map_worst_s": 0.010,
+    "max_bpod_affine_p95_residual_s": 0.15,
+    "max_bpod_affine_rate_error": 0.001,
+    "min_bpod_matches": 50,
+    "min_scored_window_trials": 20,
+    "rule": "Cross-check cluster UUID, sorter channel, rawInd and channel CCF ID against the exact ALF revision. Validate same-session spike samples/fs against the published piecewise-linear probe-to-session sync map inside its anchors; no extrapolation. Check the paired released Bpod trial starts and session-axis trial starts (affine coarse residual), trial event ordering, and finite monotonic wheel timestamps with matching positions. Score only a fully supported interval within aligned spike time span, sync anchors, behavior and trial coverage. This checks public alignment products, not raw TTL re-extraction, online sorting or actual available_at."
+  },
+  "baseline": {
+    "bin_s": 1.0,
+    "fit_bins": 180,
+    "unused_gap_bins": 60,
+    "eval_bins": 60,
+    "lead_bins": [1, 5],
+    "maximum_rho": 0.995,
+    "rule": "Use the first complete 300 s interval in the common support, start rounded up to an integer session second. Bins are left inclusive, right exclusive; regional count divided by bin duration and exact selected units. Compare fit-mean, persistence and per-region bounded diagonal AR(1) at fixed leads on common evaluation origins only. Fit the mean and pole on the first 180 bins, never update parameters after; 60 bin gap unused, final 60 bins scored. Only the last completed neural count bin is input; task and wheel are archived but not predictive inputs. A smoke baseline needs finite results, not a minimum skill or model promotion. Store replayable binned rates and causal as-of wheel deltas, along with valid overlapping trial-event times."
+  },
+  "acceptance": "Complete if the pinned public metadata are accounted for and each attempted cutoff/session has a reasoned disposition. M0 paired-region coverage is verified only with three distinct mice passing joined CCF/SNR/time/support gates and finite baselines, at the locked chosen tier. Report metadata-only, unsupported and successful levels separately, never as a parameter transfer result.",
+  "output": "results/magi_hg/m0_ibl_v1_results.json"
+}

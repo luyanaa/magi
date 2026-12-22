@@ -1,0 +1,2120 @@
+{
+ "all_finite": true,
+ "design_doc_erratum_note": "docs/MAGI_HG_NUMERICAL_REFERENCE_CORE_V1_DESIGN.zh-CN.md section 3 says '\u5341\u4e00\u9879' in the P2-ALL line; the frozen protocol gates.phase2 lists 9 Phase 2 gates, and this module implements all 9. The '\u5341\u4e00\u9879' text is a typo and was not edited because the design doc is frozen.",
+ "design_sha256": "026aa8fd5e0fbbea16b639bed9600680b2b12f13a8eb1c866f8c60155e702760",
+ "elapsed_sec": 0.18300724029541016,
+ "frozen_checks": {
+  "frozen_all_ok": true,
+  "frozen_count": 27,
+  "old_all_ok": true,
+  "old_readonly_count": 20
+ },
+ "gate_details": {
+  "P2-DIRECTIONAL": {
+   "coordinate_note": "Directional derivatives are compared along the same physical fixed parameter directions and in d=1 whitened coordinates; norm comparisons across coordinates are not used.",
+   "gauge_tests": {
+    "E1_d1_T6_n2": {
+     "ad_tol": 1e-06,
+     "fd_tol": 1e-05,
+     "max_dF_ad_diff": 6.55085985457049e-11,
+     "max_dF_fd_diff": 1.7763568394002505e-09,
+     "mode_orig_gz_inf": 1.1102230246251565e-16,
+     "mode_white_gz_inf": 1.6653345369377348e-16,
+     "n_directions": 4,
+     "ok": true,
+     "stored_gate_ok": true
+    },
+    "E3_d1_T6_n2": {
+     "ad_tol": 1e-06,
+     "fd_tol": 1e-05,
+     "max_dF_ad_diff": 2.144175947904614e-10,
+     "max_dF_fd_diff": 3.552713678800501e-09,
+     "mode_orig_gz_inf": 2.220446049250313e-16,
+     "mode_white_gz_inf": 2.220446049250313e-16,
+     "n_directions": 4,
+     "ok": true,
+     "stored_gate_ok": true
+    }
+   },
+   "max_gz_inf": 2.940603316403667e-11,
+   "ok": true,
+   "small_cases": {
+    "E1_d1_T6_n2": {
+     "fixedz_max_abs_diff": 1.7877948010891487e-09,
+     "fixedz_ok": true,
+     "fixedz_selected_eps": 1e-06,
+     "fixedz_tol": 1e-06,
+     "gz_inf": 1.1102230246251565e-16,
+     "gz_inf_ok": true,
+     "implicit_to_fixed_max_ratio": 0.0030041626850831065,
+     "mode_converged": true,
+     "ok": true,
+     "profile_max_abs_diff": 2.1841587150017716e-09,
+     "profile_ok": true,
+     "profile_selected_eps": 1e-06,
+     "profile_tol": 2e-05
+    },
+    "E1_d2_T4_n2": {
+     "fixedz_max_abs_diff": 2.29910601667882e-09,
+     "fixedz_ok": true,
+     "fixedz_selected_eps": 1e-06,
+     "fixedz_tol": 1e-06,
+     "gz_inf": 2.940603316403667e-11,
+     "gz_inf_ok": true,
+     "implicit_to_fixed_max_ratio": 0.0004517499356308932,
+     "mode_converged": true,
+     "ok": true,
+     "profile_max_abs_diff": 2.3416839578516147e-09,
+     "profile_ok": true,
+     "profile_selected_eps": 1e-06,
+     "profile_tol": 2e-05
+    },
+    "E3_d1_T6_n2": {
+     "fixedz_max_abs_diff": 3.875394227748075e-09,
+     "fixedz_ok": true,
+     "fixedz_selected_eps": 1e-06,
+     "fixedz_tol": 1e-06,
+     "gz_inf": 2.220446049250313e-16,
+     "gz_inf_ok": true,
+     "implicit_to_fixed_max_ratio": 0.0007145263941473126,
+     "mode_converged": true,
+     "ok": true,
+     "profile_max_abs_diff": 7.384614152672331e-06,
+     "profile_ok": true,
+     "profile_selected_eps": 1e-06,
+     "profile_tol": 2e-05
+    },
+    "E3_d2_T4_n2": {
+     "fixedz_max_abs_diff": 3.366529277570862e-09,
+     "fixedz_ok": true,
+     "fixedz_selected_eps": 1e-06,
+     "fixedz_tol": 1e-06,
+     "gz_inf": 4.440892098500626e-16,
+     "gz_inf_ok": true,
+     "implicit_to_fixed_max_ratio": 0.0003970168608969326,
+     "mode_converged": true,
+     "ok": true,
+     "profile_max_abs_diff": 5.860637209038899e-09,
+     "profile_ok": true,
+     "profile_selected_eps": 1e-06,
+     "profile_tol": 2e-05
+    }
+   },
+   "tolerances": {
+    "fixedz": 1e-06,
+    "gauge_ad": 1e-06,
+    "gauge_fd": 1e-05,
+    "gz_inf": 1e-08,
+    "profile": 2e-05
+   }
+  },
+  "P2-EMIT-REF": {
+   "nb": {
+    "cross_ok": true,
+    "expected_n_points": 36,
+    "finite_ok": true,
+    "max_abs_err": {
+     "new_pmf": 3.3306690738754696e-16,
+     "new_tail": 9.992007221626409e-16,
+     "old_pmf": 3.3306690738754696e-16,
+     "old_tail": 4.440892098500626e-16
+    },
+    "max_scale_rel": {
+     "new_pmf": 3.022108147478747e-15,
+     "new_tail": 3.155218384424187e-15,
+     "old_pmf": 2.5571684324820167e-15,
+     "old_tail": 1.196809107828475e-15
+    },
+    "n_points": 36,
+    "ok": true,
+    "stored_consistency_max": 0.0
+   },
+   "ok": true,
+   "phase1_emission_gate_ok": true,
+   "poisson": {
+    "cross_ok": true,
+    "expected_n_points": 20,
+    "finite_ok": true,
+    "max_abs_err": {
+     "new_pmf": 1.1102230246251565e-16,
+     "new_tail": 6.661338147750939e-16,
+     "old_pmf": 2.7755575615628914e-17,
+     "old_tail": 2.220446049250313e-16
+    },
+    "max_scale_rel": {
+     "new_pmf": 1.02263971013447e-15,
+     "new_tail": 1.2643073157048256e-15,
+     "old_pmf": 2.098545922602335e-16,
+     "old_tail": 7.795116903858181e-16
+    },
+    "n_points": 20,
+    "ok": true,
+    "stored_consistency_max": 0.0
+   },
+   "tolerances": {
+    "abs": 1e-12,
+    "scale_rel": 1e-09
+   }
+  },
+  "P2-I3-REFONLY": {
+   "fixedz_frac_triggered_eps_count": 5,
+   "gate_ok": true,
+   "is_strict_optimization_truth": false,
+   "key": "sim_d2",
+   "model": "E0",
+   "note": "sim_d2:ref:I3 remains reference-only and is not strict optimization truth; it is not promoted to PASS or used for optimization.",
+   "ok": true,
+   "position": "I3",
+   "profile_floor_triggered_eps_count": 4,
+   "raw_chain_fd_compat_ok": true,
+   "reference_only": true,
+   "sha_ok": true,
+   "shape": {
+    "T": 240,
+    "k": 2,
+    "n": 8
+   },
+   "source_p0i_cell": "results/magi_hg/p0i_laplace_direct_cells/sim_d2_p0i_laplace_direct_cell.json",
+   "source_p0i_sha": "04b9c7f9b7f009a889335635e63631fd713c43e38823ad673ad4c5315ecdf7fb",
+   "source_p0o_cell": "results/magi_hg/p0o_gradient_mode_audit_cells/sim_d2_p0o_gradient_mode_audit_cell.json",
+   "source_p0o_sha": "4d18524b67434e83e2109ca43b925f3abc8aa365d5f52caf7e227b33b903a67b",
+   "strict_mode_converged": false,
+   "strict_mode_gz_inf": 1.5692718235982284e-09,
+   "strict_mode_iters": 200,
+   "v0_max_eig": 4.3136736750919037e-07,
+   "v0_min_eig": 3.6076065000908796e-08
+  },
+  "P2-MAXT": {
+   "B": 200,
+   "T_obs": 3.625499126557942,
+   "T_obs_proto": 3.625499126557942,
+   "alpha": 0.05,
+   "consistency": {
+    "T_obs_matches_proto": true,
+    "count_ge_diff": 0,
+    "p_value_diff": 0.0,
+    "q95_diff": 0.0,
+    "stored_gate_matches": true
+   },
+   "count_ge_observed": 71,
+   "finite_ok": true,
+   "gate_T_obs_le_q95": true,
+   "gate_p_gt_alpha": true,
+   "interpretation": "P2-MAXT=true only means the old observed max|z| is not rejected against this new parametric joint null; it does not overturn or re-open the old per-item M-MC FAIL.",
+   "length_ok": true,
+   "ok": true,
+   "old_M_GH_all_false": false,
+   "old_M_MC_all_false": false,
+   "p_value": 0.3582089552238806,
+   "q95": 4.177654731113091,
+   "q95_method": "linear",
+   "recomputed_gate": true,
+   "stored_gate": true
+  },
+  "P2-PROB-SCORE": {
+   "cases": {
+    "E1": {
+     "case": "E1_d1_T6_n2",
+     "holdout_generation": {
+      "T": 6,
+      "Y": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "n": 2,
+      "seed_rule": "nrc_v1_common.seed_for('nrc_v1_phase2_v1', 'prob_score_holdout', model)",
+      "z": [
+       -0.29241252793320005,
+       -0.7443608035582152,
+       -0.5141174826179237,
+       -0.7696801338526797,
+       0.06476274374210056,
+       0.3636207984871465
+      ]
+     },
+     "holdout_y": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "log_score": -0.6245392518336389,
+     "logp_obs": [
+      [
+       -0.15541934661558068,
+       -0.2155360697619765
+      ],
+      [
+       -0.15541934661558068,
+       -3.9450064569561785
+      ],
+      [
+       -0.15541934661558068,
+       -1.7548042063060973
+      ],
+      [
+       -0.15541934661558068,
+       -0.2155360697619765
+      ],
+      [
+       -0.15541934661558068,
+       -0.2155360697619765
+      ],
+      [
+       -0.15541934661558068,
+       -0.2155360697619765
+      ]
+     ],
+     "max_abs_pit_cdf_diff": 0.006554047512513872,
+     "mean_predictive_nll": 0.6245392518336389,
+     "model": "E1",
+     "ok": true,
+     "pit_calibration": {
+      "final": {
+       "bin_max_abs_freq_diff": 0.0036500000000000005,
+       "max_abs_pit_cdf_diff": 0.006554047512513872,
+       "n_per_neuron": 20000,
+       "neurons": [
+        {
+         "bin_counts": [
+          977,
+          1073,
+          1056,
+          967,
+          927,
+          1029,
+          1047,
+          1007,
+          990,
+          956,
+          966,
+          966,
+          1016,
+          1023,
+          981,
+          1058,
+          986,
+          983,
+          1053,
+          939
+         ],
+         "bin_edges": [
+          0.0,
+          0.05,
+          0.1,
+          0.15000000000000002,
+          0.2,
+          0.25,
+          0.30000000000000004,
+          0.35000000000000003,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6000000000000001,
+          0.65,
+          0.7000000000000001,
+          0.75,
+          0.8,
+          0.8500000000000001,
+          0.9,
+          0.9500000000000001,
+          1.0
+         ],
+         "bin_freq": [
+          0.04885,
+          0.05365,
+          0.0528,
+          0.04835,
+          0.04635,
+          0.05145,
+          0.05235,
+          0.05035,
+          0.0495,
+          0.0478,
+          0.0483,
+          0.0483,
+          0.0508,
+          0.05115,
+          0.04905,
+          0.0529,
+          0.0493,
+          0.04915,
+          0.05265,
+          0.04695
+         ],
+         "bin_max_abs_freq_diff": 0.0036500000000000005,
+         "bin_max_abs_z": 2.368432748509133,
+         "bin_nominal": 0.05,
+         "bin_se": 0.0015411035007422442,
+         "bin_z": [
+          -0.746218537201511,
+          2.368432748509133,
+          1.8168799166645384,
+          -1.0706613794630364,
+          -2.368432748509133,
+          0.9408842425584226,
+          1.5248813586291665,
+          0.22710998958306505,
+          -0.32444284226152537,
+          -1.4275485059507107,
+          -1.1031056636891854,
+          -1.1031056636891854,
+          0.5191085476184369,
+          0.7462185372015065,
+          -0.6164414002968973,
+          1.8817684851168452,
+          -0.4542199791661391,
+          -0.5515528318445949,
+          1.7195470639860826,
+          -1.9791013377953055
+         ],
+         "bins": 20,
+         "edge_cdf_max_abs_diff": 0.005299999999999999,
+         "ks_max_abs_diff": 0.006554047512513872,
+         "max_abs_pit_cdf_diff": 0.006554047512513872,
+         "n": 20000,
+         "neuron": 0
+        },
+        {
+         "bin_counts": [
+          981,
+          970,
+          1016,
+          1017,
+          1030,
+          974,
+          1001,
+          1026,
+          975,
+          1022,
+          1031,
+          1014,
+          998,
+          1034,
+          975,
+          983,
+          959,
+          996,
+          1037,
+          961
+         ],
+         "bin_edges": [
+          0.0,
+          0.05,
+          0.1,
+          0.15000000000000002,
+          0.2,
+          0.25,
+          0.30000000000000004,
+          0.35000000000000003,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6000000000000001,
+          0.65,
+          0.7000000000000001,
+          0.75,
+          0.8,
+          0.8500000000000001,
+          0.9,
+          0.9500000000000001,
+          1.0
+         ],
+         "bin_freq": [
+          0.04905,
+          0.0485,
+          0.0508,
+          0.05085,
+          0.0515,
+          0.0487,
+          0.05005,
+          0.0513,
+          0.04875,
+          0.0511,
+          0.05155,
+          0.0507,
+          0.0499,
+          0.0517,
+          0.04875,
+          0.04915,
+          0.04795,
+          0.0498,
+          0.05185,
+          0.04805
+         ],
+         "bin_max_abs_freq_diff": 0.002050000000000003,
+         "bin_max_abs_z": 1.3302156532722549,
+         "bin_nominal": 0.05,
+         "bin_se": 0.0015411035007422442,
+         "bin_z": [
+          -0.6164414002968973,
+          -0.973328526784576,
+          0.5191085476184369,
+          0.5515528318445904,
+          0.9733285267845716,
+          -0.8435513898799668,
+          0.03244428422614894,
+          0.8435513898799624,
+          -0.8111071056538134,
+          0.7137742529753531,
+          1.005772811010725,
+          0.4542199791661346,
+          -0.06488856845230687,
+          1.1031056636891854,
+          -0.8111071056538134,
+          -0.5515528318445949,
+          -1.3302156532722549,
+          -0.12977713690461373,
+          1.2004385163676412,
+          -1.265327084819948
+         ],
+         "bins": 20,
+         "edge_cdf_max_abs_diff": 0.004450000000000065,
+         "ks_max_abs_diff": 0.004868779382933064,
+         "max_abs_pit_cdf_diff": 0.004868779382933064,
+         "n": 20000,
+         "neuron": 1
+        }
+       ],
+       "ok": true,
+       "pooled": {
+        "bin_max_abs_freq_diff": 0.0025000000000000022,
+        "edge_cdf_max_abs_diff": 0.0025000000000000577,
+        "ks_max_abs_diff": 0.0031177580493343404,
+        "max_abs_pit_cdf_diff": 0.0031177580493343404,
+        "n": 40000
+       }
+      }
+     },
+     "predictive_reference": {
+      "method": "independent GH order=512 stationary mixture over all y",
+      "tail_mass_before_norm": 1.1102230246251565e-16,
+      "y_grid_max": 400
+     },
+     "score_finite": true
+    },
+    "E3": {
+     "case": "E3_d1_T6_n2",
+     "holdout_generation": {
+      "T": 6,
+      "Y": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "n": 2,
+      "seed_rule": "nrc_v1_common.seed_for('nrc_v1_phase2_v1', 'prob_score_holdout', model)",
+      "z": [
+       0.2887330614732835,
+       0.4709100472394676,
+       0.7159860126757229,
+       1.8406587181411114,
+       1.3053248105957052,
+       0.9391176512016042
+      ]
+     },
+     "holdout_y": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "log_score": -0.637439697129072,
+     "logp_obs": [
+      [
+       -0.14910562892724408,
+       -1.7934774681450367
+      ],
+      [
+       -2.1024955417807,
+       -0.21087705962668998
+      ],
+      [
+       -0.14910562892724408,
+       -0.21087705962668998
+      ],
+      [
+       -0.14910562892724408,
+       -0.21087705962668998
+      ],
+      [
+       -0.14910562892724408,
+       -0.21087705962668998
+      ],
+      [
+       -2.1024955417807,
+       -0.21087705962668998
+      ]
+     ],
+     "max_abs_pit_cdf_diff": 0.00461521340143789,
+     "mean_predictive_nll": 0.637439697129072,
+     "model": "E3",
+     "ok": true,
+     "pit_calibration": {
+      "final": {
+       "bin_max_abs_freq_diff": 0.0037499999999999964,
+       "max_abs_pit_cdf_diff": 0.00461521340143789,
+       "n_per_neuron": 20000,
+       "neurons": [
+        {
+         "bin_counts": [
+          1000,
+          1001,
+          935,
+          1011,
+          1010,
+          975,
+          1045,
+          1030,
+          936,
+          1036,
+          1027,
+          1042,
+          954,
+          1012,
+          1003,
+          935,
+          1015,
+          1028,
+          974,
+          1031
+         ],
+         "bin_edges": [
+          0.0,
+          0.05,
+          0.1,
+          0.15000000000000002,
+          0.2,
+          0.25,
+          0.30000000000000004,
+          0.35000000000000003,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6000000000000001,
+          0.65,
+          0.7000000000000001,
+          0.75,
+          0.8,
+          0.8500000000000001,
+          0.9,
+          0.9500000000000001,
+          1.0
+         ],
+         "bin_freq": [
+          0.05,
+          0.05005,
+          0.04675,
+          0.05055,
+          0.0505,
+          0.04875,
+          0.05225,
+          0.0515,
+          0.0468,
+          0.0518,
+          0.05135,
+          0.0521,
+          0.0477,
+          0.0506,
+          0.05015,
+          0.04675,
+          0.05075,
+          0.0514,
+          0.0487,
+          0.05155
+         ],
+         "bin_max_abs_freq_diff": 0.003250000000000003,
+         "bin_max_abs_z": 2.1088784746999147,
+         "bin_nominal": 0.05,
+         "bin_se": 0.0015411035007422442,
+         "bin_z": [
+          0.0,
+          0.03244428422614894,
+          -2.1088784746999147,
+          0.3568871264876743,
+          0.32444284226152537,
+          -0.8111071056538134,
+          1.4599927901768597,
+          0.9733285267845716,
+          -2.0764341904737615,
+          1.1679942321414876,
+          0.8759956741061158,
+          1.3626599374984039,
+          -1.4924370744030175,
+          0.3893314107138277,
+          0.0973328526784558,
+          -2.1088784746999147,
+          0.486664263392288,
+          0.9084399583322692,
+          -0.8435513898799668,
+          1.005772811010725
+         ],
+         "bins": 20,
+         "edge_cdf_max_abs_diff": 0.003400000000000014,
+         "ks_max_abs_diff": 0.004027653845573215,
+         "max_abs_pit_cdf_diff": 0.004027653845573215,
+         "n": 20000,
+         "neuron": 0
+        },
+        {
+         "bin_counts": [
+          989,
+          1010,
+          1009,
+          990,
+          992,
+          1032,
+          973,
+          960,
+          1022,
+          1022,
+          989,
+          960,
+          1039,
+          962,
+          968,
+          1075,
+          1006,
+          1012,
+          1010,
+          980
+         ],
+         "bin_edges": [
+          0.0,
+          0.05,
+          0.1,
+          0.15000000000000002,
+          0.2,
+          0.25,
+          0.30000000000000004,
+          0.35000000000000003,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6000000000000001,
+          0.65,
+          0.7000000000000001,
+          0.75,
+          0.8,
+          0.8500000000000001,
+          0.9,
+          0.9500000000000001,
+          1.0
+         ],
+         "bin_freq": [
+          0.04945,
+          0.0505,
+          0.05045,
+          0.0495,
+          0.0496,
+          0.0516,
+          0.04865,
+          0.048,
+          0.0511,
+          0.0511,
+          0.04945,
+          0.048,
+          0.05195,
+          0.0481,
+          0.0484,
+          0.05375,
+          0.0503,
+          0.0506,
+          0.0505,
+          0.049
+         ],
+         "bin_max_abs_freq_diff": 0.0037499999999999964,
+         "bin_max_abs_z": 2.4333213169614356,
+         "bin_nominal": 0.05,
+         "bin_se": 0.0015411035007422442,
+         "bin_z": [
+          -0.3568871264876788,
+          0.32444284226152537,
+          0.2919985580353719,
+          -0.32444284226152537,
+          -0.25955427380922297,
+          1.0382170952368783,
+          -0.8759956741061202,
+          -1.2977713690461015,
+          0.7137742529753531,
+          0.7137742529753531,
+          -0.3568871264876788,
+          -1.2977713690461015,
+          1.265327084819948,
+          -1.232882800593799,
+          -1.038217095236883,
+          2.4333213169614356,
+          0.1946657053569116,
+          0.3893314107138277,
+          0.32444284226152537,
+          -0.6488856845230507
+         ],
+         "bins": 20,
+         "edge_cdf_max_abs_diff": 0.004149999999999987,
+         "ks_max_abs_diff": 0.00461521340143789,
+         "max_abs_pit_cdf_diff": 0.00461521340143789,
+         "n": 20000,
+         "neuron": 1
+        }
+       ],
+       "ok": true,
+       "pooled": {
+        "bin_max_abs_freq_diff": 0.00145,
+        "edge_cdf_max_abs_diff": 0.0020000000000000018,
+        "ks_max_abs_diff": 0.0026385266137701757,
+        "max_abs_pit_cdf_diff": 0.0026385266137701757,
+        "n": 40000
+       }
+      }
+     },
+     "predictive_reference": {
+      "method": "independent GH order=512 stationary mixture over all y",
+      "tail_mass_before_norm": 2.220446049250313e-16,
+      "y_grid_max": 400
+     },
+     "score_finite": true
+    }
+   },
+   "diagnostic_laplace_vs_grid": {
+    "E1": {
+     "case": "E1_d1_T6_n2",
+     "diagnostic_only": true,
+     "grid_M": 801,
+     "grid_mean_nll": 1.6739464046470853,
+     "laplace_hessian_max_eig": 9.875903296763143,
+     "laplace_hessian_min_eig": 1.1451302804013042,
+     "laplace_mean_nll": 1.6738515470407191,
+     "laplace_minus_grid_nll": -9.485760636618323e-05,
+     "laplace_mode_gz_inf": 1.1102230246251565e-16,
+     "max_abs_predictive_cdf_diff": 0.00014045501052240006,
+     "max_abs_predictive_pmf_diff": 0.00014045501052240006,
+     "reliability_calibration_diff_laplace_vs_grid": 0.0002500000000000002,
+     "reliability_grid_on_grid_samples": {
+      "bin_max_abs_freq_diff": 0.0034500000000000017,
+      "max_abs_pit_cdf_diff": 0.005353466042247956
+     },
+     "reliability_laplace_on_grid_samples": {
+      "bin_max_abs_freq_diff": 0.0034500000000000017,
+      "max_abs_pit_cdf_diff": 0.0053653515552408715
+     },
+     "ymax": 200
+    },
+    "E3": {
+     "case": "E3_d1_T6_n2",
+     "diagnostic_only": true,
+     "grid_M": 801,
+     "grid_mean_nll": 2.654843274294963,
+     "laplace_hessian_max_eig": 9.97979078395832,
+     "laplace_hessian_min_eig": 1.239320640734312,
+     "laplace_mean_nll": 2.6550163395752056,
+     "laplace_minus_grid_nll": 0.0001730652802427457,
+     "laplace_mode_gz_inf": 2.220446049250313e-16,
+     "max_abs_predictive_cdf_diff": 8.806978935727017e-05,
+     "max_abs_predictive_pmf_diff": 8.806978935727017e-05,
+     "reliability_calibration_diff_laplace_vs_grid": 0.00010000000000000286,
+     "reliability_grid_on_grid_samples": {
+      "bin_max_abs_freq_diff": 0.002700000000000001,
+      "max_abs_pit_cdf_diff": 0.00742931709933925
+     },
+     "reliability_laplace_on_grid_samples": {
+      "bin_max_abs_freq_diff": 0.0027500000000000024,
+      "max_abs_pit_cdf_diff": 0.007435160525609219
+     },
+     "ymax": 200
+    }
+   },
+   "diagnostic_only_note": "Laplace vs grid posterior predictive score difference is diagnostic only; Laplace is not required to win.",
+   "heldout_is_synthetic_not_training_objective": true,
+   "ok": true,
+   "score_definition": "mean held-out predictive NLL = -mean log G_u(Y_hold[t,u]) using independent stationary mixture predictive PMF; log_score is its negative",
+   "seed_prefix": "nrc_v1_phase2_v1",
+   "tolerances": {
+    "n": 20000,
+    "pit_cdf_abs": 0.05
+   }
+  },
+  "P2-QUAD-REF": {
+   "moments": {
+    "cases": {
+     "d1:E1_d1_T6_n2": {
+      "consistency_max": 0.0,
+      "finite_ok": true,
+      "max_abs_err": {
+       "new": 2.7755575615628914e-17,
+       "old": 8.326672684688674e-17
+      },
+      "max_scale_rel": {
+       "new": 1.767288455310747e-16,
+       "old": 5.192350429688502e-16
+      },
+      "n_records": 2,
+      "ok": true,
+      "stored_gate_ok": true
+     },
+     "d1:E3_d1_T6_n2": {
+      "consistency_max": 0.0,
+      "finite_ok": true,
+      "max_abs_err": {
+       "new": 5.551115123125783e-17,
+       "old": 1.1102230246251565e-16
+      },
+      "max_scale_rel": {
+       "new": 3.18383522367029e-16,
+       "old": 6.36767044734058e-16
+      },
+      "n_records": 2,
+      "ok": true,
+      "stored_gate_ok": true
+     },
+     "d2:P_ref_d2_T2_n2_E1": {
+      "consistency_max": 0.0,
+      "finite_ok": true,
+      "max_abs_err": {
+       "new": 0.0,
+       "old": 5.551115123125783e-17
+      },
+      "max_scale_rel": {
+       "new": 0.0,
+       "old": 2.3768203119919975e-16
+      },
+      "n_records": 2,
+      "ok": true,
+      "stored_gate_ok": true
+     },
+     "d2:P_ref_d2_T2_n2_E3": {
+      "consistency_max": 0.0,
+      "finite_ok": true,
+      "max_abs_err": {
+       "new": 8.326672684688674e-17,
+       "old": 2.7755575615628914e-17
+      },
+      "max_scale_rel": {
+       "new": 4.0164509338483636e-16,
+       "old": 1.3388169779494546e-16
+      },
+      "n_records": 2,
+      "ok": true,
+      "stored_gate_ok": true
+     }
+    },
+    "ok": true,
+    "stored_gate_ok": true,
+    "tolerances_d1": {
+     "abs": 1e-06,
+     "scale_rel": 1e-06
+    },
+    "tolerances_d2": {
+     "abs": 1e-05,
+     "scale_rel": 1e-05
+    }
+   },
+   "ok": true,
+   "predictive": {
+    "cases": {
+     "E1_d1_T6_n2": {
+      "consistency_max": 0.0,
+      "finite_ok": true,
+      "max_abs_err": {
+       "new": 1.1102230246251565e-16,
+       "old": 4.440892098500626e-16
+      },
+      "max_scale_rel": {
+       "new": 1.7928947141169684e-16,
+       "old": 9.06360580052933e-16
+      },
+      "n_records": 6,
+      "ok": true,
+      "stored_gate_ok": true
+     },
+     "E3_d1_T6_n2": {
+      "consistency_max": 0.0,
+      "finite_ok": true,
+      "max_abs_err": {
+       "new": 1.1102230246251565e-16,
+       "old": 2.498001805406602e-16
+      },
+      "max_scale_rel": {
+       "new": 3.336396077821887e-16,
+       "old": 1.7983736821813185e-15
+      },
+      "n_records": 6,
+      "ok": true,
+      "stored_gate_ok": true
+     }
+    },
+    "ok": true,
+    "stored_gate_ok": true,
+    "tolerances": {
+     "abs": 1e-06,
+     "scale_rel": 1e-06
+    }
+   }
+  },
+  "P2-RELIABILITY": {
+   "cases": {
+    "E1": {
+     "bins": 20,
+     "case": "E1_d1_T6_n2",
+     "model": "E1",
+     "n_per_neuron": 20000,
+     "neurons": [
+      {
+       "bin_counts": [
+        954,
+        959,
+        1019,
+        993,
+        936,
+        1014,
+        1043,
+        962,
+        1031,
+        1056,
+        1021,
+        983,
+        1004,
+        991,
+        1032,
+        1009,
+        950,
+        983,
+        1059,
+        1001
+       ],
+       "bin_edges": [
+        0.0,
+        0.05,
+        0.1,
+        0.15000000000000002,
+        0.2,
+        0.25,
+        0.30000000000000004,
+        0.35000000000000003,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6000000000000001,
+        0.65,
+        0.7000000000000001,
+        0.75,
+        0.8,
+        0.8500000000000001,
+        0.9,
+        0.9500000000000001,
+        1.0
+       ],
+       "bin_freq": [
+        0.0477,
+        0.04795,
+        0.05095,
+        0.04965,
+        0.0468,
+        0.0507,
+        0.05215,
+        0.0481,
+        0.05155,
+        0.0528,
+        0.05105,
+        0.04915,
+        0.0502,
+        0.04955,
+        0.0516,
+        0.05045,
+        0.0475,
+        0.04915,
+        0.05295,
+        0.05005
+       ],
+       "bin_max_abs_freq_diff": 0.0032000000000000015,
+       "bin_max_abs_z": 2.0764341904737615,
+       "bin_nominal": 0.05,
+       "bin_se": 0.0015411035007422442,
+       "bin_z": [
+        -1.4924370744030175,
+        -1.3302156532722549,
+        0.6164414002968973,
+        -0.22710998958306955,
+        -2.0764341904737615,
+        0.4542199791661346,
+        1.3951042217245573,
+        -1.232882800593799,
+        1.005772811010725,
+        1.8168799166645384,
+        0.6813299687491996,
+        -0.5515528318445949,
+        0.12977713690460924,
+        -0.29199855803537644,
+        1.0382170952368783,
+        0.2919985580353719,
+        -1.6222142113076268,
+        -0.5515528318445949,
+        1.9142127693429942,
+        0.03244428422614894
+       ],
+       "bins": 20,
+       "edge_cdf_max_abs_diff": 0.006950000000000012,
+       "ks_max_abs_diff": 0.007358235482397141,
+       "max_abs_pit_cdf_diff": 0.007358235482397141,
+       "n": 20000,
+       "neuron": 0,
+       "ok": true
+      },
+      {
+       "bin_counts": [
+        966,
+        915,
+        1017,
+        1039,
+        1050,
+        1011,
+        1002,
+        915,
+        1013,
+        999,
+        974,
+        1032,
+        1052,
+        964,
+        1070,
+        1039,
+        956,
+        992,
+        1029,
+        965
+       ],
+       "bin_edges": [
+        0.0,
+        0.05,
+        0.1,
+        0.15000000000000002,
+        0.2,
+        0.25,
+        0.30000000000000004,
+        0.35000000000000003,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6000000000000001,
+        0.65,
+        0.7000000000000001,
+        0.75,
+        0.8,
+        0.8500000000000001,
+        0.9,
+        0.9500000000000001,
+        1.0
+       ],
+       "bin_freq": [
+        0.0483,
+        0.04575,
+        0.05085,
+        0.05195,
+        0.0525,
+        0.05055,
+        0.0501,
+        0.04575,
+        0.05065,
+        0.04995,
+        0.0487,
+        0.0516,
+        0.0526,
+        0.0482,
+        0.0535,
+        0.05195,
+        0.0478,
+        0.0496,
+        0.05145,
+        0.04825
+       ],
+       "bin_max_abs_freq_diff": 0.004250000000000004,
+       "bin_max_abs_z": 2.7577641592229654,
+       "bin_nominal": 0.05,
+       "bin_se": 0.0015411035007422442,
+       "bin_z": [
+        -1.1031056636891854,
+        -2.7577641592229654,
+        0.5515528318445904,
+        1.265327084819948,
+        1.6222142113076223,
+        0.3568871264876743,
+        0.06488856845230237,
+        -2.7577641592229654,
+        0.4217756949399812,
+        -0.03244428422615343,
+        -0.8435513898799668,
+        1.0382170952368783,
+        1.6871027797599292,
+        -1.1679942321414922,
+        2.271099895830673,
+        1.265327084819948,
+        -1.4275485059507107,
+        -0.25955427380922297,
+        0.9408842425584226,
+        -1.1355499479153388
+       ],
+       "bins": 20,
+       "edge_cdf_max_abs_diff": 0.005950000000000011,
+       "ks_max_abs_diff": 0.007029520033398351,
+       "max_abs_pit_cdf_diff": 0.007029520033398351,
+       "n": 20000,
+       "neuron": 1,
+       "ok": true
+      }
+     ],
+     "ok": true,
+     "pit_method": "randomized PIT of stationary mixture predictive PMF on true model samples",
+     "pooled": {
+      "bin_max_abs_freq_diff": 0.00315,
+      "bin_max_abs_z": 2.890638246769078,
+      "max_abs_pit_cdf_diff": 0.0058973600951179594,
+      "n": 40000
+     },
+     "predictive_reference": {
+      "method": "GH stationary mixture order=512 over all y grid",
+      "node_total_max": 1.0,
+      "node_total_min": 0.9999999999999999,
+      "tail_mass_before_norm": 1.1102230246251565e-16,
+      "y_grid_max": 400
+     }
+    },
+    "E3": {
+     "bins": 20,
+     "case": "E3_d1_T6_n2",
+     "model": "E3",
+     "n_per_neuron": 20000,
+     "neurons": [
+      {
+       "bin_counts": [
+        981,
+        1028,
+        996,
+        1014,
+        1003,
+        1016,
+        1048,
+        944,
+        1042,
+        972,
+        988,
+        987,
+        1020,
+        1018,
+        986,
+        972,
+        1003,
+        969,
+        1026,
+        987
+       ],
+       "bin_edges": [
+        0.0,
+        0.05,
+        0.1,
+        0.15000000000000002,
+        0.2,
+        0.25,
+        0.30000000000000004,
+        0.35000000000000003,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6000000000000001,
+        0.65,
+        0.7000000000000001,
+        0.75,
+        0.8,
+        0.8500000000000001,
+        0.9,
+        0.9500000000000001,
+        1.0
+       ],
+       "bin_freq": [
+        0.04905,
+        0.0514,
+        0.0498,
+        0.0507,
+        0.05015,
+        0.0508,
+        0.0524,
+        0.0472,
+        0.0521,
+        0.0486,
+        0.0494,
+        0.04935,
+        0.051,
+        0.0509,
+        0.0493,
+        0.0486,
+        0.05015,
+        0.04845,
+        0.0513,
+        0.04935
+       ],
+       "bin_max_abs_freq_diff": 0.002800000000000004,
+       "bin_max_abs_z": 1.8168799166645428,
+       "bin_nominal": 0.05,
+       "bin_se": 0.0015411035007422442,
+       "bin_z": [
+        -0.6164414002968973,
+        0.9084399583322692,
+        -0.12977713690461373,
+        0.4542199791661346,
+        0.0973328526784558,
+        0.5191085476184369,
+        1.55732564285532,
+        -1.8168799166645428,
+        1.3626599374984039,
+        -0.9084399583322736,
+        -0.3893314107138322,
+        -0.4217756949399857,
+        0.6488856845230462,
+        0.5839971160707438,
+        -0.4542199791661391,
+        -0.9084399583322736,
+        0.0973328526784558,
+        -1.0057728110107296,
+        0.8435513898799624,
+        -0.4217756949399857
+       ],
+       "bins": 20,
+       "edge_cdf_max_abs_diff": 0.004300000000000026,
+       "ks_max_abs_diff": 0.0051338384338096565,
+       "max_abs_pit_cdf_diff": 0.0051338384338096565,
+       "n": 20000,
+       "neuron": 0,
+       "ok": true
+      },
+      {
+       "bin_counts": [
+        1005,
+        1014,
+        1009,
+        983,
+        1004,
+        973,
+        1023,
+        1008,
+        1013,
+        1028,
+        946,
+        968,
+        1067,
+        947,
+        1070,
+        980,
+        992,
+        957,
+        999,
+        1014
+       ],
+       "bin_edges": [
+        0.0,
+        0.05,
+        0.1,
+        0.15000000000000002,
+        0.2,
+        0.25,
+        0.30000000000000004,
+        0.35000000000000003,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6000000000000001,
+        0.65,
+        0.7000000000000001,
+        0.75,
+        0.8,
+        0.8500000000000001,
+        0.9,
+        0.9500000000000001,
+        1.0
+       ],
+       "bin_freq": [
+        0.05025,
+        0.0507,
+        0.05045,
+        0.04915,
+        0.0502,
+        0.04865,
+        0.05115,
+        0.0504,
+        0.05065,
+        0.0514,
+        0.0473,
+        0.0484,
+        0.05335,
+        0.04735,
+        0.0535,
+        0.049,
+        0.0496,
+        0.04785,
+        0.04995,
+        0.0507
+       ],
+       "bin_max_abs_freq_diff": 0.003499999999999996,
+       "bin_max_abs_z": 2.271099895830673,
+       "bin_nominal": 0.05,
+       "bin_se": 0.0015411035007422442,
+       "bin_z": [
+        0.16222142113076268,
+        0.4542199791661346,
+        0.2919985580353719,
+        -0.5515528318445949,
+        0.12977713690460924,
+        -0.8759956741061202,
+        0.7462185372015065,
+        0.25955427380921847,
+        0.4217756949399812,
+        0.9084399583322692,
+        -1.751991348212236,
+        -1.038217095236883,
+        2.173767043152217,
+        -1.7195470639860826,
+        2.271099895830673,
+        -0.6488856845230507,
+        -0.25955427380922297,
+        -1.3951042217245617,
+        -0.03244428422615343,
+        0.4542199791661346
+       ],
+       "bins": 20,
+       "edge_cdf_max_abs_diff": 0.0030000000000000027,
+       "ks_max_abs_diff": 0.003976012758489245,
+       "max_abs_pit_cdf_diff": 0.003976012758489245,
+       "n": 20000,
+       "neuron": 1,
+       "ok": true
+      }
+     ],
+     "ok": true,
+     "pit_method": "randomized PIT of stationary mixture predictive PMF on true model samples",
+     "pooled": {
+      "bin_max_abs_freq_diff": 0.0021749999999999964,
+      "bin_max_abs_z": 1.9959168846738842,
+      "max_abs_pit_cdf_diff": 0.003234490226545539,
+      "n": 40000
+     },
+     "predictive_reference": {
+      "method": "GH stationary mixture order=512 over all y grid",
+      "node_total_max": 1.0000000000000002,
+      "node_total_min": 0.9999999999999998,
+      "tail_mass_before_norm": 2.220446049250313e-16,
+      "y_grid_max": 400
+     }
+    }
+   },
+   "diagnostic_laplace_vs_grid": {
+    "E1": {
+     "case": "E1_d1_T6_n2",
+     "diagnostic_only": true,
+     "grid_M": 801,
+     "grid_mean_nll": 1.6739464046470853,
+     "laplace_hessian_max_eig": 9.875903296763143,
+     "laplace_hessian_min_eig": 1.1451302804013042,
+     "laplace_mean_nll": 1.6738515470407191,
+     "laplace_minus_grid_nll": -9.485760636618323e-05,
+     "laplace_mode_gz_inf": 1.1102230246251565e-16,
+     "max_abs_predictive_cdf_diff": 0.00014045501052240006,
+     "max_abs_predictive_pmf_diff": 0.00014045501052240006,
+     "reliability_calibration_diff_laplace_vs_grid": 0.0002500000000000002,
+     "reliability_grid_on_grid_samples": {
+      "bin_max_abs_freq_diff": 0.0034500000000000017,
+      "max_abs_pit_cdf_diff": 0.005353466042247956
+     },
+     "reliability_laplace_on_grid_samples": {
+      "bin_max_abs_freq_diff": 0.0034500000000000017,
+      "max_abs_pit_cdf_diff": 0.0053653515552408715
+     },
+     "ymax": 200
+    },
+    "E3": {
+     "case": "E3_d1_T6_n2",
+     "diagnostic_only": true,
+     "grid_M": 801,
+     "grid_mean_nll": 2.654843274294963,
+     "laplace_hessian_max_eig": 9.97979078395832,
+     "laplace_hessian_min_eig": 1.239320640734312,
+     "laplace_mean_nll": 2.6550163395752056,
+     "laplace_minus_grid_nll": 0.0001730652802427457,
+     "laplace_mode_gz_inf": 2.220446049250313e-16,
+     "max_abs_predictive_cdf_diff": 8.806978935727017e-05,
+     "max_abs_predictive_pmf_diff": 8.806978935727017e-05,
+     "reliability_calibration_diff_laplace_vs_grid": 0.00010000000000000286,
+     "reliability_grid_on_grid_samples": {
+      "bin_max_abs_freq_diff": 0.002700000000000001,
+      "max_abs_pit_cdf_diff": 0.00742931709933925
+     },
+     "reliability_laplace_on_grid_samples": {
+      "bin_max_abs_freq_diff": 0.0027500000000000024,
+      "max_abs_pit_cdf_diff": 0.007435160525609219
+     },
+     "ymax": 200
+    }
+   },
+   "diagnostic_only_note": "Laplace-vs-grid posterior predictive reliability/score differences are diagnostic only and do not gate P2-RELIABILITY/P2-PROB-SCORE.",
+   "ok": true,
+   "seed_prefix": "nrc_v1_phase2_v1",
+   "tolerances": {
+    "abs": 0.05,
+    "bins": 20,
+    "n": 20000,
+    "z": 5.0
+   }
+  },
+  "P2-RESID-MOM": {
+   "cases": {
+    "E1": {
+     "bins": 5,
+     "case": "E1_d1_T6_n2",
+     "model": "E1",
+     "n_per_bin": 20000,
+     "neurons": [
+      {
+       "binning": "equal-probability stationary z quantile bins; mu(z) monotone in z",
+       "bins": [
+        {
+         "bin": 0,
+         "mean": -0.00189982645061013,
+         "mean_se": 0.0070943149480226595,
+         "mean_z": -0.2677956172695227,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 1.006586091634755,
+         "var_ratio_abs_err": 0.006586091634755098,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.027524258094851126,
+         "var_z": 0.23928316658195908,
+         "var_z_ok": true
+        },
+        {
+         "bin": 1,
+         "mean": -0.006117592042888215,
+         "mean_se": 0.007017969829540899,
+         "mean_z": -0.8717039530630777,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 0.9850380105669264,
+         "var_ratio_abs_err": 0.014961989433073586,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.02211939499390959,
+         "var_z": -0.676419469754632,
+         "var_z_ok": true
+        },
+        {
+         "bin": 2,
+         "mean": -0.01297135614468906,
+         "mean_se": 0.006873036415891672,
+         "mean_z": -1.887281742709379,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 0.9447725914834607,
+         "var_ratio_abs_err": 0.05522740851653929,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.01919695306537294,
+         "var_z": -2.8768840726165723,
+         "var_z_ok": true
+        },
+        {
+         "bin": 3,
+         "mean": 0.013648939627080782,
+         "mean_se": 0.007193553535392495,
+         "mean_z": 1.8973848682612282,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 1.0349442493311576,
+         "var_ratio_abs_err": 0.034944249331157584,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.019892529540763964,
+         "var_z": 1.7566518757481038,
+         "var_z_ok": true
+        },
+        {
+         "bin": 4,
+         "mean": 0.0038270395387633264,
+         "mean_se": 0.007128608628424832,
+         "mean_z": 0.5368564523942684,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 1.0163412195450592,
+         "var_ratio_abs_err": 0.016341219545059182,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.01815978961932053,
+         "var_z": 0.8998573159500406,
+         "var_z_ok": true
+        }
+       ],
+       "max_abs_mean_z": 1.8973848682612282,
+       "max_abs_var_ratio_err": 0.05522740851653929,
+       "max_abs_var_z": 2.8768840726165723,
+       "neuron": 0,
+       "ok": true,
+       "quantile_prob_edges": [
+        0.0,
+        0.2,
+        0.4,
+        0.6000000000000001,
+        0.8,
+        1.0
+       ],
+       "residual_definition": "(Y-mu(z))/sqrt(v(z))",
+       "z_edges_clipped_for_display": [
+        -4.396552390813207,
+        -0.5260132709830714,
+        -0.15834193945987482,
+        0.15834193945987504,
+        0.5260132709830714,
+        4.396554318779897
+       ]
+      },
+      {
+       "binning": "equal-probability stationary z quantile bins; mu(z) monotone in z",
+       "bins": [
+        {
+         "bin": 0,
+         "mean": -0.0035015713754876407,
+         "mean_se": 0.007076183944357584,
+         "mean_z": -0.49483894186777433,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 1.001447584287681,
+         "var_ratio_abs_err": 0.001447584287681103,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.01729446501291084,
+         "var_z": 0.08370217214585346,
+         "var_z_ok": true
+        },
+        {
+         "bin": 1,
+         "mean": 0.004171906737925322,
+         "mean_se": 0.007032693496559245,
+         "mean_z": 0.59321606152272,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 0.9891755563309339,
+         "var_ratio_abs_err": 0.010824443669066097,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.01658164776404824,
+         "var_z": -0.6527966232967078,
+         "var_z_ok": true
+        },
+        {
+         "bin": 2,
+         "mean": 0.0005897689155863482,
+         "mean_se": 0.007080906742863086,
+         "mean_z": 0.08329002725262298,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 1.0027848060224784,
+         "var_ratio_abs_err": 0.0027848060224784366,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.018577733011086634,
+         "var_z": 0.14990020692064784,
+         "var_z_ok": true
+        },
+        {
+         "bin": 3,
+         "mean": 0.001019915977728364,
+         "mean_se": 0.007041247507275666,
+         "mean_z": 0.14484876105753883,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 0.9915833291743158,
+         "var_ratio_abs_err": 0.008416670825684203,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.018436393075315187,
+         "var_z": -0.45652480890925634,
+         "var_z_ok": true
+        },
+        {
+         "bin": 4,
+         "mean": -0.0030045920317761164,
+         "mean_se": 0.007065853517134675,
+         "mean_z": -0.4252270478704362,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 0.9985257185120893,
+         "var_ratio_abs_err": 0.0014742814879107335,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.020728065990155614,
+         "var_z": -0.07112489359166042,
+         "var_z_ok": true
+        }
+       ],
+       "max_abs_mean_z": 0.59321606152272,
+       "max_abs_var_ratio_err": 0.010824443669066097,
+       "max_abs_var_z": 0.6527966232967078,
+       "neuron": 1,
+       "ok": true,
+       "quantile_prob_edges": [
+        0.0,
+        0.2,
+        0.4,
+        0.6000000000000001,
+        0.8,
+        1.0
+       ],
+       "residual_definition": "(Y-mu(z))/sqrt(v(z))",
+       "z_edges_clipped_for_display": [
+        -4.396552390813207,
+        -0.5260132709830714,
+        -0.15834193945987482,
+        0.15834193945987504,
+        0.5260132709830714,
+        4.396554318779897
+       ]
+      }
+     ],
+     "ok": true,
+     "pinf": 0.390625,
+     "total_samples_per_neuron": 100000
+    },
+    "E3": {
+     "bins": 5,
+     "case": "E3_d1_T6_n2",
+     "model": "E3",
+     "n_per_bin": 20000,
+     "neurons": [
+      {
+       "binning": "equal-probability stationary z quantile bins; mu(z) monotone in z",
+       "bins": [
+        {
+         "bin": 0,
+         "mean": 0.0017818565737190344,
+         "mean_se": 0.007078957554293429,
+         "mean_z": 0.2517117188587079,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 1.0022328011097603,
+         "var_ratio_abs_err": 0.0022328011097603184,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.028800186989064402,
+         "var_z": 0.07752731295140987,
+         "var_z_ok": true
+        },
+        {
+         "bin": 1,
+         "mean": -0.011131232672885408,
+         "mean_se": 0.006955972286659331,
+         "mean_z": -1.600241089837821,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 0.9677110090554532,
+         "var_ratio_abs_err": 0.03228899094454685,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.02449138912786161,
+         "var_z": -1.3183813615461535,
+         "var_z_ok": true
+        },
+        {
+         "bin": 2,
+         "mean": -0.00019718643306330588,
+         "mean_se": 0.00700315436896668,
+         "mean_z": -0.028156802302845833,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 0.9808834223115422,
+         "var_ratio_abs_err": 0.01911657768845776,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.021894785839240156,
+         "var_z": -0.8731109693796021,
+         "var_z_ok": true
+        },
+        {
+         "bin": 3,
+         "mean": -0.0052095600076104516,
+         "mean_se": 0.0069970759587815205,
+         "mean_z": -0.7445338650457713,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 0.9791814394591669,
+         "var_ratio_abs_err": 0.020818560540833086,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.021662335474528286,
+         "var_z": -0.9610487551221172,
+         "var_z_ok": true
+        },
+        {
+         "bin": 4,
+         "mean": 0.0040734286491749695,
+         "mean_se": 0.0070731860525784975,
+         "mean_z": 0.5758972857344845,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 1.00059921868782,
+         "var_ratio_abs_err": 0.0005992186878200911,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.020244673477773433,
+         "var_z": 0.02959883193364277,
+         "var_z_ok": true
+        }
+       ],
+       "max_abs_mean_z": 1.600241089837821,
+       "max_abs_var_ratio_err": 0.03228899094454685,
+       "max_abs_var_z": 1.3183813615461535,
+       "neuron": 0,
+       "ok": true,
+       "quantile_prob_edges": [
+        0.0,
+        0.2,
+        0.4,
+        0.6000000000000001,
+        0.8,
+        1.0
+       ],
+       "residual_definition": "(Y-mu(z))/sqrt(v(z))",
+       "z_edges_clipped_for_display": [
+        -4.396552390813207,
+        -0.5260132709830714,
+        -0.15834193945987482,
+        0.15834193945987504,
+        0.5260132709830714,
+        4.396554318779897
+       ]
+      },
+      {
+       "binning": "equal-probability stationary z quantile bins; mu(z) monotone in z",
+       "bins": [
+        {
+         "bin": 0,
+         "mean": -0.007070460222626889,
+         "mean_se": 0.0070724607596057325,
+         "mean_z": -0.9997171370691416,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 1.000394023923258,
+         "var_ratio_abs_err": 0.0003940239232580467,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.018062176396882106,
+         "var_z": 0.021814864089471694,
+         "var_z_ok": true
+        },
+        {
+         "bin": 1,
+         "mean": 0.006106044632273091,
+         "mean_se": 0.007134339698755085,
+         "mean_z": 0.8558668202102253,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 1.017976058744656,
+         "var_ratio_abs_err": 0.01797605874465602,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.018850804587878682,
+         "var_z": 0.9535963656540616,
+         "var_z_ok": true
+        },
+        {
+         "bin": 2,
+         "mean": 0.009796078506003204,
+         "mean_se": 0.007196781661312507,
+         "mean_z": 1.3611748927529161,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 1.03587332561208,
+         "var_ratio_abs_err": 0.03587332561208001,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.020383528838537217,
+         "var_z": 1.75991732816438,
+         "var_z_ok": true
+        },
+        {
+         "bin": 3,
+         "mean": -0.008305942280512884,
+         "mean_se": 0.0069551051236534265,
+         "mean_z": -1.1942223924503215,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 0.9674697456214031,
+         "var_ratio_abs_err": 0.03253025437859691,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.01955026702209456,
+         "var_z": -1.6639289039803467,
+         "var_z_ok": true
+        },
+        {
+         "bin": 4,
+         "mean": -0.004104726303204366,
+         "mean_se": 0.007052774317767117,
+         "mean_z": -0.5820016518696585,
+         "mean_z_ok": true,
+         "n": 20000,
+         "ok": true,
+         "var_ratio": 0.9948325115471085,
+         "var_ratio_abs_err": 0.0051674884528915,
+         "var_ratio_abs_ok": true,
+         "var_se": 0.021575680864144235,
+         "var_z": -0.23950523209115238,
+         "var_z_ok": true
+        }
+       ],
+       "max_abs_mean_z": 1.3611748927529161,
+       "max_abs_var_ratio_err": 0.03587332561208001,
+       "max_abs_var_z": 1.75991732816438,
+       "neuron": 1,
+       "ok": true,
+       "quantile_prob_edges": [
+        0.0,
+        0.2,
+        0.4,
+        0.6000000000000001,
+        0.8,
+        1.0
+       ],
+       "residual_definition": "(Y-mu(z))/sqrt(v(z))",
+       "z_edges_clipped_for_display": [
+        -4.396552390813207,
+        -0.5260132709830714,
+        -0.15834193945987482,
+        0.15834193945987504,
+        0.5260132709830714,
+        4.396554318779897
+       ]
+      }
+     ],
+     "ok": true,
+     "pinf": 0.390625,
+     "total_samples_per_neuron": 100000
+    }
+   },
+   "definition": {
+    "bin_sample_size_note": "protocol resid_moment_n=20000 applied per equal-probability bin (5 bins x 20000 = 100000 samples per neuron); never compares conditional variance directly to total empirical variance",
+    "conditional_mean": "mu_u(z)=DT*softplus(b_u+C_u*z)",
+    "conditional_var": "Poisson: mu; NB: mu+mu^2/r_u",
+    "residual": "(Y-mu(z))/sqrt(v(z))",
+    "seed_prefix": "nrc_v1_phase2_v1"
+   },
+   "not_total_variance_comparison": true,
+   "ok": true,
+   "tolerances": {
+    "bins": 5,
+    "n_per_bin": 20000,
+    "var_ratio_abs": 0.08,
+    "z": 5.0
+   }
+  },
+  "P2-WHITEN-LOCATE": {
+   "F_exact_diff_abs": 0.0,
+   "F_exact_diff_rel": 0.0,
+   "F_exact_orig": -9519.862737569376,
+   "F_exact_white": -9519.862737569376,
+   "F_fisher_at_exact_mode": -9570.099870180944,
+   "boundary_floor": {
+    "note": "P0-N cell reports equivalence fields only (no boundary/floor flags); new exact/Fisher modes are interior with positive-definite D blocks and old frozen Fisher Laplace reports 500 Newton iterations, unconverged.",
+    "old_fisher_newton_converged": false,
+    "old_fisher_newton_iters": 500,
+    "ucla_P0N_boundary_floor_fields_present": false
+   },
+   "conclusion": "Old UCLA034 E3 P0-N Fisher Laplace difference 3.698e-5 is localized to old Newton convergence/precision (500 iters, unconverged) and Fisher-vs-exact Hessian choice; exact whitening invariance passes, so this is not evidence of an altered observation probability law.",
+   "exact_white_F_abs_tol": 1e-06,
+   "exact_white_F_ok": true,
+   "exact_white_F_scale_rel_tol": 1e-09,
+   "hvp_ok": true,
+   "logdet_exact": 3400.824865279794,
+   "logdet_exact_minus_fisher": -100.47426522313344,
+   "logdet_fisher": 3501.2991305029273,
+   "mode_orig_gz_inf": 2.0182266968760132e-10,
+   "mode_white_gz_inf": 1.3682974545070614e-10,
+   "note": "Same UCLA034 mouse, same Yfit; endpoint/coordinate diagnostic, not an independent cohort replication.",
+   "ok": true,
+   "old_p0n_cell_path": "results/magi_hg/p0n_gauge_whitening_cells/UCLA034_E3_frozen_p0n_gauge_whitening_cell.json",
+   "old_p0n_cell_sha256": "b2458e17e954c6a9a21455d5055c8e44caa0e3d73b47d1b2ffc6e2aff9719594",
+   "old_p0n_expected_sha256": "b2458e17e954c6a9a21455d5055c8e44caa0e3d73b47d1b2ffc6e2aff9719594",
+   "old_p0n_laplace_F_diff_abs": 3.698292130138725e-05,
+   "old_p0n_laplace_F_diff_rel": 3.864423740590802e-09,
+   "old_p0n_recorded": true,
+   "old_p0n_sha_ok": true,
+   "old_p0n_threshold_laplace": 1e-06,
+   "positive_definite_D_blocks": true
+  }
+ },
+ "gates": {
+  "P1-ALL": true,
+  "P2-ALL": true,
+  "P2-DIRECTIONAL": true,
+  "P2-EMIT-REF": true,
+  "P2-I3-REFONLY": true,
+  "P2-MAXT": true,
+  "P2-PROB-SCORE": true,
+  "P2-QUAD-REF": true,
+  "P2-RELIABILITY": true,
+  "P2-RESID-MOM": true,
+  "P2-WHITEN-LOCATE": true,
+  "phase3_entry_allowed": true
+ },
+ "phase1_gate_names_protocol": [
+  "P1-EMIT-REF",
+  "P1-QUAD-REF",
+  "P1-LAPLACE-AD",
+  "P1-UCLA-LOCATE",
+  "P1-POSTERIOR-GRID",
+  "P1-GEN-MOMENTS",
+  "P1-ORACLE",
+  "P1-I3-DIAG"
+ ],
+ "phase1_gate_source": {
+  "recomputed_all": true,
+  "stored": {
+   "P1-ALL": true,
+   "P1-EMIT-REF": true,
+   "P1-GEN-MOMENTS": true,
+   "P1-I3-DIAG": true,
+   "P1-LAPLACE-AD": true,
+   "P1-ORACLE": true,
+   "P1-POSTERIOR-GRID": true,
+   "P1-QUAD-REF": true,
+   "P1-UCLA-LOCATE": true
+  }
+ },
+ "phase2_gate_names_protocol": [
+  "P2-EMIT-REF",
+  "P2-QUAD-REF",
+  "P2-RESID-MOM",
+  "P2-RELIABILITY",
+  "P2-MAXT",
+  "P2-PROB-SCORE",
+  "P2-DIRECTIONAL",
+  "P2-WHITEN-LOCATE",
+  "P2-I3-REFONLY"
+ ],
+ "phase3": {
+  "entry_allowed": true,
+  "executed": false,
+  "real_panel_joint_fit_authorized": false,
+  "real_panel_joint_fit_executed": false,
+  "scope_note": "Phase 3 is gate logic only in this round; no NB variance-budget joint estimation, H2 re-validation, shared-state/independent-drift identifiability analysis, or real-panel joint drift fit is executed."
+ },
+ "promotion": "none",
+ "promotion_note": "promotion remains none; scored remains false.",
+ "protocol_sha256": "dfc42c73c5d08998927f65391340aa887031cf7c8c8a6081b12ac85df9180ce8",
+ "real_panel_joint_fit_authorized": false,
+ "real_panel_joint_fit_executed": false,
+ "schema": "magi_hg.nrc_v1.gates",
+ "scope_note": "All Phase 2 gates are new-protocol gate results. Old P0-M per-item FAILs and old artifacts remain read-only and unchanged. P2-MAXT=true only means the old observed max|z| is not rejected against the new parametric joint null bootstrap; it cannot overturn the old per-item FAIL or infer that old per-item gates pass. UCLA034 diagnostics are same-mouse different-endpoint/dimension diagnostics, not independent cohort replication. sim_d2 I3 remains reference-only.",
+ "scored": false,
+ "source_artifacts": {
+  "bootstrap_score": "results/magi_hg/nrc_v1_p0m_bootstrap_score.json",
+  "bootstrap_score_sha256": "2cf64b6e6adc6bad432985f9483d4f18bf9ad81419ce59933d33a55b6ef8e6ec",
+  "bootstrap_validation": "results/magi_hg/nrc_v1_p0m_bootstrap_validation.json",
+  "bootstrap_validation_all_checks_pass": true,
+  "bootstrap_validation_sha256": "9dff06e057531f3f0e2f6a62229c87aedec22bb6e64a4250e6c07ae3d895b24c",
+  "laplace_score": "results/magi_hg/nrc_v1_laplace_ref_score.json",
+  "laplace_score_sha256": "2173dd6247cccbe7019f8985c907646ec7d5a9532cdef2ede1d80cda4281ddd2",
+  "laplace_validation": "results/magi_hg/nrc_v1_laplace_ref_validation.json",
+  "laplace_validation_all_checks_pass": true,
+  "laplace_validation_sha256": "09bb50c0efe5c72b05a9169e59ae2679923b650ab8cbbdc8f87066e2c98f398e",
+  "phase1_score": "results/magi_hg/nrc_v1_phase1_score.json",
+  "phase1_score_sha256": "75c8289b4b4a93d688d8466cae152c91ec66470669538da57ec9ce9c0224edea",
+  "phase1_validation": "results/magi_hg/nrc_v1_phase1_validation.json",
+  "phase1_validation_all_checks_pass": true,
+  "phase1_validation_sha256": "6721f63d032dd453a91915e197cf4e63cc4ff7bd071ff35554544129fe242489"
+ }
+}

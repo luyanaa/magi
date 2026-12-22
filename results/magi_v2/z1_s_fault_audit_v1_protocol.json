@@ -1,0 +1,62 @@
+{
+  "schema": "magi_v2.z1_s_fault_audit.protocol.v1",
+  "scope": "Synthetic-only candidate audit, not a Palieri re-score, independent confirmation, hardware certificate, or policy release. No post-score changes to this protocol.",
+  "theory_revision": "b6e87a1b864c82da7796021f59e35919ec0fd2eb",
+  "dt_s": 0.5,
+  "warm_frames": 30,
+  "design_gaps_frames": [6, 11, 22, 44, 88],
+  "restore_frames": 37,
+  "early_frames": 10,
+  "block_frames": 14,
+  "fault_set": {
+    "include_nominal": true,
+    "prefix_slots": 7,
+    "frames_per_slot": 2,
+    "drop_slots_per_stress_profile": 2,
+    "schedule": "All unordered pairs of early slots; lose the entire commanded packet; no retries or delivery outside its physical slot. The reference follows the issued commands but receives every packet."
+  },
+  "synthetic_world": {
+    "state_dim": 8,
+    "roi_count": 256,
+    "budget": 6,
+    "trajectories": 8,
+    "system_seed": 20261301,
+    "trajectory_seed": 20261302,
+    "taus_s": [1.5, 1.5, 1.5, 1.5, 15, 22, 28, 35],
+    "stationary_variances": [1.4, 1.4, 1.4, 1.4, 1.6, 1.6, 1.6, 1.6],
+    "loading": "Rows 0:128 iid N(0,0.45^2) on fast modes only; rows 128:240 iid N(0,0.30^2) on slow modes only; rows 240:256 iid N(0,0.12^2) on first three slow modes and U(0.45,0.65) on the last mode.",
+    "observation_variance_by_bank": [0.5, 0.4],
+    "innovations": "Independent coordinate-wise U(-sqrt(3),sqrt(3)), scaled by model standard deviations, including the initial state; deterministic repeat via seed. Frames are sampled after each OU prediction.",
+    "raw_offset": 100.0
+  },
+  "arms": {
+    "preprocessing": ["raw_fixed_scale", "masked_ewma"],
+    "receiver_model": ["shared", "perturbed"],
+    "crossed": true,
+    "perturbed_decay_exponent": 1.1,
+    "perturbed_loading_multiplier": 1.1,
+    "q_r_and_known_drives": "Q and R unchanged; both known drives zero.",
+    "ewma": "Use the Z1-P3 packet reader, tau 180 s, common initial baseline 100, fixed center zero and scale 1/100. Raw center 100 and scale one. No refitting across arms: this isolates the preprocessing mechanism, not the real Raw versus EWMA model comparison."
+  },
+  "policies": ["fixed_random", "rotating_random", "scheduled_riccati", "scheduled_ack_cursor", "sched_sync_op", "sched_joint_a0.50", "pareto_a0.50_sw0.05"],
+  "policy_parameters": {
+    "joint_alpha": 0.5,
+    "pareto_switch_weight": 0.05,
+    "pareto_max_sweeps": 3,
+    "static_shortlist": 8,
+    "random_seeds": [20261500, 20261501, 20261502, 20261503, 20261504, 20261505, 20261506, 20261507],
+    "schedule_design": "Use the Blind-6 selection recipes on synthetic nominal covariances and W=I/d. Master menu: its multi-gap fixed Riccati mask and five covariance-greedy plans. Pareto menu: fixed est and sync_op, scheduled est/sync_op/sync_worst. Same start and half-weight early and late as Blind-6. Keep each compiled longest-gap plan fixed across faults, preprocessing and model perturbations; only ACK changes the command cursor on delivery."
+  },
+  "conditional_caps_l2": {
+    "initial_difference": 5.0,
+    "reference_innovation": 8.0,
+    "delivered_preprocessing_difference": 2.0,
+    "previous_reference_state": 6.0
+  },
+  "endpoints": {
+    "product": "Maximum Euclidean induced norm of actual length-14 products over all contiguous positions and allowed paths, tail (<14), and terminal product. Report fault profile and random seed for worst cases, beta14<1 is a sufficient homogeneous condition in this horizon only.",
+    "forcing": "Measure and separately cap gain, preprocessing and branch-model forcing. Verify recurrence and bound per trajectory; report input-cap coverage without treating sample maxima as uniform assumptions.",
+    "risk": "J_sync = 0.5 times the summed squared latent difference divided by dimension. Report RMS accumulated realized risk, finite-product conditional upper envelope, and terminal upper envelope. No terminal tolerance or release criterion was set.",
+    "boundaries": "Do not claim over arbitrary extra losses, unseen model differences, or uncapped states/innovations. Do not score or tune on Blind-6, salt, or taxis."
+  }
+}

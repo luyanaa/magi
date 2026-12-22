@@ -1,0 +1,18 @@
+{
+  "schema": "magi_hg.h0_l.msc.provenance.protocol.v1",
+  "parents": {
+    "inventory": {"path":"results/magi_hg/h0_l_msc_metadata_v1_results.json", "sha256":"143939567b84915074b905943ecaf5a3f679071912614acb27fe35d7b4b67b3c"},
+    "ordinal_review": {"path":"results/magi_hg/h0_l_msc_order_audit_v1_results.json", "sha256":"e062a0ce8bc53b1042839899bdec9e33053defc6e1fcfd40e65fde7eb622bc3a"}
+  },
+  "scope": "Public publisher metadata only. No image bodies or ranges, events, participants, task data or analysis of signals. No absolute dates, individual times, raw tables or additional subject records saved or printed. No credentials or redirects. Original admission remains unchanged. No substitute people or scoring. No Blind-6, NL3 or promotion.",
+  "release": {"dataset":"OpenNeuroDatasets/ds000224", "tag":"1.0.4", "commit":"727a0a4e25ec3f7bea1a20c955ea860206b31e77"},
+  "binding": "Use GitHub public repository metadata, tag, git tree, 24 pinned text paths and verified small symlink blobs only. Limit 30 API and 24 raw text requests, 16 MiB tree, 4 MiB other metadata aggregate. Bind exactly 20 BOLD annex identifiers and lengths to H0-L HEADs and text to SHA-256 receipts. ETags are object evidence only. No acquisition decision by Git timestamps. Record binding separately from date adjudication.",
+  "history": {
+    "commits": ["00070e2891945a74f5c4b3dc9537d469648584ae", "7d509bb1a311fee5a0f8eb8b38fc03cd45ab05bc", "727a0a4e25ec3f7bea1a20c955ea860206b31e77"],
+    "paths": "Anonymous raw.githubusercontent.com immutable text only. For each of the three revisions get sub-MSC02 sessions and func08/09/10 scans TSV; latest revision also func01-07 scans. One GET per table, 19 requests, 4096 bytes each. Verify latest TSVs against v1 inventory. Only evaluate date coherence statistics, no non-rest row contents in output.",
+    "checks": "Exact rest path unique. Compare rest vs session, functional order and whether rest shares the day with all other timed scan rows for that session, whether scan times cluster within 2 hours and start at rest, and whether discordance is calendar-field localized. Check if historical changes actually alter the rest time rather than filenames or unrelated rows. Consistency of one source, other rows or plausible typos are not independent confirmation. Do not infer truth from labels, majority, publication sequence or model performance."
+  },
+  "adjudication": "No automatic override of HOLD. If versions disagree require explicit correction tied to exact objects or a documented publisher ordering before any new admission. Derive candidate K=0/1/2/4 histories for target ranks 5-10 from each complete subject-specific chronology. Compare by target object, not rank. List only common histories as invariant, distinguish rank ambiguity from common eligibility. Report the latest K common predecessors for disputed targets separately (partial-order sensitivity, not the frozen recent-K protocol). Check all histories against both orderings; missing days, ties, malformed input or scope mismatch fail closed. Never release an incomplete cohort or claim 12 independent subjects.",
+  "result": "results/magi_hg/h0_l_msc_provenance_v1_results.json",
+  "promotion": "none"
+}

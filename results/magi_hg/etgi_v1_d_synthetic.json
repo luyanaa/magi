@@ -1,0 +1,134 @@
+{
+ "all_finite": true,
+ "amei_p1_freegen": false,
+ "amei_p1_status": "HOLD",
+ "baseline_commit": "7f3d0b4c4c2f218d54f75bbbae8759eb5794a372",
+ "blocked_by": [
+  "C"
+ ],
+ "blocked_by_a_gate": false,
+ "blocked_by_b_gate": false,
+ "blocked_by_c_gate": true,
+ "blocked_reasons": [
+  "c_gate_not_passed"
+ ],
+ "command": "formal",
+ "created_utc": "2026-12-21T05:04:13Z",
+ "d_gate": {
+  "blocked_by": [
+   "C"
+  ],
+  "gates": {
+   "all_ok": false,
+   "blocked_by_c_gate": true
+  },
+  "pass": false
+ },
+ "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+ "dims": [
+  1,
+  2,
+  4
+ ],
+ "frozen_checks": {
+  "all_ok": true,
+  "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+  "design_sha_ok": true,
+  "file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+  "protocol_body_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+  "protocol_canonical_body_sha_ok": true,
+  "protocol_file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+  "protocol_present": true,
+  "protocol_sha_equals_canonical_body_sha": true
+ },
+ "gates": {
+  "all_ok": false,
+  "blocked_by_c_gate": true
+ },
+ "group_gates": {},
+ "group_summaries": {},
+ "module": "etgi_v1_d_synthetic",
+ "no_promotion_note": "ETGI v1 formal protocol explicitly forbids any promotion in this round.",
+ "promotion": "none",
+ "protocol_body_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+ "protocol_file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+ "protocol_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+ "real_panel_joint_fit_authorized": false,
+ "real_panel_joint_fit_executed": false,
+ "results": [],
+ "runtime_seconds": 0.0,
+ "same_mice_caveat": "All six animals are the same historical mice across endpoints/dimensions; this is not independent cohort replication.",
+ "schema": "magi_hg.etgi_v1.d_synthetic.v1",
+ "scored": false,
+ "seed_prefixes": {
+  "fd": "magi_hg.etgi_v1.d.fd|",
+  "init": "magi_hg.etgi_v1.d.init|",
+  "synth": "magi_hg.etgi_v1.d.synth|",
+  "test": "magi_hg.etgi_v1.d.test|"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "status_text": "\u5f85\u5b9e\u73b0\u53ca\u51bb\u7ed3\uff1b\u975e\u6b63\u5f0f score",
+ "thresholds": {
+  "D_BASE_SEED": 20261221,
+  "D_FD_DIRS": 3,
+  "D_FD_EPS": [
+   0.0001,
+   1e-05,
+   1e-06
+  ],
+  "D_FD_TOL": 0.0001,
+  "D_GH_MATCH_ORDER": 128,
+  "D_KKT_TOL": 0.001,
+  "D_LBFGS_FTOL": 0.0,
+  "D_LBFGS_GTOL": 0.0001,
+  "D_LBFGS_MAXITER": 2000,
+  "D_M": 3,
+  "D_MODE_GRAD_TOL": 1e-07,
+  "D_MODE_TOL": 1e-09,
+  "D_REC_COV_FROB_TOL": 0.35,
+  "D_REC_MEAN_REL_TOL": 0.1,
+  "D_REC_MIN_SEED_FRAC": 0.8,
+  "D_REC_NLL_GAP_TOL": 0.03,
+  "D_REC_VAR_REL_TOL": 0.25,
+  "D_T": 200,
+  "D_TEST_T": 100
+ },
+ "truths": [
+  [
+   "exp_poisson",
+   "exp",
+   "poisson"
+  ],
+  [
+   "exp_nb",
+   "exp",
+   "nb"
+  ],
+  [
+   "softplus_poisson",
+   "softplus",
+   "poisson"
+  ],
+  [
+   "softplus_nb",
+   "softplus",
+   "nb"
+  ],
+  [
+   "gain_softplus_nb",
+   "gain_softplus",
+   "nb"
+  ],
+  [
+   "exp_linear_nb",
+   "exp_linear",
+   "nb"
+  ]
+ ]
+}

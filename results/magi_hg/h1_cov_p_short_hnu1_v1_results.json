@@ -1,0 +1,54 @@
+{
+  "acquisition": {
+    "AcquisitionDuration": "10:00",
+    "NumberofMeasurements": 300,
+    "RepetitionTime": 2.0,
+    "TaskName": "rest",
+    "Manufacturer": "GE",
+    "ManufacturersModelName": "Discovery MR750"
+  },
+  "fields": [
+    "participant_id",
+    "session_id",
+    "retest_duration",
+    "retest_units"
+  ],
+  "unique_linked_tables": 30,
+  "session_rows": 300,
+  "missing_first_duration": 30,
+  "positive_day_durations": 270,
+  "distinct_duration_profiles": 19,
+  "strictly_increasing_tables": 30,
+  "nominal_history_nss_allowance": 27,
+  "nominal_test_nss_allowance": 23,
+  "conditional": {
+    "assumptions": "Post-inventory illustration only: cumulative elapsed days, all starts equal. Not observed or used for selection.",
+    "quartets": 27405,
+    "compatible_if_equal_start": 27405,
+    "counterexample": "Separate first visits by more than the largest within-person span: unchanged tables, no common cut.",
+    "certified_common_cut_people": null
+  },
+  "verified_ten_day_people": null,
+  "shared_clock_verified": false,
+  "eligible_group_size": null,
+  "prospective_specificity": null,
+  "status": "HOLD",
+  "blockers": [
+    "no_shared_day_anchor_or_attestation",
+    "no_scan_time_crosswalk",
+    "individual_frame_count_continuity_nss_and_qc_not_verified",
+    "no_signal_authorization"
+  ],
+  "signal_authorized": false,
+  "signal_bytes": 0,
+  "promotion": "none",
+  "scored": false,
+  "schema": "magi_hg.h1_cov_p_short.hnu1.results.v1",
+  "receipts": {
+    "path": "results/magi_hg/h1_cov_p_short_hnu1_v1_text_receipts.json",
+    "sha256": "1d289887a0d8312f52875f7f78a2399dfde4107885af88d3922d4636f69dc75a"
+  },
+  "source_sha256": "be0bab2d4e6ac956aa49da6cbcaa04f014fcfc72b97ea98c1e83b9bc685ae96a",
+  "requests": 44,
+  "bytes_charged": 1232899
+}

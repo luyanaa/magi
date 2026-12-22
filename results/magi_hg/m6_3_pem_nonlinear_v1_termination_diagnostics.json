@@ -1,0 +1,19 @@
+{
+ "cell": "S2 rep1 linear-truth (largest phantom in frozen gates)",
+ "archived_phantom_delta": -0.007457503772803645,
+ "refit_D_maxabs": 0.14454399670976373,
+ "filter_state_divergence_mean": 0.21066752040529402,
+ "filter_state_divergence_max": 0.7885769292355893,
+ "innovation_correlations_per_dim": [
+  0.16592498439415806,
+  0.18477496566917753,
+  0.0803993887651319,
+  0.07472156901588127
+ ],
+ "nll_lin_filter_lin_rollout": 0.12750284023864006,
+ "nll_nl_filter_lin_rollout": 0.12346985142511388,
+ "nll_lin_filter_nl_rollout": 0.12321997677535074,
+ "filter_entry_effect": -0.004032988813526178,
+ "rollout_effect": -0.0042828634632893214,
+ "mechanism": "PEM-fitted D absorbs systematic one-step prediction residuals of the approximate Laplace filter: the nonlinear contribution correlates with the linear filter's innovations (corr 0.08-0.19), and the phantom improvement decomposes into comparable filter-entry and rollout halves. Because both the phantom and any genuine signal scale linearly with the D amplitude at small amplitudes, no ridge strength can separate them \u2014 the route is structurally contaminated, not merely undertuned."
+}

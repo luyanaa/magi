@@ -1,0 +1,575 @@
+{
+ "arm_order": [
+  "C5-A0",
+  "C5-A1",
+  "C5-A2",
+  "C5-B0",
+  "C5-B1",
+  "C5-B2",
+  "C5-C1",
+  "C5-C2"
+ ],
+ "arms": {
+  "C5-A0": {
+   "caliber": "T-Select",
+   "description": "bit-replay anchor: frozen std_riccati nested order, zero adaptation",
+   "group": "A",
+   "order_source": "frozen task_order from param store (std_riccati)"
+  },
+  "C5-A1": {
+   "caliber": "T-Select",
+   "candidates": [
+    "std_riccati",
+    "joint_est_sync",
+    "rotating_static"
+   ],
+   "description": "frozen policy bank + prefix validation (k=24 subset, one-step MSE on obs_anc_spon[20:60)) + conservative fallback to std_riccati if relative improvement < delta=0.005",
+   "group": "A"
+  },
+  "C5-A2": {
+   "caliber": "T-Select",
+   "description": "always joint_est_sync: isolates candidate value from validation-selection value",
+   "group": "A",
+   "order_source": "joint_est_sync recomputed via frozen greedy_joint_est_sync_order(alpha=0.5) on store inputs"
+  },
+  "C5-B0": {
+   "caliber": "T-Utilize",
+   "description": "uniform weights w_j=1 on all 38 channels (k38 equal-weight anchor)",
+   "group": "B"
+  },
+  "C5-B1": {
+   "caliber": "T-Utilize",
+   "description": "continuous mismatch downweighting, exponent 1",
+   "group": "B",
+   "weight_rule": "w_j = 1/(1 + om_j/om_med)"
+  },
+  "C5-B2": {
+   "caliber": "T-Utilize",
+   "description": "continuous mismatch downweighting, exponent 2 (shrinkage-strength sensitivity)",
+   "group": "B",
+   "weight_rule": "w_j = 1/(1 + om_j/om_med)^2"
+  },
+  "C5-C1": {
+   "caliber": "T-Select",
+   "description": "bootstrap-consensus order: B=50 perturbed greedy mis_full_lam1 reruns, pi_j = inclusion frequency at k=24, consensus order = pi descending, ties by channel index ascending",
+   "group": "C"
+  },
+  "C5-C2": {
+   "caliber": "T-Select",
+   "candidates": [
+    "consensus",
+    "std_riccati"
+   ],
+   "description": "consensus order + prefix validation against std_riccati (same mechanism as A1)",
+   "group": "C"
+  }
+ },
+ "artifacts": {
+  "protocol": "results/magi_hg/z_external_e2_timeshift_v1_protocol.json",
+  "results": "results/magi_hg/z_external_e2_timeshift_v1_results.json"
+ },
+ "backbone": "B1_a3_prefix_diag_r",
+ "blind_6": false,
+ "c5": {
+  "backbone": "B1_a3_prefix_diag_r",
+  "bootstrap_B": 50,
+  "bootstrap_perturb": "om_diag_pos_j * (1+u), u ~ U(-0.01, 0.01) iid per channel",
+  "bootstrap_seed_base": 20261401,
+  "bootstrap_seed_derivation": "np.random.default_rng([20261401, f_idx, slice_idx])",
+  "consensus_greedy": "greedy_mismatch_nested_order(mode='mis_full', lambda_m=1.0, lambda_f=0.0, omega_psd from store, perturbed diagonal)",
+  "consensus_pi_k": 24,
+  "dropout_p": 0.2,
+  "dropout_seeds": [
+   20261311,
+   20261312,
+   20261313
+  ],
+  "fallback_delta_rel": 0.005,
+  "guardrail_k_grid": [
+   24,
+   38
+  ],
+  "joint_est_sync_alpha": 0.5,
+  "k_grid": [
+   16,
+   24,
+   32,
+   38
+  ],
+  "random_seed_0": 20261301,
+  "rotating_static_seed_derivation": "np.random.default_rng([20261301+1000, f_idx, 1, 24]); first block of rng.choice(38, 24, replace=False) in draw order, remaining channels ascending",
+  "validation_k": 24,
+  "validation_window_s": [
+   20,
+   60
+  ],
+  "weight_source": "store derived__{slice}__B1_a3_prefix_diag_r__om_diag_pos, om_med = 38-channel median"
+ },
+ "clock": {
+  "blackout_eval_s": [
+   480,
+   510
+  ],
+  "blackout_gap_s": [
+   450,
+   480
+  ],
+  "donor_spontaneous_s": [
+   0,
+   600
+  ],
+  "grid_hz": 1,
+  "horizons_s": [
+   5,
+   10,
+   15
+  ],
+  "origin_stride_s": 5,
+  "scaling_prefix_s": [
+   0,
+   60
+  ],
+  "target_spontaneous_s": [
+   420,
+   600
+  ]
+ },
+ "created_utc": "2026-12-16T00:40:16.769640+00:00",
+ "data": {
+  "cache_name": "zmap-iivgob",
+  "cache_requirement": "The pinned local Borealis v1.1 cache must already exist; zero downloads.",
+  "dataset_doi": "10.5683/SP3/IIVGOB",
+  "version": "1.1"
+ },
+ "evaluation": {
+  "exclusion": "D1 scaling-law parameters explicitly out of scope (HD2 falsified; refit violates zero-refit discipline)",
+  "execution_context": "process_pool_or_single_process",
+  "h0_invariant": "execution-context invariance: sequential in-process double evaluation must be bit-identical (max_abs_err==0.0); extraction-chain bitwise gate must pass for all 22 fish before evaluation; inheritance bitwise check: re-derived orders/weights/validation/pi/stability must be bit-exact against the frozen C5 archive",
+  "no_p_values": false,
+  "no_promotion": true
+ },
+ "fish": [
+  "fish1",
+  "fish2",
+  "fish3",
+  "fish4",
+  "fish5",
+  "fish6",
+  "fish7",
+  "fish8",
+  "fish9",
+  "fish10",
+  "fish11",
+  "fish12",
+  "fish13",
+  "fish14",
+  "fish15",
+  "fish16",
+  "fish17",
+  "fish18",
+  "fish19",
+  "fish20",
+  "fish21",
+  "fish22"
+ ],
+ "lane": "z_external_e2_timeshift",
+ "model": {
+  "base_frozen_arm": "C3 D1 (BASE_D1) 73-dim unidir (a_c2, q_c2_opt, r_d1) plus Z-P0-C1 A3 diagonal prefix-calibrated R",
+  "calibration_grids": {
+   "a3_alpha": [
+    0.0,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "a3_scale_mult": [
+    1.0,
+    2.0,
+    5.0,
+    10.0
+   ]
+  },
+  "f_cap": 0.98,
+  "mem_cv": {
+   "candidates": [
+    "inf",
+    100.0,
+    10.0,
+    1.0,
+    0.1
+   ],
+   "n_folds": 4,
+   "oof_s1_candidates": [
+    "inf",
+    30.0,
+    3.0
+   ],
+   "oof_s1_inner_folds": 2,
+   "strict_out_of_fold_s1_refit": true
+  },
+  "mem_pop_ridge": 5.0,
+  "moment_opt": {
+   "lags": [
+    0,
+    1,
+    2,
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "nonmonotone_m": 10,
+   "q_min_eig": 0.0001,
+   "q_reg_lambda": 0.0001,
+   "spg_maxiter": 500,
+   "spg_tol": 1e-06,
+   "w0": 0.5
+  },
+  "obs_noise_d57": 0.0001,
+  "pop_ridge": 0.01,
+  "probabilistic": {
+   "crn_seed": 20261234,
+   "energy_draws": 64,
+   "path_horizon_s": 15
+  },
+  "q_ridge": 0.0001,
+  "q_shrinkage": 0.5,
+  "s1_cv": {
+   "candidates": [
+    "inf",
+    100.0,
+    30.0,
+    10.0,
+    3.0,
+    1.0,
+    0.1
+   ],
+   "maxiter_adapt": 120,
+   "maxiter_pop": 300,
+   "n_folds": 4,
+   "train_horizons_s": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    15
+   ]
+  },
+  "selection": {
+   "auto_min_k": 4,
+   "backbones": [
+    "B0_d1_frozen_r",
+    "B1_a3_prefix_diag_r"
+   ],
+   "dare_max_iter": 250,
+   "dare_tol": 1e-10,
+   "dropout_p": 0.2,
+   "dropout_seeds": [
+    20261311,
+    20261312,
+    20261313
+   ],
+   "guardrail_k_grid": [
+    16,
+    24,
+    32,
+    38
+   ],
+   "joint_est_sync_alpha": 0.5,
+   "k_grid": [
+    8,
+    16,
+    24,
+    32,
+    38
+   ],
+   "lambda_f_drop": 0.25,
+   "lambda_m_cv_grid": [
+    0.0,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+   ],
+   "lambda_m_default": 1.0,
+   "lambda_s_switch": 0.05,
+   "policies": [
+    "fixed_random",
+    "rotating_random",
+    "std_riccati",
+    "joint_est_sync",
+    "sched_joint_est_sync",
+    "mis_diag_lam1",
+    "mis_full_lam1",
+    "mis_full_cv",
+    "mis_full_drop",
+    "sched_mis_switch",
+    "sched_mis_noswitch",
+    "mis_full_auto"
+   ],
+   "random_seeds": [
+    20261301,
+    20261302,
+    20261303,
+    20261304,
+    20261305
+   ],
+   "rot_period_s": 5,
+   "task_risk_weights": {
+    "0": 0.4,
+    "10": 0.2,
+    "15": 0.2,
+    "5": 0.2
+   }
+  },
+  "spectral_radius_cap": 0.995,
+  "standardization": "Per fish and region fixed [0,60) mean/SD (tol 1e-9), exact match to P0-2 / Z-P0-C1.",
+  "transient_sv_cap_h30": 20.0
+ },
+ "nl3": false,
+ "panel": {
+  "anchor_count": 38,
+  "anchor_ids": [
+   0,
+   1,
+   3,
+   4,
+   6,
+   7,
+   9,
+   12,
+   13,
+   16,
+   18,
+   19,
+   21,
+   22,
+   24,
+   27,
+   28,
+   31,
+   33,
+   36,
+   39,
+   40,
+   42,
+   43,
+   45,
+   46,
+   48,
+   51,
+   52,
+   54,
+   55,
+   57,
+   58,
+   60,
+   61,
+   63,
+   64,
+   66
+  ],
+  "heldout_count": 19,
+  "heldout_ids": [
+   2,
+   5,
+   8,
+   11,
+   14,
+   20,
+   23,
+   26,
+   29,
+   35,
+   38,
+   41,
+   47,
+   50,
+   53,
+   56,
+   62,
+   65,
+   68
+  ],
+  "region_acronyms_sha256": "7e604de79fff7c3395cfc72bcce154786a3cd2edca14a70958e8451e2fc11334",
+  "region_count": 57,
+  "region_ids": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14,
+   16,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   26,
+   27,
+   28,
+   29,
+   31,
+   33,
+   35,
+   36,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   45,
+   46,
+   47,
+   48,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   68
+  ],
+  "region_names_sha256": "226215da1c8d9fd08b22923a0ddeefe2c52161aa369dd31642ee2d99f8508f2c"
+ },
+ "param_store": {
+  "manifest_sha256": "9d96a1fa06c086c4fddfda22d48b63a718cc40ab7f4a4d9afa204f0ac228f77e",
+  "path": "results/magi_hg/z_p0_c2_param_store_v1/",
+  "per_fish_bundle_sha256": {
+   "0": "47478164f58b9600c5b8d1be15b6808078171d79d35545e73ff173a83c58073f",
+   "1": "963d84751e0dbe4cb1937051cee20e57f795e2c65a7df1025ec3d8dbdf0819a5",
+   "10": "5987c2087a769ae0992f8ae7350321295f93b60d6314667f32f96983260ed512",
+   "11": "cbbe47098c949e5743d04b14e71f630612f6e4703cb205cf036f096a7ce9266f",
+   "12": "39709c7a23f4b4209dab1107d08722c1a87733638aafa9953e0f000c9d687279",
+   "13": "29273866a740f759b50d63b3e85f146fc24869fa53169bc9b08558f9bff8dd66",
+   "14": "8e7d5ed2347f33350ddf8a0816f9e95b7f9ba641fe1debc093903680b2605c49",
+   "15": "42c147106195e332cf2a287d2d105b5d0a8c0859530c731e33744053c1f1e400",
+   "16": "c3e5569bbbfb512a86cd05c3cdf3807bca06da7e322892e6f7787a94f1614859",
+   "17": "a17f5cb48a823dd32529de3a1a7017d49f09dfffcf1ddd3b2c4f36812b74615b",
+   "18": "be0c80d38357a0868ccbc52ed399d44a6962ebe9853d9ef7eb59341f07c2475e",
+   "19": "ff47ece7bc6643b93a696bf9d86b3257464a325d86b09421fab20931e9fdc185",
+   "2": "c18ec75169a4840dc01ea6ec2ec76dcb0e9941a32f10d857077ebe7d7f0faaff",
+   "20": "b241131b882f4c1d2837d9d4c296c84cb45d8f0ca8051322a0d384f247f91ef1",
+   "21": "99b228ad2ff7415813d7bf016694767aa378540692d4ec3cd59b18fc5a1ea678",
+   "3": "3234237568b018df71c0a871ba920c691f0b4af7ba4aeed7983d5eb9fdef9571",
+   "4": "c3bc3a1facc5e3689e001aeae53234c6cfe5d1e86b1e7b88f1df1cb0a569f13d",
+   "5": "27e92ae9c32f1199e159de378bc3504ac4750f94ee28ea183d7299082fb1dbf7",
+   "6": "8db11224bc82f935d1e6dd4aa83d00382770499b3fd939fd105d405ce03e8ef8",
+   "7": "0dfd7f246ea9b8273336ad44e716f92ef940583ea782e783616e0bad8cb2d879",
+   "8": "16dd57c0347b4c91b78a980071e9650232110f3665d9997fb128a9b070624969",
+   "9": "59a282eebebd5852745a8a00b9143f0dbd532df1aef8fa052f15065d55cfb5a4"
+  }
+ },
+ "parents": {
+  "c2_param_store_manifest": {
+   "path": "results/magi_hg/z_p0_c2_param_store_v1/manifest.json",
+   "sha256": "9d96a1fa06c086c4fddfda22d48b63a718cc40ab7f4a4d9afa204f0ac228f77e"
+  },
+  "z_external_e2_prereg": {
+   "path": "docs/MAGI_HG_Z_EXTERNAL_E2_TIMESHIFT.zh-CN.md",
+   "sha256": "4a5918af53d55756577252f6fb7a117cf938fc92f7529662817210da005c5b09"
+  },
+  "z_p0_c2_mismatch_selection_protocol": {
+   "path": "results/magi_hg/z_p0_c2_mismatch_selection_v1_protocol.json",
+   "sha256": "4b8b50958849dbd8c6d8c617e9c0fa981e0ceebc60abd2a6140f21a685a000d5"
+  },
+  "z_p0_c2_mismatch_selection_results": {
+   "path": "results/magi_hg/z_p0_c2_mismatch_selection_v1_results.json",
+   "sha256": "42efeadb8886a6ee2472b14eef58684a6940ebe986bf9ef6a3837185256cd02e"
+  },
+  "z_p0_c5_stable_routing_protocol": {
+   "path": "results/magi_hg/z_p0_c5_stable_routing_v1_protocol.json",
+   "sha256": "e3042ea26fc6c578c6527cb4ea48bbab7b8a253814c48436e2f813e7734de592"
+  },
+  "z_p0_c5_stable_routing_results": {
+   "path": "results/magi_hg/z_p0_c5_stable_routing_v1_results.json",
+   "sha256": "9e535a48427e69cfd4d4a8f0ddb246ca079d8fdb03641f26c02fcd3bd8a4092f"
+  },
+  "zmap_v1_protocol": {
+   "path": "results/magi_hg/zmap_v1_protocol.json",
+   "sha256": "89715fed52d7c427163319f96a346728d9fb35514155c71147645997ad6963b6"
+  }
+ },
+ "promotion": "none",
+ "prospective_specificity": null,
+ "retrospective": true,
+ "schema": "magi_hg.z_external_e2_timeshift.protocol.v1",
+ "scope": "Z-External-E2 within-session temporal independence validation: frozen C5 stable-routing candidates (bitwise-inherited orders/weights/validation chosen) evaluated zero-refit on the causally disjoint tail epoch [540,780)s (nominal dark flash [600,780)s), 22 Borealis v1.1 fish. Regime-shift + time-shift confound declared; failure symmetry: bounds extrapolation scope, never negates original conclusions. scored=false, no promotion.",
+ "scored": false,
+ "slices": {
+  "primary_b180_m16": {
+   "budget_s": 180,
+   "memory_dim": 16
+  },
+  "sensitivity_b120_m16": {
+   "budget_s": 120,
+   "memory_dim": 16
+  }
+ },
+ "tail": {
+  "abs_eval": [
+   660,
+   690
+  ],
+  "abs_gap": [
+   630,
+   660
+  ],
+  "abs_spon": [
+   600,
+   780
+  ],
+  "block_s": [
+   540,
+   780
+  ],
+  "dropout_burnin_note": "original dropout burn-in 60s; tail mirror d_start=1 (no burn-in), shared by all arms",
+  "eval_rel": [
+   60,
+   90
+  ],
+  "filter_start": "cold start at tail block row 0 (abs t=540), symmetric with original cold start at t=0",
+  "gap_rel": [
+   30,
+   60
+  ],
+  "he4_validation_window_abs": [
+   620,
+   660
+  ],
+  "he4_validation_window_rel": [
+   80,
+   120
+  ],
+  "normalization": "frozen: standardize [0,60)s prefix stats; centering mu_b/mu_h from [0,180)s prefix means; NO tail-local renormalization",
+  "spon_rel": [
+   0,
+   180
+  ]
+ }
+}

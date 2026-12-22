@@ -1,0 +1,62 @@
+{
+ "comparison_artifacts": {
+  "archived_v3_bin50_gate": {
+   "path": "results/magi_hg/m6_1a_horizon_v3_gate_a2.json",
+   "sha256": "199d5d5997df59d6ba6ebebf1a183f2255a32487c145e45f2c419d1a99f05900"
+  },
+  "bin250_gate": {
+   "path": "results/magi_hg/m6_1a_bin250_a2_gate.json",
+   "sha256": "20a669074c5ba4c0bfdf922c56dffbc5a28fcae183b5f78172620649d1227b4b"
+  }
+ },
+ "criteria": {
+  "ceiling_nats_per_bin": 0.0002,
+  "criteria_verbatim_from": "frozen m6_1a_gate_a2_v3._verdicts_from_cells",
+  "glm_truth": "PASS iff median_seeds(H3-H4) >= -ceiling",
+  "sign_convention": "risks are NLL, lower better; negative H3-H4 means H3 better"
+ },
+ "execution_revisions": [],
+ "execution_scope": "Only the 3 GLM-truth cells (seeds 101/202/303) are re-run and scored. PLDS-truth archived v3 cells are out of scope (generator unaffected by bug) and are not re-run; bin250 is not re-run; parent SHA verification required before execution.",
+ "frozen_at_utc": "2026-12-17T03:00:00+00:00",
+ "geometry": {
+  "bin_ms": 50,
+  "dt": 0.05,
+  "history_lags": 20,
+  "horizon_bins": 40,
+  "horizon_max_s": 2.0,
+  "latent_k": 4,
+  "mc_draws": 256,
+  "n_grid": 200,
+  "n_origins": 24,
+  "n_units": 20,
+  "note": "all fields identical to frozen v3 bin50 geometry (no reparameterization)",
+  "one_second_endpoint_bins": 20,
+  "origin_spacing_bins": 40,
+  "origin_spacing_s": 2.0,
+  "t_eval_bins": 1400,
+  "t_fit_bins": 2200
+ },
+ "grid": {
+  "bin250_rerun": false,
+  "generators": "_glm_truth imported verbatim from frozen m6_1a_gate_a2_v3 (LAGS=20, DT=0.05); simulate_glm_panel imported verbatim from m6_1a_bin250_a2 (corrected lag-axis shift; only geometry args T/dt and truth passed in; N_UNITS=20 identical).",
+  "glm_truth_seeds": [
+   101,
+   202,
+   303
+  ],
+  "latent_k": 4,
+  "n_units": 20,
+  "plds_truth_rerun": false,
+  "plds_truth_seeds": [],
+  "real_data_rerun": false,
+  "scoring_machinery": "gate_score_panel_v3 and _verdicts_from_cells called directly from frozen m6_1a_gate_a2_v3; EWMA/direct-multistep/H5N from frozen m6_1a_machinery_v3; PLDS filter/MC predictive PMF from frozen m6_plds/m6_count_lds_v3; zero reparameterization outside the generator."
+ },
+ "parent_protocol": {
+  "path": "results/magi_hg/m6_1a_horizon_v3_protocol.json",
+  "sha256": "17729a89e50fea64da3525f46687ae2b88ad95d7e01fcb0dce6fee6f332071ed"
+ },
+ "promotion": "none",
+ "purpose": "Corrected rerun of the archived frozen v3 bin50 GLM-truth simulation cells after discovery that frozen v3 simulate_glm_panel shifted Xhist along the unit axis via np.vstack on an (N_UNITS, LAGS) array (benign-looking only because N_UNITS == LAGS == 20). Generator replaced by the bin250 sibling implementation shifted along the lag axis; all scoring machinery reused verbatim from frozen v3.",
+ "schema": "magi_hg.m6_1a.bin50_a2_corrected.protocol.v1",
+ "scored": false
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "magi_hg.m2_ibl.loao.protocol.v1",
+  "scope": "Three prespecified IBL mice, one leave-one-animal-out (LOAO) fold per target. Test population borrowing on fresh within-session target windows versus the local 60 s causal-mean baseline. No Blind-6, raw AP, behavioral predictors, model promotion, unseen-lab or mechanistic claim. Donor pools overlap; no pooled-window significance or tuning.",
+  "sources": {
+    "m0_results": {"path": "results/magi_hg/m0_ibl_v1_results.json", "sha256": "9a93bf3707520876a0853386c97c28775224799823bae529459e9f31ed233e82"},
+    "m0_range_results": {"path": "results/magi_hg/m0_ibl_range_v1_results.json", "sha256": "9689dee94112e71d7147727ac32f89c6589285dcd827c8dd14f5b965c2f1cc8a"},
+    "m0_range_protocol": {"path": "results/magi_hg/m0_ibl_range_v1_protocol.json", "sha256": "42ac2d0589e1f176844211f549a0eb4abdca8614ce5e38912f16852cb102e25b"},
+    "m1_baseline": {"path": "results/magi_hg/m1_ibl_v1_results.json", "sha256": "eef051c1ceda4ba325dc182e6365d00c7ed131c07bc0216401d1df7ab604238b"},
+    "m1_mean_calibration": {"path": "results/magi_hg/m1_ibl_mean_calibration_v1_results.json", "sha256": "aff0e3efd3d62498ac55986181d5a6a5160ef32b1ede17c74fddf704db7c1ec1"},
+    "m1_replication": {"path": "results/magi_hg/m1_ibl_mean_replication_v1_results.json", "sha256": "e323679f8e39fb00de6a71997ad94009cc0e2cb8b3d86360c9527a83f8a1cbcc", "commit": "908782e3b3ed335f26637c3b5f78abd5ceb22e86"},
+    "m1_temporal_reader_sha256": "13e8dcf9f6b04fec50767600724ab625a8122aa53a02ae847758b12ea8c40525"
+  },
+  "panel": {"region_order": ["Isocortex", "TH"], "units_per_region": 20, "bin_s": 1, "phase_duration_s": 180, "min_gap_after_previous_s": 60},
+  "targets": [
+    {"subject": "ZFM-01936", "probe_name": "probe00", "eid": "2c44a360-5a56-4971-8009-f469fb59de98", "pid": "eab03c6e-bf98-48d2-8a0c-1887f34dd554", "excluded_m0_span_s": [40,340], "local_fit_span_s": [40,220], "prior_last_evaluation_end_s": 1600, "calibration_s": [1660,1840], "evaluation_s": [1840,2020], "source_kind": "cache_m0_v1", "row_groups_per_window": [[0],[0]], "projected_column_bytes": 14301702},
+    {"subject": "DY_010", "probe_name": "probe00", "eid": "931a70ae-90ee-448e-bedb-9d41f3eda647", "pid": "eb99c2c8-e614-4240-931b-169bed23e9f5", "excluded_m0_span_s": [10,310], "local_fit_span_s": [10,190], "prior_last_evaluation_end_s": 1570, "calibration_s": [1630,1810], "evaluation_s": [1810,1990], "source_kind": "cache_m0_v1", "row_groups_per_window": [[1,2],[2]], "projected_column_bytes": 27928318},
+    {"subject": "CSH_ZAD_019", "probe_name": "probe00", "eid": "5adab0b7-dfd0-467d-b09d-43cb7ca5d59c", "pid": "b4131145-9675-4433-88e1-9ae016c701dd", "excluded_m0_span_s": [43,343], "local_fit_span_s": [43,223], "prior_last_evaluation_end_s": 2323, "calibration_s": [2383,2563], "evaluation_s": [2563,2743], "source_kind": "range_m0_supplement"}
+  ],
+  "intake": {
+    "prelock_scope": "Read existing identity, provenance, old fit/results metadata, and local or pinned S3 Parquet footer metadata only. No fresh-phase signal, behavior values or scores examined before lock.",
+    "csh_range": {"row_groups_per_window": [[3],[3,4]], "sorted_projected_bytes": 26759568, "max_sorted_projected_bytes": 33554432, "max_total_bytes": 50331648, "max_http_gets": 18},
+    "rule": "Two M0 v1 targets use pinned cache with no network. CSH uses only required released times/samples/clusters ranges under original ETag/footer; recheck M0 and overlapping M1 calibration bytes, and original sidecar SHA-256. Every phase must pass inherited 2,048 AP samples and Bpod/wheel/trial coverage. No whole sorted-object download, alternate targets, shorter phase or replacements. Regional rates use the exact original panel, left-inclusive 1 s bins, and per-unit normalization."
+  },
+  "prior": {
+    "arm_fit": "diag_ar1_full_q",
+    "borrow_weight": 0.25,
+    "mean_prior_cap_target_sd": 1.0,
+    "rule": "For each held-out animal, fit the local M1 diagonal-A/full-Q recipe using only that animal's own original 180 s fit interval, never borrowed from donors. The population prior uses only the other two animals' original 180 s fits, equal weight each, with no target animal rows, donor calibration or donor evaluation. Keep the target A, fit scale and innovation marginal variances in every arm. Mean candidate: transport donor mean in Hz/unit into target fit z-scores and clip each offset to +/- one target fit SD. Replace the local causal offset b by (1-w)b + w*clipped_donor_offset. Covariance candidate: average the two donor innovation correlations, blend with target correlation using w, then restore target innovation diagonal (no donor variance scale transport). Score local, mean only, covariance only and joint as named controls."
+  },
+  "gates": {
+    "half_life_s": 60,
+    "warmup_s": 60,
+    "gate_leads_s": [1,30],
+    "min_30s_nll_gain_nats": 0.05,
+    "max_adverse_nll_nats": 0.02,
+    "rule": "Reset b=0 at each target prefix start and update only at each completed 1 s bin, using the M1 mean-calibration recursion. Score the last 120 s of the 180 s target prefix for borrowing (first 60 s warm-up), with 90 common origins for 1 and 30 s, and no label outside the prefix. Compare each single-component borrowing arm against the same local causal baseline at 30 s (gain >=0.05 nats/target) and 1 s (penalty <=0.02). Select neither by default, the sole supported arm if one passes, or joint if both and the joint passes the same prefix check; if both pass individually but joint fails, retain covariance only. Freeze the selected arm and Q BEFORE seeing evaluation scores. Carry only the 60 s causal offset through eval, update once per just-completed bin, and hold that offset throughout each forecast. All arms share the exact target context. Evaluate 1/5 s and 15/30 s groups on separately matched within-phase origins. No threshold, weight or model retuning."
+  },
+  "decision": {
+    "required_targets": 3,
+    "min_target_wins": 2,
+    "rule": "Count one outcome per target; require all 3 complete clock-qualified folds and finite matched scores. A target win requires nonzero selected borrowing AND evaluation 30 s joint NLL gain >=0.05 and 1 s penalty <=0.02 versus local causal mean. Cohort evidence supports the prelocked prior comparison only with at least two wins and no fold losing more than 0.02 at 1 or 30 s. Abstaining reproduces local and is not a win. Record independent prefix gate outcomes, chosen arm, selected effect, and ungated controls; the controls cannot change the decision. Distinguish no borrowing, no demonstrated increment after borrowing, and incomplete acquisition. No promotion or biological causal interpretation."
+  },
+  "output": "results/magi_hg/m2_ibl_loao_v1_results.json"
+}

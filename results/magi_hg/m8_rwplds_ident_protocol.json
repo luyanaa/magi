@@ -1,0 +1,123 @@
+{
+ "baseline_b": "b_j chosen per cell so dt*exp(b_j)=mu_bar/2 per unit at z=0 (equal rates both units)",
+ "created_utc": "2026-12-17T00:00:00Z",
+ "design_doc": "docs/MAGI_HG_M8_RWPLDS_2CELL_IDENT_DESIGN.zh-CN.md",
+ "endpoints": [
+  "E-SEP",
+  "E-ATT",
+  "E-QCOLLAPSE",
+  "E-TRACK",
+  "E-LEVEL",
+  "E-STATIC",
+  "E-N",
+  "E-T"
+ ],
+ "fitters": {
+  "F-CAP": {
+   "k": 1,
+   "max_iterations": 150,
+   "rel_tol": 1e-05,
+   "spectral_cap": 0.995
+  },
+  "F-FREE": {
+   "k": 1,
+   "max_iterations": 300,
+   "rel_tol": 1e-05,
+   "spectral_cap": 0.0
+  }
+ },
+ "gates": [
+  "G-DATA",
+  "G-FIN",
+  "G-REPRO",
+  "G-PROTO"
+ ],
+ "generator": {
+  "dt": 0.25,
+  "latent": "scalar AR(1): z[t+1] = a z[t] + eps, eps~N(0,q), z0=0; a=1 is RW",
+  "observation": "y_j(t) ~ Poisson(dt * exp(b_j + c_j z_t))",
+  "static_arm": {
+   "a": null,
+   "q": 0.0,
+   "z": 1.0
+  }
+ },
+ "grid_main": {
+  "T": 440,
+  "a_true": [
+   0.8,
+   0.95,
+   0.98,
+   0.995,
+   1.0
+  ],
+  "c_mag": [
+   0.3,
+   0.8
+  ],
+  "mu_bar": [
+   0.7,
+   3.0
+  ],
+  "n": 2,
+  "q_true": [
+   0.005,
+   0.02,
+   0.08
+  ],
+  "seeds": [
+   11,
+   22,
+   33,
+   44,
+   55
+  ],
+  "sign": [
+   "same",
+   "oppo"
+  ],
+  "static": true
+ },
+ "grid_sensitivity": {
+  "T": [
+   440,
+   1760
+  ],
+  "cap_free_subset_same": true,
+  "n": [
+   8,
+   32
+  ],
+  "subset": {
+   "a_true": [
+    0.98,
+    1.0
+   ],
+   "c_mag": [
+    0.8
+   ],
+   "mu_bar": [
+    0.7,
+    3.0
+   ],
+   "q_true": [
+    0.02
+   ],
+   "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+   ],
+   "sign": [
+    "same",
+    "oppo"
+   ]
+  }
+ },
+ "promotion": "none",
+ "schema": "magi_hg.m8_rwplds_ident.protocol.v1",
+ "scored": false,
+ "seed_derivation": "fit_seed = sha256(cell_key)[:12] mod 2^31"
+}

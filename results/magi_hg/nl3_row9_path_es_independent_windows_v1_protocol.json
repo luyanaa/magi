@@ -1,0 +1,28 @@
+{
+  "schema": "magi_hg.nl3.row9_path_es_independent_windows.protocol.v1",
+  "scope": "Path_es only, synthetic only. No animal signal or fitted animal artifacts, no Blind-6 access, no refits, no NLL calibration, no NL3 execution or amendment.",
+  "parent_synthetic_protocol": {
+    "path": "results/magi_hg/nl3_row9_synthetic_calibration_v1_protocol.json",
+    "sha256": "628b5abe76423c04a5819b4f943307faf3ad15c7e8737125d91a94489e5dfecf"
+  },
+  "base_seed": 630914,
+  "worlds": [
+    {"id": "white_null", "rho": 0.0, "replicates": 16},
+    {"id": "mid_color", "rho": 0.5, "replicates": 64},
+    {"id": "near_threshold_color", "rho": 0.7, "replicates": 64},
+    {"id": "strong_color", "rho": 0.8, "replicates": 64}
+  ],
+  "history_frames": 121,
+  "path_frames": 55,
+  "truth_windows_per_trial": [16, 32, 64, 128],
+  "shared_draws_per_window": 64,
+  "batch_windows": 16,
+  "min_relative_gain": 0.01,
+  "quadrature_nodes": 96,
+  "numerical_tolerance": 1e-10,
+  "seed_rule": "Generator seeds are SeedSequence([base_seed, world_index, replicate, batch_index, purpose]), with distinct purposes 0 for stationary state and context, 1 for realized future/process and probe noise, and 2 for paired forecast draws and readout noise. Rows within a batch use independent standard normals. Pair only the two competing forecasts, not truth and forecasts. Window budgets are nested prefixes in the same trial; outer trials and different worlds have independent streams.",
+  "window_rule": "Inherit the exact synthetic model geometry and frozen 16-channel readout from the pinned parent protocol. Each truth window comes from its own independent stationary-start trajectory, not from disjoint blocks of one trace. Observe 121 context frames, filter both fixed known laws causally to the last context frame, then reveal the next 55 synthetic probe frames for scoring. Compare the true augmented law to the collapsed white reference. Keep ensemble size, path length, shared chart-observation normals and shared forecast readout noise fixed across budgets. Realized probe noise is independent of the ensemble. No re-use of a realized truth window between different outer trials.",
+  "scoring_rule": "Retain the parent's unbiased dimension-normalized energy score, common readout, relative gain as a ratio of window-mean scores, and 1% point threshold. Record (i) the 64-draw shared-forecast score, (ii) infinite-draw scores against the same realized paths, and (iii) expected scores under the true probe law conditional on each independently drawn history. Compute exact Gaussian covariance once per world at the fixed conditioning length. Evaluate Gaussian norm integrals by 96-node Gauss-Legendre integration after mapping the positive half-line to (0,1); check centered and representative noncentral cases against the parent's adaptive integral. Differences in normalized scores must not exceed numerical_tolerance. Expected, infinite-draw and shared contrasts must vanish in the zero-rho control within tolerance.",
+  "reporting_rule": "Separate finite-ensemble RMSE (shared minus same-budget infinite-draw gain), realized-truth RMSE (infinite-draw minus same-budget conditional expected gain), and history-subset RMSE (same-budget expected minus 128-history expected gain). Grade observed declarations against the 128-history oracle within each trial. Report pass counts, exact two-sided 95% binomial intervals over independent outer trials, and paired disagreement counts from 16 windows to each larger budget. Report the near-threshold world's measured oracle gain rather than assuming which side of 1% it falls on. Comparisons are descriptive and local to this simulator; do not infer an animal-sample power or change the threshold. A 16-window result here uses independent paths and is not a replication of the parent's sixteen windows on one trajectory.",
+  "artifact": "results/magi_hg/nl3_row9_path_es_independent_windows_v1_results.json"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "magi_hg.m1_ibl.temporal.protocol.v1",
+  "scope": "Temporal replication within one IBL session; no new estimator, fit, calibration, feature selection, model promotion or cross-mouse claim. M0 and M1 v1 are immutable. No Blind-6, other animals, raw AP, wheel or trial covariates in forecasting or generation.",
+  "sources": {
+    "m1_results": {"path": "results/magi_hg/m1_ibl_v1_results.json", "sha256": "eef051c1ceda4ba325dc182e6365d00c7ed131c07bc0216401d1df7ab604238b", "commit": "9a9f163b94ba696122ab1c91ec5acfabdba98c70"},
+    "m0_range_protocol": {"path": "results/magi_hg/m0_ibl_range_v1_protocol.json", "sha256": "42ac2d0589e1f176844211f549a0eb4abdca8614ce5e38912f16852cb102e25b"},
+    "rule": "Verify the M1 v1 protocol and NumPy runner hashes plus the M0 range evidence, its inherited code hashes and saved release gates. Reopen exactly the published sorted-events object for the M1 v1 session, using its locked footer, ETag, regions, sample IDs and unit lists. Reuse the M0 ledger to verify clock and intersecting old cluster chunks, plus all clock/trial/wheel sidecar file SHA-256 digests (from cache or pinned S3 objects). Skip discovery of other candidates or public datasets."
+  },
+  "windows": {
+    "subject": "CSH_ZAD_019",
+    "region_order": ["Isocortex", "TH"],
+    "units_per_region": 20,
+    "bin_s": 1,
+    "excluded_prior_span_s": [43, 343],
+    "session_axis_half_open_s": [[403, 583], [643, 823], [883, 1063]],
+    "rule": "Lock three equal nonoverlapping 180 s intervals, with 60 s after the previous record and between intervals. Do not advance, shorten, replace, drop, realign or use an interval after inspecting its contents. Use one row per complete second, assign spikes on exact boundaries to the following bin (right endpoint excluded), keep the exact old panels even if units are silent, and use count / (20 units * 1 s). No prediction can span the gaps. Verify each window against recorded time support, published AP anchors, matched Bpod/task and wheel coverage, the original minimum complete trial count and 2,048 AP samples with original residual limits. Behavior is audit-only; no raw wheel/trial trajectories need be archived."
+  },
+  "transport": {
+    "prelock_scope": "Pinned metadata/Parquet footer only. No clock rows, spike labels, behavioral sidecar values, binned rates, or window outcomes for the new intervals viewed pre-lock in this study.",
+    "row_groups_per_window": [[0], [0, 1], [1]],
+    "sorted_projected_bytes": 28307404,
+    "max_sorted_projected_bytes": 33554432,
+    "max_total_bytes": 50331648,
+    "max_http_gets": 18,
+    "rule": "Using the existing Range reader, fetch header/footer and only times, samples and clusters chunks of row groups intersecting the locked union. Require the listed row-group plan, complete interval support, preflight byte count, 206/If-Match/exact range, no full-object fallback, and one retrieval of each required interval. Compare identical ranges previously verified by M0 to their archived hashes before decoding. Reject an unexpected or over-budget plan before retrieving event rows."
+  },
+  "model_and_scores": {
+    "reference_arm": "diag_ar1_full_q",
+    "independent_q_control": "diag_ar1_diag_q",
+    "generation_seed": 202612082,
+    "generation_draws": 512,
+    "rule": "Use all five M1 Gaussian arms and point-only persistence as fitted, loading mu, scale, A and Q from the M1 archive (not refitting). Preserve M1’s primary 1/5 s and secondary 15/30 s forecast groups, identical within-window origins and current completed neural bin only. Report every arm’s M1 forecast metrics. Simulate one unconditional stationary 512-path ensemble of length 180 s per arm, common PCG64 draws across arms, independent of all new observations, and reuse the same ensemble for all three blocks. Preserve M1’s ACF/PSD, covariance, negative-rate and energy definitions, plus signed per-window mean offsets from fit. Use the p05/p50/p95 simulation features of the reference arm for descriptive directional gates, not population confidence intervals."
+  },
+  "decision": {
+    "required_windows": 2,
+    "rule": "Replicated in this session means at least 2 of exactly 3 valid windows meet the specified direction and tail criterion. Predefine three deficits: Isocortex mean above its fit mean AND the simulated p95; TH ACF(1 s) negative AND below simulated p05; TH low-band fraction (0 < f <= 0.1 Hz) below simulated p05. Also report direction alone (low-band below simulated median), counts and whether 1 s and 5 s joint NLL both improve with full Q compared with matched diagonal Q. Recommend testing a combined slow/fast generator on separate untouched data only if the mean deficit and at least one TH temporal deficit replicate. One dimension alone can justify a targeted control instead, not the combined generator. Keep correlated Q as a matched control regardless. Engineering pass requires all three complete fixed windows, unchanged parameters/identity, bounded I/O, clocks, finite scores and matching forecast origins. No p-values, no treating windows as independent mice, no training on these windows and no replacement when a gate fails."
+  },
+  "output": "results/magi_hg/m1_ibl_temporal_v1_results.json"
+}

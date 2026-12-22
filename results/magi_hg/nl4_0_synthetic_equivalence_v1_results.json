@@ -1,0 +1,2822 @@
+{
+  "schema": "magi_hg.nl4_0.synthetic_equivalence.result.v1",
+  "protocol": {
+    "path": "results/magi_hg/nl4_0_synthetic_equivalence_v1_protocol.json",
+    "sha256": "b3c03af1ecac06c379959292d4c28a823a085c5fbf4f5d469a6745f89d62864e",
+    "commit": "d4c390fd1c07fe8381ca407db85a2be86bee339a"
+  },
+  "scope": "Deterministic Gaussian-law audit and seeded witnesses on synthetic matrices only. No animal trace or fitted animal model/readout, no Blind-6 access, no NL3 production execution, refit or revision. No structural or biological promotion.",
+  "code_sha256": {
+    "tools/p4_a_realization_audit.py": "ccfce2e141270053270afcf496ee96c7b49f323e8e8ac05de12ee651969bad1d",
+    "experiments/magi_hg_round/nl4_0_synthetic_equivalence.py": "6270579c7278a7303c5ed15c991736375325e7c7de81f91cc16cdf3d48579d27",
+    "experiments/magi_hg_round/launch_contract.py": "5fb6c26d9eb41dbbb6668452336f5d3a944fcecb37a41d97ae75faa533b81243",
+    "experiments/magi_hg_round/nl2_statespace.py": "e9522b8f7d6964512bc687e9ef59e2ac31e83001d5d85194ce45537d93a90280",
+    "experiments/magi_hg_round/nl3_row9_synthetic.py": "22bbf16815818bc6155d660dbcd56ed27aea4ed497cf051855c05c6a916a337b",
+    "experiments/magi_hg_round/nl2_analysis.py": "3ff3a7bd1f170853f745c8bf7c21446626967a86438a3d1322e8400ca52578f4",
+    "experiments/magi_hg_round/nl3_statespace.py": "5db8a12f654787693a0d58a16d2886d68e26bb9f66bf8f94337420765e09b094",
+    "experiments/magi_hg_round/nl1_models.py": "23f12e27d0d70980fe209ac104d129c8da17e038033c7699878ff25305e0d5ec",
+    "experiments/magi_hg_round/nl0_residual_diagnostics.py": "00e30ba583c7047649f0dad3b62458b53150a88e3108a33b530ecd9ab3bf0a14"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "cases": [
+    {
+      "id": "ar2_companion",
+      "transition_radius": 0.7378586461045716,
+      "transition_operator_norm": 1.1541453935724764,
+      "kernel_norms": [
+        0.23769728648009425,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "representations": {
+        "explicit_gle": {
+          "errors": {
+            "joint_mean": {
+              "max_abs": 0.0,
+              "scaled_error": 0.0
+            },
+            "joint_cov": {
+              "max_abs": 2.7755575615628914e-17,
+              "scaled_error": 1.4841520419148944e-16
+            },
+            "same_input_path": {
+              "max_abs": 2.220446049250313e-16,
+              "scaled_error": 1.8554856087181066e-16
+            },
+            "stationary_lags": {
+              "max_abs": 1.3877787807814457e-17,
+              "scaled_error": 4.399521052291464e-17
+            }
+          },
+          "conditional": [
+            {
+              "origin": 0,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.3597399555105182e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.204170427930421e-18,
+                  "scaled_error": 6.2546344413855015e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 3.469446951953614e-18,
+                  "scaled_error": 3.469446951953614e-18
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 8.159656857403647e-18
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.652029437091682e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.204170427930421e-18,
+                  "scaled_error": 7.949501638480627e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.0408340855860843e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.734723475976807e-17,
+                  "scaled_error": 4.55922161168556e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 3.3306690738754696e-16
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.6928299330005624e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.2628977532625829e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.6638883060640372e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.335158727553736e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.693084698189243e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.2628977532625829e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.6638883060640372e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.829540148836079e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.3877787807814457e-17
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 4.3191650162453027e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 3.469446951953614e-18,
+                  "scaled_error": 4.9065389333867974e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 7.473417450352271e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 4.7704895589362195e-18,
+                  "scaled_error": 6.746491033406846e-18
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.7755575615628914e-16,
+                  "scaled_error": 6.375596296885861e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.2018516789897274e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 1.0772060116306953e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 4.217198042563437e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.7755575615628914e-16,
+                  "scaled_error": 6.73854825199118e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 2.138710737318089e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 1.3268083282039866e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.3655158357155804e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.7755575615628914e-16,
+                  "scaled_error": 6.738699040427631e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 2.138710737318089e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 1.3277152376251248e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.8185274685448415e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 3.4686686182685866e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 3.469446951953614e-18,
+                  "scaled_error": 3.878959614448864e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.2412670766236366e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.1039712600120293e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 3.3306690738754696e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.734723475976807e-16,
+                  "scaled_error": 5.432576248562205e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 3.469446951953614e-18,
+                  "scaled_error": 7.152448122690996e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.8505523992482768e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 4.3533653788416667e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.734723475976807e-16,
+                  "scaled_error": 5.59811368667055e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.7085044840333033e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.9995274926657992e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.3769687725281134e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.734723475976807e-16,
+                  "scaled_error": 5.598305136323118e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.7085044840333033e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.9995274926657992e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.774765808226804e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            }
+          ],
+          "max_abs": 3.3306690738754696e-16,
+          "max_scaled": 6.738699040427631e-16
+        },
+        "direct_ar2": {
+          "errors": {
+            "joint_mean": {
+              "max_abs": 0.0,
+              "scaled_error": 0.0
+            },
+            "joint_cov": {
+              "max_abs": 2.7755575615628914e-17,
+              "scaled_error": 1.4841520419148944e-16
+            },
+            "same_input_path": {
+              "max_abs": 2.220446049250313e-16,
+              "scaled_error": 1.8554856087181066e-16
+            },
+            "stationary_lags": {
+              "max_abs": 1.3877787807814457e-17,
+              "scaled_error": 4.399521052291464e-17
+            }
+          },
+          "conditional": [
+            {
+              "origin": 0,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.3597399555105182e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.204170427930421e-18,
+                  "scaled_error": 6.2546344413855015e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 3.469446951953614e-18,
+                  "scaled_error": 3.469446951953614e-18
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 8.159656857403647e-18
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.652029437091682e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.204170427930421e-18,
+                  "scaled_error": 7.949501638480627e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.0408340855860843e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.734723475976807e-17,
+                  "scaled_error": 4.55922161168556e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 3.3306690738754696e-16
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.6928299330005624e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.2628977532625829e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.6638883060640372e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.335158727553736e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.693084698189243e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.2628977532625829e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.6638883060640372e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.829540148836079e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.3877787807814457e-17
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 4.3191650162453027e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 3.469446951953614e-18,
+                  "scaled_error": 4.9065389333867974e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 7.473417450352271e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 4.7704895589362195e-18,
+                  "scaled_error": 6.746491033406846e-18
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.7755575615628914e-16,
+                  "scaled_error": 6.375596296885861e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.2018516789897274e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 1.0772060116306953e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 4.217198042563437e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.7755575615628914e-16,
+                  "scaled_error": 6.73854825199118e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 2.138710737318089e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 1.3268083282039866e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.3655158357155804e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.7755575615628914e-16,
+                  "scaled_error": 6.738699040427631e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 2.138710737318089e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 1.3277152376251248e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.8185274685448415e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 3.4686686182685866e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 3.469446951953614e-18,
+                  "scaled_error": 3.878959614448864e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.2412670766236366e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.1039712600120293e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 3.3306690738754696e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.734723475976807e-16,
+                  "scaled_error": 5.432576248562205e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 3.469446951953614e-18,
+                  "scaled_error": 7.152448122690996e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.8505523992482768e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 4.3533653788416667e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.734723475976807e-16,
+                  "scaled_error": 5.59811368667055e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.7085044840333033e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.9995274926657992e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.3769687725281134e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.734723475976807e-16,
+                  "scaled_error": 5.598305136323118e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 1.7085044840333033e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.9995274926657992e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.774765808226804e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            }
+          ],
+          "max_abs": 3.3306690738754696e-16,
+          "max_scaled": 6.738699040427631e-16
+        }
+      },
+      "controls": {}
+    },
+    {
+      "id": "coupled_gle",
+      "transition_radius": 0.8620696587635379,
+      "transition_operator_norm": 0.8785293680427582,
+      "kernel_norms": [
+        0.10322441571643794,
+        0.06415558183042222,
+        0.040637884152706576,
+        0.025898990652128015,
+        0.01649307980370971,
+        0.010463299158972436,
+        0.006606166803906616,
+        0.004150793463011882
+      ],
+      "representations": {
+        "explicit_gle": {
+          "errors": {
+            "joint_mean": {
+              "max_abs": 1.1102230246251565e-16,
+              "scaled_error": 1.8458118455106495e-16
+            },
+            "joint_cov": {
+              "max_abs": 8.326672684688674e-17,
+              "scaled_error": 1.8328349898502053e-16
+            },
+            "same_input_path": {
+              "max_abs": 3.3306690738754696e-16,
+              "scaled_error": 2.2479692149042965e-16
+            },
+            "stationary_lags": {
+              "max_abs": 5.551115123125783e-17,
+              "scaled_error": 9.687581510902754e-17
+            }
+          },
+          "conditional": [
+            {
+              "origin": 0,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.8441001681421824e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 1.6883057536160649e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.3877787807814457e-16,
+                  "scaled_error": 1.415262216750919e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 4.163336342344337e-17,
+                  "scaled_error": 4.192148702340308e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.89186834130404e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 2.0496181818072015e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.3877787807814457e-16,
+                  "scaled_error": 1.7169381238494628e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 1.4720638960281074e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 3.7096119443526754e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 2.618125335871862e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.3877787807814457e-16,
+                  "scaled_error": 2.3698506859643006e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 6.245004513516506e-17,
+                  "scaled_error": 3.0244797047935743e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 3.7187153144526155e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 2.70712382648368e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.3877787807814457e-16,
+                  "scaled_error": 2.4176901622857923e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 6.245004513516506e-17,
+                  "scaled_error": 2.0591475529206817e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 5.551115123125783e-16,
+                  "scaled_error": 9.724756360932774e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 5.561946577567963e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 5.412337245047638e-16,
+                  "scaled_error": 5.45663604615762e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 3.469446951953614e-18,
+                  "scaled_error": 4.9065389333867974e-18
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.7763568394002505e-15,
+                  "scaled_error": 1.7763568394002505e-15
+                },
+                "variogram": {
+                  "max_abs": 1.3877787807814457e-16,
+                  "scaled_error": 1.3877787807814457e-16
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 5.551115123125783e-16,
+                  "scaled_error": 1.4084415542132059e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 6.964866149055092e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 5.412337245047638e-16,
+                  "scaled_error": 6.510461347501983e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 9.58346410349443e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 4.440892098500626e-16
+                },
+                "variogram": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 2.0816681711721685e-17
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 6.106226635438361e-16,
+                  "scaled_error": 1.9747606465915814e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 1.6110062269708039e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 5.412337245047638e-16,
+                  "scaled_error": 7.362645723728789e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 2.1962604762893298e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.3877787807814457e-17
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 6.106226635438361e-16,
+                  "scaled_error": 2.006729279817394e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 2.3322116408554466e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 5.412337245047638e-16,
+                  "scaled_error": 5.937448124958071e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 1.8075035866769946e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 8.534839501805891e-16,
+                  "scaled_error": 1.5236957776370909e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 5.815852873680767e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.2591401799415137e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 8.754932542820448e-18,
+                  "scaled_error": 8.754932542820448e-18
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 9.506284648352903e-16,
+                  "scaled_error": 2.3238280384732474e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 6.714074601969637e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.842276416871367e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 1.1333766411742258e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 2.0816681711721685e-17
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 9.506284648352903e-16,
+                  "scaled_error": 2.5747016059242057e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 1.1882222682816712e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.4457107646279143e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 2.0828691211277191e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 4.440892098500626e-16
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 9.506284648352903e-16,
+                  "scaled_error": 2.577807233595001e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 2.1545449714682964e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.3801202961649086e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 1.8787096912454192e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.3877787807814457e-17
+                }
+              }
+            }
+          ],
+          "max_abs": 1.7763568394002505e-15,
+          "max_scaled": 2.577807233595001e-15
+        },
+        "similar_augmented": {
+          "errors": {
+            "joint_mean": {
+              "max_abs": 2.498001805406602e-16,
+              "scaled_error": 5.804925864033244e-16
+            },
+            "joint_cov": {
+              "max_abs": 1.3877787807814457e-16,
+              "scaled_error": 8.175340538667747e-16
+            },
+            "same_input_path": {
+              "max_abs": 4.440892098500626e-16,
+              "scaled_error": 4.574635178861165e-16
+            },
+            "stationary_lags": {
+              "max_abs": 2.7755575615628914e-17,
+              "scaled_error": 1.0024931030778053e-16
+            }
+          },
+          "conditional": [
+            {
+              "origin": 0,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 3.6880726988814706e-17
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 1.6782945342419286e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 1.6711069443220838e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 2.8714782907777404e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 6.938893903907228e-17
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 4.163336342344337e-17,
+                  "scaled_error": 6.013280436537046e-17
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 3.060595002121878e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 3.213127480840252e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 2.8119915702579463e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 2.0816681711721685e-17
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.4177861784775765e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 6.316144613241674e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 6.661812469314333e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 8.538368277255533e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.3877787807814457e-17
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.881965475829748e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 7.24474343245773e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.498001805406602e-16,
+                  "scaled_error": 6.99696200383953e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.3877787807814457e-16,
+                  "scaled_error": 8.651589036412863e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.0547118733938987e-15,
+                  "scaled_error": 1.7299192771934063e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.734723475976807e-17,
+                  "scaled_error": 1.734723475976807e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 6.938893903907228e-17,
+                  "scaled_error": 7.076311083754595e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 2.9541276310451896e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 3.3306690738754696e-16
+                },
+                "variogram": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 2.7755575615628914e-17
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1449174941446927e-15,
+                  "scaled_error": 2.5162370930152593e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 8.341116186757555e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 3.191891195797325e-16,
+                  "scaled_error": 3.9384335993085515e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 1.152791948899028e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.3877787807814457e-17
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1449174941446927e-15,
+                  "scaled_error": 2.5850973836092313e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 3.8149622038563946e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 3.191891195797325e-16,
+                  "scaled_error": 5.423845093367112e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 6.131007259336035e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1449174941446927e-15,
+                  "scaled_error": 2.598525240187629e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.942890293094024e-16,
+                  "scaled_error": 5.636010744145973e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 3.191891195797325e-16,
+                  "scaled_error": 6.553101502354022e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.3877787807814457e-16,
+                  "scaled_error": 8.154673584007603e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 8.190796779654441e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 5.594315114139762e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.249000902703301e-16,
+                  "scaled_error": 1.249000902703301e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 2.8185920280518337e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 7.355227538141662e-16,
+                  "scaled_error": 1.933090472999916e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 7.527580626105456e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.249000902703301e-16,
+                  "scaled_error": 1.7942312890715075e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 4.163336342344337e-17,
+                  "scaled_error": 1.1921255245104598e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 7.355227538141662e-16,
+                  "scaled_error": 2.2724914570883827e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 3.4216183808775737e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 3.775184626124517e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 6.514901205724508e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 3.469446951953614e-17,
+                  "scaled_error": 3.469446951953614e-17
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 7.355227538141662e-16,
+                  "scaled_error": 2.2876801794255e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 4.814540318567934e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 4.3667359252668504e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 8.183787710223856e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            }
+          ],
+          "max_abs": 1.1449174941446927e-15,
+          "max_scaled": 2.598525240187629e-15
+        },
+        "similar_explicit_gle": {
+          "errors": {
+            "joint_mean": {
+              "max_abs": 2.498001805406602e-16,
+              "scaled_error": 5.856182157476011e-16
+            },
+            "joint_cov": {
+              "max_abs": 1.1102230246251565e-16,
+              "scaled_error": 7.895505653524527e-16
+            },
+            "same_input_path": {
+              "max_abs": 4.163336342344337e-16,
+              "scaled_error": 4.1115556971874453e-16
+            },
+            "stationary_lags": {
+              "max_abs": 5.551115123125783e-17,
+              "scaled_error": 1.4792924528174018e-16
+            }
+          },
+          "conditional": [
+            {
+              "origin": 0,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.8585063784460337e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.2215299868541707e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.942890293094024e-16,
+                  "scaled_error": 1.944128986425528e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.471961680016039e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 2.7755575615628914e-17
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.3957257958017966e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.498001805406602e-16,
+                  "scaled_error": 3.5817734213723617e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.498001805406602e-16,
+                  "scaled_error": 3.54580194289006e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 2.0685440939539045e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 2.0816681711721685e-17
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 3.285901946601191e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.498001805406602e-16,
+                  "scaled_error": 5.278136708047478e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.498001805406602e-16,
+                  "scaled_error": 5.744502151127304e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 9.020562075079397e-17,
+                  "scaled_error": 7.811272755984427e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 3.7086341009164247e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.498001805406602e-16,
+                  "scaled_error": 7.040481138526316e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.498001805406602e-16,
+                  "scaled_error": 6.83056283524424e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 9.71445146547012e-17,
+                  "scaled_error": 8.50622825040132e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 3.7470027081099033e-16,
+                  "scaled_error": 8.272432242682113e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 5.561946577567963e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.8735013540549517e-16,
+                  "scaled_error": 1.8786342440958564e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 2.9027475788800784e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 4.440892098500626e-16
+                },
+                "variogram": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 2.7755575615628914e-17
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 3.885780586188048e-16,
+                  "scaled_error": 1.1655847593217749e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 7.648537249746665e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.0816681711721685e-16,
+                  "scaled_error": 3.575550826388225e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 1.1483292902289115e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 4.926614671774132e-16,
+                  "scaled_error": 1.800767913192233e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 3.3506555534587394e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.498001805406602e-16,
+                  "scaled_error": 6.237712384623969e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 6.337226268924975e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.3877787807814457e-17
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 4.926614671774132e-16,
+                  "scaled_error": 1.820022978153275e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 6.133593802044395e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.498001805406602e-16,
+                  "scaled_error": 7.478213209198217e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 9.71445146547012e-17,
+                  "scaled_error": 8.20705830977376e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 5.134781488891349e-16,
+                  "scaled_error": 1.0187663501139202e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 5.553824967135427e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 4.449557262054371e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.734723475976807e-18,
+                  "scaled_error": 2.4532694666933987e-18
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 1.1655173354219173e-17,
+                  "scaled_error": 1.1655173354219173e-17
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 5.767955557622884e-16,
+                  "scaled_error": 1.7681930652581905e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 7.800471087087256e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 4.556115789668612e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 4.163336342344337e-17,
+                  "scaled_error": 1.1658193600576157e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 3.469446951953614e-17,
+                  "scaled_error": 3.469446951953614e-17
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 5.767955557622884e-16,
+                  "scaled_error": 2.284389000151585e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.3877787807814457e-16,
+                  "scaled_error": 3.137728291197289e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 5.278181011361826e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 6.218110260148097e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 3.469446951953614e-17,
+                  "scaled_error": 3.469446951953614e-17
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 5.767955557622884e-16,
+                  "scaled_error": 2.2982061365788276e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "scaled_error": 5.57836176975491e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 5.671923503944541e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 9.71445146547012e-17,
+                  "scaled_error": 8.023329067031761e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            }
+          ],
+          "max_abs": 5.767955557622884e-16,
+          "max_scaled": 2.2982061365788276e-15
+        }
+      },
+      "controls": {
+        "similar_kernel": {
+          "max_abs": 2.7755575615628914e-17,
+          "scaled_error": 5.212760722534831e-17
+        },
+        "omitted_cross_term": {
+          "lag_zero": {
+            "max_abs": 0.0,
+            "scaled_error": 0.0
+          },
+          "lag_one_term": {
+            "max_abs": 1.214306433183765e-17,
+            "scaled_error": 1.6508380002127377e-17
+          },
+          "lag_one_change_frobenius": 0.01976129170879272
+        }
+      }
+    },
+    {
+      "id": "autonomous_color",
+      "transition_radius": 0.77,
+      "transition_operator_norm": 0.9215322350550027,
+      "kernel_norms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "representations": {
+        "explicit_gle": {
+          "errors": {
+            "joint_mean": {
+              "max_abs": 2.8189256484623115e-17,
+              "scaled_error": 2.1678231347139432e-16
+            },
+            "joint_cov": {
+              "max_abs": 2.7755575615628914e-17,
+              "scaled_error": 2.0954841372918464e-16
+            },
+            "same_input_path": {
+              "max_abs": 2.220446049250313e-16,
+              "scaled_error": 1.8718674752124317e-16
+            },
+            "stationary_lags": {
+              "max_abs": 1.3877787807814457e-17,
+              "scaled_error": 4.1409986239146655e-17
+            }
+          },
+          "conditional": [
+            {
+              "origin": 0,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.5700924586837752e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6479873021779667e-17,
+                  "scaled_error": 1.6479873021779667e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.594625153350709e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 7.806255641895632e-18,
+                  "scaled_error": 7.806255641895632e-18
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.9246244168230764e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6479873021779667e-17,
+                  "scaled_error": 1.9816890591682386e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.5515838457795457e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 5.770400608201518e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 2.0957570079554458e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6479873021779667e-17,
+                  "scaled_error": 2.843174203550445e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 2.9290319168696987e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 1.5714961706093562e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 2.0960098885570585e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.8189256484623115e-17,
+                  "scaled_error": 1.1587641188363039e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.8189256484623115e-17,
+                  "scaled_error": 1.1609755124245578e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 2.3966270447346304e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 6.346501074869493e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 7.757919228897728e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 9.020562075079397e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 2.8636076182564323e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 8.580523739341961e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 9.107298248878237e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 1.3265815039732149e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 5.864240985172436e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 3.3306690738754696e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 8.559249328404716e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 4.206927970144053e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 1.4052866289058055e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 1.5489080418035564e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 8.559615968386247e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.8189256484623115e-17,
+                  "scaled_error": 1.2279220243433775e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 1.817889901010382e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 2.408991401244353e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 8.847089727481716e-16,
+                  "scaled_error": 1.2962056416458362e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 9.107298248878237e-18,
+                  "scaled_error": 9.745765416140531e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 6.206335383118183e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.717288626685379e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 8.847089727481716e-16,
+                  "scaled_error": 1.4805285429028942e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 2.727107929434119e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 7.473417450352271e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 5.707807024760899e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 3.3306690738754696e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 8.847089727481716e-16,
+                  "scaled_error": 1.4702143389751708e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.1250362580715887e-17,
+                  "scaled_error": 5.804239648466148e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 1.0454587755379786e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 1.5108404138414313e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 8.847089727481716e-16,
+                  "scaled_error": 1.470247245320724e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.8189256484623115e-17,
+                  "scaled_error": 1.3803609705678701e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 1.6334749832792972e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 2.4182798211306397e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 4.440892098500626e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            }
+          ],
+          "max_abs": 8.847089727481716e-16,
+          "max_scaled": 1.4805285429028942e-15
+        },
+        "exact_arma21": {
+          "errors": {
+            "joint_mean": {
+              "max_abs": 4.163336342344337e-17,
+              "scaled_error": 3.0090202590564323e-16
+            },
+            "joint_cov": {
+              "max_abs": 3.469446951953614e-17,
+              "scaled_error": 4.1407827144301467e-16
+            },
+            "same_input_path": {
+              "max_abs": 4.440892098500626e-16,
+              "scaled_error": 2.8552781111532643e-16
+            },
+            "stationary_lags": {
+              "max_abs": 1.3877787807814457e-17,
+              "scaled_error": 5.300378860054503e-17
+            }
+          },
+          "conditional": [
+            {
+              "origin": 0,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.5700924586837752e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6479873021779667e-17,
+                  "scaled_error": 1.6479873021779667e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.594625153350709e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 7.806255641895632e-18,
+                  "scaled_error": 7.806255641895632e-18
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 2.2132764474512789e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.6020852139652106e-17,
+                  "scaled_error": 3.9690685421116086e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.42861286636753e-17,
+                  "scaled_error": 3.1986720415755645e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 5.328806802084669e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 6.938893903907228e-18,
+                  "scaled_error": 6.938893903907228e-18
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 2.986392590980983e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 3.469446951953614e-17,
+                  "scaled_error": 1.0467173251146708e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 4.163336342344337e-17,
+                  "scaled_error": 1.2147884202793902e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 1.8445853823521123e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 0,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 2.991091547748443e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 3.469446951953614e-17,
+                  "scaled_error": 1.7207405435767638e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 4.163336342344337e-17,
+                  "scaled_error": 1.8452241871920546e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 3.417651390503722e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 6.557254739192331e-16,
+                  "scaled_error": 1.0743957391509337e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 2.0857299665879863e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.3877787807814457e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 4.440892098500626e-16
+                },
+                "variogram": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 2.0816681711721685e-17
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 6.557254739192331e-16,
+                  "scaled_error": 1.2455989284659649e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 3.879686851204518e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.697041763585942e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 2.6944114590534326e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 3.3306690738754696e-16,
+                  "scaled_error": 3.3306690738754696e-16
+                },
+                "variogram": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 2.7755575615628914e-17
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 6.557254739192331e-16,
+                  "scaled_error": 1.2650866289910663e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 7.452752422398994e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.97312117234929e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.7851227182210168e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 7,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 6.557254739192331e-16,
+                  "scaled_error": 1.2652202123608404e-15
+                },
+                "conditional_intercept": {
+                  "max_abs": 2.0816681711721685e-17,
+                  "scaled_error": 1.553564487534247e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 3.2782408488158244e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 3.4182637135687994e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 1,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 7.413493347972009e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 9.107298248878237e-18,
+                  "scaled_error": 9.745765416140531e-18
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 5.551115123125783e-17,
+                  "scaled_error": 6.206335383118183e-17
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.570858918313846e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 4,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 9.736967883824743e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.452830911130576e-17,
+                  "scaled_error": 2.6412731538521555e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 1.415262216750919e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 3.191608347915767e-17
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 16,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 9.984244149917779e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.6046192152785466e-17,
+                  "scaled_error": 7.20683790538349e-17
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 1.5668428261332823e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 1.3877787807814457e-17,
+                  "scaled_error": 1.8600872354745328e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 2.220446049250313e-16,
+                  "scaled_error": 2.220446049250313e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            },
+            {
+              "origin": 18,
+              "horizon": 55,
+              "errors": {
+                "conditional_gain": {
+                  "max_abs": 4.440892098500626e-16,
+                  "scaled_error": 9.984933737838236e-16
+                },
+                "conditional_intercept": {
+                  "max_abs": 1.691355389077387e-17,
+                  "scaled_error": 1.5428452153206196e-16
+                },
+                "conditional_probe_mean": {
+                  "max_abs": 8.326672684688674e-17,
+                  "scaled_error": 2.078209403312673e-16
+                },
+                "conditional_probe_cov": {
+                  "max_abs": 2.7755575615628914e-17,
+                  "scaled_error": 3.472284626359048e-16
+                },
+                "nll_per_dim_frame": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "scaled_error": 1.1102230246251565e-16
+                },
+                "variogram": {
+                  "max_abs": 0.0,
+                  "scaled_error": 0.0
+                }
+              }
+            }
+          ],
+          "max_abs": 6.557254739192331e-16,
+          "max_scaled": 1.2652202123608404e-15
+        }
+      },
+      "controls": {
+        "zero_structural_kernel": {
+          "max_abs": 0.0,
+          "scaled_error": 0.0
+        },
+        "probe_cov_trace_current": 0.09914109266951186,
+        "probe_cov_trace_history": 0.09901314370926104,
+        "full_history_trace_gain": 0.00012794896025082603
+      }
+    }
+  ],
+  "positive_control": {
+    "id": "equal_marginals_opposite_cross_lag",
+    "path_frames": 55,
+    "geometry": {
+      "lag_zero": {
+        "max_abs": 0.0,
+        "scaled_error": 0.0
+      },
+      "individual_acov": {
+        "max_abs": 0.0,
+        "scaled_error": 0.0
+      },
+      "lag1_change_frobenius": 0.8765237516326878
+    },
+    "expected_one_frame_nll_gain_per_dim": 0.0,
+    "expected_joint_nll_gain_per_dim_frame": 0.4004419021245905,
+    "expected_variogram_advantage": {
+      "spatial": 0.0,
+      "within_channel": 0.0,
+      "cross_channel": 0.1275461383833085
+    },
+    "expected_path_es_advantage": 0.0034082968497686455
+  },
+  "status": "complete"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "magi_hg.r1_g3.protocol.v1",
+  "scope": "Wave 1 · Experiment 1 (Development diagnostic only): Fixed causal-prefix comparison of predictive subspace representations (PCA, TDE-PCA, RRR, Past-Future CCA, Subspace ID), G3.1 OBS-oracle floor across latent dimensions, open-loop forecasting/generation, and G3.2 point vs Kalman posterior initialization N(z0, P0) on 2 Palieri development fish and 6 previously scored IBL development mice. Zero new animals, no automatic promotion; Blind-6, salt, taxis, IBL ranks 19-36, and M0-Stim untouched.",
+  "parents": {
+    "pg1_protocol": {"path": "results/magi_hg/pg1_v1_protocol.json", "sha256": "19b43436e8b9cc398e498d2b0a12975addd7ea1c866ddf97b66f75001a6590ce"},
+    "pg2_protocol": {"path": "results/magi_hg/pg2_v1_protocol.json", "sha256": "5817dbda3152f576a28afcf5945f2419d233d75f150cf1ff15583d7c83cf1d0c"},
+    "pg2_results": {"path": "results/magi_hg/pg2_v1_results.json", "sha256": "aa1f08e7fb4f6ac7af00e8e65f7786209fd27bab9ec2f39535bdde4620126166"},
+    "pg2_d_results": {"path": "results/magi_hg/pg2_d_v1_results.json", "sha256": "b09a8224933b79a913937440d39d409613fe1a823bc961455123c9b7a07d06b4"},
+    "m3_abc_protocol": {"path": "results/magi_hg/m3_ibl_abc_v2_protocol.json", "sha256": "21024c3ebf34aeadf0e143ebfe028e2e6cf797c65c3431e40b53942e343eedad"}
+  },
+  "methods": ["pca", "tde_pca", "rrr", "cca", "subspace_id"],
+  "model": {
+    "ridge": 0.01,
+    "var_ridge": 0.01,
+    "spectral_cap": 0.995,
+    "noise_floor": 0.0001,
+    "scale_floor": 1e-6,
+    "seed": 20261700
+  },
+  "zebrafish": {
+    "fish": ["5112020_f0_ok", "5112020_f1_ok"],
+    "cache_dir": "/Users/yanlu/Library/Caches/magi-zebrafish-crossfish/palieri-10281421",
+    "dt_s": 0.5,
+    "fit_frames": [0, 3780],
+    "embargo_frames": [3780, 5040],
+    "eval_frames": [5040, 7560],
+    "context_rois": 512,
+    "probe_rois": 512,
+    "causal_arms": ["raw_slow_drift", "causal_ewma"],
+    "dimensions": [16, 32, 64, 128],
+    "l_past": 4,
+    "h_fut": 5,
+    "rollout_frames": 55,
+    "early_frames": 10,
+    "forecast_horizons": [1, 5, 10, 27, 55],
+    "origins_per_fish": 16,
+    "draws": 16,
+    "causality_cut": 4500
+  },
+  "ibl": {
+    "cohort": ["CSH_ZAD_019", "ZFM-01936", "DY_010", "ZFM-01935", "UCLA006", "MFD_09"],
+    "units_per_region": 20,
+    "bin_ms": 250,
+    "dt_s": 0.25,
+    "l_past": 8,
+    "h_fut": 20,
+    "instantaneous_dimensions": [4, 8, 16, 32, 40],
+    "delay_only_dimensions": [64],
+    "delay_methods": ["tde_pca", "rrr", "cca", "subspace_id"],
+    "rollout_bins": 20,
+    "early_bins": 4,
+    "forecast_horizons_bins": [2, 4, 8, 20, 60],
+    "stride_bins": 20,
+    "max_origins": 24,
+    "draws": 16,
+    "causality_cut_eval_bin": 400
+  },
+  "wave2_gates": {
+    "obs_oracle_floor_drop_fraction": 0.25,
+    "zebrafish_min_path_es_and_mse_gain_fraction": 0.03,
+    "ibl_min_mouse_wins_out_of_6": 5
+  },
+  "artifacts": {
+    "result": "results/magi_hg/r1_g3_v1_results.json",
+    "report": "docs/MAGI_HG_R1_G3_SUBSPACE_STUDY.zh-CN.md"
+  }
+}

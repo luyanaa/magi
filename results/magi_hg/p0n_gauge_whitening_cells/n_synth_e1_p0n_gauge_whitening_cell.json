@@ -1,0 +1,559 @@
+{
+ "all_finite": true,
+ "checks": {
+  "cond_ok": false,
+  "data_ok": true,
+  "flat_ok": true,
+  "hessian_ok": true,
+  "opt_ok": false,
+  "whiten_gain_ok": false
+ },
+ "created_utc": "2026-12-18T09:45:09Z",
+ "data_checks": {
+  "data_ok": true,
+  "protocol_ok": true,
+  "shape_ok": true,
+  "synthetic_finite": true
+ },
+ "design_sha256": "da6bbbe49ac781bcf1968e9035f882c417c65b4e4d6a03e83d2d7e4616ac3c20",
+ "encodings": {
+  "F_init_abs_diff": 1.1368683772161603e-13,
+  "F_raw_init": -525.127253409662,
+  "F_white_init": -525.1272534096621,
+  "raw": {
+   "A_frob": 0.712448982732,
+   "A_representable": true,
+   "A_sigma": 0.606042441428,
+   "A_sigma_adjustment": 0.0,
+   "A_target_sigma": 0.606042441428,
+   "C_norm_target": 0.883901527702,
+   "all_in_bounds": true,
+   "bounds_clipped": false,
+   "encoded_norm_C": 0.883901527702,
+   "gauge_t": 1.0,
+   "raw_norm": 6.206617288606
+  },
+  "white": {
+   "L": null,
+   "Pinf_trace_orig": 2.0,
+   "bounds_clipped": false,
+   "logdet_L": -0.0,
+   "raw_norm": 6.237252225446,
+   "whiten_A_frob": 0.712448982732,
+   "whiten_A_representable": true,
+   "whiten_A_sigma_adjustment": 0.0
+  }
+ },
+ "flat": {
+  "base_F": -525.1272534096618,
+  "base_logjoint": -964.069048377678,
+  "directions": [
+   {
+    "eps": {
+     "1e-05": {
+      "F_diff_abs": 1.1368683772161603e-13,
+      "F_diff_rel": 2.1649388216559914e-16,
+      "detM_normalized": 1.0,
+      "logjoint_diff_abs": 0.0,
+      "logjoint_diff_rel": 0.0
+     },
+     "1e-06": {
+      "F_diff_abs": 0.0,
+      "F_diff_rel": 0.0,
+      "detM_normalized": 1.0,
+      "logjoint_diff_abs": 0.0,
+      "logjoint_diff_rel": 0.0
+     }
+    },
+    "i": 0,
+    "j": 0
+   },
+   {
+    "eps": {
+     "1e-05": {
+      "F_diff_abs": 0.0,
+      "F_diff_rel": 0.0,
+      "detM_normalized": 1.0,
+      "logjoint_diff_abs": 0.0,
+      "logjoint_diff_rel": 0.0
+     },
+     "1e-06": {
+      "F_diff_abs": 0.0,
+      "F_diff_rel": 0.0,
+      "detM_normalized": 1.0,
+      "logjoint_diff_abs": 1.1368683772161603e-13,
+      "logjoint_diff_rel": 1.1792395774236987e-16
+     }
+    },
+    "i": 0,
+    "j": 1
+   },
+   {
+    "eps": {
+     "1e-05": {
+      "F_diff_abs": 1.1368683772161603e-13,
+      "F_diff_rel": 2.1649388216559914e-16,
+      "detM_normalized": 1.0,
+      "logjoint_diff_abs": 0.0,
+      "logjoint_diff_rel": 0.0
+     },
+     "1e-06": {
+      "F_diff_abs": 1.1368683772161603e-13,
+      "F_diff_rel": 2.1649388216559914e-16,
+      "detM_normalized": 1.0,
+      "logjoint_diff_abs": 0.0,
+      "logjoint_diff_rel": 0.0
+     }
+    },
+    "i": 1,
+    "j": 0
+   },
+   {
+    "eps": {
+     "1e-05": {
+      "F_diff_abs": 0.0,
+      "F_diff_rel": 0.0,
+      "detM_normalized": 1.0,
+      "logjoint_diff_abs": 0.0,
+      "logjoint_diff_rel": 0.0
+     },
+     "1e-06": {
+      "F_diff_abs": 0.0,
+      "F_diff_rel": 0.0,
+      "detM_normalized": 1.0,
+      "logjoint_diff_abs": 0.0,
+      "logjoint_diff_rel": 0.0
+     }
+    },
+    "i": 1,
+    "j": 1
+   }
+  ],
+  "eps_list": [
+   1e-05,
+   1e-06
+  ],
+  "flat_ok": true,
+  "max_F_rel_diff": 2.1649388216559914e-16,
+  "max_logjoint_rel_diff": 1.1792395774236987e-16,
+  "normalization": "M=(I+eps E_ij)/det(I+eps E_ij)^(1/d), det M=1",
+  "tol": 1e-08
+ },
+ "gauge_dims": {
+  "flat_max_F_rel": 2.1649388216559914e-16,
+  "flat_max_logjoint_rel": 1.1792395774236987e-16,
+  "gl_dim": 4,
+  "raw_Cnorm_fixed_remaining_dim": 3,
+  "raw_hessian_rank": 24,
+  "raw_hessian_zero_modes": 0,
+  "white_hessian_rank": 21,
+  "white_hessian_zero_modes": 0,
+  "whitened_orth_dim": 1
+ },
+ "hessian": {
+  "cond_ok": false,
+  "cond_ratio_max": 0.8,
+  "cond_ratio_white_over_raw": 4.7551746737953,
+  "raw": {
+   "cond_finite": true,
+   "dim": 24,
+   "effective_condition_number": 1380.3901513299668,
+   "eigenvalues": [
+    -10.009533634939766,
+    -8.19791069617613,
+    -7.335943959286565,
+    -7.055633369209035,
+    -4.873462608241932,
+    -4.285917779260157,
+    -2.564759687227827,
+    -1.8231322498009508,
+    -1.6841594584089419,
+    -1.3129601439539613,
+    -0.8351265584524092,
+    -0.5128057058425677,
+    -0.4700531354034095,
+    -0.18836872801127266,
+    -0.04736704378886882,
+    -0.009886275672504738,
+    0.007251235185426283,
+    0.011589719336348801,
+    0.13355429047727288,
+    0.21781432387756994,
+    0.505147936905972,
+    0.8905326233829786,
+    1.23936712408622,
+    2.0882352381572393
+   ],
+   "eps": 1e-05,
+   "grad_symmetry_max": 0.0,
+   "hessian_finite": true,
+   "max_abs_eigenvalue": 10.009533634939766,
+   "min_nonzero_abs_eigenvalue": 0.007251235185426283,
+   "rank_numeric": 24,
+   "zero_modes": 0,
+   "zero_tol_abs": 1.0009533634939766e-07
+  },
+  "white": {
+   "cond_finite": true,
+   "dim": 21,
+   "effective_condition_number": 6563.99628756072,
+   "eigenvalues": [
+    -9.970570290109077,
+    -8.183413536295706,
+    -7.3124813409076665,
+    -7.036204716372719,
+    -3.810147642374877,
+    -3.602090958802684,
+    -3.1637126881059974,
+    -2.4495157060912245,
+    -1.8451571131092168,
+    -1.495054386233277,
+    -1.1422092841846396,
+    -0.7281540591190175,
+    -0.5782651528855938,
+    -0.15673664110921162,
+    -0.03816974941301713,
+    -0.01148900554378555,
+    -0.0015189786607594641,
+    0.020979403010377495,
+    0.0713677891106933,
+    0.3872465359093361,
+    0.4618965302873002
+   ],
+   "eps": 1e-05,
+   "grad_symmetry_max": 0.0,
+   "hessian_finite": true,
+   "max_abs_eigenvalue": 9.970570290109077,
+   "min_nonzero_abs_eigenvalue": 0.0015189786607594641,
+   "rank_numeric": 21,
+   "zero_modes": 0,
+   "zero_tol_abs": 9.970570290109077e-08
+  },
+  "zero_tol_rel": 1e-08
+ },
+ "key": "n_synth_e1",
+ "kind": "synthetic",
+ "model": "E1",
+ "optimization": {
+  "F_allow_drop": 0.0001,
+  "F_final_white_minus_raw": -3.2397585266031683,
+  "opt_criterion_ok": false,
+  "projgrad_raw": 3.4232732011846965,
+  "projgrad_white": 0.010261788001212309,
+  "raw": {
+   "F_final": -512.9942228610178,
+   "F_initial": -525.127253409662,
+   "elapsed_s": 3.309624195098877,
+   "errors": [],
+   "finite": true,
+   "ftol": 1e-12,
+   "grad_norm_final": 4.85757513200034,
+   "gtol": 1e-06,
+   "maxiter": 200,
+   "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+   "method": "L-BFGS-B",
+   "n_errors": 0,
+   "nfev": 263,
+   "nit": 200,
+   "njev": 263,
+   "params_finite": true,
+   "projected_grad_inf": 3.4232732011846965,
+   "raw_x_norm_final": 18.427136143660928,
+   "status": 1,
+   "success": false
+  },
+  "white": {
+   "F_final": -516.2339813876209,
+   "F_initial": -525.1272534096621,
+   "elapsed_s": 2.6288278102874756,
+   "errors": [],
+   "finite": true,
+   "ftol": 1e-12,
+   "grad_norm_final": 0.020452816355823952,
+   "gtol": 1e-06,
+   "maxiter": 200,
+   "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+   "method": "L-BFGS-B",
+   "n_errors": 0,
+   "nfev": 214,
+   "nit": 200,
+   "njev": 214,
+   "params_finite": true,
+   "projected_grad_inf": 0.010261788001212309,
+   "raw_x_norm_final": 54.135482637559626,
+   "status": 1,
+   "success": false
+  }
+ },
+ "promotion": "none",
+ "protocol_checks": {
+  "checks": {
+   "archive_readonly_true": true,
+   "design_doc_match": true,
+   "design_sha_match": true,
+   "frozen_count_ok": true,
+   "frozen_sha_ok": true,
+   "hold_authorized_false": true,
+   "hold_executed_false": true,
+   "no_nll_only_promotion_true": true,
+   "promotion_none": true,
+   "promotion_policy_true": true,
+   "real_fit_authorized_false_gate": true,
+   "references_count_ok": true,
+   "references_ok": true,
+   "schema_ok": true,
+   "scored_false": true,
+   "thresholds_pre_registered": true
+  },
+  "design_doc": "docs/MAGI_HG_P0KLMNOP_DEFECT_FEEDBACK_DESIGN.zh-CN.md",
+  "design_sha256": "da6bbbe49ac781bcf1968e9035f882c417c65b4e4d6a03e83d2d7e4616ac3c20",
+  "frozen_actual": {
+   "docs/MAGI_HG_P0A_MOMENT_AUDIT_ERRATUM.zh-CN.md": "fd57b87690c2aacf8d1da6a6fe89ad707fd987872f20a60b265e449b9066555c",
+   "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_DESIGN.zh-CN.md": "ffefc0be6e1ec28c8fbd71f88dc4489d1f5b09640177ddff721cf77184b8c2c6",
+   "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_RESULTS.zh-CN.md": "9a0f0306bc15619539229fcd0ea0ea9188444c44569dc47850007b8ef5cf3695",
+   "docs/MAGI_HG_P0HIJ_STATIONARY_CALIBRATION_LAPLACE_MISMATCH_DESIGN.zh-CN.md": "b1bfb309de3825e5fa6d5646360e48ba786821dfb530b80d3aaa7025df234583",
+   "docs/MAGI_HG_P0HIJ_STATIONARY_CALIBRATION_LAPLACE_MISMATCH_RESULTS.zh-CN.md": "9afdd05de1ccc165c8222cab9802790fb6fb3958bc7c49d50bbb7122cc4d43da",
+   "docs/MAGI_HG_P0_STOCHASTIC_CONSISTENCY_DESIGN.zh-CN.md": "71446a8e6e1a756cc483cf21ba2a3a771b603b8ee01616a48b6ccc33245102cc",
+   "experiments/magi_hg_round/m6_plds.py": "4abd6c4b03a28db178958662c916ca035ca04e241fdef1ad96b96b02f7b6cb4e",
+   "experiments/magi_hg_round/p0d_quadrature_tail_audit.py": "071a917cea56226d3b0f28a0898313dadd236da228cc7a2163c1dc8a48a18bcf",
+   "experiments/magi_hg_round/p0defg_common.py": "8842ab473b5d2d6f6d9f5ec084aaaf461d089ab90f16d1ff7f7fbe09b3bed560",
+   "experiments/magi_hg_round/p0e_emission_ablation.py": "c5cad296f9b6666098a6358c4bd30dec5eacb34eeb5f9d624dac33b25a4d6708",
+   "experiments/magi_hg_round/p0g_optimizer_audit.py": "9d6a22f2d2d301628818b9be725d16758d8b287cc59bb17df93b35d979ba04fa",
+   "experiments/magi_hg_round/p0h_stationary_calibration.py": "38612a720818dbcd92bc430ee2e695b8e14310448b173c78dc2f4df83c0ee675",
+   "experiments/magi_hg_round/p0hij_common.py": "5ad1b085cf3a2f198a8d347737d9381545afe91558f28b3acac7a6bc01939212",
+   "experiments/magi_hg_round/p0i_laplace_direct.py": "4da5d0d3e166a53f52189e1c9a6950ae628ef528616bc776b857e4a31d86f161",
+   "experiments/magi_hg_round/p0j_mismatch_decomposition.py": "0a6c90a7f15b56b48411bf778c3c681d028538b8878045dc543cbdf489ee25b3",
+   "results/magi_hg/p0d_quadrature_tail_audit_score.json": "4d88a4da99d2f2ce48c5772952102241f669f0b937e55ae42189ca33d25c1e36",
+   "results/magi_hg/p0d_quadrature_tail_audit_validation.json": "d3db6c75a5746fc33820896b781f3ba4cd0dd65c787f48b1cc6c4019dde6d230",
+   "results/magi_hg/p0defg_protocol.json": "5ef6eed3c667826720f9f70322404afd704bab67cb8277eb3bbd58fe194d90a2",
+   "results/magi_hg/p0e_emission_ablation_sim.json": "968e05185497fa01623a59bf475d5f2e077f95699199d9ea07134791af9dfba4",
+   "results/magi_hg/p0h_stationary_calibration_score.json": "799945f404ddd0b2377528c05fc0b798ea2fc415f2e1d728408fc5145705d628",
+   "results/magi_hg/p0h_stationary_calibration_validation.json": "aeecaefddcc91acf118ea87a280e8ef07346808c987c458d181003fd3b9a234f",
+   "results/magi_hg/p0hij_protocol.json": "40f404958a53d09865303a5922ec3702c35fe32f53f041d584230d2a2291bacb",
+   "results/magi_hg/p0i_laplace_direct_score.json": "805009e2d2243ff5a8933559bb5d0e6bf847321f00cce9392fa5eb5a81c21ef3",
+   "results/magi_hg/p0i_laplace_direct_validation.json": "3e3e0477ab6c565400ac6bfb62e0e8f7d9f1956ddf78dae0da6f57875eb4e53e",
+   "results/magi_hg/p0j_mismatch_decomposition_score.json": "6b3503af48d140e20b1d8e27cabeefecc0255228f8775cd3379788ce4080b862",
+   "results/magi_hg/p0j_mismatch_decomposition_validation.json": "efc3967677b43619fbb5f9a920002f92a824e5e8c95b8abee0d02095ca1a296f",
+   "scripts/magi_hg_p0hij_freeze_protocol.py": "0c93074e0d4328be616ec9ffce166fbc0a7b205430b4eb2bafa40a7058b8a6ed"
+  },
+  "ok": true,
+  "protocol_path": "results/magi_hg/p0klmnop_protocol.json",
+  "protocol_sha256": "688c8b66dd0132a9f7576bbe760f79508e916a6660f6b250dc6c5eb31380a873",
+  "reference_details": {
+   "p0_design": {
+    "ok": true,
+    "path": "docs/MAGI_HG_P0_STOCHASTIC_CONSISTENCY_DESIGN.zh-CN.md",
+    "sha256": "71446a8e6e1a756cc483cf21ba2a3a771b603b8ee01616a48b6ccc33245102cc"
+   },
+   "p0a_errata": {
+    "ok": true,
+    "path": "docs/MAGI_HG_P0A_MOMENT_AUDIT_ERRATUM.zh-CN.md",
+    "sha256": "fd57b87690c2aacf8d1da6a6fe89ad707fd987872f20a60b265e449b9066555c"
+   },
+   "p0a_report": {
+    "ok": true,
+    "path": "docs/MAGI_HG_P0A_MOMENT_AUDIT_RESULTS.zh-CN.md",
+    "sha256": "667f7bbac34ec32a72936cd540c229c1b3a6ba12eaa64243ab865129fa257361"
+   },
+   "p0b_protocol": {
+    "ok": true,
+    "path": "results/magi_hg/p0b_distribution_ablation_protocol.json",
+    "sha256": "cf9e1ea926edcef853ee285572745e8cdaec7a4417cded02fbfaa96786adcebc"
+   },
+   "p0b_report": {
+    "ok": true,
+    "path": "docs/MAGI_HG_P0B_DISTRIBUTION_ABLATION_RESULTS.zh-CN.md",
+    "sha256": "b2ab8036cfe4d0a29f65eecb2d83ca3d5603615ba5836289b12e80dae0f096db"
+   },
+   "p0c_report": {
+    "ok": true,
+    "path": "docs/MAGI_HG_P0C_HIGH_DIM_REPAIR_RESULTS.zh-CN.md",
+    "sha256": "a5df643e8631ba9f75473da697b946fa30d910e9f86e6f7b2d47e150bd2be1df"
+   },
+   "p0d_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0d_quadrature_tail_audit.py",
+    "sha256": "071a917cea56226d3b0f28a0898313dadd236da228cc7a2163c1dc8a48a18bcf"
+   },
+   "p0d_score": {
+    "ok": true,
+    "path": "results/magi_hg/p0d_quadrature_tail_audit_score.json",
+    "sha256": "4d88a4da99d2f2ce48c5772952102241f669f0b937e55ae42189ca33d25c1e36"
+   },
+   "p0d_v2_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0d_v2_quadrature_tail_audit.py",
+    "sha256": "91d578b8ba6646f6596a3618803b9099fa3cee9f1b1fd788452bee2752fa4989"
+   },
+   "p0d_validation": {
+    "ok": true,
+    "path": "results/magi_hg/p0d_quadrature_tail_audit_validation.json",
+    "sha256": "d3db6c75a5746fc33820896b781f3ba4cd0dd65c787f48b1cc6c4019dde6d230"
+   },
+   "p0defg_common_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0defg_common.py",
+    "sha256": "8842ab473b5d2d6f6d9f5ec084aaaf461d089ab90f16d1ff7f7fbe09b3bed560"
+   },
+   "p0defg_design": {
+    "ok": true,
+    "path": "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_DESIGN.zh-CN.md",
+    "sha256": "ffefc0be6e1ec28c8fbd71f88dc4489d1f5b09640177ddff721cf77184b8c2c6"
+   },
+   "p0defg_protocol": {
+    "ok": true,
+    "path": "results/magi_hg/p0defg_protocol.json",
+    "sha256": "5ef6eed3c667826720f9f70322404afd704bab67cb8277eb3bbd58fe194d90a2"
+   },
+   "p0defg_results": {
+    "ok": true,
+    "path": "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_RESULTS.zh-CN.md",
+    "sha256": "9a0f0306bc15619539229fcd0ea0ea9188444c44569dc47850007b8ef5cf3695"
+   },
+   "p0e_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0e_emission_ablation.py",
+    "sha256": "c5cad296f9b6666098a6358c4bd30dec5eacb34eeb5f9d624dac33b25a4d6708"
+   },
+   "p0g_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0g_optimizer_audit.py",
+    "sha256": "9d6a22f2d2d301628818b9be725d16758d8b287cc59bb17df93b35d979ba04fa"
+   },
+   "p0h_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0h_stationary_calibration.py",
+    "sha256": "38612a720818dbcd92bc430ee2e695b8e14310448b173c78dc2f4df83c0ee675"
+   },
+   "p0h_score": {
+    "ok": true,
+    "path": "results/magi_hg/p0h_stationary_calibration_score.json",
+    "sha256": "799945f404ddd0b2377528c05fc0b798ea2fc415f2e1d728408fc5145705d628"
+   },
+   "p0h_validation": {
+    "ok": true,
+    "path": "results/magi_hg/p0h_stationary_calibration_validation.json",
+    "sha256": "aeecaefddcc91acf118ea87a280e8ef07346808c987c458d181003fd3b9a234f"
+   },
+   "p0hij_common_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0hij_common.py",
+    "sha256": "5ad1b085cf3a2f198a8d347737d9381545afe91558f28b3acac7a6bc01939212"
+   },
+   "p0hij_results": {
+    "ok": true,
+    "path": "docs/MAGI_HG_P0HIJ_STATIONARY_CALIBRATION_LAPLACE_MISMATCH_RESULTS.zh-CN.md",
+    "sha256": "9afdd05de1ccc165c8222cab9802790fb6fb3958bc7c49d50bbb7122cc4d43da"
+   },
+   "p0i_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0i_laplace_direct.py",
+    "sha256": "4da5d0d3e166a53f52189e1c9a6950ae628ef528616bc776b857e4a31d86f161"
+   },
+   "p0i_score": {
+    "ok": true,
+    "path": "results/magi_hg/p0i_laplace_direct_score.json",
+    "sha256": "805009e2d2243ff5a8933559bb5d0e6bf847321f00cce9392fa5eb5a81c21ef3"
+   },
+   "p0i_validation": {
+    "ok": true,
+    "path": "results/magi_hg/p0i_laplace_direct_validation.json",
+    "sha256": "3e3e0477ab6c565400ac6bfb62e0e8f7d9f1956ddf78dae0da6f57875eb4e53e"
+   },
+   "p0j_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0j_mismatch_decomposition.py",
+    "sha256": "0a6c90a7f15b56b48411bf778c3c681d028538b8878045dc543cbdf489ee25b3"
+   },
+   "p0j_score": {
+    "ok": true,
+    "path": "results/magi_hg/p0j_mismatch_decomposition_score.json",
+    "sha256": "6b3503af48d140e20b1d8e27cabeefecc0255228f8775cd3379788ce4080b862"
+   },
+   "p0j_validation": {
+    "ok": true,
+    "path": "results/magi_hg/p0j_mismatch_decomposition_validation.json",
+    "sha256": "efc3967677b43619fbb5f9a920002f92a824e5e8c95b8abee0d02095ca1a296f"
+   },
+   "p0k_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0k_nb_joint_r.py",
+    "sha256": "0626b339a51bb95af628128b47df53ee44ed1f3b140c615a1d21b065b381e934"
+   },
+   "p0klmnop_common_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0klmnop_common.py",
+    "sha256": "bdacb4eb57ee2d11cb527f204979f47d84d68f65f29f6092d862045f9edc6891"
+   },
+   "p0klmnop_design": {
+    "ok": true,
+    "path": "docs/MAGI_HG_P0KLMNOP_DEFECT_FEEDBACK_DESIGN.zh-CN.md",
+    "sha256": "da6bbbe49ac781bcf1968e9035f882c417c65b4e4d6a03e83d2d7e4616ac3c20"
+   },
+   "p0klmnop_freeze_script": {
+    "ok": true,
+    "path": "scripts/magi_hg_p0klmnop_freeze_protocol.py",
+    "sha256": "fc8defc6ff15ce573ed127c99d8314066f8ae80c6c884e2e319456d363f1caa2"
+   },
+   "p0l_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0l_variance_decomposition.py",
+    "sha256": "4e288af593d8ee3775c2ade77c07dde9f5c8dff84df720a949279eeae451c8de"
+   },
+   "p0m_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0m_stationary_generation_audit.py",
+    "sha256": "3db2efc1ed1ba02ddb8bb66db1e9b822ec182845ad8065370d865ed1232d17d3"
+   },
+   "p0n_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0n_gauge_whitening.py",
+    "sha256": "f3e388d462369ff85e0b9de965f9098868f5f2eabc9a2b84000a64de0990310b"
+   },
+   "p0o_module": {
+    "ok": true,
+    "path": "experiments/magi_hg_round/p0o_gradient_mode_audit.py",
+    "sha256": "72f9414b54cca295457571d72fac37450367f6e6efbab94a49c949689966ed58"
+   },
+   "p1_protocol": {
+    "ok": true,
+    "path": "results/magi_hg/p1_external_mouse_replication_protocol.json",
+    "sha256": "d00094db6258491e9ff31af6d2b7678409faa9a968780ba1a120fa22b48e8941"
+   },
+   "p1_report": {
+    "ok": true,
+    "path": "docs/MAGI_HG_P1_JOINT_DRIFT_IDENTIFIABILITY_RESULTS.zh-CN.md",
+    "sha256": "eb6a3e86922faf2a16a1fd9834842e83e20f71c710ad87c0df30bcd7956c3243"
+   }
+  }
+ },
+ "protocol_path": "results/magi_hg/p0klmnop_protocol.json",
+ "protocol_sha256": "688c8b66dd0132a9f7576bbe760f79508e916a6660f6b250dc6c5eb31380a873",
+ "real_panel_joint_fit_authorized": false,
+ "real_panel_joint_fit_executed": false,
+ "schema": "magi_hg.p0n.synth_cell.v1",
+ "scope_note": "Exploratory gauge-whitening falsification audit; scored=false, promotion=none. Same 6 animals, different endpoint/dimension comparison, not independent replication. No old archive modified; real 6-mouse joint drift fit remains on HOLD.",
+ "scored": false,
+ "synthetic": {
+  "T": 120,
+  "data_mean": [
+   0.775,
+   0.6,
+   0.7833333333333333,
+   0.7166666666666667
+  ],
+  "data_var": [
+   0.8077083333333319,
+   0.4566666666666658,
+   0.5863888888888888,
+   0.6197222222222225
+  ],
+  "k": 2,
+  "n": 4,
+  "params_initial_norm_C": 0.8839015277024838,
+  "params_initial_norm_C_generated": 1.5381835385142846,
+  "seed": 1789576781,
+  "whitened_Pinf_trace": 0.6138655969256543,
+  "whitened_logdet_L": -1.2307747506761917
+ }
+}

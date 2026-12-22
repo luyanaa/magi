@@ -1,0 +1,137 @@
+{
+  "schema": "magi_hg.nl1.zebrafish_mechanisms.protocol.v1",
+  "status": "locked_before_empirical_nl1_execution",
+  "question": "On the two previously reused zebrafish development recordings, do matched fixed-chart nonlinear state-space mechanisms improve one-step causal prediction or conditional free generation relative to a matched linear latent baseline, and can the predeclared decision table discriminate switching mean, switching covariance, recurrent switching, and smooth low-rank nonlinear residual dynamics?",
+  "parents": {
+    "pg1_protocol": {"path": "results/magi_hg/pg1_v1_protocol.json", "sha256": "19b43436e8b9cc398e498d2b0a12975addd7ea1c866ddf97b66f75001a6590ce", "commit": "af1f22ba7b1f90b2ee980ff497091db5b19b7d4d"},
+    "pg1_panel_receipt": {"path": "results/magi_hg/pg1_v1_results.json", "sha256": "76c9db8cd5492a279b0c3713b0e6fd41c9e8bc1b47cb4746c26909fb9796483d"},
+    "nl0_protocol": {"path": "results/magi_hg/nl0_zebrafish_dev_v1_protocol.json", "sha256": "6ceda2d2e7479df13d4db1dd055db4fc6963ddc67f918e921ba40c0114359241", "commit": "e74d2bdb408b0cd6d2faea05b8a4bf36bce7eaa0"},
+    "nl0_result": {"path": "results/magi_hg/nl0_zebrafish_dev_v1_results.json", "sha256": "2c24a80c4cb608330cbd73a231d7766f99cf7fe37b060e1b71ac6e02aacb3f59", "commit": "2c73019398fe1cb9732bdc5f80eb1c2b64e1b5d3"}
+  },
+  "data": {
+    "authority": "Palieri release 10.5281/zenodo.10281421, CC BY 4.0; exactly the same two byte-pinned development trace files admitted in NL0. Identity and panel provenance come from tracked receipts, not from reading signals for this seal.",
+    "cache_root_relative_to_home": "Library/Caches/magi-zebrafish-crossfish/palieri-10281421",
+    "dataset": "traces",
+    "dtype": "float32",
+    "storage_axes": ["roi", "volume"],
+    "dt_s_nominal": 0.5,
+    "fish": [
+      {"id": "5112020_f0_ok", "acquisition_fish": "201105_f2", "session": "184742", "file": "5112020_f0_ok/traces.h5", "shape": [21268, 7560], "traces_sha256": "7c69efb5058cefc9859ea57f6cd81e75eed974f01f41f4da0f996bd62dc05ba7", "context_panel_sha256": "b34d248cf0119677de83ccc98ca5c29f356f530f365a34f22579a9e2fd06f6ca", "probe_panel_sha256": "6f4b791c788f82d1599a5b20c67dc98b2f410e857bcf6431dae3fd9d27ea662a"},
+      {"id": "5112020_f1_ok", "acquisition_fish": "201105_f3", "session": "195205", "file": "5112020_f1_ok/traces.h5", "shape": [17812, 7560], "traces_sha256": "ebde842adaafd07b218a4dde465ccb8cdd34880a53a3d23d5d9ffbf1f01d6be0", "context_panel_sha256": "006f2a6d2d3e43c7098afcfbbc43607b5a2d001497436727d0b664ccb7a9b3b7", "probe_panel_sha256": "97787da0ce237ddb9f71b8d3fa51e6e4453909ada93530ba31414223f42a4732"}
+    ],
+    "admission": "On a later authorized run, resolve only the two exact relative file names under the declared cache root, with no cache discovery, override, download, sibling access or symlink traversal. Verify file SHA-256 before HDF5 decoding, then validate the in-file hard-linked traces dataset, exact shape and dtype; reject soft/external links, virtual or externally stored datasets. Do not open other datasets, pickles, stimulus/behaviour logs or any other fish. Decode only the registered panel/split slices logically; never materialize an embargo slice. Any identity mismatch or unavailable input stops execution; no substitution.",
+    "observation_limit": "These are previously extracted Suite2p fluorescence traces on a nominal 2 Hz replay clock. The files do not establish per-volume reception or missing-frame flags. The score interval is historically reused development data, not a new blind holdout."
+  },
+  "panels": {
+    "context_size": 512,
+    "hidden_probe_size": 512,
+    "source": "Use the exact ordered context_roi_indices and probe_roi_indices from parents.pg1_panel_receipt at fish[fish_id], unchanged from NL0. Validate per-role digest, lengths, ascending unique in-range indices and disjointness before access. No reselection/filtering based on calibration or score. Fit probes are allowed only for training response scalers, readout and diagonal observation noise. Hidden probes are never model inputs.",
+    "selector_code_sha256": {"experiments/zebrafish_v2_round/pg1_structured_ou.py": "615cfd97af0b436869e97da62f702c957e89f0fdf8cd99c4e316a7a309cc189d", "experiments/zebrafish_v2_round/z1_p_preprocessing_causality.py": "776d4b11d2b68c063b2ff891dc254382945155bc0ecd9205fed4313597ebd6fe"}
+  },
+  "information": {
+    "indexing": "Zero-based, half-open raw frame intervals, per fish, no shuffling. Fit completes before any calibration or score use. Calibration context may be used only for the predeclared regime-count selection; calibration probes remain sealed until all forecasts and generation ensembles are frozen. Score data are never used for fitting, selection, thresholds or diagnosis before freeze.",
+    "fit_frames": [0, 3780],
+    "embargo_frames": [[3780, 3908], [4912, 5040]],
+    "calibration_frames": [3908, 4912],
+    "score_frames": [5040, 7560],
+    "calibration_prediction_origins": [4027, 4911],
+    "score_prediction_origins": [5159, 7559],
+    "score_origin_halves": [[5159, 6359], [6359, 7559]],
+    "first_eligible_generation_origin": 5159,
+    "primary_horizon_frames": 1,
+    "descriptive_horizons_frames": [2, 4, 8, 16],
+    "origin_rule": "No feature or filter history crosses any phase boundary. In each heldout phase, causal regime filtering starts at the first frame of that phase with a uniform regime prior. A one-step prediction at origin t uses only context frames up to and including t in that phase and forecasts the hidden probe at t+1. Scored prediction origins t are the half-open origin intervals above, with target t+1; t=4026 or t=5158 is not scored because no same-phase filter history exists. Generation conditional origins are a non-overlapping stride-55 grid beginning at first_eligible_generation_origin, np.arange(5159, 7560-55, 55), then 16 evenly spaced inclusive integer-floor entries. Conditional generation at origin o initializes from context through o and produces the next 55 frames o+1 through o+55 without reading any future context or probe.",
+    "as_of": "At t use only context released through t in the current phase and frozen fit artifacts. Hidden probes, future context and future regime observations never enter filtering, prediction, regime initialization or rollout. All causal filter posteriors, predictive means, generation ensembles and metric inputs are computed and frozen before heldout probe release."
+  },
+  "chart": {
+    "latent_dimension": 8,
+    "scale_floor": 1e-6,
+    "ridge_relative": 0.001,
+    "pca_resolution_relative": 1e-12,
+    "rule": "Per fish use float64 calculations and population moments. Center and scale each context ROI and hidden probe by its own fit-only mean and max(population SD, scale_floor). On standardized context z use the leading eight orthonormal eigenvectors U of its fit second moment in descending eigenvalue order; fix each sign by making its first largest-absolute loading positive. Scale each projected coordinate x=zU by its fit SD with the same floor. This fixed-chart latent coordinate x is treated as the observed continuous state of the chart-space state-space comparison. It is not a posterior over hidden continuous variables outside the chart; that approximation is explicit. Fit the shared affine probe readout y=Hx+c on same-frame fit data using the NL0 ridge rule, freeze it across all arms, and fit diagonal observation noise R from same-frame readout residuals with variance floor 1e-4. All arms share this chart, readout and R exactly."
+  },
+  "models": {
+    "state_equation": "Let x_t in R^8 be the fixed-chart state. Regime z_t indexes the transition from x_t to x_{t+1}; for transition times t=0,...,n-2, p(x_{t+1}|x_t,z_t=k)=N(mu_k(x_t),Sigma_k). Regimes follow z_{t+1}|z_t,x_t. The initial regime in every causal filter is uniform over K; no stationary initial distribution is fitted.",
+    "linear": {"regimes": 1, "equation": "x_{t+1}=A x_t+b+epsilon, epsilon~N(0,Q)", "role": "matched linear latent baseline"},
+    "switch_mean": {"regime_grid": [2, 3, 4], "equation": "x_{t+1}=A x_t+b+delta_{z_t}+epsilon, epsilon~N(0,Q)", "matching": "A,b,Q,H,R are exactly inherited from the fitted linear arm; only regime offsets delta_k, a K by K transition matrix and filter posterior are estimated. This is a mean-offset switching control, not a free refit."},
+    "switch_cov": {"regime_grid": [2, 3, 4], "equation": "x_{t+1}=A x_t+b+epsilon, epsilon~N(0,Q_{z_t})", "matching": "A,b,H,R are exactly inherited from the fitted linear arm; only regime covariances Q_k, a K by K transition matrix and filter posterior are estimated. This is a process-noise switching control, not observation noise and not a free refit."},
+    "slds": {"regime_grid": [2, 3, 4], "equation": "x_{t+1}=A_{z_t}x_t+b_{z_t}+epsilon, epsilon~N(0,Q_{z_t})", "matching": "General nonrecurrent switching dynamics in the same fixed chart. Its emissions are the exact comparison substrate for rslds."},
+    "rslds": {"regime_grid": [2, 3, 4], "equation": "x_{t+1}=A_{z_t}x_t+b_{z_t}+epsilon, epsilon~N(0,Q_{z_t}); P(z_{t+1}=j|z_t=i,x_t) is a recurrent multinomial logistic function of x_t", "matching": "For each fish and each selected K, inherit A_k,b_k,Q_k bitwise from the fitted nonrecurrent SLDS at that K; refit only recurrent transition parameters and the resulting posterior/filter trajectories. This changes only transition gating. It is not an independently refitted rSLDS emission model."},
+    "smooth_nonlinear": {"regimes": 1, "rank": 2, "equation": "x_{t+1}=A x_t+b+U tanh(V x_t)+epsilon, epsilon~N(0,Q), with U 8 by 2 and V 2 by 8", "role": "shared-readout low-rank smooth residual nonlinear dynamics in the same fixed chart"},
+    "identities": "The names switch_mean, switch_cov, slds and rslds denote these fixed-chart conditional state-space arms. No arm performs continuous-hidden-state Bayesian smoothing outside the fixed chart. Residual process covariance Q is latent-process noise; observation noise R remains diagonal and shared."
+  },
+  "estimation": {
+    "linear_and_shared": "Fit the linear transition by ridge least squares on all adjacent fit pairs using direct ridge 0.001 on slopes, intercept unpenalized. Estimate Q as the population second moment of linear residuals plus eigenvalue floor 1e-6 after symmetric eigendecomposition. If the spectral norm of A exceeds 0.995, scale A bitwise by 0.995/norm before computing residuals. The same spectral-norm cap is applied to every fitted transition slope matrix.",
+    "switching_em": {
+      "max_iterations": 100,
+      "relative_loglik_tolerance": 1e-7,
+      "initial_transition_pseudocount": 1.0,
+      "mean_offset_ridge": 0.001,
+      "regression_ridge": 0.001,
+      "regime_covariance_shrinkage_to_linear": 0.08,
+      "covariance_eigenvalue_floor": 1e-6,
+      "recurrent_transition_l2": 0.01,
+      "initialization": "Compute residuals e_t=x_{t+1}-(A x_t+b) under the frozen linear arm. For switch_mean, slds and rslds initialize hard regime labels by deterministic inclusive quantile bins of the projection e_t @ u, where u is the leading eigenvector of the fit residual second moment with sign fixed so its largest-absolute component is positive. For switch_cov use inclusive quantile bins of log(sum e_t^2/8 + 1e-12). If a bin is empty, reassign the farthest-residual row deterministically by first occurrence. Initialize transitions from hard-label counts plus 1.0 in every cell, row-normalized. Run exact forward-backward EM on the observed chart-state transition sequence.",
+      "m_step": "Use posterior expected transition counts for Markov transitions. Nonrecurrent transition rows are count-normalized after the same +1.0 pseudocount. Recurrent transition parameters minimize expected negative log multinomial logistic probability plus recurrent_transition_l2 times the squared state-slope coefficients only, using deterministic L-BFGS-B from zero. In switch_mean, delta_k is the weighted residual mean shrunk by mean_offset_ridge; A,b,Q remain inherited. In switch_cov, Q_k is the weighted second moment of the fixed linear residual, shrunken 8 percent to the linear Q and eigenvalue-floored; A,b remain inherited. In SLDS, A_k,b_k are weighted ridge regressions and Q_k is the weighted residual second moment, shrunken 8 percent to the linear Q and eigenvalue-floored. EM declares convergence at the first relative observed log-likelihood increase below tolerance and otherwise stops at max_iterations; nonconvergence is recorded but does not trigger retries, random restarts or post-hoc changes."
+    },
+    "smooth_nonlinear_fit": "Fit A,b,U,V by minimizing the mean squared transition residual over fit pairs plus 0.001 times squared Frobenius norms of A,U,V divided by parameter count, intercept unpenalized, using deterministic L-BFGS-B with analytic gradients. Initialize A,b at the linear fit; initialize V rows as the first two chart coordinate rows scaled by 0.1 and U columns as alternating +0.01/-0.01 deterministic patterns. Apply the same 0.995 spectral-norm cap to A after optimization. Estimate Q as the population residual second moment plus the shared eigenvalue floor.",
+    "regime_count_selection": "For each switching arm and fish independently, fit K in {2,3,4} on fit frames only. Before probe release, causal-filter the calibration context with each fitted model and compute mean one-step negative log predictive density of x_{t+1} at calibration prediction origins [4027,4911), using mixture density for switching arms and Gaussian density for single-regime arms. Select the smallest K whose calibration mean NLL is within 0.005 nats of that arm's minimum; exact ties choose smaller K. If all NLLs are nonfinite or a covariance cannot be formed, the arm is unresolved. This is the only calibration use.",
+    "support": "A fitted regime is supported only if its posterior expected fit occupancy N_eff,k=sum_t gamma_tk is at least 64. If any regime of the selected K falls below 64, that arm/fish is unresolved for mechanism comparisons; do not merge regimes, retrain or tune thresholds. Record all N_eff values."
+  },
+  "prediction_scoring": {
+    "rule": "Prediction and generation are separate evidence channels. At each scored origin t, compute the exact conditional mean of the chart state x_{t+1} under the fitted model using the causal regime predictive posterior for switching arms; decode the mean through the frozen shared readout without sampling observation noise. Score hidden-probe MSE, mean over all origins and all 512 standardized probes. Report whole score, two predeclared score halves, equal-fish means and per-fish prediction gain 1-MSE_arm/MSE_linear. Descriptive multi-horizon open-loop MC means at 2,4,8,16 frames use 32 fixed-seed draws per origin and are not part of any gate.",
+    "primary_metric": "whole-score one-step hidden-probe MSE prediction gain relative to the linear arm"
+  },
+  "generation_scoring": {
+    "draws": 16,
+    "conditional_frames": 55,
+    "conditional_origins_per_fish": 16,
+    "seed": 20261209,
+    "stationary_frames": 360,
+    "stationary_burnin_frames": 120,
+    "seed_rule": "For every rollout ensemble use default_rng(SeedSequence([seed, fish_index, arm_index, rollout_kind, origin_or_zero])) where rollout_kind is 0 for conditional and 1 for stationary; use fixed integer arm indices in the declared arm order. Each conditional origin and arm has a deterministic independent stream. No stream depends on heldout probes.",
+    "stationary_initial_rule": "For stationary free generation initialize x at the fit empirical mean vector and the uniform regime distribution, simulate stationary_burnin_frames frames from the fitted stochastic model, then retain stationary_frames frames. This is a long-run stability/distribution diagnostic, not a forecast. If any nonfinite state occurs, mark that arm/fish stationary generation invalid and retain the failure.",
+    "decode_rule": "Decode every latent rollout frame through the frozen shared readout and add independent Gaussian diagonal observation noise with the shared fit R. Score standardized hidden-probe paths only.",
+    "metric_rule": "Use the PG2 lineage definitions exactly: RMS amplitude; RMSE of time-centered spatial covariance on the first 16 probes; RMSE of time-centered lag covariance at lags 2,9,18 frames; per-channel centered ACF RMSE; unbiased dimension-normalized path energy score path_es using 16 draws and one truth window; total variation of unit-mass non-DC Hann periodogram on the first 16 probes; tail_rate fraction of absolute standardized values above 5.0 and reference_tail_rate; ensemble mean path MSE named mse and mean per-draw path MSE named mean_draw_mse. Use epsilon variance floor 1e-12.",
+    "primary_metric": "mean conditional path_es over the 16 conditional generation windows; report all metrics per window and their equal-window means. Stationary metrics are descriptive stability evidence and do not enter promotion."
+  },
+  "decision": {
+    "unit": "Fish. Every gate requires both fish unless a row explicitly says otherwise. Report both fish individually, score halves, and equal-fish means. Missing support is unresolved, never evidence of absence.",
+    "generation_gain": "generation_gain_arm = 1 - conditional_path_es_arm / conditional_path_es_linear, computed per fish and as the equal-fish mean of per-fish gains. Prediction gain is 1 - prediction_mse_arm / prediction_mse_linear likewise.",
+    "thresholds": {
+      "min_generation_gain_fraction": 0.01,
+      "equivalence_abs_generation_gain_difference": 0.005,
+      "min_prediction_gain_fraction": 0.01,
+      "generation_worsening_fraction": -0.01
+    },
+    "operational_rows": [
+      {"result_zh": "Switching mean 与 rSLDS 相当", "action_zh": "优先非平稳均值模型", "operation": "If switch_mean and rslds are both valid, both have both-fish generation gain at least 0.01, and the absolute difference of their equal-fish generation gains is at most 0.005, record row active."},
+      {"result_zh": "Switching Q 获得主要生成收益", "action_zh": "优先状态依赖扩散", "operation": "If switch_cov is valid and its equal-fish generation gain is at least 0.01 and strictly exceeds every other valid non-linear candidate arm by more than 0.005, record row active; ties within 0.005 make the benefit non-unique and the row inactive."},
+      {"result_zh": "SLDS 明显超过线性模型", "action_zh": "支持进一步研究切换动力学", "operation": "If slds is valid and its both-fish generation gain is at least 0.01, record row active."},
+      {"result_zh": "rSLDS 超过匹配 SLDS", "action_zh": "支持状态依赖切换", "operation": "If rslds and slds are valid and the equal-fish generation gain of rslds exceeds that of slds by more than 0.005, record row active."},
+      {"result_zh": "平滑非线性超过 rSLDS", "action_zh": "转向低秩非线性 SDE", "operation": "If smooth_nonlinear and rslds are valid and the equal-fish generation gain of smooth_nonlinear exceeds that of rslds by more than 0.005, record row active."},
+      {"result_zh": "预测改善但自由生成恶化", "action_zh": "仅保留预测器，不晋升生成器", "operation": "For any valid arm whose both-fish prediction gain is at least 0.01 while its both-fish generation gain is at most -0.01, record row active for that arm. Any active row blocks generator promotion for that arm but not predictor reporting."},
+      {"result_zh": "所有非线性候选均失败", "action_zh": "转向观测模型、统计支持度与闭合性诊断", "operation": "If every valid non-linear candidate arm fails both-fish generation gain 0.01 and both-fish prediction gain 0.01, or is unresolved, record row active. Validity failures count as failure for this fallback row only."}
+    ],
+    "interpretation_contract_verbatim": [
+      {"实验结果": "Switching mean 与 rSLDS 相当", "下一步": "优先非平稳均值模型"},
+      {"实验结果": "Switching Q 获得主要生成收益", "下一步": "优先状态依赖扩散"},
+      {"实验结果": "SLDS 明显超过线性模型", "下一步": "支持进一步研究切换动力学"},
+      {"实验结果": "rSLDS 超过匹配 SLDS", "下一步": "支持状态依赖切换"},
+      {"实验结果": "平滑非线性超过 rSLDS", "下一步": "转向低秩非线性 SDE"},
+      {"实验结果": "预测改善但自由生成恶化", "下一步": "仅保留预测器，不晋升生成器"},
+      {"实验结果": "所有非线性候选均失败", "下一步": "转向观测模型、统计支持度与闭合性诊断"}
+    ],
+    "synthesis": "Rows are evidence labels, not automatic promotion. The report must list every active row. If no row activates, report no mechanism discrimination. If rows conflict, state the conflict and choose no promotion. Generator consideration is allowed only for an arm with positive both-fish generation gain, no active prediction-improves-generation-worsens row, valid regime support, valid numerics and complete causality audits. Development-only; no Blind-6, no cross-cohort, no online or biological promotion claim."
+  },
+  "execution_preflight": {
+    "require_before_access": "A separately authorized execution lock must pin runner/tests, dependency versions and output path against this protocol, and pass scoped synthetic tests without empirical file access. No empirical preview may debug, tune or select any registered field.",
+    "prefix_cuts_relative_to_calibration_or_score": [256, 512, 768],
+    "prefix_cut_rule": "Each cut is the exclusive number of released frames counted from the beginning of that phase; compare all computable prediction values and generation initializations strictly before it. Rollout samples themselves must be bitwise identical for origins strictly before the cut.",
+    "poisons": ["NaN", 100000.0],
+    "tests": "Before empirical access, pass synthetic tests that recover the intended comparison signature in four mechanism worlds: additive switching mean, switching covariance, recurrent transition gating and smooth low-rank nonlinearity; verify exact forward-backward normalization and transition-count identities, positive-definite covariance floors, deterministic seeds, admission denial, embargo denial, disjoint panels, target-release ordering, and bitwise causality under truncation and future context/probe poisoning.",
+    "archive": "Persist only the synthetic-test receipts and real NL1 comparison artifact permitted by the execution seal, with protocol/code hashes, runtime pins, slice ledger, selected K, convergence, regime support, per-origin/per-window scores and failure evidence. No raw probe trajectories. Open output exclusively; refuse overwrite, repeats for tuning, excluded fish, or fallback results."
+  },
+  "scope": {"operation": "protocol_seal_only", "real_signal_access_authorized_by_this_seal": false, "blind_6": false, "other_cohorts": false, "promotion": "none"},
+  "artifacts": {"future_execution_lock": "results/magi_hg/nl1_zebrafish_mechanisms_v1_execution_lock.json", "future_result": "results/magi_hg/nl1_zebrafish_mechanisms_v1_results.json"}
+}

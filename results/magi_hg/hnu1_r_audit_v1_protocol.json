@@ -1,0 +1,218 @@
+{
+  "schema": "magi_hg.hnu1_r_audit.protocol.v1",
+  "lane": "hnu1_r_audit_session_order_donor_dependence_extraction_fidelity",
+  "scope": "Preregistered offline audit of frozen HNU1-R scorer/extractor: G1 session-order indirect evidence (G1a QC trend, G1b AR(1) adjacency structure, G1c literature anchor PENDING), G2 causal-split static review + synthetic replay (G2a LOO-session exclusion, G2b K=1 prefix causality, G2c local window index arithmetic, G2d CRN seed structure), G3 donor-dependence replay (pre-registered downsampled single cell K=4, B=120s, H1_student_t_cv, corr_swap only), G4 extraction fidelity (cache integrity, dice/coverage stability, dummy-TR/tSNR static review). Audit-only: scored=false, promotion=none.",
+  "scored": false,
+  "retrospective": true,
+  "promotion": "none",
+  "parents": {
+    "hnu1_r_protocol": {
+      "path": "results/magi_hg/hnu1_r_v1_protocol.json",
+      "sha256": "ff0aad87103e4b3c34aa9162861569270fd1ffb2613c695fa12783fb139bc9af"
+    },
+    "hnu1_r_manifest": {
+      "path": "results/magi_hg/hnu1_r_v1_manifest.json",
+      "sha256": "710fc6e1660609c929f75926ca8af3f5866a29dd35856e0e0b2026c097965ec0"
+    },
+    "audit_spec": {
+      "path": "docs/MAGI_HG_HNU1_R_AUDIT.zh-CN.md",
+      "sha256": "12f316b5eb6138b3cd5335d171109cd071c553e53ff88cd4a36224c228b6067a"
+    }
+  },
+  "pinned_hnu1_r_protocol_sha256": "ff0aad87103e4b3c34aa9162861569270fd1ffb2613c695fa12783fb139bc9af",
+  "cohort": {
+    "n_subjects_total": 30,
+    "g1_g4_subjects": "all 30 manifest subjects (26 unseen primary + 4 dev excluded from primary)",
+    "g3_subjects": "completed unseen primary subjects only (LOO donor pool)",
+    "sessions": [
+      "ses-1",
+      "ses-2",
+      "ses-3",
+      "ses-4",
+      "ses-5",
+      "ses-6",
+      "ses-7",
+      "ses-8",
+      "ses-9",
+      "ses-10"
+    ]
+  },
+  "permutation": {
+    "n_perm": 1000,
+    "g1a_seed": 20261294,
+    "g1b_seed": 20261295,
+    "g3_seed": 20261296,
+    "g1a_scheme": "within-subject independent session-label permutation (rng.permuted along session axis)",
+    "g1b_scheme": "within-subject independent session-label permutation of AR(1) correlation matrices",
+    "g3_scheme": "donor-label permutation for G3b; within-receiver donor permutation for G3c"
+  },
+  "G3_downsampled_scope": {
+    "family": "H1_student_t_cv",
+    "base_cov": "corr_swap",
+    "k_hist": 4,
+    "budget_s": 120,
+    "origins": [
+      150,
+      175,
+      200,
+      225,
+      250,
+      275
+    ],
+    "target_sessions": [
+      "ses-9",
+      "ses-10"
+    ],
+    "rationale": "Full grid replay exceeds 2h CPU budget; single pre-registered reference cell captures donor dependence."
+  },
+  "gates": {
+    "G1": {
+      "metrics": [
+        "fd_mean",
+        "tsnr_mriqc",
+        "causal_tsnr_median",
+        "covered_parcels_ge5vox"
+      ],
+      "g1a_abs_rho_min": 0.3,
+      "g1a_perm_p_max": 0.01,
+      "g1b_perm_p_max": 0.05,
+      "n_perm": 1000,
+      "g1a_seed": 20261294,
+      "g1b_seed": 20261295,
+      "g1a_statistic": "within-subject z-scored metric pooled over complete subjects (30x10), Spearman against session index 1..10; permutation shuffles session labels independently within each subject (1000 draws), two-sided p; also reports subject-mean session-index Spearman, per-subject Spearman signs and two-sided binomial sign test.",
+      "g1b_statistic": "per-subject AR(1) innovation correlation matrices (scorer _fit_session_ar1_corr), pairwise Frobenius distances; statistic = mean adjacent (distance 1) minus mean nonadjacent (distance >=2), averaged over subjects; within-subject independent session-label permutation 1000 draws, one-sided p (adjacent closer => negative contrast).",
+      "g1c": {
+        "status": "FINAL",
+        "note": "literature anchor finalized by parent agent 2026-12-16; side evidence only, not used for gate decision.",
+        "literature_anchor": {
+          "status": "FINAL",
+          "verified_utc": "2026-12-16",
+          "verified_before_freeze": true,
+          "sources": [
+            {
+              "citation": "Chen et al. 2015, PLoS ONE 10(12):e0144973, PMC4694646",
+              "title": "Individual Variability and Test-Retest Reliability Revealed by Ten Repeated Resting-State Brain Scans over One Month",
+              "quote": "each participant [underwent] an rfMRI scanning session every 2-3 days, resulting in ten repeated measurements"
+            },
+            {
+              "citation": "CoRR official HNU-1 data description (fcon_1000.projects.nitrc.org/indi/CoRR/html/hnu_1.html)",
+              "quote": "ten scans across one month, one scan every [2-3 days]"
+            }
+          ],
+          "excerpt_from_spec": "(i) Chen et al. 2015, PLoS ONE 10(12):e0144973「Individual Variability and Test-Retest Reliability Revealed by Ten Repeated Resting-State Brain Scans over One Month」（PMC4694646）明确描述 \"each participant [underwent] an rfMRI scanning session every 2–3 days, resulting in ten repeated measurements\" —— 一月纵向设计、会话间隔 2–3 天；(ii) CoRR 官方 HNU 数据描述（fcon_1000.projects.nitrc.org/indi/CoRR/html/hnu_1.html）同述 \"ten scans across one month, one scan every [2–3 days]\"。论文全文按 scan/session 编号 1..10 叙述并以编号序做重测信度分析（未见任何编号乱序提示）；BIDS 发布版扫描文件名 ses-1..ses-10 继承该编号。",
+          "conclusion": "文献旁证支持 ses-编号即采集时序（弱证据——协议级设计描述，非逐扫描时间戳），编号乱序需假设发布管线额外重排，无动机与证据。",
+          "participates_in_gate": false
+        }
+      },
+      "gate_rule": "pass if G1a trend supported OR G1b adjacency supported; else undetermined (never violation)."
+    },
+    "G2": {
+      "g2a": {
+        "seed": 20261297,
+        "parcels": 6,
+        "T": 80,
+        "budget_tr": 20,
+        "eval_origins": [
+          30,
+          40,
+          50
+        ],
+        "h_tr": 2,
+        "nu_grid": [
+          4.0,
+          16.0,
+          60.0
+        ],
+        "scale_bounds": [
+          0.1,
+          10.0
+        ],
+        "marker_constant": 3.14159
+      },
+      "g2b": {
+        "seed": 20261298,
+        "parcels": 5,
+        "T": 140,
+        "budget_tr": 150,
+        "eval_origins": [
+          150,
+          175
+        ],
+        "h_tr": 4,
+        "nu_grid": [
+          4.0,
+          16.0,
+          60.0
+        ],
+        "scale_bounds": [
+          0.1,
+          10.0
+        ],
+        "prefix_end": 120,
+        "calibration_origins": [
+          60,
+          90,
+          120
+        ],
+        "earliest_eval_origin": 150
+      },
+      "g2c": {
+        "seed": 20261299,
+        "parcels": 6,
+        "T": 80,
+        "budget_tr": 20,
+        "o_t": 30,
+        "h_tr": 4,
+        "ctx_tr": 27,
+        "probe_ctx_tr": 999
+      },
+      "g2d": {
+        "seed": 20261300,
+        "parcels": 8,
+        "draw_pairs": 8,
+        "h_tr": 4,
+        "s_idx": 0,
+        "t_idx": 1,
+        "k_hist": 4,
+        "b_s": 120,
+        "o_t": 150,
+        "nu_a": 6.0,
+        "nu_b": 16.0
+      },
+      "gate_rule": "pass if no leakage and window/index arithmetic correct; flag localizes any failed subgate."
+    },
+    "G3": {
+      "family": "H1_student_t_cv",
+      "base_cov": "corr_swap",
+      "k_hist": 4,
+      "budget_s": 120,
+      "min_subjects": 4,
+      "g3a_max_influence_share": 0.2,
+      "g3b_abs_rho_min": 0.4,
+      "g3b_perm_p_max": 0.05,
+      "g3c_rho_min": 0.4,
+      "g3c_perm_p_max": 0.05,
+      "n_perm": 1000,
+      "perm_seed": 20261296,
+      "subjects": "unseen_primary_completed",
+      "budget_note": "Pre-registered downsampled single-cell replay: K=4, B=120s, H1_student_t_cv, corr_swap donor scoring over shared_eval_origins x target_sessions.",
+      "g3a_influence_definition": "loo_effect_d = mean_over_receivers(mean_over_donors_except_d_if_applicable(joint_nll)) - global_equal_weight_mean_corr_swap_joint_nll; influence_share_d = |loo_effect_d| / sum_j |loo_effect_j|; flag if max share > 0.20.",
+      "g3b_definition": "donor QC = mean over K=4 history sessions of fd_mean, tsnr_mriqc, causal_tsnr_median; Spearman(qc, donor_advantage=loo_effect and |loo_effect|) with 1000 global donor-label permutations; flag if |rho|>0.40 and two-sided perm p<0.05 for either.",
+      "g3c_definition": "pair-level Spearman(Frobenius||R_receiver-R_donor||, joint_nll(receiver,donor)) over ordered pairs, within-receiver donor-label permutation one-sided positive p; flag if rho>0.40 and p<0.05.",
+      "gate_rule": "flag if max single-donor LOO influence share > 0.20 (G3a), or quality-vs-influence |rho| > 0.40 with permutation p < 0.05 (G3b), or Frobenius distance-vs-nll rho > 0.40 with one-sided permutation p < 0.05 (G3c); undetermined if fewer than min_subjects completed unseen primary subjects."
+    },
+    "G4": {
+      "min_covered_parcels_ge5vox": 95,
+      "min_epi0_dice_after": 0.75,
+      "max_subject_median_dice_drop": 0.1,
+      "require_dice_after_ge_before": true,
+      "min_clean_trs": 279,
+      "stream_sha_receipts_expected": true,
+      "gate_rule": "pass if all 30 subjects x 10 sessions cache integrity + manifest alignment verified, no flagged alignment session, and static dummy-TR/tSNR review clean; flag lists problem sessions/issues; undetermined if cache incomplete."
+    }
+  },
+  "runtime_budget_cpu_hours_max": 2,
+  "artifacts": {
+    "results": "results/magi_hg/hnu1_r_audit_v1_results.json"
+  }
+}

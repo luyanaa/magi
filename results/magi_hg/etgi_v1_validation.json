@@ -1,0 +1,1722 @@
+{
+ "all_checks_pass": true,
+ "all_finite": true,
+ "amei_p1_freegen": false,
+ "amei_p1_status": "HOLD",
+ "baseline_commit": "7f3d0b4c4c2f218d54f75bbbae8759eb5794a372",
+ "checks": {
+  "artifacts_structural_ok": true,
+  "blocked_chain_ok": true,
+  "c2_cells_ok": true,
+  "core_files_ok": true,
+  "design_file_unchanged": true,
+  "historical_ok": true,
+  "protocol_file_unchanged": true,
+  "protocol_frozen_ok": true,
+  "protocol_ok": true,
+  "raw_nonfinite_zero": true,
+  "score_all_finite_ok": true,
+  "score_artifacts_match": true,
+  "score_c2_cells_match": true,
+  "score_compliance_match_protocol": true,
+  "score_core_files_match": true,
+  "score_design_sha_match": true,
+  "score_expected_blocked_match": true,
+  "score_explicit_none_count_ok": true,
+  "score_file_unchanged": true,
+  "score_frozen_checks_after_ok": true,
+  "score_gate_pass_match": true,
+  "score_historical_match": true,
+  "score_protocol_ok_match": true,
+  "score_protocol_sha_match": true,
+  "score_raw_nonfinite_zero": true,
+  "score_raw_scan_match": true,
+  "score_schema_ok": true,
+  "score_stage_gates_match": true,
+  "score_top_flags_ok": true
+ },
+ "created_utc": "2026-12-21T05:25:18Z",
+ "design_path": "docs/MAGI_HG_ETGI_V1_DESIGN.zh-CN.md",
+ "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+ "details": {
+  "design_state_after": {
+   "exists": true,
+   "path": "docs/MAGI_HG_ETGI_V1_DESIGN.zh-CN.md",
+   "sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+   "size": 61557
+  },
+  "design_state_before": {
+   "exists": true,
+   "path": "docs/MAGI_HG_ETGI_V1_DESIGN.zh-CN.md",
+   "sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+   "size": 61557
+  },
+  "protocol_state_after": {
+   "exists": true,
+   "path": "results/magi_hg/etgi_v1_protocol.json",
+   "sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+   "size": 18789
+  },
+  "protocol_state_before": {
+   "exists": true,
+   "path": "results/magi_hg/etgi_v1_protocol.json",
+   "sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+   "size": 18789
+  },
+  "recomputed_summary": {
+   "all_gates_true": false,
+   "artifact_errors": {
+    "A": [],
+    "B": [],
+    "C": [],
+    "D": [],
+    "E": [],
+    "F": [],
+    "G": []
+   },
+   "artifacts": {
+    "A": {
+     "all_finite": true,
+     "blocked": false,
+     "blocked_by": [],
+     "blocked_flags": {},
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": true,
+     "gates": {
+      "all_numeric_finite": true,
+      "all_ok": true,
+      "alpha_unit_ok": true,
+      "bootstrap_complete": true,
+      "complete_72": true,
+      "correlations_complete_finite": true,
+      "gh_cross_ok": true,
+      "identity_ok": true,
+      "match_ok": true,
+      "softplus_bound_ok_nb_r1": true,
+      "softplus_bound_ok_poisson": true
+     },
+     "path": "results/magi_hg/etgi_v1_a_transfer.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.a_transfer.v1",
+     "sha256": "88f01aa352cc2c154902fd0e5312deecefb2e3d24f0100b9ac83bd8f15c8adf1",
+     "stage": "A"
+    },
+    "B": {
+     "all_finite": true,
+     "blocked": false,
+     "blocked_by": [],
+     "blocked_flags": {
+      "blocked_by_a_gate": false
+     },
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": true,
+     "gates": {
+      "all_finite": true,
+      "all_ok": true,
+      "archive_sha_ok": true,
+      "clamp_attribution_reported": true,
+      "fresh_covariance_lag_finite": true,
+      "pit_illegal_zero": true,
+      "protocol_frozen": true,
+      "reproduction_all_finite": true,
+      "reproduction_counts_exact": true,
+      "reproduction_fields_complete_tol": true,
+      "scan_all_finite": true,
+      "scan_complete": true,
+      "sensitivity_order_repro_finite": true
+     },
+     "path": "results/magi_hg/etgi_v1_b_clamp.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.b_clamp.v1",
+     "sha256": "3ccd9af5702a3999c8a3bce9e057abdf275a0f6bb751858e6a67fb49e6cf42d5",
+     "stage": "B"
+    },
+    "C": {
+     "all_finite": false,
+     "blocked": false,
+     "blocked_by": [],
+     "blocked_flags": {
+      "blocked_by_a_gate": false,
+      "blocked_by_b_gate": false
+     },
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": false,
+     "gates": {
+      "all_ok": false,
+      "c1_conditional_mean_finite": true,
+      "c1_consistency_all_ok": true,
+      "c1_profile_complete": true,
+      "c2_all_finite": false,
+      "c2_all_fits_converged_kkt": false,
+      "j3_complete": true
+     },
+     "path": "results/magi_hg/etgi_v1_c_emission.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.c_emission.v1",
+     "sha256": "c138ecc6e5ae4c1aad2449e0e7db393064892f639bb7b6e9a91da9f127bb0569",
+     "stage": "C"
+    },
+    "D": {
+     "all_finite": true,
+     "blocked": true,
+     "blocked_by": [
+      "C"
+     ],
+     "blocked_flags": {
+      "blocked_by_a_gate": false,
+      "blocked_by_b_gate": false,
+      "blocked_by_c_gate": true
+     },
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": false,
+     "gates": {
+      "all_ok": false,
+      "blocked_by_c_gate": true
+     },
+     "path": "results/magi_hg/etgi_v1_d_synthetic.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.d_synthetic.v1",
+     "sha256": "4dbe8d589d3dfff5c1b4b75fec0423e992606f28c96a9dd3645ec8708e1db815",
+     "stage": "D"
+    },
+    "E": {
+     "all_finite": true,
+     "blocked": true,
+     "blocked_by": [
+      "D"
+     ],
+     "blocked_flags": {
+      "blocked_by_c_gate": false,
+      "blocked_by_d_gate": true
+     },
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": false,
+     "gates": {
+      "all_ok": false,
+      "blocked_by_d_gate": true
+     },
+     "path": "results/magi_hg/etgi_v1_e_fit.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.e_fit.v1",
+     "sha256": "473a1f886b26563937929d6081169bd3d3ba92389a1b97779c59e204789b3ce5",
+     "stage": "E"
+    },
+    "F": {
+     "all_finite": true,
+     "blocked": true,
+     "blocked_by": [
+      "D",
+      "E",
+      "C"
+     ],
+     "blocked_flags": {
+      "blocked_by_c_gate": true,
+      "blocked_by_d_gate": true,
+      "blocked_by_e_gate": true
+     },
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": false,
+     "gates": {
+      "all_ok": false,
+      "blocked_by_c_gate": true,
+      "blocked_by_d_gate": true,
+      "blocked_by_e_gate": true
+     },
+     "path": "results/magi_hg/etgi_v1_f_fit.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.f_fit.v1",
+     "sha256": "4d738c2a17a61abb186da16cc2439fd2f56f4ac495aa6d4373c9ec1169521e56",
+     "stage": "F"
+    },
+    "G": {
+     "all_finite": true,
+     "blocked": true,
+     "blocked_by": [
+      "F"
+     ],
+     "blocked_flags": {
+      "blocked_by_f_gate": true
+     },
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": false,
+     "gates": {
+      "all_ok": false,
+      "blocked_by_f_gate": true
+     },
+     "path": "results/magi_hg/etgi_v1_g_eval.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.g_eval.v1",
+     "sha256": "99df45b1324c16ab0f1d152f578003dd2cbe80379f81f4f4eafa8dc989937f0e",
+     "stage": "G"
+    }
+   },
+   "blocked_chain_ok": true,
+   "c2_cells": {
+    "c2_cells_ok": true,
+    "cells": {
+     "CSH_ZAD_029": {
+      "all_finite": false,
+      "animal": "CSH_ZAD_029",
+      "errors": [],
+      "exists": true,
+      "finite_ok": true,
+      "models_bad": [
+       "baseline_exp_poisson",
+       "selected"
+      ],
+      "models_ok": false,
+      "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_CSH_ZAD_029.json",
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "schema": "magi_hg.etgi_v1.c2_cell.v1",
+      "sha256": "f6f356760d97aaff80d42d04b74462bb8f21ff368293f139d5189cfaa35b69a3"
+     },
+     "KS094": {
+      "all_finite": false,
+      "animal": "KS094",
+      "errors": [],
+      "exists": true,
+      "finite_ok": true,
+      "models_bad": [
+       "baseline_exp_poisson",
+       "selected"
+      ],
+      "models_ok": false,
+      "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_KS094.json",
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "schema": "magi_hg.etgi_v1.c2_cell.v1",
+      "sha256": "ec4a097f7d0f7e4146c3c5f2f66f2552a9dd2b9cc171db29545eb1105254b1c1"
+     },
+     "UCLA034": {
+      "all_finite": false,
+      "animal": "UCLA034",
+      "errors": [],
+      "exists": true,
+      "finite_ok": true,
+      "models_bad": [
+       "selected"
+      ],
+      "models_ok": false,
+      "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_UCLA034.json",
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "schema": "magi_hg.etgi_v1.c2_cell.v1",
+      "sha256": "5eb550969dba47646997b877ee8aa1449c888bd2b284ea1a800f76f79e5c071f"
+     },
+     "ZFM-02373": {
+      "all_finite": false,
+      "animal": "ZFM-02373",
+      "errors": [],
+      "exists": true,
+      "finite_ok": true,
+      "models_bad": [
+       "selected"
+      ],
+      "models_ok": false,
+      "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_ZFM-02373.json",
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "schema": "magi_hg.etgi_v1.c2_cell.v1",
+      "sha256": "ff1a9511398a9b1a194763ca5e614c3889ac0c12523bde6fab515e3b4fd5af63"
+     },
+     "ZM_2240": {
+      "all_finite": true,
+      "animal": "ZM_2240",
+      "errors": [],
+      "exists": true,
+      "finite_ok": true,
+      "models_bad": [],
+      "models_ok": true,
+      "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_ZM_2240.json",
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "schema": "magi_hg.etgi_v1.c2_cell.v1",
+      "sha256": "3af304d44217d48f081cd71f44863d38946a18a5cb53d80733086a2b887764a9"
+     },
+     "ZM_2241": {
+      "all_finite": false,
+      "animal": "ZM_2241",
+      "errors": [],
+      "exists": true,
+      "finite_ok": true,
+      "models_bad": [
+       "selected"
+      ],
+      "models_ok": false,
+      "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_ZM_2241.json",
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "schema": "magi_hg.etgi_v1.c2_cell.v1",
+      "sha256": "99b4e7e72553d43870c20d3dd80b70a3c1c760cbe836ea9567e5cb6bdba511f1"
+     }
+    },
+    "errors": [],
+    "note": null,
+    "raw_nonfinite_count": 0,
+    "raw_nonfinite_tokens": {}
+   },
+   "core_files": {
+    "all_ok": true,
+    "entries": {
+     "experiments/magi_hg_round/etgi_v1_a_transfer.py": {
+      "actual_sha256": "f13954d1010681815540cd21b965f238a2292c84de1a41c3f9b435c85df6a517",
+      "exists": true,
+      "expected_sha256": "f13954d1010681815540cd21b965f238a2292c84de1a41c3f9b435c85df6a517",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_b_clamp.py": {
+      "actual_sha256": "a3ff9627bc261d133a91c0374627f2be755bc8a2b2b6efe2e74d17de717b0a26",
+      "exists": true,
+      "expected_sha256": "a3ff9627bc261d133a91c0374627f2be755bc8a2b2b6efe2e74d17de717b0a26",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_c_emission.py": {
+      "actual_sha256": "1ac38546d35ed38ebb9703d14ff4df160f3b70cb9069e972212dd6a93b8b5740",
+      "exists": true,
+      "expected_sha256": "1ac38546d35ed38ebb9703d14ff4df160f3b70cb9069e972212dd6a93b8b5740",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_common.py": {
+      "actual_sha256": "d7e395ec9388df1d3aceb15c46f99685fd8e2022e3303216c9b9f108807dca3d",
+      "exists": true,
+      "expected_sha256": "d7e395ec9388df1d3aceb15c46f99685fd8e2022e3303216c9b9f108807dca3d",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_d_synthetic.py": {
+      "actual_sha256": "05ee60684cf0ce4380a1040bf47bbdb5f372d373bc7884ac02338c55f6f31212",
+      "exists": true,
+      "expected_sha256": "05ee60684cf0ce4380a1040bf47bbdb5f372d373bc7884ac02338c55f6f31212",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_e_fit.py": {
+      "actual_sha256": "103121959ab081c0398bb414eb81b8c092a6368a0ce6c5161c4329cee09f5c81",
+      "exists": true,
+      "expected_sha256": "103121959ab081c0398bb414eb81b8c092a6368a0ce6c5161c4329cee09f5c81",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_f_fit.py": {
+      "actual_sha256": "ab0d0e33e92d4d202df43841ec477450d24dbc08c6f57665f4117804b8eae25c",
+      "exists": true,
+      "expected_sha256": "ab0d0e33e92d4d202df43841ec477450d24dbc08c6f57665f4117804b8eae25c",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_g_eval.py": {
+      "actual_sha256": "971b3c3b089ebb4670c53445f1c31e90ff118cc8775511541839068574e6063b",
+      "exists": true,
+      "expected_sha256": "971b3c3b089ebb4670c53445f1c31e90ff118cc8775511541839068574e6063b",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_laplace.py": {
+      "actual_sha256": "24640a3d7b61cc7f41b788f48045d83e0d752dd4117f92faa2a123efd6d8c8bb",
+      "exists": true,
+      "expected_sha256": "24640a3d7b61cc7f41b788f48045d83e0d752dd4117f92faa2a123efd6d8c8bb",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_score.py": {
+      "actual_sha256": "c3b42d593a12cab9d1624c6e176c4fad9b373ff086ec7d08290dc923fe18d1f3",
+      "exists": true,
+      "expected_sha256": "c3b42d593a12cab9d1624c6e176c4fad9b373ff086ec7d08290dc923fe18d1f3",
+      "sha_ok": true
+     },
+     "scripts/magi_hg_etgi_v1_freeze_protocol.py": {
+      "actual_sha256": "b4ee8c9e74e487f30c0e307abcd8e35de37c1ec205bc5942f2a7cd64a54de37f",
+      "exists": true,
+      "expected_sha256": "b4ee8c9e74e487f30c0e307abcd8e35de37c1ec205bc5942f2a7cd64a54de37f",
+      "sha_ok": true
+     }
+    },
+    "errors": []
+   },
+   "core_files_ok": true,
+   "expected_blocked_flags": {
+    "A": {},
+    "B": {
+     "blocked_by_a_gate": false
+    },
+    "C": {
+     "blocked_by_a_gate": false,
+     "blocked_by_b_gate": false
+    },
+    "D": {
+     "blocked_by_a_gate": false,
+     "blocked_by_b_gate": false,
+     "blocked_by_c_gate": true
+    },
+    "E": {
+     "blocked_by_c_gate": false,
+     "blocked_by_d_gate": true
+    },
+    "F": {
+     "blocked_by_c_gate": true,
+     "blocked_by_d_gate": true,
+     "blocked_by_e_gate": true
+    },
+    "G": {
+     "blocked_by_f_gate": true
+    }
+   },
+   "gate_pass": false,
+   "gates": {
+    "A": true,
+    "B": true,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": false,
+    "G": false
+   },
+   "historical_ok": true,
+   "historical_preservation": {
+    "all_ok": true,
+    "entries": {
+     "docs/MAGI_HG_ANALYTIC_MOMENT_EMISSION_IDENTIFICATION_DESIGN.zh-CN.md": {
+      "exists": true,
+      "expected_sha256": "c2f01434196bba73395b5ef9bc498c75d9940514bc4b0d0065feaa76989e2afc",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": false,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "c2f01434196bba73395b5ef9bc498c75d9940514bc4b0d0065feaa76989e2afc",
+      "sha_ok": true
+     },
+     "docs/MAGI_HG_STOCHASTIC_TAIL_COVARIANCE_AUDIT_DESIGN.zh-CN.md": {
+      "exists": true,
+      "expected_sha256": "43bbf4ac9baedc25d3716a353ef3374959ab892e189df258191581dda8cde822",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": false,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "43bbf4ac9baedc25d3716a353ef3374959ab892e189df258191581dda8cde822",
+      "sha_ok": true
+     },
+     "results/magi_hg/amei_v1_protocol.json": {
+      "exists": true,
+      "expected_sha256": "3884293c8258f133272f311eed3c5e57b3bab6e8843c66b7ca0fbf9b745f722c",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "3884293c8258f133272f311eed3c5e57b3bab6e8843c66b7ca0fbf9b745f722c",
+      "sha_ok": true
+     },
+     "results/magi_hg/amei_v1_score.json": {
+      "exists": true,
+      "expected_sha256": "61b72539845e0123d5b378a61477652ee292fe0c8d7faa54c62a1cb2864c09a1",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "61b72539845e0123d5b378a61477652ee292fe0c8d7faa54c62a1cb2864c09a1",
+      "sha_ok": true
+     },
+     "results/magi_hg/amei_v1_validation.json": {
+      "exists": true,
+      "expected_sha256": "2fe4500d25225b9ccafbc4d7e4d6adae1cd3e04d44af2e6fb1e1fcf269a2ef70",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "2fe4500d25225b9ccafbc4d7e4d6adae1cd3e04d44af2e6fb1e1fcf269a2ef70",
+      "sha_ok": true
+     },
+     "results/magi_hg/nrc_bridge_b2_score.json": {
+      "exists": true,
+      "expected_sha256": "d0f74d8664cb3b6f39403f3e28f5337b4bb2dce6991dca9fe2e2073af6211ae7",
+      "fail_gate_values": {
+       "B2-GH": false
+      },
+      "fail_gates": [
+       "B2-GH"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "d0f74d8664cb3b6f39403f3e28f5337b4bb2dce6991dca9fe2e2073af6211ae7",
+      "sha_ok": true
+     },
+     "results/magi_hg/nrc_bridge_b4_score.json": {
+      "exists": true,
+      "expected_sha256": "3fb35e52fc53f202d87b0de6505b877e721d65b5d48a9cfa641a4a99bedb5576",
+      "fail_gate_values": {
+       "B4-MARGINAL": false
+      },
+      "fail_gates": [
+       "B4-MARGINAL"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "3fb35e52fc53f202d87b0de6505b877e721d65b5d48a9cfa641a4a99bedb5576",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0d_quadrature_tail_audit_score.json": {
+      "exists": true,
+      "expected_sha256": "4d88a4da99d2f2ce48c5772952102241f669f0b937e55ae42189ca33d25c1e36",
+      "fail_gate_values": {
+       "G-ARCHIVE": false,
+       "G-QUAD": false,
+       "G-QUAD-XCHECK": false,
+       "G-TAIL": false
+      },
+      "fail_gates": [
+       "G-ARCHIVE",
+       "G-QUAD",
+       "G-QUAD-XCHECK",
+       "G-TAIL"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "4d88a4da99d2f2ce48c5772952102241f669f0b937e55ae42189ca33d25c1e36",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0d_v2_quadrature_tail_audit_score.json": {
+      "exists": true,
+      "expected_sha256": "986dab7c4a7470aa2f13d784c898fe8024aa39ab38bd94ab902909a3aaf44b67",
+      "fail_gate_values": {
+       "D2-ARCHIVE": false,
+       "D2-GH": false,
+       "D2-QUAD": false,
+       "D2-TAIL": false
+      },
+      "fail_gates": [
+       "D2-ARCHIVE",
+       "D2-GH",
+       "D2-QUAD",
+       "D2-TAIL"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "986dab7c4a7470aa2f13d784c898fe8024aa39ab38bd94ab902909a3aaf44b67",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0h_stationary_calibration_score.json": {
+      "exists": true,
+      "expected_sha256": "799945f404ddd0b2377528c05fc0b798ea2fc415f2e1d728408fc5145705d628",
+      "fail_gate_values": {
+       "H-CAL": false,
+       "H-VAR-ABS": false
+      },
+      "fail_gates": [
+       "H-CAL",
+       "H-VAR-ABS"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "799945f404ddd0b2377528c05fc0b798ea2fc415f2e1d728408fc5145705d628",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0i_laplace_direct_score.json": {
+      "exists": true,
+      "expected_sha256": "805009e2d2243ff5a8933559bb5d0e6bf847321f00cce9392fa5eb5a81c21ef3",
+      "fail_gate_values": {
+       "I-DATA": false,
+       "I-GRAD-FD": false
+      },
+      "fail_gates": [
+       "I-DATA",
+       "I-GRAD-FD"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "805009e2d2243ff5a8933559bb5d0e6bf847321f00cce9392fa5eb5a81c21ef3",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0k_nb_joint_r_score.json": {
+      "exists": true,
+      "expected_sha256": "83f73aa2c9180d5e04b47e99cae5dd894b529837a96e288a70578939f9cfbf1b",
+      "fail_gate_values": {
+       "K-JOINT-GAIN": false
+      },
+      "fail_gates": [
+       "K-JOINT-GAIN"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "83f73aa2c9180d5e04b47e99cae5dd894b529837a96e288a70578939f9cfbf1b",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0l_variance_decomposition_score.json": {
+      "exists": true,
+      "expected_sha256": "d216fe9206d8534c032cc328ca181605e54bca7a3c2e0767c6623c54c2187c9f",
+      "fail_gate_values": {
+       "L-GH": false
+      },
+      "fail_gates": [
+       "L-GH"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "d216fe9206d8534c032cc328ca181605e54bca7a3c2e0767c6623c54c2187c9f",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0m_stationary_generation_audit_score.json": {
+      "exists": true,
+      "expected_sha256": "52226ff07b10eefb2c240a6685abd9aa18a66e19a55a0f488c46077ab63d5633",
+      "fail_gate_values": {
+       "M-GH": false,
+       "M-MC": false,
+       "M-SLOW": false
+      },
+      "fail_gates": [
+       "M-GH",
+       "M-MC",
+       "M-SLOW"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "52226ff07b10eefb2c240a6685abd9aa18a66e19a55a0f488c46077ab63d5633",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0n_gauge_whitening_score.json": {
+      "exists": true,
+      "expected_sha256": "c15aa507272f24298dfd6f8f1d9d1066d6fc67d100b71d78dbff0f3f712166e1",
+      "fail_gate_values": {
+       "N-EQUIV": false,
+       "N-WHITEN-GAIN": false
+      },
+      "fail_gates": [
+       "N-EQUIV",
+       "N-WHITEN-GAIN"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "c15aa507272f24298dfd6f8f1d9d1066d6fc67d100b71d78dbff0f3f712166e1",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0o_gradient_mode_audit_score.json": {
+      "exists": true,
+      "expected_sha256": "10854c10fde12bff3a57219a9b353ddd6b99f60a3e78b0e8df066afb59b874f0",
+      "fail_gate_values": {
+       "O-PROFILE": false
+      },
+      "fail_gates": [
+       "O-PROFILE"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "10854c10fde12bff3a57219a9b353ddd6b99f60a3e78b0e8df066afb59b874f0",
+      "sha_ok": true
+     },
+     "results/magi_hg/stca_v1_protocol.json": {
+      "exists": true,
+      "expected_sha256": "ff9906290b8d143463fefc868919d0eb2689cf0456beb5e56bac83cbbabbac3c",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "ff9906290b8d143463fefc868919d0eb2689cf0456beb5e56bac83cbbabbac3c",
+      "sha_ok": true
+     },
+     "results/magi_hg/stca_v1_score.json": {
+      "exists": true,
+      "expected_sha256": "97d7b91a40d3e1b08fa04144e9d559a85260898a06e7f537cd7db355faa6c1e1",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "97d7b91a40d3e1b08fa04144e9d559a85260898a06e7f537cd7db355faa6c1e1",
+      "sha_ok": true
+     },
+     "results/magi_hg/stca_v1_validation.json": {
+      "exists": true,
+      "expected_sha256": "a0ef1fb6913a63fe1df69a056aaf37b6c779af48afc67c2f769e2589c45cf200",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "a0ef1fb6913a63fe1df69a056aaf37b6c779af48afc67c2f769e2589c45cf200",
+      "sha_ok": true
+     }
+    },
+    "errors": [],
+    "map_ok": true,
+    "raw_nonfinite_count": 0,
+    "raw_nonfinite_tokens": {}
+   },
+   "protocol_errors": [],
+   "protocol_ok": true,
+   "raw_nonfinite_count": 0,
+   "raw_nonfinite_paths": [],
+   "stage_gates": {
+    "A": true,
+    "B": true,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": false,
+    "G": false
+   },
+   "upstream_gate_pass_for_chain": {
+    "A": true,
+    "B": true,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": false,
+    "G": false
+   }
+  },
+  "results_doc_present": true,
+  "score": {
+   "all_finite": true,
+   "all_gates_true": false,
+   "amei_p1_freegen": false,
+   "amei_p1_status": "HOLD",
+   "artifact_errors": {
+    "A": [],
+    "B": [],
+    "C": [],
+    "D": [],
+    "E": [],
+    "F": [],
+    "G": []
+   },
+   "artifacts": {
+    "A": {
+     "all_finite": true,
+     "blocked": false,
+     "blocked_by": [],
+     "blocked_flags": {},
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": true,
+     "gates": {
+      "all_numeric_finite": true,
+      "all_ok": true,
+      "alpha_unit_ok": true,
+      "bootstrap_complete": true,
+      "complete_72": true,
+      "correlations_complete_finite": true,
+      "gh_cross_ok": true,
+      "identity_ok": true,
+      "match_ok": true,
+      "softplus_bound_ok_nb_r1": true,
+      "softplus_bound_ok_poisson": true
+     },
+     "path": "results/magi_hg/etgi_v1_a_transfer.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.a_transfer.v1",
+     "sha256": "88f01aa352cc2c154902fd0e5312deecefb2e3d24f0100b9ac83bd8f15c8adf1",
+     "stage": "A"
+    },
+    "B": {
+     "all_finite": true,
+     "blocked": false,
+     "blocked_by": [],
+     "blocked_flags": {
+      "blocked_by_a_gate": false
+     },
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": true,
+     "gates": {
+      "all_finite": true,
+      "all_ok": true,
+      "archive_sha_ok": true,
+      "clamp_attribution_reported": true,
+      "fresh_covariance_lag_finite": true,
+      "pit_illegal_zero": true,
+      "protocol_frozen": true,
+      "reproduction_all_finite": true,
+      "reproduction_counts_exact": true,
+      "reproduction_fields_complete_tol": true,
+      "scan_all_finite": true,
+      "scan_complete": true,
+      "sensitivity_order_repro_finite": true
+     },
+     "path": "results/magi_hg/etgi_v1_b_clamp.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.b_clamp.v1",
+     "sha256": "3ccd9af5702a3999c8a3bce9e057abdf275a0f6bb751858e6a67fb49e6cf42d5",
+     "stage": "B"
+    },
+    "C": {
+     "all_finite": false,
+     "blocked": false,
+     "blocked_by": [],
+     "blocked_flags": {
+      "blocked_by_a_gate": false,
+      "blocked_by_b_gate": false
+     },
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": false,
+     "gates": {
+      "all_ok": false,
+      "c1_conditional_mean_finite": true,
+      "c1_consistency_all_ok": true,
+      "c1_profile_complete": true,
+      "c2_all_finite": false,
+      "c2_all_fits_converged_kkt": false,
+      "j3_complete": true
+     },
+     "path": "results/magi_hg/etgi_v1_c_emission.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.c_emission.v1",
+     "sha256": "c138ecc6e5ae4c1aad2449e0e7db393064892f639bb7b6e9a91da9f127bb0569",
+     "stage": "C"
+    },
+    "D": {
+     "all_finite": true,
+     "blocked": true,
+     "blocked_by": [
+      "C"
+     ],
+     "blocked_flags": {
+      "blocked_by_a_gate": false,
+      "blocked_by_b_gate": false,
+      "blocked_by_c_gate": true
+     },
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": false,
+     "gates": {
+      "all_ok": false,
+      "blocked_by_c_gate": true
+     },
+     "path": "results/magi_hg/etgi_v1_d_synthetic.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.d_synthetic.v1",
+     "sha256": "4dbe8d589d3dfff5c1b4b75fec0423e992606f28c96a9dd3645ec8708e1db815",
+     "stage": "D"
+    },
+    "E": {
+     "all_finite": true,
+     "blocked": true,
+     "blocked_by": [
+      "D"
+     ],
+     "blocked_flags": {
+      "blocked_by_c_gate": false,
+      "blocked_by_d_gate": true
+     },
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": false,
+     "gates": {
+      "all_ok": false,
+      "blocked_by_d_gate": true
+     },
+     "path": "results/magi_hg/etgi_v1_e_fit.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.e_fit.v1",
+     "sha256": "473a1f886b26563937929d6081169bd3d3ba92389a1b97779c59e204789b3ce5",
+     "stage": "E"
+    },
+    "F": {
+     "all_finite": true,
+     "blocked": true,
+     "blocked_by": [
+      "D",
+      "E",
+      "C"
+     ],
+     "blocked_flags": {
+      "blocked_by_c_gate": true,
+      "blocked_by_d_gate": true,
+      "blocked_by_e_gate": true
+     },
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": false,
+     "gates": {
+      "all_ok": false,
+      "blocked_by_c_gate": true,
+      "blocked_by_d_gate": true,
+      "blocked_by_e_gate": true
+     },
+     "path": "results/magi_hg/etgi_v1_f_fit.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.f_fit.v1",
+     "sha256": "4d738c2a17a61abb186da16cc2439fd2f56f4ac495aa6d4373c9ec1169521e56",
+     "stage": "F"
+    },
+    "G": {
+     "all_finite": true,
+     "blocked": true,
+     "blocked_by": [
+      "F"
+     ],
+     "blocked_flags": {
+      "blocked_by_f_gate": true
+     },
+     "errors": [],
+     "exists": true,
+     "finite_ok": true,
+     "gate_ok": false,
+     "gates": {
+      "all_ok": false,
+      "blocked_by_f_gate": true
+     },
+     "path": "results/magi_hg/etgi_v1_g_eval.json",
+     "raw_nonfinite_tokens": [],
+     "raw_parse_error": null,
+     "schema": "magi_hg.etgi_v1.g_eval.v1",
+     "sha256": "99df45b1324c16ab0f1d152f578003dd2cbe80379f81f4f4eafa8dc989937f0e",
+     "stage": "G"
+    }
+   },
+   "baseline_commit": "7f3d0b4c4c2f218d54f75bbbae8759eb5794a372",
+   "blocked_chain_ok": true,
+   "c2_cells": {
+    "c2_cells_ok": true,
+    "cells": {
+     "CSH_ZAD_029": {
+      "all_finite": false,
+      "animal": "CSH_ZAD_029",
+      "errors": [],
+      "exists": true,
+      "finite_ok": true,
+      "models_bad": [
+       "baseline_exp_poisson",
+       "selected"
+      ],
+      "models_ok": false,
+      "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_CSH_ZAD_029.json",
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "schema": "magi_hg.etgi_v1.c2_cell.v1",
+      "sha256": "f6f356760d97aaff80d42d04b74462bb8f21ff368293f139d5189cfaa35b69a3"
+     },
+     "KS094": {
+      "all_finite": false,
+      "animal": "KS094",
+      "errors": [],
+      "exists": true,
+      "finite_ok": true,
+      "models_bad": [
+       "baseline_exp_poisson",
+       "selected"
+      ],
+      "models_ok": false,
+      "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_KS094.json",
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "schema": "magi_hg.etgi_v1.c2_cell.v1",
+      "sha256": "ec4a097f7d0f7e4146c3c5f2f66f2552a9dd2b9cc171db29545eb1105254b1c1"
+     },
+     "UCLA034": {
+      "all_finite": false,
+      "animal": "UCLA034",
+      "errors": [],
+      "exists": true,
+      "finite_ok": true,
+      "models_bad": [
+       "selected"
+      ],
+      "models_ok": false,
+      "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_UCLA034.json",
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "schema": "magi_hg.etgi_v1.c2_cell.v1",
+      "sha256": "5eb550969dba47646997b877ee8aa1449c888bd2b284ea1a800f76f79e5c071f"
+     },
+     "ZFM-02373": {
+      "all_finite": false,
+      "animal": "ZFM-02373",
+      "errors": [],
+      "exists": true,
+      "finite_ok": true,
+      "models_bad": [
+       "selected"
+      ],
+      "models_ok": false,
+      "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_ZFM-02373.json",
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "schema": "magi_hg.etgi_v1.c2_cell.v1",
+      "sha256": "ff1a9511398a9b1a194763ca5e614c3889ac0c12523bde6fab515e3b4fd5af63"
+     },
+     "ZM_2240": {
+      "all_finite": true,
+      "animal": "ZM_2240",
+      "errors": [],
+      "exists": true,
+      "finite_ok": true,
+      "models_bad": [],
+      "models_ok": true,
+      "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_ZM_2240.json",
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "schema": "magi_hg.etgi_v1.c2_cell.v1",
+      "sha256": "3af304d44217d48f081cd71f44863d38946a18a5cb53d80733086a2b887764a9"
+     },
+     "ZM_2241": {
+      "all_finite": false,
+      "animal": "ZM_2241",
+      "errors": [],
+      "exists": true,
+      "finite_ok": true,
+      "models_bad": [
+       "selected"
+      ],
+      "models_ok": false,
+      "path": "results/magi_hg/etgi_v1_c2_cells/etgi_v1_c2_ZM_2241.json",
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "schema": "magi_hg.etgi_v1.c2_cell.v1",
+      "sha256": "99b4e7e72553d43870c20d3dd80b70a3c1c760cbe836ea9567e5cb6bdba511f1"
+     }
+    },
+    "errors": [],
+    "note": null,
+    "raw_nonfinite_count": 0,
+    "raw_nonfinite_tokens": {}
+   },
+   "core_files": {
+    "all_ok": true,
+    "entries": {
+     "experiments/magi_hg_round/etgi_v1_a_transfer.py": {
+      "actual_sha256": "f13954d1010681815540cd21b965f238a2292c84de1a41c3f9b435c85df6a517",
+      "exists": true,
+      "expected_sha256": "f13954d1010681815540cd21b965f238a2292c84de1a41c3f9b435c85df6a517",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_b_clamp.py": {
+      "actual_sha256": "a3ff9627bc261d133a91c0374627f2be755bc8a2b2b6efe2e74d17de717b0a26",
+      "exists": true,
+      "expected_sha256": "a3ff9627bc261d133a91c0374627f2be755bc8a2b2b6efe2e74d17de717b0a26",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_c_emission.py": {
+      "actual_sha256": "1ac38546d35ed38ebb9703d14ff4df160f3b70cb9069e972212dd6a93b8b5740",
+      "exists": true,
+      "expected_sha256": "1ac38546d35ed38ebb9703d14ff4df160f3b70cb9069e972212dd6a93b8b5740",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_common.py": {
+      "actual_sha256": "d7e395ec9388df1d3aceb15c46f99685fd8e2022e3303216c9b9f108807dca3d",
+      "exists": true,
+      "expected_sha256": "d7e395ec9388df1d3aceb15c46f99685fd8e2022e3303216c9b9f108807dca3d",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_d_synthetic.py": {
+      "actual_sha256": "05ee60684cf0ce4380a1040bf47bbdb5f372d373bc7884ac02338c55f6f31212",
+      "exists": true,
+      "expected_sha256": "05ee60684cf0ce4380a1040bf47bbdb5f372d373bc7884ac02338c55f6f31212",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_e_fit.py": {
+      "actual_sha256": "103121959ab081c0398bb414eb81b8c092a6368a0ce6c5161c4329cee09f5c81",
+      "exists": true,
+      "expected_sha256": "103121959ab081c0398bb414eb81b8c092a6368a0ce6c5161c4329cee09f5c81",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_f_fit.py": {
+      "actual_sha256": "ab0d0e33e92d4d202df43841ec477450d24dbc08c6f57665f4117804b8eae25c",
+      "exists": true,
+      "expected_sha256": "ab0d0e33e92d4d202df43841ec477450d24dbc08c6f57665f4117804b8eae25c",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_g_eval.py": {
+      "actual_sha256": "971b3c3b089ebb4670c53445f1c31e90ff118cc8775511541839068574e6063b",
+      "exists": true,
+      "expected_sha256": "971b3c3b089ebb4670c53445f1c31e90ff118cc8775511541839068574e6063b",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_laplace.py": {
+      "actual_sha256": "24640a3d7b61cc7f41b788f48045d83e0d752dd4117f92faa2a123efd6d8c8bb",
+      "exists": true,
+      "expected_sha256": "24640a3d7b61cc7f41b788f48045d83e0d752dd4117f92faa2a123efd6d8c8bb",
+      "sha_ok": true
+     },
+     "experiments/magi_hg_round/etgi_v1_score.py": {
+      "actual_sha256": "c3b42d593a12cab9d1624c6e176c4fad9b373ff086ec7d08290dc923fe18d1f3",
+      "exists": true,
+      "expected_sha256": "c3b42d593a12cab9d1624c6e176c4fad9b373ff086ec7d08290dc923fe18d1f3",
+      "sha_ok": true
+     },
+     "scripts/magi_hg_etgi_v1_freeze_protocol.py": {
+      "actual_sha256": "b4ee8c9e74e487f30c0e307abcd8e35de37c1ec205bc5942f2a7cd64a54de37f",
+      "exists": true,
+      "expected_sha256": "b4ee8c9e74e487f30c0e307abcd8e35de37c1ec205bc5942f2a7cd64a54de37f",
+      "sha_ok": true
+     }
+    },
+    "errors": []
+   },
+   "core_files_ok": true,
+   "created_utc": "2026-12-21T05:04:39Z",
+   "design_path": "docs/MAGI_HG_ETGI_V1_DESIGN.zh-CN.md",
+   "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+   "design_sha256_after": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+   "expected_blocked_flags": {
+    "A": {},
+    "B": {
+     "blocked_by_a_gate": false
+    },
+    "C": {
+     "blocked_by_a_gate": false,
+     "blocked_by_b_gate": false
+    },
+    "D": {
+     "blocked_by_a_gate": false,
+     "blocked_by_b_gate": false,
+     "blocked_by_c_gate": true
+    },
+    "E": {
+     "blocked_by_c_gate": false,
+     "blocked_by_d_gate": true
+    },
+    "F": {
+     "blocked_by_c_gate": true,
+     "blocked_by_d_gate": true,
+     "blocked_by_e_gate": true
+    },
+    "G": {
+     "blocked_by_f_gate": true
+    }
+   },
+   "explicit_none_sentinel_count": 7,
+   "frozen_checks": {
+    "all_ok": true,
+    "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+    "design_sha_ok": true,
+    "file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+    "protocol_body_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+    "protocol_canonical_body_sha_ok": true,
+    "protocol_file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+    "protocol_present": true,
+    "protocol_sha_equals_canonical_body_sha": true
+   },
+   "frozen_checks_after": {
+    "all_ok": true,
+    "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+    "design_sha_ok": true,
+    "file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+    "protocol_body_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+    "protocol_canonical_body_sha_ok": true,
+    "protocol_file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+    "protocol_present": true,
+    "protocol_sha_equals_canonical_body_sha": true
+   },
+   "frozen_ok": true,
+   "gate_pass": false,
+   "gates": {
+    "A": true,
+    "B": true,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": false,
+    "G": false
+   },
+   "historical_ok": true,
+   "historical_preservation": {
+    "all_ok": true,
+    "entries": {
+     "docs/MAGI_HG_ANALYTIC_MOMENT_EMISSION_IDENTIFICATION_DESIGN.zh-CN.md": {
+      "exists": true,
+      "expected_sha256": "c2f01434196bba73395b5ef9bc498c75d9940514bc4b0d0065feaa76989e2afc",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": false,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "c2f01434196bba73395b5ef9bc498c75d9940514bc4b0d0065feaa76989e2afc",
+      "sha_ok": true
+     },
+     "docs/MAGI_HG_STOCHASTIC_TAIL_COVARIANCE_AUDIT_DESIGN.zh-CN.md": {
+      "exists": true,
+      "expected_sha256": "43bbf4ac9baedc25d3716a353ef3374959ab892e189df258191581dda8cde822",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": false,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "43bbf4ac9baedc25d3716a353ef3374959ab892e189df258191581dda8cde822",
+      "sha_ok": true
+     },
+     "results/magi_hg/amei_v1_protocol.json": {
+      "exists": true,
+      "expected_sha256": "3884293c8258f133272f311eed3c5e57b3bab6e8843c66b7ca0fbf9b745f722c",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "3884293c8258f133272f311eed3c5e57b3bab6e8843c66b7ca0fbf9b745f722c",
+      "sha_ok": true
+     },
+     "results/magi_hg/amei_v1_score.json": {
+      "exists": true,
+      "expected_sha256": "61b72539845e0123d5b378a61477652ee292fe0c8d7faa54c62a1cb2864c09a1",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "61b72539845e0123d5b378a61477652ee292fe0c8d7faa54c62a1cb2864c09a1",
+      "sha_ok": true
+     },
+     "results/magi_hg/amei_v1_validation.json": {
+      "exists": true,
+      "expected_sha256": "2fe4500d25225b9ccafbc4d7e4d6adae1cd3e04d44af2e6fb1e1fcf269a2ef70",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "2fe4500d25225b9ccafbc4d7e4d6adae1cd3e04d44af2e6fb1e1fcf269a2ef70",
+      "sha_ok": true
+     },
+     "results/magi_hg/nrc_bridge_b2_score.json": {
+      "exists": true,
+      "expected_sha256": "d0f74d8664cb3b6f39403f3e28f5337b4bb2dce6991dca9fe2e2073af6211ae7",
+      "fail_gate_values": {
+       "B2-GH": false
+      },
+      "fail_gates": [
+       "B2-GH"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "d0f74d8664cb3b6f39403f3e28f5337b4bb2dce6991dca9fe2e2073af6211ae7",
+      "sha_ok": true
+     },
+     "results/magi_hg/nrc_bridge_b4_score.json": {
+      "exists": true,
+      "expected_sha256": "3fb35e52fc53f202d87b0de6505b877e721d65b5d48a9cfa641a4a99bedb5576",
+      "fail_gate_values": {
+       "B4-MARGINAL": false
+      },
+      "fail_gates": [
+       "B4-MARGINAL"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "3fb35e52fc53f202d87b0de6505b877e721d65b5d48a9cfa641a4a99bedb5576",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0d_quadrature_tail_audit_score.json": {
+      "exists": true,
+      "expected_sha256": "4d88a4da99d2f2ce48c5772952102241f669f0b937e55ae42189ca33d25c1e36",
+      "fail_gate_values": {
+       "G-ARCHIVE": false,
+       "G-QUAD": false,
+       "G-QUAD-XCHECK": false,
+       "G-TAIL": false
+      },
+      "fail_gates": [
+       "G-ARCHIVE",
+       "G-QUAD",
+       "G-QUAD-XCHECK",
+       "G-TAIL"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "4d88a4da99d2f2ce48c5772952102241f669f0b937e55ae42189ca33d25c1e36",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0d_v2_quadrature_tail_audit_score.json": {
+      "exists": true,
+      "expected_sha256": "986dab7c4a7470aa2f13d784c898fe8024aa39ab38bd94ab902909a3aaf44b67",
+      "fail_gate_values": {
+       "D2-ARCHIVE": false,
+       "D2-GH": false,
+       "D2-QUAD": false,
+       "D2-TAIL": false
+      },
+      "fail_gates": [
+       "D2-ARCHIVE",
+       "D2-GH",
+       "D2-QUAD",
+       "D2-TAIL"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "986dab7c4a7470aa2f13d784c898fe8024aa39ab38bd94ab902909a3aaf44b67",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0h_stationary_calibration_score.json": {
+      "exists": true,
+      "expected_sha256": "799945f404ddd0b2377528c05fc0b798ea2fc415f2e1d728408fc5145705d628",
+      "fail_gate_values": {
+       "H-CAL": false,
+       "H-VAR-ABS": false
+      },
+      "fail_gates": [
+       "H-CAL",
+       "H-VAR-ABS"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "799945f404ddd0b2377528c05fc0b798ea2fc415f2e1d728408fc5145705d628",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0i_laplace_direct_score.json": {
+      "exists": true,
+      "expected_sha256": "805009e2d2243ff5a8933559bb5d0e6bf847321f00cce9392fa5eb5a81c21ef3",
+      "fail_gate_values": {
+       "I-DATA": false,
+       "I-GRAD-FD": false
+      },
+      "fail_gates": [
+       "I-DATA",
+       "I-GRAD-FD"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "805009e2d2243ff5a8933559bb5d0e6bf847321f00cce9392fa5eb5a81c21ef3",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0k_nb_joint_r_score.json": {
+      "exists": true,
+      "expected_sha256": "83f73aa2c9180d5e04b47e99cae5dd894b529837a96e288a70578939f9cfbf1b",
+      "fail_gate_values": {
+       "K-JOINT-GAIN": false
+      },
+      "fail_gates": [
+       "K-JOINT-GAIN"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "83f73aa2c9180d5e04b47e99cae5dd894b529837a96e288a70578939f9cfbf1b",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0l_variance_decomposition_score.json": {
+      "exists": true,
+      "expected_sha256": "d216fe9206d8534c032cc328ca181605e54bca7a3c2e0767c6623c54c2187c9f",
+      "fail_gate_values": {
+       "L-GH": false
+      },
+      "fail_gates": [
+       "L-GH"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "d216fe9206d8534c032cc328ca181605e54bca7a3c2e0767c6623c54c2187c9f",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0m_stationary_generation_audit_score.json": {
+      "exists": true,
+      "expected_sha256": "52226ff07b10eefb2c240a6685abd9aa18a66e19a55a0f488c46077ab63d5633",
+      "fail_gate_values": {
+       "M-GH": false,
+       "M-MC": false,
+       "M-SLOW": false
+      },
+      "fail_gates": [
+       "M-GH",
+       "M-MC",
+       "M-SLOW"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "52226ff07b10eefb2c240a6685abd9aa18a66e19a55a0f488c46077ab63d5633",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0n_gauge_whitening_score.json": {
+      "exists": true,
+      "expected_sha256": "c15aa507272f24298dfd6f8f1d9d1066d6fc67d100b71d78dbff0f3f712166e1",
+      "fail_gate_values": {
+       "N-EQUIV": false,
+       "N-WHITEN-GAIN": false
+      },
+      "fail_gates": [
+       "N-EQUIV",
+       "N-WHITEN-GAIN"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "c15aa507272f24298dfd6f8f1d9d1066d6fc67d100b71d78dbff0f3f712166e1",
+      "sha_ok": true
+     },
+     "results/magi_hg/p0o_gradient_mode_audit_score.json": {
+      "exists": true,
+      "expected_sha256": "10854c10fde12bff3a57219a9b353ddd6b99f60a3e78b0e8df066afb59b874f0",
+      "fail_gate_values": {
+       "O-PROFILE": false
+      },
+      "fail_gates": [
+       "O-PROFILE"
+      ],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "10854c10fde12bff3a57219a9b353ddd6b99f60a3e78b0e8df066afb59b874f0",
+      "sha_ok": true
+     },
+     "results/magi_hg/stca_v1_protocol.json": {
+      "exists": true,
+      "expected_sha256": "ff9906290b8d143463fefc868919d0eb2689cf0456beb5e56bac83cbbabbac3c",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "ff9906290b8d143463fefc868919d0eb2689cf0456beb5e56bac83cbbabbac3c",
+      "sha_ok": true
+     },
+     "results/magi_hg/stca_v1_score.json": {
+      "exists": true,
+      "expected_sha256": "97d7b91a40d3e1b08fa04144e9d559a85260898a06e7f537cd7db355faa6c1e1",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "97d7b91a40d3e1b08fa04144e9d559a85260898a06e7f537cd7db355faa6c1e1",
+      "sha_ok": true
+     },
+     "results/magi_hg/stca_v1_validation.json": {
+      "exists": true,
+      "expected_sha256": "a0ef1fb6913a63fe1df69a056aaf37b6c779af48afc67c2f769e2589c45cf200",
+      "fail_gate_values": {},
+      "fail_gates": [],
+      "fail_gates_ok": true,
+      "finite_ok": true,
+      "is_json": true,
+      "raw_nonfinite_tokens": [],
+      "raw_parse_error": null,
+      "sha256": "a0ef1fb6913a63fe1df69a056aaf37b6c779af48afc67c2f769e2589c45cf200",
+      "sha_ok": true
+     }
+    },
+    "errors": [],
+    "map_ok": true,
+    "raw_nonfinite_count": 0,
+    "raw_nonfinite_tokens": {}
+   },
+   "module": "experiments.magi_hg_round.etgi_v1_score",
+   "no_promotion_note": "ETGI v1 formal protocol explicitly forbids any promotion in this round.",
+   "nonfinite_raw_count": 0,
+   "promotion": "none",
+   "protocol_body_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+   "protocol_compliance": {
+    "historical_unchanged": true,
+    "new_files_only": true,
+    "no_promotion_this_round": true,
+    "no_silent_clip_reinterpretation": true,
+    "no_silent_hessian_jitter": true,
+    "no_threshold_change_after_final_results": true
+   },
+   "protocol_errors": [],
+   "protocol_file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+   "protocol_file_sha256_after": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+   "protocol_ok": true,
+   "protocol_path": "results/magi_hg/etgi_v1_protocol.json",
+   "protocol_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+   "protocol_sha256_after": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+   "quick": false,
+   "raw_nonfinite_count": 0,
+   "raw_nonfinite_paths": [],
+   "real_panel_joint_fit_authorized": false,
+   "real_panel_joint_fit_executed": false,
+   "same_mice_caveat": "All six animals are the same historical mice across endpoints/dimensions; this is not independent cohort replication.",
+   "schema": "magi_hg.etgi_v1.score.v1",
+   "scored": false,
+   "seconds": 0.584542989730835,
+   "stage_gates": {
+    "A": true,
+    "B": true,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": false,
+    "G": false
+   },
+   "status_text": "\u5f85\u5b9e\u73b0\u53ca\u51bb\u7ed3\uff1b\u975e\u6b63\u5f0f score",
+   "upstream_gate_pass_for_chain": {
+    "A": true,
+    "B": true,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": false,
+    "G": false
+   }
+  },
+  "score_raw_nonfinite_tokens": [],
+  "score_raw_parse_error": null,
+  "score_state_after": {
+   "exists": true,
+   "path": "/Users/yanlu/Library/CloudStorage/GoogleDrive-arkw.hideki@gmail.com/\u30de\u30a4\u30c8\u3099\u30e9\u30a4\u30d5\u3099/brain_moe_pinn/results/magi_hg/etgi_v1_score.json",
+   "sha256": "4dd0363cb0a7dda9cc9d5eac4449ca622feac44bbcdf4f91bfbc79d2198da1c0",
+   "size": 24897
+  },
+  "score_state_before": {
+   "exists": true,
+   "path": "/Users/yanlu/Library/CloudStorage/GoogleDrive-arkw.hideki@gmail.com/\u30de\u30a4\u30c8\u3099\u30e9\u30a4\u30d5\u3099/brain_moe_pinn/results/magi_hg/etgi_v1_score.json",
+   "sha256": "4dd0363cb0a7dda9cc9d5eac4449ca622feac44bbcdf4f91bfbc79d2198da1c0",
+   "size": 24897
+  }
+ },
+ "errors": [],
+ "frozen_checks": {
+  "all_ok": true,
+  "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+  "design_sha_ok": true,
+  "file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+  "protocol_body_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+  "protocol_canonical_body_sha_ok": true,
+  "protocol_file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+  "protocol_present": true,
+  "protocol_sha_equals_canonical_body_sha": true
+ },
+ "frozen_checks_after": {
+  "all_ok": true,
+  "design_sha256": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+  "design_sha_ok": true,
+  "file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+  "protocol_body_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+  "protocol_canonical_body_sha_ok": true,
+  "protocol_file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+  "protocol_present": true,
+  "protocol_sha_equals_canonical_body_sha": true
+ },
+ "frozen_ok": true,
+ "module": "experiments.magi_hg_round.etgi_v1_score",
+ "no_promotion_note": "ETGI v1 formal protocol explicitly forbids any promotion in this round.",
+ "promotion": "none",
+ "protocol_body_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+ "protocol_file_sha256": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+ "protocol_path": "results/magi_hg/etgi_v1_protocol.json",
+ "protocol_sha256": "c7e66e6d79619ddb60c178b6d18fb4b6028eb208ff6d0a6f489f75abfd06aa66",
+ "quick": false,
+ "raw_nonfinite_count": 0,
+ "real_panel_joint_fit_authorized": false,
+ "real_panel_joint_fit_executed": false,
+ "same_mice_caveat": "All six animals are the same historical mice across endpoints/dimensions; this is not independent cohort replication.",
+ "schema": "magi_hg.etgi_v1.validation.v1",
+ "score_path": "/Users/yanlu/Library/CloudStorage/GoogleDrive-arkw.hideki@gmail.com/\u30de\u30a4\u30c8\u3099\u30e9\u30a4\u30d5\u3099/brain_moe_pinn/results/magi_hg/etgi_v1_score.json",
+ "score_sha256": "4dd0363cb0a7dda9cc9d5eac4449ca622feac44bbcdf4f91bfbc79d2198da1c0",
+ "scored": false,
+ "seconds": 0.5660810470581055,
+ "status_text": "\u5f85\u5b9e\u73b0\u53ca\u51bb\u7ed3\uff1b\u975e\u6b63\u5f0f score"
+}

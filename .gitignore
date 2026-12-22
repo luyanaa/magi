@@ -46,6 +46,10 @@ models/
 *.npy
 *.xlsx
 
+# Z-P0-C2 zero-refit param store: machine/BLAS-specific fitted bundles are THE artifact
+# (bit-reproduction validated against this exact serialization; 22 fish, ~61MB)
+!results/magi_hg/z_p0_c2_param_store_v1/*.npz
+
 # Experiments: track source scripts (*.py) and reports (*.md) only; ignore heavy run outputs/JSON/arrays/logs
 experiments/**
 !experiments/**/
@@ -66,3 +70,6 @@ results/toyoshima_cross_worm_audit.json
 .pytest_cache/
 .DS_Store
 ._*
+
+# Scratch workspace
+.tmp_*

@@ -1,0 +1,16 @@
+{
+  "schema": "magi_hg.h0_hcptrt.offline_historic.protocol.v1",
+  "scope": "After the complete primary-release scan, test whether either previously published CONP snapshot alone can support the already-fixed H0-Offline K design on exactly byte-bound raw inputs. Metadata only, no silent partial-K scoring, no alternative anatomy thresholds, and no Blind-6 or prior-record access or change.",
+  "inputs": {
+    "offline": {"path": "results/magi_hg/h0_hcptrt_offline_longitudinal_v1_protocol.json", "sha256": "eabafd458a0cd391dc5afa1ca33122f60342156569bed208057d13dfd4fb41b3"},
+    "primary_census": {"path": "results/magi_hg/h0_hcptrt_offline_longitudinal_v1_census.json", "sha256": "120b7a94e8439831614373b2d655745085afe9651b1947c63157ca6975a1ab25"}
+  },
+  "historic_revisions": [
+    {"release": "CONP-2022", "revision": "9fefca3b8e958bb04518fc7dccbcebe7ed1cbbc4"},
+    {"release": "CONP-2020", "revision": "4576c6f9eca35353f52b884e87daab6d7d3be42e"}
+  ],
+  "tree_transport": {"max_gets": 3, "per_http_response_bytes": 12582912, "total_bytes": 37748736, "socket_timeout_s": 20},
+  "rule": "Retrieve one complete Git tree per revision (primary plus the two pinned historical releases); limit all subsequent file and visibility requests to the registered five public participants and exact 51 scans paths. An alternative BOLD must have identical raw Git blob and mode at the exact canonical path, before reading any dates for it. A changed pointer is not assumed to identify the same raw payload. Require matching BOLD and events sidecars at exact paths; do not read the BOLD or events bytes. If a scans file's blob and mode match a table already returned as 404 in the primary audit, skip re-requesting the known-missing identical object. A session with no table pointer is not a 404; do not report hypothetical requests as executed. Archive only bounded per-session counts/status, receipted hashes and redacted support. No absolute dates.",
+  "gates": "For each release separately, before following any additional scan pointers, calculate the optimistic structural upper bound of distinct possible sessions per subject/task with run 1, both sidecars, byte-bound BOLD, and a scans table not already proven inaccessible. If every upper bound is under six, no table fetch for that release. Otherwise follow scans for sessions contributing to at least one potentially complete cohort, using inherited bounded reader and the exact date parser. Determine support and nomination within each release independently; never combine dates between them or with the primary release. Primary hold remains immutable. If there are multiple independently qualified release nominations, consider the listed newer release first. Atlas, health of the full acquisition and the actual receiver clock cannot be inferred from any of these metadata.",
+  "artifact": "results/magi_hg/h0_hcptrt_offline_historic_v1_results.json"
+}

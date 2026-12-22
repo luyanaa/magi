@@ -1,0 +1,62 @@
+{
+  "schema": "magi_v2.z1_s_closure.protocol.v1",
+  "scope": "Paired retrospective Palieri development-only mask-effect comparison, plus unchanged-world synthetic risk-bound audit. No Blind-6 inputs, manifests or scored artifacts; no salt/taxis or live hardware; no policy, weight, fault, threshold or model selection after scoring. No download or new independent-animal inference.",
+  "sources": {
+    "dev_isolation": {"path": "results/magi_v2/z1_p3_dev_smoke.json", "sha256": "d5af07d83a7a00cd94193ed6b10ef548bbe1fe2aa055b11eaf35c715977db378"},
+    "dev_traces": {"path": "results/magi_hg/pg1_v1_protocol.json", "sha256": "19b43436e8b9cc398e498d2b0a12975addd7ea1c866ddf97b66f75001a6590ce"},
+    "fault_protocol": {"path": "results/magi_v2/z1_s_fault_audit_v1_protocol.json", "sha256": "c1e27d0569dd1ea93105e3b0525fdf7f611278646696a5cb450bd86f50796479"},
+    "fault_archive": {"path": "results/magi_v2/z1_s_fault_audit_v1_results.json", "sha256": "fe1d2779700d0e78b9e3738e64dc1c1c25190d84e465e92174b35bd964cf2a0c"},
+    "code_sha256": {
+      "experiments/zebrafish_v2_round/z1_p3_mask_causality.py": "9af200a5b97b5d3a10905194ddd22aa45fbbee5db0dee69dfde76d24e54de908",
+      "experiments/zebrafish_v2_round/z1_s_fault_audit.py": "3617d47bbdf8b93a2082c8b17d17a8e45cab9b6566b982fd5789e9078d0edf37",
+      "experiments/zebrafish_v2_round/z1_p_preprocessing_causality.py": "776d4b11d2b68c063b2ff891dc254382945155bc0ecd9205fed4313597ebd6fe",
+      "experiments/zebrafish_v2_round/z1_x_budget_and_sync.py": "ab62febebcf497969132310ef66282975cf8b09b1ee58966059d76619d45cf8e",
+      "experiments/zebrafish_v2_round/z1_recovery_schedule.py": "20eadb16f35ec91ccb7234c29b7b07007b40383991cbe236d05c4f7ea44346f3",
+      "experiments/zebrafish_v2_round/z1_recovery_riccati.py": "f0eb0ab0eddb0646643d7a784a0063e79f9c24a53cb2250a830ca51dee1bd0aa",
+      "experiments/zebrafish_v2_round/z1_calcium_occlusion.py": "2ecf3e4165c6a8e8b694e72fd2eaf550d41f4e7489dadff60fe5e40f5bc575b4",
+      "experiments/zebrafish_v2_round/z1_dimension_scan.py": "f4e0ab77ee27aff5a2ba4e0160c4464361b08fad19fe6bbea49e61eba55bfd99",
+      "decoder/sync_operator_selection.py": "c092428f8bb4227aed143bd8f3294c682322e7d0d2fc03d75cfab61979e57abc",
+      "decoder/zebrafish_observation_filter.py": "33e03b9054ce6bf8284db0c09647cbee09f28f097bd74eb798ecda74952724f5"
+    }
+  },
+  "dev": {
+    "fish": ["5112020_f0_ok", "5112020_f1_ok"],
+    "fit_frames": [0,3780],
+    "eval_frames": [5040,7560],
+    "window_count_per_fish": 16,
+    "dt_s": 0.5,
+    "warm_frames": 30,
+    "gap_frames": 88,
+    "restore_frames": 37,
+    "early_frames": 10,
+    "design_gaps_frames": [6,11,22,44,88],
+    "rank": 64,
+    "slow_rank": 4,
+    "design_rois": 4096,
+    "task_only_rois": 512,
+    "score_only_rois": 512,
+    "budget": 70,
+    "seed_first_fish": 20261290,
+    "tau_s": 180,
+    "recovery_rms": 0.1,
+    "recovery_streak": 5,
+    "panel_and_windows": "Only the two ordered digest-locked development traces in the PG1 cache. Reuse original Z1-S panel recipe, fit-only raw validity/duplicate screening, seeded design/probe permutation and subsequent task-only mask draw. 512 score probes never enter model fitting of the input chart, scheduling, or assimilating; their fit prefix is used only for an arm-matched readout and standardization. Take all 16 full non-overlapping 155-frame windows from 5040 in order; discard the 40-frame tail. Each window is a separate controlled replay conditioned on a common strictly pre-window dense EWMA baseline (not a continuous masked stream across trials). Receiver sees all 3,584 eligible ROIs only for its first 30 frames, not the 88-frame blackout; the reference sees all eligible ROIs through frame 117. Both start from zero mean and stationary OU covariance. Thereafter one fixed 70-ROI command per frame, reference receives every issued packet and receiver only the frozen arrival mask; advancing on physical slots, no ACK rescheduling in the fish comparison.",
+    "arms": ["full_history_ewma_offline", "masked_ewma", "raw_slow_drift"],
+    "arm_rule": "Train one EWMA chart, scale, noise and rank-64 direct OU on dense fit only; use it unchanged for both EWMA arms and their common standardized EWMA score truth. Full-history comparator only simulates filter mask; normalization still sees complete ROI history. For masked EWMA maintain separate per-branch baselines, update then transform only on actual delivered coordinates, hold on blackout/misses/unselected channels; use the same tau and denominator floor. Raw fits its own train-only Raw slow chart and score readout but uses exactly the same physical commands as EWMA; each Raw loss is in its own standardized probe space, not an absolute score comparison across preprocessing arms.",
+    "policies": ["scheduled_riccati", "rotating_random", "sched_joint_a0.50", "pareto_a0.50_sw0.05"],
+    "policy_rule": "Compile from fitted EWMA covariances and task readout only. X-B scheduled_riccati: original five-gap static nested mask and covariance-greedy menu, optimize the longest-gap plan with half weight on early and half on late. Joint alpha=0.50 and Pareto alpha=0.50, switch_weight=0.05, max_sweeps=3: original Z1-S nominal covariance objectives with fixed est/fixed sync_op/sched est/sched sync_op/sched sync_worst Pareto menu, starting from sched_sync_op. Rotating random: original eight Z1-P seeds 20261390..20261397, 37 disjoint rows of 70 from one eligible permutation per seed. Same plans per fish across arms, windows and faults; no sweeps or choice of alpha/switch weight. Score nominal plus all 21 pairs of early 1 s drop slots from fault v1. Among seeds, windows and fault masks use equal weight within each nominal/stress policy summary; report fish separately.",
+    "score_rule": "Score early and full absolute RMSE against fixed held-out 512 probes, cumulative mean J_sync=dt*sum_t mean_probe((L d_t)^2), exact single-step gain injection and preprocessing injection accumulated with the same probe metric (not propagated or assumed independent), and fast-recovery rate and command switch rate. Keep primitive case-level metrics. Primary effect is masked minus full EWMA by fish, policy and fault regime; report both signed absolute and relative changes. Descriptive robustness only: joint nominal retention requires lower masked Early RMSE and J_sync vs scheduled_riccati in each fish; also report rotating_random comparison separately. Pareto report switching delta and all score trade-offs; no new promotion or equivalence tests.",
+    "isolation_audit": {"window_index": 0, "policy": "sched_joint_a0.50", "drop_slots": [[0,2],[]], "replacement": ["nan", "plus_1e5"], "rule": "From raw entry perturb only unavailable receiver ROIs within that window, including gap, missing packets, and uncommanded channels. Do not perturb the independent reference or score truth. Require identical commands, received packets, receiver and reference means, and receiver covariance (fixed plan/operators) for mask-faithful EWMA and Raw. A finite delivered perturbation must affect a receiver observation and estimate. The same finite hidden perturbation must change historical EWMA normalization as a sensitivity control, not a failure of the mask-faithful arms."},
+    "descriptive_real_bound": {"policy": "sched_joint_a0.50", "drop_slots": [[0,2],[]], "rule": "For the locked joint diagnostic paths in both fish, use the realized primitive initial, innovation and preprocessing norms in all sixteen windows to compare old and composed trajectory bounds with the actual root probe-energy. Report worst values per fish and arm. This is an ex post diagnostic, not a uniform cap or a prospective animal or hardware bound."}
+  },
+  "tight": {
+    "rule": "Recreate every fault-audit v1 world, policy, seed, mask, trajectory and fixed readout using unchanged versioned code and seeds; verify schedule/raw fingerprints and old maximum summary. Same primitive limits for initial discrepancy, reference innovation, delivered preprocessing difference and previous reference state. Compute backward finite-horizon G_s with the immediate readout, then each norm ||T_s B_s||_2 from the Gram, with B_s = DeltaK_s, K_s^g and the old branch-model forcing map. For terminal error use ||Gamma(T,s) B_s||_2. Sum bounds over time and components as before; no independence or tighter primitive cap assumption. Verify old/new parity for initial term, nonincrease per path, and coverage of every in-cap trajectory (using scenario peaks when the entire scenario is in cap). Preserve same actual loss, caps membership, and conditional-only interpretation. Record case-level contributions and compare worst old/new/realized values independently by world, policy and fault regime.",
+    "expected_fault_profiles": 22,
+    "expected_replays": 1848,
+    "expected_in_cap_trajectories": 14784,
+    "operator_abs_tol": 1e-9,
+    "parity_abs_tol": 1e-9
+  },
+  "acceptance": {"real_step_abs_tol": 1e-9, "rule": "Both exact input digests and original panels verified, all locked dev cases finite, all real three-term recursion and raw-level isolation/positive checks pass. Synthetic reproduction, old parity, same-budget coverage and nonincrease must all pass. Treat scientific effect direction separately from engineering acceptance. Any failure is reported, no retries with altered settings. Separate immutable results and no overwrites."},
+  "outputs": {"dev": "results/magi_v2/z1_s_closure_v1_dev_results.json", "bounds": "results/magi_v2/z1_s_closure_v1_bound_results.json"}
+}

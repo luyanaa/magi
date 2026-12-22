@@ -1,0 +1,554 @@
+{
+ "all_finite": true,
+ "baseline_commit": "2da2f11",
+ "clock_and_covariate_note": "All 7/7 mice pass AP clock verification and have gcons_status='no_overlap_all_windows'. 3/7 mice (PL033, PL050, UCLA048) pass all wheel coverage gates; the other 4 fail wheel_max_gap (no behavioral covariates are used in this pure neural count model). Primary summaries report both all 7/7 mice and the 3/7 wheel-complete subset separately.",
+ "cohort_caveat": "7 sealed IBL Neuropixels mice (CSH_ZAD_025, DY_009, DY_016, KS043, PL033, PL050, UCLA048) are disjoint from the historical 6 ETGI v1 mice, but were previously used in M6/M7/M8 development; this is a strictly future out-of-sample evaluation (+60 s gap) on a sealed development cohort, not an untouched external confirmation cohort.",
+ "constants": {
+  "ACTIVE_FIT_MIN_SPIKES": 20,
+  "ALPHA_BOUNDS": [
+   -4.0,
+   4.0
+  ],
+  "ANIMALS": [
+   "CSH_ZAD_025",
+   "DY_009",
+   "DY_016",
+   "KS043",
+   "PL033",
+   "PL050",
+   "UCLA048"
+  ],
+  "BETA_BOUNDS": [
+   -6.0,
+   6.0
+  ],
+  "B_BOUNDS": [
+   -12.0,
+   8.0
+  ],
+  "C_FREE_BOUNDS": [
+   -10.0,
+   10.0
+  ],
+  "DEF_MIX_W_LAP": 0.85,
+  "DEF_MIX_W_PRIOR": 0.15,
+  "DIMS": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "DT_250MS": 0.25,
+  "EVAL_BURNIN": 40,
+  "EXPECTED_COUNTS": {
+   "P4_FACTORIAL": 196
+  },
+  "EXPECTED_FACTORIAL_WINNERS": 98,
+  "EXPECTED_REAL3_REVALS": 56,
+  "EXPECTED_TOTAL_EVALS": 154,
+  "EXPECTED_TOTAL_FITS": 196,
+  "FACTORIAL_CELLS": {
+   "T110_Drift_FixedReg": {
+    "K": 1,
+    "M": 8,
+    "T_s": 110,
+    "d": 2,
+    "reg": {
+     "lam_C": 2.0,
+     "lam_beta": 2.0,
+     "lam_r": 0.5,
+     "lam_r0": 0.1,
+     "lam_s": 0.25
+    },
+    "reg_mult": 1.0,
+    "regime": "Drift_FixedReg",
+    "use_drift": true
+   },
+   "T110_FixedReg": {
+    "K": 0,
+    "M": 8,
+    "T_s": 110,
+    "d": 2,
+    "reg": {
+     "lam_C": 2.0,
+     "lam_beta": 0.0,
+     "lam_r": 0.5,
+     "lam_r0": 0.1,
+     "lam_s": 0.25
+    },
+    "reg_mult": 1.0,
+    "regime": "FixedReg",
+    "use_drift": false
+   },
+   "T220_Drift_FixedReg": {
+    "K": 2,
+    "M": 8,
+    "T_s": 220,
+    "d": 2,
+    "reg": {
+     "lam_C": 2.0,
+     "lam_beta": 2.0,
+     "lam_r": 0.5,
+     "lam_r0": 0.1,
+     "lam_s": 0.25
+    },
+    "reg_mult": 1.0,
+    "regime": "Drift_FixedReg",
+    "use_drift": true
+   },
+   "T220_Drift_TscaledReg": {
+    "K": 2,
+    "M": 8,
+    "T_s": 220,
+    "d": 2,
+    "reg": {
+     "lam_C": 4.0,
+     "lam_beta": 2.0,
+     "lam_r": 1.0,
+     "lam_r0": 0.2,
+     "lam_s": 0.5
+    },
+    "reg_mult": 2.0,
+    "regime": "Drift_TscaledReg",
+    "use_drift": true
+   },
+   "T220_FixedReg": {
+    "K": 0,
+    "M": 8,
+    "T_s": 220,
+    "d": 2,
+    "reg": {
+     "lam_C": 2.0,
+     "lam_beta": 0.0,
+     "lam_r": 0.5,
+     "lam_r0": 0.1,
+     "lam_s": 0.25
+    },
+    "reg_mult": 1.0,
+    "regime": "FixedReg",
+    "use_drift": false
+   },
+   "T220_TscaledReg": {
+    "K": 0,
+    "M": 8,
+    "T_s": 220,
+    "d": 2,
+    "reg": {
+     "lam_C": 4.0,
+     "lam_beta": 0.0,
+     "lam_r": 1.0,
+     "lam_r0": 0.2,
+     "lam_s": 0.5
+    },
+    "reg_mult": 2.0,
+    "regime": "TscaledReg",
+    "use_drift": false
+   },
+   "T440_Drift_FixedReg": {
+    "K": 4,
+    "M": 8,
+    "T_s": 440,
+    "d": 2,
+    "reg": {
+     "lam_C": 2.0,
+     "lam_beta": 2.0,
+     "lam_r": 0.5,
+     "lam_r0": 0.1,
+     "lam_s": 0.25
+    },
+    "reg_mult": 1.0,
+    "regime": "Drift_FixedReg",
+    "use_drift": true
+   },
+   "T440_Drift_TscaledReg": {
+    "K": 4,
+    "M": 8,
+    "T_s": 440,
+    "d": 2,
+    "reg": {
+     "lam_C": 8.0,
+     "lam_beta": 2.0,
+     "lam_r": 2.0,
+     "lam_r0": 0.4,
+     "lam_s": 1.0
+    },
+    "reg_mult": 4.0,
+    "regime": "Drift_TscaledReg",
+    "use_drift": true
+   },
+   "T440_FixedReg": {
+    "K": 0,
+    "M": 8,
+    "T_s": 440,
+    "d": 2,
+    "reg": {
+     "lam_C": 2.0,
+     "lam_beta": 0.0,
+     "lam_r": 0.5,
+     "lam_r0": 0.1,
+     "lam_s": 0.25
+    },
+    "reg_mult": 1.0,
+    "regime": "FixedReg",
+    "use_drift": false
+   },
+   "T440_TscaledReg": {
+    "K": 0,
+    "M": 8,
+    "T_s": 440,
+    "d": 2,
+    "reg": {
+     "lam_C": 8.0,
+     "lam_beta": 0.0,
+     "lam_r": 2.0,
+     "lam_r0": 0.4,
+     "lam_s": 1.0
+    },
+    "reg_mult": 4.0,
+    "regime": "TscaledReg",
+    "use_drift": false
+   },
+   "T880_Drift_FixedReg": {
+    "K": 8,
+    "M": 8,
+    "T_s": 880,
+    "d": 2,
+    "reg": {
+     "lam_C": 2.0,
+     "lam_beta": 2.0,
+     "lam_r": 0.5,
+     "lam_r0": 0.1,
+     "lam_s": 0.25
+    },
+    "reg_mult": 1.0,
+    "regime": "Drift_FixedReg",
+    "use_drift": true
+   },
+   "T880_Drift_TscaledReg": {
+    "K": 8,
+    "M": 8,
+    "T_s": 880,
+    "d": 2,
+    "reg": {
+     "lam_C": 16.0,
+     "lam_beta": 2.0,
+     "lam_r": 4.0,
+     "lam_r0": 0.8,
+     "lam_s": 2.0
+    },
+    "reg_mult": 8.0,
+    "regime": "Drift_TscaledReg",
+    "use_drift": true
+   },
+   "T880_FixedReg": {
+    "K": 0,
+    "M": 8,
+    "T_s": 880,
+    "d": 2,
+    "reg": {
+     "lam_C": 2.0,
+     "lam_beta": 0.0,
+     "lam_r": 0.5,
+     "lam_r0": 0.1,
+     "lam_s": 0.25
+    },
+    "reg_mult": 1.0,
+    "regime": "FixedReg",
+    "use_drift": false
+   },
+   "T880_TscaledReg": {
+    "K": 0,
+    "M": 8,
+    "T_s": 880,
+    "d": 2,
+    "reg": {
+     "lam_C": 16.0,
+     "lam_beta": 0.0,
+     "lam_r": 4.0,
+     "lam_r0": 0.8,
+     "lam_s": 2.0
+    },
+    "reg_mult": 8.0,
+    "regime": "TscaledReg",
+    "use_drift": false
+   }
+  },
+  "FACTORIAL_D": 2,
+  "FACTORIAL_GRID_MAP": {
+   "110": {
+    "Drift_FixedReg": "T110_Drift_FixedReg",
+    "Drift_TscaledReg": "T110_Drift_FixedReg",
+    "FixedReg": "T110_FixedReg",
+    "TscaledReg": "T110_FixedReg"
+   },
+   "220": {
+    "Drift_FixedReg": "T220_Drift_FixedReg",
+    "Drift_TscaledReg": "T220_Drift_TscaledReg",
+    "FixedReg": "T220_FixedReg",
+    "TscaledReg": "T220_TscaledReg"
+   },
+   "440": {
+    "Drift_FixedReg": "T440_Drift_FixedReg",
+    "Drift_TscaledReg": "T440_Drift_TscaledReg",
+    "FixedReg": "T440_FixedReg",
+    "TscaledReg": "T440_TscaledReg"
+   },
+   "880": {
+    "Drift_FixedReg": "T880_Drift_FixedReg",
+    "Drift_TscaledReg": "T880_Drift_TscaledReg",
+    "FixedReg": "T880_FixedReg",
+    "TscaledReg": "T880_TscaledReg"
+   }
+  },
+  "FACTORIAL_M": 8,
+  "FACTORIAL_REGIMES": [
+   "FixedReg",
+   "TscaledReg",
+   "Drift_FixedReg",
+   "Drift_TscaledReg"
+  ],
+  "FIT_EVAL_GAP_S": 60.0,
+  "K_BOUNDS": [
+   -5.0,
+   5.0
+  ],
+  "LAGS": [
+   1,
+   2,
+   4
+  ],
+  "LAM_BETA_PHYS": 2.0,
+  "LOG_R_BOUNDS": [
+   -4.605170185988091,
+   11.512925464970229
+  ],
+  "LOG_R_PRIOR_MEAN": 1.6094379124341003,
+  "MC_FREEGEN_DRAWS": 50000,
+  "MC_RATE_CAP": 15.0,
+  "MODE_NEWTON_DEC_ERR_TOL": 1e-20,
+  "MODE_SCALED_GRAD_INF_TOL": 1e-12,
+  "MODE_STEP_INF_TOL": 1e-11,
+  "MULTISTEP_HORIZONS": [
+   1,
+   4,
+   8
+  ],
+  "MULTISTEP_STEP": 8,
+  "NB_CF_MAX_Y": 1024,
+  "N_ROLLOUTS": 200,
+  "N_STARTS": 2,
+  "OPT_FTOL": 1e-12,
+  "OPT_GTOL": 1e-07,
+  "OPT_MAXCOR": 30,
+  "OPT_MAXITER": 400,
+  "ORACLE_FD_REL_TOL": 1e-05,
+  "ORACLE_LYAP_TOL": 1e-14,
+  "ORACLE_MP_ABS_TOL": 1e-12,
+  "ORACLE_MP_TRUE_REL_TOL": 1e-11,
+  "ORACLE_REG_FD_TOL": 1e-07,
+  "ORACLE_SMC_REF_TOL": 0.001,
+  "ORACLE_SMC_STAB_TOL": 0.005,
+  "ORACLE_TORCH_REL_TOL": 1e-10,
+  "POSITIVE_COUNT_LL_TOL": 1e-09,
+  "REAL3_REVAL_CONDS": [
+   "P2_A_Reg",
+   "P2_B_M16_Reg"
+  ],
+  "RHO_MAX": 0.99,
+  "R_BOUNDS": [
+   0.01,
+   100000.0
+  ],
+  "R_HI_THRESH": 95000.0,
+  "SMC_LOG_RATE_CAP": 20.0,
+  "SMC_PARTICLES": 2048,
+  "SMC_REF_PARTICLES": 4096,
+  "SMC_SEEDS": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "SMC_STABILITY_TOL": 0.01,
+  "TAILS_250MS": [
+   5,
+   10,
+   20
+  ],
+  "TARGET_PAIR": [
+   "CSH_ZAD_025",
+   "DY_009"
+  ],
+  "TRAIN_WINDOWS_S": [
+   110,
+   220,
+   440,
+   880
+  ],
+  "T_EVAL_250MS": 720,
+  "WHEEL_COMPLETE_ANIMALS": [
+   "PL033",
+   "PL050",
+   "UCLA048"
+  ]
+ },
+ "d1_frozen_file_sha256": {
+  "results/magi_hg/etgi_v2_d1_protocol.json": "ce951e416e172b7478d863fc916a9ee4205c96ec6316df344c9d9ce714c13914",
+  "results/magi_hg/etgi_v2_d1_score.json": "c6c103bbb5171d3cc1398a5b2e342a33768ebe3286ea06033ec96a727000d497",
+  "results/magi_hg/etgi_v2_d1_synthetic.json": "088ed67733179bb0a0f1b8b0cf2de7341be9af31b1ea7e5ec10776ae45fccdf0",
+  "results/magi_hg/etgi_v2_d1_validation.json": "07013d6bc30bb18627073fd8412a67b74ece229d5161adb9b90b56f38931839e"
+ },
+ "d1_preserved_failed": true,
+ "d1r1_frozen_file_sha256": {
+  "results/magi_hg/etgi_v2_d1r_protocol.json": "9b3c013dce1e9524024d2dc1920f637efd7b0fb582786f3d916cf4a03e7ba7c2",
+  "results/magi_hg/etgi_v2_d1r_results.json": "47b58ea7e97b5d7a923f6f1becb0ae927385266d8ec6ebda6c35af69bfbc3311",
+  "results/magi_hg/etgi_v2_d1r_score.json": "3788fd303948662dae59686d6ae9ef0dba9a0a7b34c384851274b665611e08ff",
+  "results/magi_hg/etgi_v2_d1r_validation.json": "42a4496dd489d0f4365408c259192cb5a6598d69822a2ce8537cf3067aaf90e3"
+ },
+ "d1r2_frozen_file_sha256": {
+  "results/magi_hg/etgi_v2_d1r2_protocol.json": "cde45440413ea1e643d7157663de0b14bb1bdcc0f43bf1965ffd1e90daee2456",
+  "results/magi_hg/etgi_v2_d1r2_results.json": "238c773a9327efb80e01108f9d4a387c7dbae900c9c51b60d352e8656a55739a",
+  "results/magi_hg/etgi_v2_d1r2_score.json": "6f857a50883b4ba545b8c37064bcba4b9310488e7fafa6f52d06e892fd196162",
+  "results/magi_hg/etgi_v2_d1r2_validation.json": "b164c9c5e4c0098c7de51b25cc6d0588456de8e3934c545e8cbe5298dd42e698"
+ },
+ "d1r3_frozen_file_sha256": {
+  "results/magi_hg/etgi_v2_d1r3_protocol.json": "d562ff3ec8565a361b2aa209b6923ffc509a1d48cbef5ae37d772a11959faee8",
+  "results/magi_hg/etgi_v2_d1r3_results.json": "69aed1b5ab9134337cca5b7301d16e5b28e456567d1ab4256c4d20d05028f961",
+  "results/magi_hg/etgi_v2_d1r3_score.json": "5aef0fcf5ce7a4dd52ebfc1ca282e76164413f21716d14f578fc7a790c276018",
+  "results/magi_hg/etgi_v2_d1r3_validation.json": "df7662a90ff7783630b1786b52aa50bb19c52a7c676a1c6ff618a754772d94ce"
+ },
+ "d1r_phase1_preserved": true,
+ "d1r_phase2_preserved": true,
+ "d1r_phase3_preserved": true,
+ "design_doc": "docs/MAGI_HG_ETGI_V2_REAL4_DESIGN.zh-CN.md",
+ "design_sha256": "e351554f5873be6cd0a2df3026aa2034faa05b2f407e50a63e96b18742de9afe",
+ "factorial_drift_executed": true,
+ "gate_order": [
+  "G1_preserve_10layer_and_m8_35_ok",
+  "G2_protocol_and_strict_finite_ok",
+  "G3_p4_oracle_nb_stab_and_drift_ok",
+  "G4_p4_oracle_def_smc_ok",
+  "G5_count_ll_sanity_and_certs_ok",
+  "G6_complete_196_fits_and_154_evals",
+  "G7_independent_validation_ok"
+ ],
+ "m8_35_sha256": {
+  "artifacts/magi_hg/m8/CSH_ZAD_025_eval_counts.npy": "251c0c2c336c8fdbd707d5e9ec9705a5806c1a9f1199f3fd8f5514a393eb686a",
+  "artifacts/magi_hg/m8/CSH_ZAD_025_fit_counts_T110.npy": "ce1fd40ecd1faa7820d741519611ca7cd46ea8aec2d3b9f1b9b28e8451769b4b",
+  "artifacts/magi_hg/m8/CSH_ZAD_025_fit_counts_T220.npy": "c0da01ce26fa2bcb30643fb06edad05a83805eb9fb47aedeabb3d6e171e8355b",
+  "artifacts/magi_hg/m8/CSH_ZAD_025_fit_counts_T440.npy": "4847119b8e57f202317417286cadcb446ee11cf0a83e1aefd2f6b4abbaff5533",
+  "artifacts/magi_hg/m8/CSH_ZAD_025_fit_counts_T880.npy": "b0c3e5ac672f4ab81a0716db0aad994b51d6a0d63296347b20d23c2a38b44301",
+  "artifacts/magi_hg/m8/DY_009_eval_counts.npy": "2a8a874cabd1fa544f92424ab7cb482071191ec3ab2676a7c6c7e09aefdf8e34",
+  "artifacts/magi_hg/m8/DY_009_fit_counts_T110.npy": "edca9bd800bd2566803375ba23cda4b69420f98297ab962aa4c07ce24074bfc7",
+  "artifacts/magi_hg/m8/DY_009_fit_counts_T220.npy": "1fb3cf11a923931036fa619c947264235287f6e1b2b81cd5cfca565a7f5947a9",
+  "artifacts/magi_hg/m8/DY_009_fit_counts_T440.npy": "42a0a332e8db52f147268f819519ee95c8a036eccac1f9e907f733f3cf819be8",
+  "artifacts/magi_hg/m8/DY_009_fit_counts_T880.npy": "af66c8aa9ee5ed7baf89fd59ee015ae0fffce160c1389858a76f49e64777fc1a",
+  "artifacts/magi_hg/m8/DY_016_eval_counts.npy": "b6171848cbd316b823a8fcb1a264e42491d468a0e7aa32154c04e99d9315ab2e",
+  "artifacts/magi_hg/m8/DY_016_fit_counts_T110.npy": "d86eeaee7529b1c6d1fa1add4bd3221595d65311f58108cc65eae5784f30a8cb",
+  "artifacts/magi_hg/m8/DY_016_fit_counts_T220.npy": "8c7a5f55f4211ba37da9a952dc8b6b47a385b267c3a907bae5a7e37993cb9821",
+  "artifacts/magi_hg/m8/DY_016_fit_counts_T440.npy": "bed9feb8eb10605f4896cb85b460b3e4c6f5d5458ac7974500c1eac48e7e3d89",
+  "artifacts/magi_hg/m8/DY_016_fit_counts_T880.npy": "959e00ff4db512e0663a49e1f2fbaeb89c0ae53095267ad7a3106cb6780cb5b3",
+  "artifacts/magi_hg/m8/KS043_eval_counts.npy": "86a2078f1fd0e0e23c462b6499898a7a138d8c854cabcfa538c1b16298da93ab",
+  "artifacts/magi_hg/m8/KS043_fit_counts_T110.npy": "c1dd804644ead920b79ea0f0f58ce6487bc3d32b9d01d986d5ca2486a92506de",
+  "artifacts/magi_hg/m8/KS043_fit_counts_T220.npy": "88e1ad99b797696c284bccb13164f66745a5b293af39a54f1b472bb052b7db2d",
+  "artifacts/magi_hg/m8/KS043_fit_counts_T440.npy": "1da0208f27869ee289fee135969486ae5b9762e022e5d6abe8748ed966dc99ff",
+  "artifacts/magi_hg/m8/KS043_fit_counts_T880.npy": "a6ad8c685d9dfbfafb82de2ffd10bff98e413c6515f84329b5578d0d188dc7b6",
+  "artifacts/magi_hg/m8/PL033_eval_counts.npy": "6277f10b0be7a9dd9de0edd16495312561357dded9605e15a6b7ba23494adccd",
+  "artifacts/magi_hg/m8/PL033_fit_counts_T110.npy": "50567e9febe5650f2962c1e93a1810700825c157470bbb69293bd299ac0b6ec1",
+  "artifacts/magi_hg/m8/PL033_fit_counts_T220.npy": "87b3a51cc85f0fbf3f99fa363db560d71ee5ad5ea7dfe44d5ab27b089d9316ba",
+  "artifacts/magi_hg/m8/PL033_fit_counts_T440.npy": "d0199acfbe73051677e8ce1e0c3b62858e9c9019c1c52b5bff453632f86538fb",
+  "artifacts/magi_hg/m8/PL033_fit_counts_T880.npy": "41c683e8098f9eb760372325886420747bfcc170eb2ace944eea2ca6a90f604c",
+  "artifacts/magi_hg/m8/PL050_eval_counts.npy": "d70dd0e9efcc31502ac709feee3feab79aff03e020f426256e96c012a9d29391",
+  "artifacts/magi_hg/m8/PL050_fit_counts_T110.npy": "de80f36845a4ff3de650a87f834d8bd147b676cff844c25b87ed52bb2a4351ce",
+  "artifacts/magi_hg/m8/PL050_fit_counts_T220.npy": "08455bd4d5441a012bb166fba2d018fd8c76900b37ff9ea7ad3c22458f1da26c",
+  "artifacts/magi_hg/m8/PL050_fit_counts_T440.npy": "757a32d73862e8e47693dc9f28e7a0bb9edcf42ca9a01fbcacd60ecf6b1668d3",
+  "artifacts/magi_hg/m8/PL050_fit_counts_T880.npy": "4df0ff90b8be150a1a309fbbc56d6d12584b81ffc0982bdbe205e78ba47e8c7f",
+  "artifacts/magi_hg/m8/UCLA048_eval_counts.npy": "d22ea83cc44d8b339dfd8f4d220aecec2440759a7f1a05fec63960368f50be90",
+  "artifacts/magi_hg/m8/UCLA048_fit_counts_T110.npy": "f9fa32c37c80289387802367c7a6de885a59b52b1f229777691b80bf17e41036",
+  "artifacts/magi_hg/m8/UCLA048_fit_counts_T220.npy": "4411c5f34235ef3e1fdc4d0ecd26a69568d714de3793241d4310e5c1cd4d8a8d",
+  "artifacts/magi_hg/m8/UCLA048_fit_counts_T440.npy": "b68f486bd9070d84fa7253f6acc6d4af83fc5e01a1b9765e8400058219c9e2c5",
+  "artifacts/magi_hg/m8/UCLA048_fit_counts_T880.npy": "c78fcb6426fb77f2a3abb166a3534db4c2b8af044d117f941e2ed5f14ca6913c",
+  "artifacts/magi_hg/m8/manifest.json": "c62018da862aac99c929d1212d45ab0e87b521f62b6903ce22b015db0fab83e3"
+ },
+ "m8_manifest_sha256": "c62018da862aac99c929d1212d45ab0e87b521f62b6903ce22b015db0fab83e3",
+ "nonlogconcave_nb_deployment_authorized": false,
+ "outputs": {
+  "protocol_path": "results/magi_hg/etgi_v2_real4_protocol.json",
+  "result_path": "results/magi_hg/etgi_v2_real4_results.json",
+  "score_path": "results/magi_hg/etgi_v2_real4_score.json",
+  "validation_path": "results/magi_hg/etgi_v2_real4_validation.json"
+ },
+ "p0_frozen_file_sha256": {
+  "docs/MAGI_HG_ETGI_V2_DESIGN.zh-CN.md": "06d08410131485bdf0a45de5089426bf412ad10abd1f61dcf72be3845ae33c0e",
+  "docs/MAGI_HG_ETGI_V2_EXPERIMENT_PLAN.zh-CN.md": "47018edd0b1301d51360288231a862df0bb9b15df6c2e40309109e2ee6243def",
+  "experiments/magi_hg_round/etgi_v2_common.py": "d9bf6b82f6aab656110d70b57a365a3e9a1e672f45f1658556d7cbd4f24eb631",
+  "experiments/magi_hg_round/etgi_v2_g_eval.py": "f4c6598442af0a436f0ba504c1dfe59f9caeffb52ebcd57d75e5a18122d6d0ee",
+  "experiments/magi_hg_round/etgi_v2_laplace.py": "bc7a97bbe91bbeba8e19d791240137c0a4ff2d2d840ab0218a297fa0a616557a",
+  "experiments/magi_hg_round/etgi_v2_p0_grad.py": "9b37866bf6436c25d49408bf4b50496dc410bd765ec1aeef48c61fff76912ef3",
+  "experiments/magi_hg_round/etgi_v2_p0_link.py": "ddf9ebc7fd402f60c7554b4b5e31c946e7079d421e3d2918fa61d681aead671c",
+  "experiments/magi_hg_round/etgi_v2_score.py": "13ea2608b55474ed9ceee4a0126312091d34b500786192a72361cecf79aad953",
+  "results/magi_hg/etgi_v2_g_eval.json": "a9838b0453c821e6dd6ebc7015fb6f98cf74ecdd8d09872c2fb7eff3e14ce451",
+  "results/magi_hg/etgi_v2_p0_grad.json": "fee692ce849b7d1b7787edf287bae20dbae90bc09485001ebdc81c7acc5f0247",
+  "results/magi_hg/etgi_v2_p0_link.json": "a4c4c4ccba272c51890ac2cf4d85057cacf2f07af4dec69ca6320f2c54e0a0b2",
+  "results/magi_hg/etgi_v2_p0_score.json": "ad9fdfd317f78ccffac162d22dc088c05664e4be4f8c42f15cec02f363f613c1",
+  "results/magi_hg/etgi_v2_protocol.json": "78fce6e966b4902ff72c96793532657ffb7a598df7e3ddfd3b0f78fe2b3dc131",
+  "results/magi_hg/etgi_v2_validation.json": "e4ada136dd927a52870ae82646822fb5f548cdba21c29e62b932aa16bd839c6b",
+  "scripts/magi_hg_etgi_v2_freeze_protocol.py": "1d68d84d19b08dce3a3ad1c0599e1ffaf4a608d6e97738d20aa9e148782256a4"
+ },
+ "p2_dim_scaling_executed": true,
+ "plan_doc": "docs/MAGI_HG_ETGI_V2_REAL4_EXPERIMENT_PLAN.zh-CN.md",
+ "plan_sha256": "8816e2e91e6639ddd0f36deb066ba6abf48b6d3887d9f6ee15cc576aaae652a5",
+ "promotion": "none",
+ "protocol_sha256": "bb27c9d22b656a32888b6a4677df6020a991c5b9d6e573e930bea8e20240c2f2",
+ "real1_frozen_file_sha256": {
+  "results/magi_hg/etgi_v2_real1_protocol.json": "0c45f4d60f0411ff52634373b2f1c882ad6f062638ce25999f999e4940f6f942",
+  "results/magi_hg/etgi_v2_real1_results.json": "2fe9234e88cc717967b2a9e846c194a97c3e701b1617171415cd86e95bedd2f8",
+  "results/magi_hg/etgi_v2_real1_score.json": "f1938da256ec40083bb5597c12e17a66df015e228b07bc7f954c59fcd60d7dd2",
+  "results/magi_hg/etgi_v2_real1_validation.json": "0b28d3cef903518a0e7772bec28b76339ae061f745bc7a370c6eb07830809a35"
+ },
+ "real1_preserved": true,
+ "real2_frozen_file_sha256": {
+  "results/magi_hg/etgi_v2_real2_protocol.json": "bc5cfe1474e1d1a4f52e7a8ee47d5e3849247ee103e127fd13d37999d5e9202d",
+  "results/magi_hg/etgi_v2_real2_results.json": "ed21ee96e38706176a2cae22bc23d178784475ab676464297482b626546723b0",
+  "results/magi_hg/etgi_v2_real2_score.json": "acb82f566457a63814ae4118fb30dd0394e2ecabcf2130d78f1cf2271cb7a597",
+  "results/magi_hg/etgi_v2_real2_validation.json": "a6431d58bf93643f29be1b11e59d96801931cf7f737d16c62a0828eb4be73633"
+ },
+ "real2_preserved": true,
+ "real3_def_smc_reval_executed": true,
+ "real3_frozen_file_sha256": {
+  "results/magi_hg/etgi_v2_real3_protocol.json": "255dc4a9d8ffbac68169181251406932c3b313abda580abf9c995e07d1818509",
+  "results/magi_hg/etgi_v2_real3_results.json": "37908c36e6f4accab6bea07970e4af91a94c48373217e3bbf72606a02d42d8ad",
+  "results/magi_hg/etgi_v2_real3_score.json": "aa2e5aaca06eaf74aa226879f76d3c513eee3ebd1f0eb44bf41d1d4a482b3957",
+  "results/magi_hg/etgi_v2_real3_validation.json": "0a0a1dc3e5de1303fc842c91bdd0bb2d44cf2aa525fa61ce7ab64261df6e5b38"
+ },
+ "real3_preserved": true,
+ "real4_code_sha256": {
+  "experiments/magi_hg_round/etgi_v2_real4_common.py": "38433dd5516b540df523b467d8e4b3a4f98f1356fd1608f4a612aab7778d5b07",
+  "experiments/magi_hg_round/etgi_v2_real4_engine.py": "4646696a97c2afd229f944ae878d3c8a85859d1989c3c9af4e9e99b208c59b6f",
+  "experiments/magi_hg_round/etgi_v2_real4_eval.py": "c3225989694df25ce4d039f409307f053f3f18e8940c0d256c90d9c86f83ed12",
+  "experiments/magi_hg_round/etgi_v2_real4_runner.py": "89b0da5e50b7c24f531111bbf7683471a0e01894a986ba20731b154ca8cdc55f",
+  "experiments/magi_hg_round/etgi_v2_real4_score.py": "3ba615fd101ac2ede2a6d5b7e3dccf393e6a6f9363ad79dcaa694e20ced5f7a4",
+  "experiments/magi_hg_round/etgi_v2_real4_validation.py": "94f8f325f0097f548ccb72c0b31dfbd97e9c6a08d512338674e04f3f1c580f48",
+  "scripts/magi_hg_etgi_v2_real4_freeze_protocol.py": "72cefbe1e4b52b5fc5c037e3d5ba3ac344e3e73894fee782bf94d29785281ce9"
+ },
+ "real_panel_joint_fit_authorized": true,
+ "real_panel_joint_fit_executed": true,
+ "schema": "magi_hg.etgi_v2.real4.protocol.v1",
+ "scored": false,
+ "status_text": "ETGI v2 Real-Mouse Phase 4 (零抵消 Boxed NB log_r 梯度与泊松参考稳定化 log-PMF + 2分量防御混合 SMC (0.85 Lap + 0.15 Prior) + T x Reg x Drift 完整 4x4 因子解耦实验 + Phase 3 P2_A_Reg/P2_B_M16_Reg 干净重评 + 未中心化协方差/CRN/H=8 路径 ESS/统一上限计数)；scored=false；promotion=none",
+ "v1_pinned_sha256": {
+  "docs/MAGI_HG_ETGI_V1_DESIGN.zh-CN.md": "bc3bdfbc560a215a16a579574f1c6505c9b80b126b38eba6bf5130824eae5196",
+  "docs/MAGI_HG_ETGI_V1_EXPERIMENT_PLAN.zh-CN.md": "b01d24e71a9dced42501e98065a98a0a6ab9d8c3dde5f356a62f732045515838",
+  "docs/MAGI_HG_ETGI_V1_RESULTS.zh-CN.md": "9c9908e56e59e104fa5d634b032d72e09593e46bebbcfc04f54270f00ef01e12",
+  "experiments/magi_hg_round/etgi_v1_common.py": "d7e395ec9388df1d3aceb15c46f99685fd8e2022e3303216c9b9f108807dca3d",
+  "experiments/magi_hg_round/etgi_v1_d_synthetic.py": "05ee60684cf0ce4380a1040bf47bbdb5f372d373bc7884ac02338c55f6f31212",
+  "experiments/magi_hg_round/etgi_v1_laplace.py": "24640a3d7b61cc7f41b788f48045d83e0d752dd4117f92faa2a123efd6d8c8bb",
+  "results/magi_hg/etgi_v1_d_synthetic.json": "4dbe8d589d3dfff5c1b4b75fec0423e992606f28c96a9dd3645ec8708e1db815",
+  "results/magi_hg/etgi_v1_protocol.json": "b50917fe7d188bd0154f9d7e3c35e6da16e23200e3405eee4502a2c74a429d48",
+  "results/magi_hg/etgi_v1_score.json": "4dd0363cb0a7dda9cc9d5eac4449ca622feac44bbcdf4f91bfbc79d2198da1c0",
+  "results/magi_hg/etgi_v1_validation.json": "24e08fc9b52928564d6ed60b09ff8049a0ca3a8466645e61f55770a167b0ce8b",
+  "scripts/magi_hg_etgi_v1_freeze_protocol.py": "b4ee8c9e74e487f30c0e307abcd8e35de37c1ec205bc5942f2a7cd64a54de37f"
+ },
+ "v1_preserved_failed": true
+}

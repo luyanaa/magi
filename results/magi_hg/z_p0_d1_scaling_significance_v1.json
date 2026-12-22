@@ -1,0 +1,137 @@
+{
+ "bank_sizes": [
+  1,
+  16,
+  256,
+  1024,
+  4096
+ ],
+ "created_utc": "2026-12-15T19:52:39.835156+00:00",
+ "n_fish": 22,
+ "regression_level": "cross-replicate median per (fish x slice x n x |S|); |S|=1 excluded",
+ "schema": "magi_hg_z_p0_d1_significance/v1",
+ "slices": {
+  "primary_b180_m16": {
+   "HD1": {
+    "pass": true,
+    "spearman_excess_vs_logS": {
+     "expected_direction": "positive",
+     "holm_p": 1.093538472110756e-31,
+     "p": 1.093538472110756e-31,
+     "rho": 0.479344825902452
+    },
+    "spearman_excess_vs_n": {
+     "expected_direction": "negative",
+     "holm_p": 4.868894600889431e-76,
+     "p": 2.4344473004447155e-76,
+     "rho": -0.6915784508305652
+    }
+   },
+   "HD2": {
+    "beta_S": 0.8642567531597846,
+    "beta_n": -0.39419417982341154,
+    "ci95_beta_S": [
+     0.7418783296731866,
+     0.9866351766463826
+    ],
+    "ci95_beta_n": [
+     -0.4430415695898864,
+     -0.3453467900569367
+    ],
+    "covers_minus_half": false,
+    "covers_plus_half": false,
+    "pass": false
+   },
+   "HD3": {
+    "lofo_r2_full": {
+     "mse_lofo_common_scale": 8.665464804885565e-06,
+     "r2_lofo_common_scale": 0.6199615597980929
+    },
+    "lofo_r2_inverse_form": {
+     "mse_lofo_common_scale": 1.4650396677217399e-05,
+     "r2_lofo_common_scale": 0.35748237089257584
+    },
+    "lofo_r2_no_bank_term": {
+     "mse_lofo_common_scale": 1.4193492705784508e-05,
+     "r2_lofo_common_scale": 0.37752065810915003
+    },
+    "note": "no pass criterion — theory allowed to lose",
+    "r2_insample_full": 0.45809403025901485
+   },
+   "HD4": {
+    "intercept": -4.438182723906992,
+    "mc_rep_std_n420_median": 0.02164050572066932,
+    "note": "descriptive only; no pass criterion"
+   },
+   "eps0": 4.11296808155992e-06,
+   "regression_n_rows": 528,
+   "zero_sample_fraction": 0.24571212121212122
+  },
+  "sensitivity_b120_m16": {
+   "HD1": {
+    "pass": true,
+    "spearman_excess_vs_logS": {
+     "expected_direction": "positive",
+     "holm_p": 1.9673011881773525e-33,
+     "p": 1.9673011881773525e-33,
+     "rho": 0.491303440154041
+    },
+    "spearman_excess_vs_n": {
+     "expected_direction": "negative",
+     "holm_p": 3.2320169567494394e-73,
+     "p": 1.6160084783747197e-73,
+     "rho": -0.6820980956414874
+    }
+   },
+   "HD2": {
+    "beta_S": 0.933499345591357,
+    "beta_n": -0.4179656404242981,
+    "ci95_beta_S": [
+     0.8072641529317569,
+     1.0597345382509573
+    ],
+    "ci95_beta_n": [
+     -0.46835246093081345,
+     -0.3675788199177828
+    ],
+    "covers_minus_half": false,
+    "covers_plus_half": false,
+    "pass": false
+   },
+   "HD3": {
+    "lofo_r2_full": {
+     "mse_lofo_common_scale": 1.0294209430600778e-05,
+     "r2_lofo_common_scale": 0.5512627918964075
+    },
+    "lofo_r2_inverse_form": {
+     "mse_lofo_common_scale": 1.5135663474274218e-05,
+     "r2_lofo_common_scale": 0.340217875298759
+    },
+    "lofo_r2_no_bank_term": {
+     "mse_lofo_common_scale": 1.5120959843374713e-05,
+     "r2_lofo_common_scale": 0.34085882459392436
+    },
+    "note": "no pass criterion — theory allowed to lose",
+    "r2_insample_full": 0.4758348499747901
+   },
+   "HD4": {
+    "intercept": -4.502358895859477,
+    "mc_rep_std_n420_median": 0.020085059250234516,
+    "note": "descriptive only; no pass criterion"
+   },
+   "eps0": 2.9824134092359955e-06,
+   "regression_n_rows": 528,
+   "zero_sample_fraction": 0.2458939393939394
+  }
+ },
+ "source_results": "/Users/yanlu/Library/CloudStorage/GoogleDrive-arkw.hideki@gmail.com/マイドライブ/brain_moe_pinn/results/magi_hg/z_p0_d1_scaling_v1_results.json",
+ "source_results_sha256": "567cb4debcf7b2fa60c4c3692528f3370faa7109eb1e6ed1272184cab4c2d014",
+ "windows_n": [
+  20,
+  30,
+  60,
+  120,
+  180,
+  420
+ ]
+}

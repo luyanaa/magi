@@ -1,0 +1,57 @@
+{
+  "schema": "magi_hg.nl4_0.synthetic_equivalence.protocol.v1",
+  "scope": "Deterministic Gaussian-law audit and seeded witnesses on synthetic matrices only. No animal trace or fitted animal model/readout, no Blind-6 access, no NL3 production execution, refit or revision. No structural or biological promotion.",
+  "base_seed": 630915,
+  "origins": [0, 7, 18],
+  "horizons": [1, 4, 16, 55],
+  "covariance_lags": 8,
+  "variogram_lags": [1, 2, 4, 8],
+  "absolute_tolerance": 1e-10,
+  "scaled_tolerance": 1e-10,
+  "probe_from_core": [[0.9, 0.3], [-0.2, 0.8]],
+  "case_convention": "State is (two core coordinates x, two auxiliary coordinates r). Transition is [[A,B],[C,F]] with the listed constant. The first four independent standard normals drive the state through block-diagonal core/auxiliary factors. The four remaining normals enter context/probe directly through the listed observation SD. An optional direct loading [row, column, coeff] adds shared process-output innovations. Output order is both context coordinates then both probe coordinates; context sees x plus the specified auxiliary map, probes use the common core readout plus the specified auxiliary map. Start from exact stationary mean/covariance except for the declared coupled mean shift and additive outer-product covariance perturbation. Score only future probes, conditional on past and present context, never on observed probes or future context.",
+  "cases": [
+    {
+      "id": "ar2_companion",
+      "A": [[0.55, 0.14], [-0.1, 0.46]], "B": [[0.18, 0.06], [-0.03, 0.14]],
+      "C": [[1.0, 0.0], [0.0, 1.0]], "F": [[0.0, 0.0], [0.0, 0.0]],
+      "bias": [0.02, -0.015, 0.0, 0.0],
+      "core_noise": [[0.24, 0.03], [0.0, 0.2]], "aux_noise": [[0.0, 0.0], [0.0, 0.0]],
+      "observation_sd": [0.0, 0.0, 0.12, 0.1],
+      "context_from_aux": [[0.0, 0.0], [0.0, 0.0]], "probe_from_aux": [[0.0, 0.0], [0.0, 0.0]]
+    },
+    {
+      "id": "coupled_gle",
+      "A": [[0.47, 0.16], [-0.11, 0.38]], "B": [[0.32, 0.06], [0.1, 0.26]],
+      "C": [[0.21, -0.15], [0.12, 0.18]], "F": [[0.61, 0.18], [0.0, 0.51]],
+      "bias": [0.03, -0.02, 0.01, 0.03],
+      "core_noise": [[0.24, 0.03], [0.0, 0.2]], "aux_noise": [[0.17, 0.04], [0.0, 0.16]],
+      "observation_sd": [0.09, 0.1, 0.12, 0.1], "direct_shared_loadings": [[0, 0, 0.06], [2, 2, 0.05]],
+      "context_from_aux": [[0.1, 0.03], [-0.02, 0.09]], "probe_from_aux": [[0.25, 0.0], [0.15, 0.1]],
+      "initial_mean_shift": [0.24, -0.18, 0.32, 0.15],
+      "initial_covariance_rank_one": [0.18, -0.11, 0.21, 0.14],
+      "aux_similarity": [[1.2, 0.4], [-0.25, 0.8]]
+    },
+    {
+      "id": "autonomous_color",
+      "A": [[0.51, 0.17], [-0.09, 0.43]], "B": [[0.38, 0.07], [-0.04, 0.31]],
+      "C": [[0.0, 0.0], [0.0, 0.0]], "F": [[0.77, 0.1], [0.0, 0.62]],
+      "bias": [0.01, 0.02, -0.025, 0.016],
+      "core_noise": [[0.21, 0.02], [0.0, 0.18]], "aux_noise": [[0.19, 0.04], [0.0, 0.15]],
+      "observation_sd": [0.0, 0.0, 0.12, 0.1],
+      "context_from_aux": [[0.0, 0.0], [0.0, 0.0]], "probe_from_aux": [[0.0, 0.0], [0.0, 0.0]]
+    }
+  ],
+  "equivalence_checks": "Use the P4 joint Gaussian covariance recursion with the declared initial law as augmented reference. Independently construct affine output factors by explicit finite-history elimination of r, preserving initial correlations, all stochastic forcing and observation loadings. Also compare the direct AR(2) for ar2_companion and the exact ARMA(2,1) with its inherited initial law for autonomous_color. For coupled_gle also compare a nonorthogonal auxiliary similarity, including the transformed observation and joint noise. Compare stationary lag covariances, kernel invariance under similarity, one seeded path with identical innovations, unconditional means and joint covariance, and full conditional future probe gain/intercept/covariance, one seeded conditional NLL and variogram at every origin/horizon. Absolute max and Frobenius error relative to max(1, norm(reference)) must pass. Separately remove direct process-output covariance while keeping Q/R fixed as a negative control, and verify the stationary lag-one difference is the analytic cross term. For the autonomous case require zero structural memory kernel but smaller future probe predictive covariance using full history than using only current context.",
+  "min_controls": {"broken_cross_term_frobenius": 0.001, "autonomous_full_history_trace_gain": 0.0001},
+  "positive_control": {
+    "id": "equal_marginals_opposite_cross_lag",
+    "radius": 0.76,
+    "rotation_radians": 0.42,
+    "measurement_variance": 0.04,
+    "truth": "Stationary two-channel Gaussian rotations +theta and -theta with equal process covariance (1-radius^2)*I, independent observation noise, no conditioning context in this witness. Verify equality of lag-zero, all individual channel autocovariances at declared lags, and one-frame marginal NLL. Only directed cross-lags are distinguishable.",
+    "gate": {"min_lag1_frobenius": 0.1, "min_expected_joint_nll_gain_per_dim_frame": 0.005, "min_expected_cross_lag_variogram_gain": 0.001},
+    "rule": "Evaluate exact expected joint Gaussian log-score advantage in the +theta world and the exact expected variogram advantage (p=1, equal weights over directed cross-channel pairs at prespecified positive lags). Verify zero variogram contrast for same-time or same-channel pairs. Report exact expected path_es regret as a separate diagnostic, never a joint label-recovery gate. These are analytic controls, not sample-size estimates."
+  },
+  "artifact": "results/magi_hg/nl4_0_synthetic_equivalence_v1_results.json"
+}

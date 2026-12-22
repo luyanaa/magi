@@ -1,0 +1,138 @@
+{
+  "schema": "magi_hg.z_pool_gen3_c0_audit.protocol.v1",
+  "lane": "z_pool_gen3_c0_defect_q_audit_and_observability",
+  "scope": "Preregistered offline Stage-1 diagnostic audit on the frozen 22-fish Borealis v1.1 Z-Pool cohort executing: (1) C0 closure defect spectral audit of D_0 = Gamma_*(1) - A Gamma_*(0), short D_short=[D_0..D_4], and multi-lag D_full=[D_0..D_20] across P_pop/P_loc/P_mix and population-vs-individual subspace alignment; (2) Gen3-B-Q-Audit testing the necessary condition P_* - P_z^(u) >= 0 and comparing fixed-Q_xi (C1_fixed_qxi), block-independent free Q_xi (C1_free_block), and full joint Q_aug with cross-covariance S != 0 (C2_full_joint); (3) AR(5) vs S1 finite-horizon observability Gramian W_o(H), Kalman NIS innovation calibration, probe uncertainty calibration, and 60s blackout/recovery curves; and (4) high-precision convex SPG exactness check (maxiter=5000, tol=1e-9) on representative non-converged fish12, fish15, fish1, fish2. Zero new animals, zero downloads, no Blind-6, no NL3, no promotion.",
+  "blind_6": false,
+  "nl3": false,
+  "promotion": "none",
+  "scored": false,
+  "retrospective": true,
+  "prospective_specificity": null,
+  "parents": {
+    "zmap_protocol": {
+      "path": "results/magi_hg/zmap_v1_protocol.json",
+      "sha256": "89715fed52d7c427163319f96a346728d9fb35514155c71147645997ad6963b6"
+    },
+    "zmap_results": {
+      "path": "results/magi_hg/zmap_v1_results.json",
+      "sha256": "e200f8ae256d84c156dcbd75dbfe5a75db4f2751c0056d435bcaf7896afef280"
+    },
+    "z_pool_gen_closure_results": {
+      "path": "results/magi_hg/z_pool_gen_closure_v1_results.json",
+      "sha256": "27eb7e5cae56f048c770a8dd65413ddfce311f6228f4b92fac569698adc939b3"
+    },
+    "z_pool_gen3_closure_results": {
+      "path": "results/magi_hg/z_pool_gen3_closure_v1_results.json",
+      "sha256": "a720e4efc11491d2de44f01c3b9e46b53181ccbb08fcc654546b0cb4e3218b3e"
+    }
+  },
+  "data": {
+    "dataset_doi": "10.5683/SP3/IIVGOB",
+    "version": "1.1",
+    "cache_name": "zmap-iivgob",
+    "cache_requirement": "The pinned local Borealis v1.1 cache must already exist; zero downloads."
+  },
+  "fish": [
+    "fish1", "fish2", "fish3", "fish4", "fish5", "fish6", "fish7", "fish8",
+    "fish9", "fish10", "fish11", "fish12", "fish13", "fish14", "fish15", "fish16",
+    "fish17", "fish18", "fish19", "fish20", "fish21", "fish22"
+  ],
+  "panel": {
+    "region_ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 31, 33, 35, 36, 38, 39, 40, 41, 42, 43, 45, 46, 47, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 60, 61, 62, 63, 64, 65, 66, 68],
+    "anchor_ids": [0, 1, 3, 4, 6, 7, 9, 12, 13, 16, 18, 19, 21, 22, 24, 27, 28, 31, 33, 36, 39, 40, 42, 43, 45, 46, 48, 51, 52, 54, 55, 57, 58, 60, 61, 63, 64, 66],
+    "heldout_ids": [2, 5, 8, 11, 14, 20, 23, 26, 29, 35, 38, 41, 47, 50, 53, 56, 62, 65, 68],
+    "region_count": 57,
+    "anchor_count": 38,
+    "heldout_count": 19,
+    "region_names_sha256": "226215da1c8d9fd08b22923a0ddeefe2c52161aa369dd31642ee2d99f8508f2c",
+    "region_acronyms_sha256": "7e604de79fff7c3395cfc72bcce154786a3cd2edca14a70958e8451e2fc11334"
+  },
+  "clock": {
+    "grid_hz": 1,
+    "scaling_prefix_s": [0, 60],
+    "local_budgets_s": [60, 120, 180],
+    "donor_spontaneous_s": [0, 600],
+    "target_spontaneous_s": [420, 600],
+    "horizons_s": [5, 10, 15]
+  },
+  "model": {
+    "standardization": "Per fish and region fixed [0,60) mean/SD (tol 1e-9), exact match to Z-Pool-Gen3-Closure.",
+    "spectral_radius_cap": 0.995,
+    "pop_ridge": 0.01,
+    "q_shrinkage": 0.5,
+    "q_ridge": 0.0001,
+    "obs_noise_d57": 0.0001,
+    "cv": {
+      "n_folds": 4,
+      "candidates": ["inf", 100.0, 30.0, 10.0, 3.0, 1.0, 0.1],
+      "regime": "filtering_cv"
+    },
+    "s1_multi_horizon": {
+      "train_horizons_s": [1, 2, 3, 5, 10, 15],
+      "maxiter_pop": 300,
+      "maxiter_adapt": 120
+    },
+    "gen3_a_ar5": {
+      "order_p": 5,
+      "cap": 0.995,
+      "stabilization": "similarity_g_pow_j"
+    },
+    "gen3_b_colored_s1": {
+      "memory_dims": [4, 8, 16],
+      "f_cap": 0.98,
+      "f_pop_ridge": 5.0,
+      "f_cv_candidates": ["inf", 100.0, 30.0, 10.0, 3.0, 1.0, 0.1]
+    }
+  },
+  "audit": {
+    "c0_defect_spectrum": {
+      "defect_lags_k": [0, 1, 2, 3, 4, 5, 10, 15, 20],
+      "candidate_ranks_m": [4, 8, 16, 24, 32],
+      "regimes": ["P_pop", "P_loc", "P_mix"],
+      "budgets_s": [60, 120, 180]
+    },
+    "gen3_b_q_audit": {
+      "memory_dims": [4, 8, 16],
+      "budgets_s": [60, 120, 180],
+      "joint_opt_budget_s": 180,
+      "moment_lags": [0, 1, 2, 5, 10, 15, 20, 30],
+      "w0": 0.5,
+      "q_reg_lambda": 0.001,
+      "q_min_eig": 0.0001,
+      "spg_maxiter": 250,
+      "spg_tol": 0.000001,
+      "arms": ["C1_fixed_qxi", "C1_free_block", "C2_full_joint"],
+      "generation": {
+        "n_rollouts": 16,
+        "length_s": 180,
+        "acf_max_lag": 30,
+        "crn_seed": 20261232
+      }
+    },
+    "ar5_observability_audit": {
+      "budget_s": 180,
+      "gramian_horizons_s": [5, 15, 30],
+      "blackout_gap_s": [450, 480],
+      "blackout_eval_s": [480, 510],
+      "nis_eval_s": [420, 600]
+    },
+    "gen2_high_precision": {
+      "budget_s": 180,
+      "representative_fish": ["fish12", "fish15", "fish1", "fish2"],
+      "lags": [0, 1, 2, 5, 10, 15, 20, 30],
+      "w0": 0.5,
+      "q_min_eig": 0.00001,
+      "q_reg_lambda": 0.001,
+      "spg_maxiter_ref": 400,
+      "spg_maxiter_exact": 5000,
+      "spg_tol_exact": 0.000000001
+    }
+  },
+  "evaluation": {
+    "no_p_values": true,
+    "no_promotion": true
+  },
+  "artifacts": {
+    "results": "results/magi_hg/z_pool_gen3_c0_audit_v1_results.json"
+  }
+}

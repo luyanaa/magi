@@ -1,0 +1,716 @@
+{
+  "schema": "magi_hg.h0_hcptrt.raw_prefix.results.v1",
+  "protocol": {
+    "path": "results/magi_hg/h0_hcptrt_raw_prefix_v1_protocol.json",
+    "sha256": "1d7e7f0237c099af5510b62502c5d9b4c1904c8846dccc8840bce88d372a4429",
+    "commit": "49aaccd644fff1a03119b34073d0ae0169007b07"
+  },
+  "created_at_utc": "2026-12-08T18:06:27.986861+00:00",
+  "subject": "sub-01",
+  "task": "motor",
+  "code_sha256": {
+    "experiments/magi_hg_round/h0_hcptrt_raw_audit.py": "e99e6a914964e0022670527d63ec9f21752f8fd3f41ac429dd55e5702aa30dd9",
+    "experiments/magi_hg_round/h0_hcptrt_raw_operator.py": "4e5845f49f28eecfea24b5ebbcd54ca717b215858ae4f995caf2dc52c343e4ae",
+    "experiments/magi_hg_round/h0_hcptrt_feasibility.py": "cc7db155b919d022780b2f1460c2cc24158b23e116f443266e2b62f72cfe2eb3",
+    "experiments/magi_hg_round/h0_hcptrt_projection.py": "0ec3e2f76cdb6c1fa9ae59b1abda6c48b44e4596ce692cf50dfcc2346c625a3e",
+    "experiments/magi_hg_round/h0_hcptrt_raw_continue.py": "3d24a44ff9df8c78bca74d40a542f002858675d2d9fab58fa37cb78e98501886"
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "nibabel": "5.4.2",
+    "simpleitk": "2.5.3"
+  },
+  "chronology": {
+    "primary": {
+      "revision": "e5e6a21c93f1dff5dd4955add6a7b1279d721641",
+      "runs": [
+        {
+          "session": "ses-001",
+          "exact_timestamp_row": true
+        },
+        {
+          "session": "ses-002",
+          "exact_timestamp_row": false,
+          "issue": {
+            "type": "HttpMiss",
+            "detail": "Public endpoint HTTP 404"
+          }
+        }
+      ],
+      "decision": {
+        "pass": false,
+        "reason": "missing_exact_run_time_or_dictionary"
+      }
+    },
+    "alternate": {
+      "revision": "3470c8f6a12835a39c8ea7b358aa684cd0b32715",
+      "release_catalog": "conpdatasets/cneuromod",
+      "release_catalog_revision": "6ca540c2129073b4866b974c5b69d5f2dc989b3c",
+      "objects": [
+        {
+          "session": "ses-001",
+          "same_raw_bold_object": true
+        },
+        {
+          "session": "ses-002",
+          "same_raw_bold_object": true
+        }
+      ],
+      "date_rows_attempted": true,
+      "runs": [
+        {
+          "session": "ses-001",
+          "exact_timestamp_row": true
+        },
+        {
+          "session": "ses-002",
+          "exact_timestamp_row": false,
+          "issue": {
+            "type": "HttpMiss",
+            "detail": "Public endpoint HTTP 404"
+          }
+        }
+      ],
+      "decision": {
+        "pass": false,
+        "reason": "missing_exact_run_time_or_dictionary"
+      }
+    },
+    "source_of_decision": "primary",
+    "decision": {
+      "pass": false,
+      "reason": "missing_exact_run_time_or_dictionary"
+    }
+  },
+  "template": {
+    "pinned_objects_verified": true,
+    "space": "MNI152NLin2009cAsym",
+    "subject_anatomy_used": false
+  },
+  "runs": [
+    {
+      "session": "ses-001",
+      "path": "sub-01/ses-001/func/sub-01_ses-001_task-motor_run-01_bold.nii.gz",
+      "whole_object_and_prefix_digest_pass": true,
+      "volume_clock": {
+        "shape": [
+          104,
+          104,
+          60,
+          144
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 1.4900000095367432,
+        "frames": 144,
+        "frame_coverage_s": 214.56000137329102,
+        "first_to_last_s": 213.07000136375427
+      },
+      "raw_replay": {
+        "fit": {
+          "fit_volumes_used": 11,
+          "mask_voxels": 217261,
+          "native_min_support": 16851,
+          "calibration_fingerprint": "d485b9dd4f8a1ef33e0e7fa26c64cf704266e181bdb21f91282208807c35f620",
+          "atlas": {
+            "coarse_gate_pass": false,
+            "mask_dice": 0.7774996290914743,
+            "supported_labels": 98,
+            "min_support_voxels": 0,
+            "angle_max_abs_rad": 0.04476192983342143,
+            "translation_delta_from_centroid_mm": 16.299203414755336,
+            "fingerprint": "a4bb8729f7b92e6ef8bae48e077d47ddd32bde595d5accab18460bd7146a3b3b"
+          }
+        },
+        "audited_frames": 40,
+        "withheld_indices": [
+          7,
+          19
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "accepted_motion_frames": 23,
+        "motion_cap_or_degenerate_rejections": 0,
+        "native_full_frames": 23,
+        "atlas_full_frames": 0,
+        "max_abs_applied_translation_voxels": 0.0,
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 24,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 686,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": false
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 24,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 686,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": false
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 24,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 686,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": false
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1470,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": false
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1470,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": false
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1470,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": false
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2254,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": false
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2254,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": false
+          }
+        ],
+        "native_prefix_pass": true,
+        "atlas_prefix_pass": false
+      }
+    },
+    {
+      "session": "ses-002",
+      "path": "sub-01/ses-002/func/sub-01_ses-002_task-motor_run-01_bold.nii.gz",
+      "whole_object_and_prefix_digest_pass": true,
+      "volume_clock": {
+        "shape": [
+          104,
+          104,
+          60,
+          144
+        ],
+        "time_unit": "sec",
+        "spatial_unit": "mm",
+        "tr_s": 1.4900000095367432,
+        "frames": 144,
+        "frame_coverage_s": 214.56000137329102,
+        "first_to_last_s": 213.07000136375427
+      },
+      "raw_replay": {
+        "fit": {
+          "fit_volumes_used": 11,
+          "mask_voxels": 218097,
+          "native_min_support": 21178,
+          "calibration_fingerprint": "e3518336b3930d06d7911f8088bc33c431f1756f3637dcdacefe2d4f34900185",
+          "atlas": {
+            "coarse_gate_pass": true,
+            "mask_dice": 0.7477160864614806,
+            "supported_labels": 100,
+            "min_support_voxels": 22,
+            "angle_max_abs_rad": 0.017414917337345955,
+            "translation_delta_from_centroid_mm": 23.725554962658048,
+            "fingerprint": "b6b72d1ba100ff26bb228ef6b8224c5b4b43ede5f45755a4ea88382a6ccf4855"
+          }
+        },
+        "audited_frames": 40,
+        "withheld_indices": [
+          7,
+          19
+        ],
+        "delivered_gain_detected": true,
+        "acausal_reference_detected": true,
+        "accepted_motion_frames": 23,
+        "motion_cap_or_degenerate_rejections": 0,
+        "native_full_frames": 23,
+        "atlas_full_frames": 23,
+        "max_abs_applied_translation_voxels": 0.0,
+        "interventions": [
+          {
+            "name": "truncated",
+            "cut_half_open": 24,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 24,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 24,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 56,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 700,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "truncated",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_nan",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "future_large",
+            "cut_half_open": 32,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 120,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 1500,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_nan",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          },
+          {
+            "name": "withheld_large",
+            "cut_half_open": 40,
+            "same_calibration_motion_acceptance_and_release": true,
+            "native": {
+              "same_finite_mask": true,
+              "compared_values": 184,
+              "max_abs_delta": 0.0
+            },
+            "atlas": {
+              "same_finite_mask": true,
+              "compared_values": 2300,
+              "max_abs_delta": 0.0
+            },
+            "native_pass": true,
+            "atlas_pass": true
+          }
+        ],
+        "native_prefix_pass": true,
+        "atlas_prefix_pass": true
+      }
+    }
+  ],
+  "gates": {
+    "confirmed_cross_day": false,
+    "native_raw_prefix_pass_both": true,
+    "schaefer_raw_prefix_and_coarse_geometry_pass_both": false,
+    "measured_live_release_clock": false,
+    "subject_anatomical_validation": false,
+    "forecast_scoring_run": false,
+    "forecast_admission": false
+  },
+  "transport": {
+    "gets": 26,
+    "bytes": 243046553,
+    "limits": {
+      "max_gets": 44,
+      "max_total_bytes": 402653184,
+      "max_metadata_bytes": 65536,
+      "max_raw_gzip_bytes_each": 178257920,
+      "max_uncompressed_run_bytes": 536870912,
+      "max_frame_voxels": 1300000,
+      "max_frames": 256,
+      "socket_timeout_s": 22,
+      "rule": "Use only inherited anonymous fixed origins. SHA-256 and size of each whole compressed raw object and first-65,536-byte checksum must match before inspecting samples. Local disk-backed one-run-at-a-time decode, analyze only frozen probe volumes, no persistent cache. TemplateFlow verifies each pinned Git blob + declared byte size/hash. Try the declared annex layout and exactly one documented layout if HTTP 404; no bucket listing, bulk fetch, credential fallback, subject swaps or access attempts on nonpublic hosts."
+    },
+    "receipts": [
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/4F/zQ/SHA256E-s154978982--648d19618c8c91bef31a621af44ae94305667ad38e1e2a6d3352c81b1d07a47b.nii.gz/SHA256E-s154978982--648d19618c8c91bef31a621af44ae94305667ad38e1e2a6d3352c81b1d07a47b.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 154978982,
+        "sha256": "648d19618c8c91bef31a621af44ae94305667ad38e1e2a6d3352c81b1d07a47b",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/Zk/qw/SHA256E-s155436071--2ae746ba8620fc3edac130f7fa76dc383172ff03aa80941fbe68f9771a5cad62.nii.gz/SHA256E-s155436071--2ae746ba8620fc3edac130f7fa76dc383172ff03aa80941fbe68f9771a5cad62.nii.gz",
+        "mode": "suffix_continuation",
+        "status": 206,
+        "received_bytes": 86230055,
+        "byte_range_half_open": [
+          69206016,
+          155436071
+        ],
+        "suffix_sha256": "e003ff8fb38b33026b2e29fb27e9f67a5632eb06ecc980d683dffc92b5f33f68",
+        "carried_prefix_sha256": "18c9cd73981b2995792207cd539b8297a0a26b9305e907fc5985252de42bbcba",
+        "assembled_object_bytes": 155436071,
+        "sha256": "2ae746ba8620fc3edac130f7fa76dc383172ff03aa80941fbe68f9771a5cad62",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/sub-01_ses-001_scans.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 339,
+        "sha256": "afc586aaa81b0eca3127cb560c0227cff74adab09ee39404724912d294724c73"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/sub-01_ses-001_scans.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 198,
+        "sha256": "6dddf9c07c1da79454be2fbeebd5bf84d20dbadf4a3b1419d0b995fa8d940d9d"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/378/d47/SHA256E-s4627--41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d.tsv/SHA256E-s4627--41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 4627,
+        "sha256": "41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-002/sub-01_ses-002_scans.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 339,
+        "sha256": "afc586aaa81b0eca3127cb560c0227cff74adab09ee39404724912d294724c73"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-002/sub-01_ses-002_scans.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 198,
+        "sha256": "a2547914f1d824638c7cf52b045a4c9462b4ab91a47030bd8ff44b04e5569fc5"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/f3b/825/SHA256E-s9204--b4e3ae11bd4364b31dfc0e9ee489e210522197d3969d980d0f8683890a4654d2.tsv/SHA256E-s9204--b4e3ae11bd4364b31dfc0e9ee489e210522197d3969d980d0f8683890a4654d2.tsv",
+        "mode": "whole_object",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/3p/9V/SHA256E-s9204--b4e3ae11bd4364b31dfc0e9ee489e210522197d3969d980d0f8683890a4654d2.tsv/SHA256E-s9204--b4e3ae11bd4364b31dfc0e9ee489e210522197d3969d980d0f8683890a4654d2.tsv",
+        "mode": "whole_object",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/3470c8f6a12835a39c8ea7b358aa684cd0b32715/sub-01/ses-001/func/sub-01_ses-001_task-motor_run-01_bold.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 217,
+        "sha256": "0f2d46bc52a18dc55e0ee74b1332dfa5dada74a4f3d196137e7392dd8445b645"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/3470c8f6a12835a39c8ea7b358aa684cd0b32715/sub-01/ses-002/func/sub-01_ses-002_task-motor_run-01_bold.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 217,
+        "sha256": "8a4b23884612c732d98c9e67f42406d3b9fff188b85900f20b109eaf4f881726"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/3470c8f6a12835a39c8ea7b358aa684cd0b32715/sub-01/ses-001/sub-01_ses-001_scans.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 339,
+        "sha256": "afc586aaa81b0eca3127cb560c0227cff74adab09ee39404724912d294724c73"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/3470c8f6a12835a39c8ea7b358aa684cd0b32715/sub-01/ses-001/sub-01_ses-001_scans.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 198,
+        "sha256": "6dddf9c07c1da79454be2fbeebd5bf84d20dbadf4a3b1419d0b995fa8d940d9d"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/378/d47/SHA256E-s4627--41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d.tsv/SHA256E-s4627--41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 4627,
+        "sha256": "41d03f9e0e2ec764b541874ee293601833b9e63d5a76db2b35dfbb4f5279a59d",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/3470c8f6a12835a39c8ea7b358aa684cd0b32715/sub-01/ses-002/sub-01_ses-002_scans.json",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 339,
+        "sha256": "afc586aaa81b0eca3127cb560c0227cff74adab09ee39404724912d294724c73"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/3470c8f6a12835a39c8ea7b358aa684cd0b32715/sub-01/ses-002/sub-01_ses-002_scans.tsv",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 198,
+        "sha256": "a2547914f1d824638c7cf52b045a4c9462b4ab91a47030bd8ff44b04e5569fc5"
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/f3b/825/SHA256E-s9204--b4e3ae11bd4364b31dfc0e9ee489e210522197d3969d980d0f8683890a4654d2.tsv/SHA256E-s9204--b4e3ae11bd4364b31dfc0e9ee489e210522197d3969d980d0f8683890a4654d2.tsv",
+        "mode": "whole_object",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://sftp.conp.ca/users/cneuromod/ria-conp/75e/a31e2-f730-11e9-aec7-3ea8d101da1a/annex/objects/3p/9V/SHA256E-s9204--b4e3ae11bd4364b31dfc0e9ee489e210522197d3969d980d0f8683890a4654d2.tsv/SHA256E-s9204--b4e3ae11bd4364b31dfc0e9ee489e210522197d3969d980d0f8683890a4654d2.tsv",
+        "mode": "whole_object",
+        "status": 404,
+        "received_bytes": 0,
+        "sha256": null
+      },
+      {
+        "url": "https://raw.githubusercontent.com/templateflow/tpl-MNI152NLin2009cAsym/c8b011287c385f4d1dbb20869e30359957045746/tpl-MNI152NLin2009cAsym_res-02_T2w.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 134,
+        "sha256": "a72e2c188d1e92a1711736b210a272c9e990f55751c2e2ddc324bd06e0fac2c9"
+      },
+      {
+        "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_T2w.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 1717372,
+        "sha256": "2228a730b59f5a6443a55007c98c6fa00deefcbc264aefbc7fca7e3ddb6a9aa9",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/templateflow/tpl-MNI152NLin2009cAsym/c8b011287c385f4d1dbb20869e30359957045746/tpl-MNI152NLin2009cAsym_res-02_desc-brain_mask.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 130,
+        "sha256": "466e3add8dc91c70e2c6d51cc245ea1b136395f0137d9736aa598db7ccddfa30"
+      },
+      {
+        "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-brain_mask.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 29576,
+        "sha256": "7a71e9ce99d2af7b68bb5c163908c8e25f4c7a198806fb0893a5c1759b480ecd",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/templateflow/tpl-MNI152NLin2009cAsym/c8b011287c385f4d1dbb20869e30359957045746/tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-100Parcels7Networks_dseg.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 130,
+        "sha256": "431c661a1be48067e9f125649f1d1045b8ce4f0d5c47243e08d5424054582814"
+      },
+      {
+        "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-100Parcels7Networks_dseg.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 77904,
+        "sha256": "7221cee56943599833dc2b98aac56626584e9c0067f28c768b46f7b7ff7408ac",
+        "object_digest_verified": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-001/func/sub-01_ses-001_task-motor_run-01_bold.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 217,
+        "sha256": "0f2d46bc52a18dc55e0ee74b1332dfa5dada74a4f3d196137e7392dd8445b645"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/courtois-neuromod/hcptrt/e5e6a21c93f1dff5dd4955add6a7b1279d721641/sub-01/ses-002/func/sub-01_ses-002_task-motor_run-01_bold.nii.gz",
+        "mode": "whole_object",
+        "status": 200,
+        "received_bytes": 217,
+        "sha256": "8a4b23884612c732d98c9e67f42406d3b9fff188b85900f20b109eaf4f881726"
+      }
+    ]
+  },
+  "continuation": {
+    "lock": {
+      "path": "results/magi_hg/h0_hcptrt_raw_prefix_v1_transport_continuation.json",
+      "sha256": "e35a24bc7ab3a1a618a019da409a467de07a22094142accf926b962fd06eab8c",
+      "commit": "44ceee1398fe4a77ddf53da28af65045ffd59ea3"
+    },
+    "initial_attempt": {
+      "code_commit": "8bf3616adb8dcadc4931d7c449d172a7ec6cea5c",
+      "wall_deadline_s": 620,
+      "status": "process_deadline_exceeded_no_final_receipt",
+      "public_chronology_console": "not verified",
+      "ses_001_console": {
+        "native": true,
+        "atlas": false,
+        "evidence": "summary only, not the accepted numeric receipt"
+      },
+      "ses_002_console": "not reported",
+      "remaining_partial_bytes": 69206016
+    },
+    "raw_receipts_sha256": [
+      "648d19618c8c91bef31a621af44ae94305667ad38e1e2a6d3352c81b1d07a47b",
+      "2ae746ba8620fc3edac130f7fa76dc383172ff03aa80941fbe68f9771a5cad62"
+    ],
+    "new_raw_bytes": 241209037
+  }
+}

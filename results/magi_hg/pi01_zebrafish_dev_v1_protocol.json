@@ -1,0 +1,41 @@
+{
+  "schema": "magi_hg.pi01.zebrafish_dev.protocol.v1",
+  "scope": "Offline, descriptive paired diagnostic on two reused development fish. Test conditional predictive association, not physiological causation, spikes, equivalence or population inference. No access to other animals, network, calibration or embargo, no NL3 execution or hidden-probe leaderboard updates.",
+  "fish": ["5112020_f0_ok", "5112020_f1_ok"],
+  "blind_6": false,
+  "promotion": "none",
+  "parents": {
+    "protocol": {"path": "results/magi_hg/nl5_fix_zebrafish_dev_v1_protocol.json", "sha256": "8b614301487802bd875fdb07d1da9db1a38eb2b8a9efe6ab12730581001a23f3"},
+    "execution_lock": {"path": "results/magi_hg/nl5_fix_zebrafish_dev_v1_execution_lock.json", "sha256": "a2cf46d87934800c08c1a8fffa6a69495e466f083a785cb8c92f64a8db17a5de"},
+    "result": {"path": "results/magi_hg/nl5_fix_zebrafish_dev_v1_results.json", "sha256": "d03896f49eb1c9216162fd93951da4cd69639dddf8b4489f76688792b35794a3"}
+  },
+  "artifacts": {
+    "execution_lock": "results/magi_hg/pi01_zebrafish_dev_v1_execution_lock.json",
+    "result": "results/magi_hg/pi01_zebrafish_dev_v1_results.json"
+  },
+  "admission": "Use NL5-Fix parent chain for NL4-B byte pins, disjoint ordered 512 X / 512 Y, fit [0,3780), score [5040,7560), 0.5s nominal. Admit both before decoding. Decode only fit X,Y and score X once per fish; reset all histories at score start. Freeze both fish's fit parameters, X-only forecasts and innovation corrections before both releases, then decode score Y once per fish. NEW regime: only diagnostic Y and XY arms may condition on released score Y through t, never fit or select on it. Batch offline scoring with cut-prefix checks required. Targets t+h only in scoring. No inheritance of NL scores.",
+  "evaluation": {
+    "horizons": [1, 4, 16, 55, 180],
+    "origins_half_open": [5220, 7380],
+    "stride": 4,
+    "blocks": 4,
+    "loss": "Squared error at exactly t+h, averaged across all 512 probe channels in fit SD units, then equally over 540 common origins per fish. h55 is not a cumulative path score. Archive per-arm MSE by four consecutive 540-frame spans, paired differences, percent gain vs named baseline, leave-one-span-out range and per-origin loss digests. No IID test or confidence interval; overlapping targets, dependent blocks and two development fish. Equal fish weighting only.",
+    "scaling": "Per fit panel report lag-one correlation and stationary AR1 implied mean IAT and asymptotic mean ESS (10/50/90 percentiles over nonconstant channels); not regression ESS. Record design ridge degrees of freedom before rank restriction."
+  },
+  "models": {
+    "ridge": 0.01,
+    "rank": 4,
+    "lags": [4, 16],
+    "fold_edges": [1260, 1890, 2520, 3150, 3780],
+    "common": "No tuning. Standardize using fit data only, 1e-6 floor. For X and Y independently use first 8 fit PCs scaled to unit SD, features [level, current minus each lag]. RRR is intercept plus ridge at n*ridge on centered, unit-SD features, projected on leading rank right singular space of the whitened cross product (Cholesky Gram including penalty). Direct fit origins 16 through 3779-h.",
+    "pi0": {"R0": "fit_mean", "RX": "x_rrr", "RY": "y_rrr", "RXY": "xy_rrr"},
+    "raw": "R0 is constant fit mean; RX predicts standardized Y directly. RY and RXY predict Y(t+h)-Y(t) using Y features or [Y,X] features respectively and add Y(t); matched rank/penalty. Also report X-only NL4-B free12 via lin8 chart, GLE + augmented fit, filtered next state then h-1 transitions, affine readout; Y-only persistence, trailing 16-frame mean and direct regularized diagonal AR.",
+    "pi1": "For each h and channel fit raw direct AR from pairs s,s+h within prefix [0,b) with intercept and slope (centered cross product + ridge*centered sum squares)/((1+ridge)*centered sum squares), slope 1 for constant input. For each [b,c) between fold edges use origins b through c-1-h only; no future preprocessing of AR. Concatenate forward residuals divided by final fit SD for second-stage training only. Fit X-only RRR on these residuals. Refit AR on full training for score. Compare AR+correction with AR and persistence. Also fit same RRR with X features plus all upper-triangle products of 8 current X PCs to raw target and separately to forward residuals. Report raw nonlinear vs linear and corrected nonlinear vs linear. No teacher forcing within a forecast. Verify innovation and reconstructed Y squared error equality; this is one loss, not independent evidence."
+  },
+  "decision": {
+    "primary_horizon": 4,
+    "primary": "PI1 linear X correction vs AR at 2s. Descriptive consistent benefit only if both fish have strictly positive gain in every leave-one-span-out comparison and full corrected MSE below persistence on each. Otherwise not established. No picking best horizon.",
+    "secondary": "PI0 Delta_X_given_Y = RY - RXY at every horizon, with all raw risks. Remaining contrasts descriptive. No promotion even if favorable. Negative contrasts cannot identify information scarcity.",
+    "engineering": "Before real access require locked source/test hashes, pinned runtime, single threads, synthetic forward-fold, positive and null controls, prefix and indexing tests. Validate finite computations, parent radius guard and first/middle/last prefix agreement within 1e-9. Exclusive output; failed closed is terminal. Replay audit in memory only."
+  }
+}

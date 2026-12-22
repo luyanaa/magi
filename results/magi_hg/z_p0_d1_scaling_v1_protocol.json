@@ -1,0 +1,164 @@
+{
+ "artifacts": {
+  "protocol": "results/magi_hg/z_p0_d1_scaling_v1_protocol.json",
+  "results": "results/magi_hg/z_p0_d1_scaling_v1_results.json"
+ },
+ "backbone": "B1_a3_prefix_diag_r",
+ "clock": {
+  "blackout_eval_s": [
+   480,
+   510
+  ],
+  "blackout_gap_s": [
+   450,
+   480
+  ],
+  "donor_spontaneous_s": [
+   0,
+   600
+  ],
+  "grid_hz": 1,
+  "horizons_s": [
+   5,
+   10,
+   15
+  ],
+  "origin_stride_s": 5,
+  "scaling_prefix_s": [
+   0,
+   60
+  ],
+  "target_spontaneous_s": [
+   420,
+   600
+  ]
+ },
+ "created_utc": "2026-12-15T19:14:23.781747+00:00",
+ "d1": {
+  "bank_max": 4096,
+  "bank_nested": true,
+  "bank_sizes": [
+   1,
+   16,
+   256,
+   1024,
+   4096
+  ],
+  "device_selfcheck": "bank_size=1 mechanical zero excess for all (n, rep); MC convergence spot-check at n=420 (replicate-mean vs exact J bias < 0.02) per fish-slice, abort on failure",
+  "eps0_rule": "half of the global minimum positive excess across all samples",
+  "excess_def": "J_n(Shat) - J_n(Sstar), both within-bank (Shat = argmin J-hat, Sstar = argmin J); bank-internal oracle floor shrinkage declared in prereg section 1",
+  "n_channels": 38,
+  "n_rep": 100,
+  "seed_bank_derivation": "np.random.default_rng([20261501, f_idx, slice_idx]); nested bank drawn sequentially, rng.choice(38, 24, replace=False) per member",
+  "seed_sim_derivation": "np.random.default_rng([20261502, f_idx, slice_idx, rep])",
+  "subset_k": 24,
+  "windows_n": [
+   20,
+   30,
+   60,
+   120,
+   180,
+   420
+  ],
+  "x0_init": "N(0, c0_cov) matching the filter prior"
+ },
+ "data": {
+  "cache_name": "zmap-iivgob",
+  "cache_requirement": "The pinned local Borealis v1.1 cache must already exist; zero downloads.",
+  "dataset_doi": "10.5683/SP3/IIVGOB",
+  "version": "1.1"
+ },
+ "evaluation": {
+  "hypotheses": {
+   "HD1": "monotone trends: excess decreasing in n and increasing in |S|, both Spearman Holm p < 0.05 with correct direction",
+   "HD2": "beta_n 95% CI covers -0.5 AND beta_S 95% CI covers +0.5",
+   "HD3": "form discrimination by leave-one-fish-out R2 vs alternatives; theory allowed to lose",
+   "HD4": "sigma calibration descriptive only"
+  },
+  "no_promotion": true,
+  "regression": "log excess = c + beta_n log n + beta_S log log|S|, main level = cross-replicate median per (fish x slice x n x |S|); slices regressed separately"
+ },
+ "fish": [
+  "fish1",
+  "fish2",
+  "fish3",
+  "fish4",
+  "fish5",
+  "fish6",
+  "fish7",
+  "fish8",
+  "fish9",
+  "fish10",
+  "fish11",
+  "fish12",
+  "fish13",
+  "fish14",
+  "fish15",
+  "fish16",
+  "fish17",
+  "fish18",
+  "fish19",
+  "fish20",
+  "fish21",
+  "fish22"
+ ],
+ "lane": "z_p0_d1_scaling",
+ "parents": {
+  "c2_param_store_manifest": {
+   "path": "results/magi_hg/z_p0_c2_param_store_v1/manifest.json",
+   "sha256": "9d96a1fa06c086c4fddfda22d48b63a718cc40ab7f4a4d9afa204f0ac228f77e"
+  },
+  "z_p0_c2_mismatch_selection_protocol": {
+   "path": "results/magi_hg/z_p0_c2_mismatch_selection_v1_protocol.json",
+   "sha256": "4b8b50958849dbd8c6d8c617e9c0fa981e0ceebc60abd2a6140f21a685a000d5"
+  },
+  "z_p0_d1_prereg": {
+   "path": "docs/MAGI_HG_Z_P0_D1_SCALING.zh-CN.md",
+   "sha256": "7a36e12b686472879201b67a3f9aeb33ef08a431adf8138735b6c9a52904e619"
+  }
+ },
+ "pinned_inputs": {
+  "param_store": {
+   "manifest_sha256": "9d96a1fa06c086c4fddfda22d48b63a718cc40ab7f4a4d9afa204f0ac228f77e",
+   "path": "results/magi_hg/z_p0_c2_param_store_v1/",
+   "per_fish_bundle_sha256": {
+    "0": "47478164f58b9600c5b8d1be15b6808078171d79d35545e73ff173a83c58073f",
+    "1": "963d84751e0dbe4cb1937051cee20e57f795e2c65a7df1025ec3d8dbdf0819a5",
+    "10": "5987c2087a769ae0992f8ae7350321295f93b60d6314667f32f96983260ed512",
+    "11": "cbbe47098c949e5743d04b14e71f630612f6e4703cb205cf036f096a7ce9266f",
+    "12": "39709c7a23f4b4209dab1107d08722c1a87733638aafa9953e0f000c9d687279",
+    "13": "29273866a740f759b50d63b3e85f146fc24869fa53169bc9b08558f9bff8dd66",
+    "14": "8e7d5ed2347f33350ddf8a0816f9e95b7f9ba641fe1debc093903680b2605c49",
+    "15": "42c147106195e332cf2a287d2d105b5d0a8c0859530c731e33744053c1f1e400",
+    "16": "c3e5569bbbfb512a86cd05c3cdf3807bca06da7e322892e6f7787a94f1614859",
+    "17": "a17f5cb48a823dd32529de3a1a7017d49f09dfffcf1ddd3b2c4f36812b74615b",
+    "18": "be0c80d38357a0868ccbc52ed399d44a6962ebe9853d9ef7eb59341f07c2475e",
+    "19": "ff47ece7bc6643b93a696bf9d86b3257464a325d86b09421fab20931e9fdc185",
+    "2": "c18ec75169a4840dc01ea6ec2ec76dcb0e9941a32f10d857077ebe7d7f0faaff",
+    "20": "b241131b882f4c1d2837d9d4c296c84cb45d8f0ca8051322a0d384f247f91ef1",
+    "21": "99b228ad2ff7415813d7bf016694767aa378540692d4ec3cd59b18fc5a1ea678",
+    "3": "3234237568b018df71c0a871ba920c691f0b4af7ba4aeed7983d5eb9fdef9571",
+    "4": "c3bc3a1facc5e3689e001aeae53234c6cfe5d1e86b1e7b88f1df1cb0a569f13d",
+    "5": "27e92ae9c32f1199e159de378bc3504ac4750f94ee28ea183d7299082fb1dbf7",
+    "6": "8db11224bc82f935d1e6dd4aa83d00382770499b3fd939fd105d405ce03e8ef8",
+    "7": "0dfd7f246ea9b8273336ad44e716f92ef940583ea782e783616e0bad8cb2d879",
+    "8": "16dd57c0347b4c91b78a980071e9650232110f3665d9997fb128a9b070624969",
+    "9": "59a282eebebd5852745a8a00b9143f0dbd532df1aef8fa052f15065d55cfb5a4"
+   }
+  }
+ },
+ "promotion": "none",
+ "schema": "magi_hg.z_p0_d1_scaling.protocol.v1",
+ "scope": "Preregistered semi-synthetic validation of the decision-complexity excess-risk scaling law O(sigma * sqrt(log|S| / n_eff)) on frozen per-fish linear-Gaussian generative models derived from the serialized param store (22 fish x 2 slices, zero refit). TRUE risk J_n(S) is exactly computable (deterministic Riccati covariance propagation, held-out 19-channel one-step MSE, same functional as the validation estimator). Validation estimator J-hat_n(S) is the same functional estimated on n samples of one simulated noise realization; device verified unbiased (MC mean vs exact J bias < 0.005 at n in {60,180,420}). scored=false, no_promotion.",
+ "scored": false,
+ "slices": {
+  "primary_b180_m16": {
+   "budget_s": 180,
+   "memory_dim": 16
+  },
+  "sensitivity_b120_m16": {
+   "budget_s": 120,
+   "memory_dim": 16
+  }
+ }
+}

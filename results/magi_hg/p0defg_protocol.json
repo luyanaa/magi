@@ -1,0 +1,441 @@
+{
+ "common": {
+  "animals": [
+   "ZM_2240",
+   "ZFM-02373",
+   "UCLA034",
+   "ZM_2241",
+   "CSH_ZAD_029",
+   "KS094"
+  ],
+  "bin_ms": 250,
+  "dt": 0.25,
+  "eta_clip": 40.0,
+  "eval_bins": 280,
+  "fit_bins": 440,
+  "h1s": 4,
+  "h2s": 8,
+  "horizon": 8,
+  "mc_seed_base": 90601,
+  "mc_seed_stride": 7919,
+  "n_grid": 200,
+  "nll_floor": 1e-300,
+  "origins": [
+   480,
+   484,
+   488,
+   492,
+   496,
+   500,
+   504,
+   508,
+   512,
+   516,
+   520,
+   524,
+   528,
+   532,
+   536,
+   540,
+   544,
+   548,
+   552,
+   556,
+   560,
+   564,
+   568,
+   572,
+   576,
+   580,
+   584,
+   588,
+   592,
+   596,
+   600,
+   604,
+   608,
+   612,
+   616,
+   620,
+   624,
+   628,
+   632,
+   636,
+   640,
+   644,
+   648,
+   652,
+   656,
+   660,
+   664,
+   668
+  ],
+  "pool": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   9,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   20,
+   21,
+   23,
+   24,
+   25,
+   27,
+   28,
+   29,
+   31,
+   32,
+   33,
+   34,
+   36,
+   37,
+   38,
+   39
+  ],
+  "priority_animals": [
+   "CSH_ZAD_029",
+   "KS094"
+  ],
+  "probes": [
+   12,
+   30,
+   26,
+   4,
+   35,
+   22,
+   0,
+   10,
+   11,
+   19,
+   6,
+   8
+  ],
+  "seed_prefix": "magi_hg.p0defg.v1|",
+  "tail_thresholds": [
+   10,
+   20,
+   50,
+   100,
+   200
+  ],
+  "total_bins": 720
+ },
+ "created_utc": "2026-12-18T00:18:50Z",
+ "design_doc": "docs/MAGI_HG_P0DEFG_OPTIMIZER_PROBABILITY_ABLATION_DESIGN.zh-CN.md",
+ "design_doc_sha256": "ffefc0be6e1ec28c8fbd71f88dc4489d1f5b09640177ddff721cf77184b8c2c6",
+ "gates": {
+  "G-ALL-ARCHIVE-READONLY": true,
+  "no_nll_only_promotion": true,
+  "promotion_requires_all_gates_and_explicit_policy": true,
+  "real_panel_joint_fit_authorized": false
+ },
+ "p0d": {
+  "archive_nll_tol": 0.005,
+  "arms": [
+   "S0",
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S4_uncal"
+  ],
+  "gates": [
+   "G-PROTO",
+   "G-DATA",
+   "G-QUAD",
+   "G-QUAD-XCHECK",
+   "G-TAIL",
+   "G-MOMENT",
+   "G-MEANP",
+   "G-ARCHIVE",
+   "G-REPRO",
+   "G-FIN"
+  ],
+  "gh_convergence_logprob_tol": 1e-06,
+  "gh_convergence_tail_tol": 1e-06,
+  "gh_orders": [
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "mean_preserve_tol": 1e-08,
+  "moment_tol": 1e-07,
+  "quad_crosscheck_n_worst_per_animal": 20,
+  "quad_crosscheck_tol": 1e-07,
+  "s3_s_grid": [
+   0.0,
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.75,
+   1.0,
+   1.5,
+   2.0,
+   3.0
+  ],
+  "s3_train_horizon": 4,
+  "s3_train_origins": [
+   200,
+   204,
+   208,
+   212,
+   216,
+   220,
+   224,
+   228,
+   232,
+   236,
+   240,
+   244,
+   248,
+   252,
+   256,
+   260,
+   264,
+   268,
+   272,
+   276,
+   280,
+   284,
+   288,
+   292,
+   296,
+   300,
+   304,
+   308,
+   312,
+   316,
+   320,
+   324,
+   328,
+   332,
+   336,
+   340,
+   344,
+   348,
+   352,
+   356,
+   360,
+   364,
+   368,
+   372,
+   376,
+   380,
+   384,
+   388,
+   392,
+   396,
+   400,
+   404,
+   408,
+   412,
+   416,
+   420,
+   424,
+   428,
+   432,
+   436
+  ]
+ },
+ "p0e": {
+  "e4_reg_grid": [
+   0.01,
+   0.1,
+   1.0,
+   10.0
+  ],
+  "fit_columns": "probes",
+  "gates": [
+   "G-PROTO",
+   "G-DATA",
+   "G-SIM-GRAD",
+   "G-SIM-MONO",
+   "G-FIT-FINITE",
+   "G-MONO",
+   "G-REPRO",
+   "G-CAUSAL",
+   "G-FIN"
+  ],
+  "latent_dim": 4,
+  "lmax_spikes_per_s": 500.0,
+  "models": [
+   "E0",
+   "E1",
+   "E2",
+   "E3",
+   "E4"
+  ],
+  "nb_r_max": 100.0,
+  "nb_r_min": 0.1,
+  "real": {
+   "m_inner": 25,
+   "m_tol": 1e-08,
+   "max_iterations": 35,
+   "rel_tol": 1e-08,
+   "ridge": 1e-06,
+   "spectral_cap": 0.995
+  },
+  "scoring": {
+   "free_gen_draws": 16,
+   "free_gen_seed_prefix": "p0e_free|",
+   "free_gen_steps": 280,
+   "origin_seed_prefix": "p0e_pit|",
+   "quantile_levels": [
+    0.5,
+    0.9,
+    0.99
+   ],
+   "tail_thresholds": [
+    10,
+    20,
+    50,
+    100,
+    200
+   ]
+  },
+  "sim": {
+   "T": 320,
+   "dt": 0.25,
+   "latent_dim": 2,
+   "max_iterations": 25,
+   "n_units": 8,
+   "rel_tol": 1e-08,
+   "seeds": [
+    "p0e_sim_exp_v1",
+    "p0e_sim_softplus_v1"
+   ]
+  },
+  "softplus_beta": 1.0
+ },
+ "p0f": {
+  "gates": [
+   "G-PROTO",
+   "G-DATA",
+   "G-METRIC",
+   "G-PARETO",
+   "G-GATE",
+   "G-REPRO",
+   "G-FIN"
+  ],
+  "noninferiority": {
+   "cond_var_err_add": 0.25,
+   "free_fano_abs_max": 10.0,
+   "free_fano_ratio_max": 2.0,
+   "free_mean_err_add": 0.05,
+   "free_mean_err_max": 0.25,
+   "nll_add": 0.02,
+   "nll_min_improved_animals": 4,
+   "pit_mean_range": [
+    0.4,
+    0.6
+   ],
+   "pit_var_min": 0.05,
+   "tail_abs_max": 0.1,
+   "tail_mae_add": 0.01
+  },
+  "pareto_axes": [
+   "nll",
+   "tail_mae",
+   "abs_cond_var_err",
+   "abs_free_fano_err",
+   "free_mean_rel_err"
+  ]
+ },
+ "p0g": {
+  "alpha_max_halvings": 8,
+  "alpha_min": 0.00390625,
+  "degenerate": {
+   "fit_dim": 2,
+   "tiny_perturbation": 0.001,
+   "true_dim": 1,
+   "zero_perturbation": 0.0
+  },
+  "dimensions": [
+   1,
+   2,
+   4
+  ],
+  "gates": [
+   "G-PROTO",
+   "G-DATA",
+   "G-FINITE",
+   "G-GRAD",
+   "G-MONO",
+   "G-CONV",
+   "G-AUDIT"
+  ],
+  "grad_fd_eps": 1e-05,
+  "grad_fd_tol": 0.0001,
+  "max_iterations": 30,
+  "objective_improve_tol": 1e-08,
+  "rel_tol": 1e-08,
+  "ridge": 1e-06,
+  "sim_T": 240,
+  "sim_n_units": 8,
+  "sim_seed": "p0g_sim_v1",
+  "spectral_cap": 0.995,
+  "spectral_radius_true_a": 0.6
+ },
+ "promotion": "none",
+ "references": {
+  "p0_design": {
+   "path": "docs/MAGI_HG_P0_STOCHASTIC_CONSISTENCY_DESIGN.zh-CN.md",
+   "sha256": "71446a8e6e1a756cc483cf21ba2a3a771b603b8ee01616a48b6ccc33245102cc"
+  },
+  "p0a_errata": {
+   "path": "docs/MAGI_HG_P0A_MOMENT_AUDIT_ERRATUM.zh-CN.md",
+   "sha256": "fd57b87690c2aacf8d1da6a6fe89ad707fd987872f20a60b265e449b9066555c"
+  },
+  "p0a_report": {
+   "path": "docs/MAGI_HG_P0A_MOMENT_AUDIT_RESULTS.zh-CN.md",
+   "sha256": "667f7bbac34ec32a72936cd540c229c1b3a6ba12eaa64243ab865129fa257361"
+  },
+  "p0b_protocol": {
+   "path": "results/magi_hg/p0b_distribution_ablation_protocol.json",
+   "sha256": "cf9e1ea926edcef853ee285572745e8cdaec7a4417cded02fbfaa96786adcebc"
+  },
+  "p0b_report": {
+   "path": "docs/MAGI_HG_P0B_DISTRIBUTION_ABLATION_RESULTS.zh-CN.md",
+   "sha256": "b2ab8036cfe4d0a29f65eecb2d83ca3d5603615ba5836289b12e80dae0f096db"
+  },
+  "p0c_report": {
+   "path": "docs/MAGI_HG_P0C_HIGH_DIM_REPAIR_RESULTS.zh-CN.md",
+   "sha256": "a5df643e8631ba9f75473da697b946fa30d910e9f86e6f7b2d47e150bd2be1df"
+  },
+  "p1_protocol": {
+   "path": "results/magi_hg/p1_external_mouse_replication_protocol.json",
+   "sha256": "d00094db6258491e9ff31af6d2b7678409faa9a968780ba1a120fa22b48e8941"
+  },
+  "p1_report": {
+   "path": "docs/MAGI_HG_P1_JOINT_DRIFT_IDENTIFIABILITY_RESULTS.zh-CN.md",
+   "sha256": "eb6a3e86922faf2a16a1fd9834842e83e20f71c710ad87c0df30bcd7956c3243"
+  }
+ },
+ "schema": "magi_hg.p0defg.protocol.v1",
+ "scope": {
+  "frozen_archive_read_only": true,
+  "no_latent_dimension_expansion": true,
+  "no_new_random_seeds_for_p0a": true,
+  "p0_a_gradient_quadrature_decoder_not_substitute": true,
+  "p0a_errata_std_resid_count": "10/12 (not 12/12)",
+  "real_panel_joint_fit_authorized": false,
+  "real_panel_joint_fit_executed": false,
+  "same_animals_different_endpoint_not_independent_replication": true,
+  "thresholds_pre_registered_no_post_hoc_adjustment": true
+ },
+ "scored": false
+}

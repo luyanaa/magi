@@ -1,0 +1,339 @@
+{
+ "created_utc": "2026-12-15T18:57:32.327672+00:00",
+ "execution_amendments": {
+  "hc2_dual_unit": "user-adjudicated: HC2 reported on full-22-fish (pre-registered) AND positive-mismatch-slice sensitivity unit",
+  "om_med_zero_fallback": "user-adjudicated 2026-12-16: om_med = positive-entry median when literal 38ch median == 0 (44/44 degenerate)"
+ },
+ "n_fish": 22,
+ "no_promotion": true,
+ "schema": "magi_hg_z_p0_c5_significance/v1",
+ "scored": false,
+ "slices": {
+  "primary_b180_m16": {
+   "contrasts": {
+    "HC1_A1_vs_A0_gap30_k24": {
+     "mean_diff": -0.002474432370543062,
+     "median_diff": 0.0,
+     "n": 22,
+     "n_nonzero": 15,
+     "sign_p": 0.60723876953125,
+     "wilcoxon_holm_p": 0.9774169921875,
+     "wilcoxon_p": 0.76153564453125,
+     "wins": 9
+    },
+    "HC1_A1_vs_A0_online_k24": {
+     "mean_diff": 0.013238474255818911,
+     "median_diff": 0.0,
+     "n": 22,
+     "n_nonzero": 15,
+     "sign_p": 0.60723876953125,
+     "wilcoxon_holm_p": 0.9774169921875,
+     "wilcoxon_p": 0.48870849609375,
+     "wins": 6
+    },
+    "HC2_B1_vs_B0_online_r_real_full22": {
+     "mean_diff": -0.0016121234436689911,
+     "median_diff": -3.335364374146277e-05,
+     "n": 22,
+     "n_nonzero": 13,
+     "n_unit": 22,
+     "sign_p": 0.00341796875,
+     "unit": "full22",
+     "wilcoxon_holm_p": 0.013671875,
+     "wilcoxon_p": 0.00341796875,
+     "wins": 12
+    },
+    "HC2_B1_vs_B0_online_r_real_posmismatch": {
+     "mean_diff": -0.0027282089046706003,
+     "median_diff": -0.0004593541471060725,
+     "n": 13,
+     "n_nonzero": 13,
+     "n_unit": 13,
+     "sign_p": 0.00341796875,
+     "unit": "positive",
+     "wilcoxon_holm_p": 0.013671875,
+     "wilcoxon_p": 0.00341796875,
+     "wins": 12
+    },
+    "HC2_B1_vs_B0_spon_joint_nll_full22": {
+     "mean_diff": -1.7285005782564543e-05,
+     "median_diff": 0.0,
+     "n": 22,
+     "n_nonzero": 13,
+     "n_unit": 22,
+     "sign_p": 0.09228515625,
+     "unit": "full22",
+     "wilcoxon_holm_p": 0.33544921875,
+     "wilcoxon_p": 0.167724609375,
+     "wins": 10
+    },
+    "HC2_B1_vs_B0_spon_joint_nll_posmismatch": {
+     "mean_diff": -2.925154824741692e-05,
+     "median_diff": -2.325958338378342e-06,
+     "n": 13,
+     "n_nonzero": 13,
+     "n_unit": 13,
+     "sign_p": 0.09228515625,
+     "unit": "positive",
+     "wilcoxon_holm_p": 0.33544921875,
+     "wilcoxon_p": 0.167724609375,
+     "wins": 10
+    },
+    "HC3_risk_C1_vs_A0_online_k24": {
+     "mean_diff": 0.02574050543419524,
+     "median_diff": 0.02374309274608216,
+     "n": 22,
+     "n_nonzero": 22,
+     "sign_p": 0.28627872467041016,
+     "wilcoxon_holm_p": 0.03116607666015625,
+     "wilcoxon_p": 0.015583038330078125,
+     "wins": 8
+    },
+    "HC3_stability_consensus_vs_greedy": {
+     "degenerate_ceiling": true,
+     "mean_diff": 0.0,
+     "median_diff": 0.0,
+     "n": 22,
+     "n_nonzero": 0,
+     "sign_p": NaN,
+     "wilcoxon_holm_p": NaN,
+     "wilcoxon_p": NaN,
+     "wins": 0
+    },
+    "HC4_spearman_stab_vs_risk": {
+     "n": 22,
+     "p": NaN,
+     "rho": NaN,
+     "two_tailed": true,
+     "wilcoxon_holm_p": NaN,
+     "zero_variance_note": "greedy stab_jaccard is constant 1.0 across fish — Spearman undefined/degenerate"
+    }
+   },
+   "descriptive": {
+    "A1_choice_counts": {
+     "joint_est_sync": 9,
+     "rotating_static": 6,
+     "std_riccati": 7
+    },
+    "A1_fallback_rate": 0.3181818181818182,
+    "A2_vs_A0_online_k24": {
+     "mean_diff": 0.0014492430692353993,
+     "median_diff": 0.001597291536411416,
+     "n": 22,
+     "n_nonzero": 22,
+     "sign_p": 0.8318119049072266,
+     "wilcoxon_p": 0.9492697715759277,
+     "wins": 10
+    },
+    "C2_choice_counts": {
+     "consensus": 12,
+     "std_riccati": 10
+    },
+    "C2_vs_A0_online_k24": {
+     "mean_diff": 0.014299154321867825,
+     "median_diff": 0.0,
+     "n": 22,
+     "n_nonzero": 12,
+     "sign_p": 0.7744140625,
+     "wilcoxon_p": 0.17626953125,
+     "wins": 5
+    },
+    "HC5_B2_vs_B1_online": {
+     "mean_diff": -0.0024977143260675513,
+     "median_diff": -3.243346244141687e-05,
+     "n": 22,
+     "n_nonzero": 13,
+     "sign_p": 0.0224609375,
+     "wilcoxon_p": 0.03271484375,
+     "wins": 11
+    },
+    "k_eff_B1_max": 38.0,
+    "k_eff_B1_mean": 35.70478338090301,
+    "k_eff_B1_min": 29.226751230365025
+   },
+   "families": {
+    "HC1": [
+     "HC1_A1_vs_A0_online_k24",
+     "HC1_A1_vs_A0_gap30_k24"
+    ],
+    "HC2": [
+     "HC2_B1_vs_B0_online_r_real_full22",
+     "HC2_B1_vs_B0_spon_joint_nll_full22",
+     "HC2_B1_vs_B0_online_r_real_posmismatch",
+     "HC2_B1_vs_B0_spon_joint_nll_posmismatch"
+    ],
+    "HC3": [
+     "HC3_stability_consensus_vs_greedy",
+     "HC3_risk_C1_vs_A0_online_k24"
+    ],
+    "HC4": [
+     "HC4_spearman_stab_vs_risk"
+    ]
+   }
+  },
+  "sensitivity_b120_m16": {
+   "contrasts": {
+    "HC1_A1_vs_A0_gap30_k24": {
+     "mean_diff": -0.030325201488480877,
+     "median_diff": 0.0,
+     "n": 22,
+     "n_nonzero": 8,
+     "sign_p": 0.2890625,
+     "wilcoxon_holm_p": 0.078125,
+     "wilcoxon_p": 0.0390625,
+     "wins": 6
+    },
+    "HC1_A1_vs_A0_online_k24": {
+     "mean_diff": -0.021614100809277503,
+     "median_diff": 0.0,
+     "n": 22,
+     "n_nonzero": 8,
+     "sign_p": 0.2890625,
+     "wilcoxon_holm_p": 0.109375,
+     "wilcoxon_p": 0.109375,
+     "wins": 6
+    },
+    "HC2_B1_vs_B0_online_r_real_full22": {
+     "mean_diff": -0.0035854714940426065,
+     "median_diff": -5.2704957090865534e-05,
+     "n": 22,
+     "n_nonzero": 17,
+     "n_unit": 22,
+     "sign_p": 0.012725830078125,
+     "unit": "full22",
+     "wilcoxon_holm_p": 0.02227783203125,
+     "wilcoxon_p": 0.0055694580078125,
+     "wins": 14
+    },
+    "HC2_B1_vs_B0_online_r_real_posmismatch": {
+     "mean_diff": -0.004640021933466902,
+     "median_diff": -0.00025882307320346243,
+     "n": 17,
+     "n_nonzero": 17,
+     "n_unit": 17,
+     "sign_p": 0.012725830078125,
+     "unit": "positive",
+     "wilcoxon_holm_p": 0.02227783203125,
+     "wilcoxon_p": 0.0055694580078125,
+     "wins": 14
+    },
+    "HC2_B1_vs_B0_spon_joint_nll_full22": {
+     "mean_diff": -0.00010532357011691388,
+     "median_diff": -4.285363108813556e-07,
+     "n": 22,
+     "n_nonzero": 17,
+     "n_unit": 22,
+     "sign_p": 0.049041748046875,
+     "unit": "full22",
+     "wilcoxon_holm_p": 0.069580078125,
+     "wilcoxon_p": 0.0347900390625,
+     "wins": 13
+    },
+    "HC2_B1_vs_B0_spon_joint_nll_posmismatch": {
+     "mean_diff": -0.0001363010907395356,
+     "median_diff": -4.021383936070322e-06,
+     "n": 17,
+     "n_nonzero": 17,
+     "n_unit": 17,
+     "sign_p": 0.049041748046875,
+     "unit": "positive",
+     "wilcoxon_holm_p": 0.069580078125,
+     "wilcoxon_p": 0.0347900390625,
+     "wins": 13
+    },
+    "HC3_risk_C1_vs_A0_online_k24": {
+     "mean_diff": -0.03893655826039086,
+     "median_diff": -0.021732003539659428,
+     "n": 22,
+     "n_nonzero": 22,
+     "sign_p": 0.01690053939819336,
+     "wilcoxon_holm_p": 0.1368885040283203,
+     "wilcoxon_p": 0.06844425201416016,
+     "wins": 17
+    },
+    "HC3_stability_consensus_vs_greedy": {
+     "degenerate_ceiling": true,
+     "mean_diff": 0.0,
+     "median_diff": 0.0,
+     "n": 22,
+     "n_nonzero": 0,
+     "sign_p": NaN,
+     "wilcoxon_holm_p": NaN,
+     "wilcoxon_p": NaN,
+     "wins": 0
+    },
+    "HC4_spearman_stab_vs_risk": {
+     "n": 22,
+     "p": NaN,
+     "rho": NaN,
+     "two_tailed": true,
+     "wilcoxon_holm_p": NaN,
+     "zero_variance_note": "greedy stab_jaccard is constant 1.0 across fish — Spearman undefined/degenerate"
+    }
+   },
+   "descriptive": {
+    "A1_choice_counts": {
+     "joint_est_sync": 7,
+     "rotating_static": 1,
+     "std_riccati": 14
+    },
+    "A1_fallback_rate": 0.6363636363636364,
+    "A2_vs_A0_online_k24": {
+     "mean_diff": -0.08795443307938065,
+     "median_diff": -0.047325901929703984,
+     "n": 22,
+     "n_nonzero": 22,
+     "sign_p": 0.13380050659179688,
+     "wilcoxon_p": 0.01272726058959961,
+     "wins": 15
+    },
+    "C2_choice_counts": {
+     "consensus": 9,
+     "std_riccati": 13
+    },
+    "C2_vs_A0_online_k24": {
+     "mean_diff": -0.004638397406782498,
+     "median_diff": 0.0,
+     "n": 22,
+     "n_nonzero": 9,
+     "sign_p": 0.5078125,
+     "wilcoxon_p": 0.65234375,
+     "wins": 6
+    },
+    "HC5_B2_vs_B1_online": {
+     "mean_diff": -0.004877834015603034,
+     "median_diff": -0.00011611770641961616,
+     "n": 22,
+     "n_nonzero": 17,
+     "sign_p": 0.049041748046875,
+     "wilcoxon_p": 0.0201568603515625,
+     "wins": 13
+    },
+    "k_eff_B1_max": 38.0,
+    "k_eff_B1_mean": 35.68609648271993,
+    "k_eff_B1_min": 29.8221982435547
+   },
+   "families": {
+    "HC1": [
+     "HC1_A1_vs_A0_online_k24",
+     "HC1_A1_vs_A0_gap30_k24"
+    ],
+    "HC2": [
+     "HC2_B1_vs_B0_online_r_real_full22",
+     "HC2_B1_vs_B0_spon_joint_nll_full22",
+     "HC2_B1_vs_B0_online_r_real_posmismatch",
+     "HC2_B1_vs_B0_spon_joint_nll_posmismatch"
+    ],
+    "HC3": [
+     "HC3_stability_consensus_vs_greedy",
+     "HC3_risk_C1_vs_A0_online_k24"
+    ],
+    "HC4": [
+     "HC4_spearman_stab_vs_risk"
+    ]
+   }
+  }
+ },
+ "source_results": "results/magi_hg/z_p0_c5_stable_routing_v1_results.json",
+ "source_results_sha256": "9e535a48427e69cfd4d4a8f0ddb246ca079d8fdb03641f26c02fcd3bd8a4092f"
+}

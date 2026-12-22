@@ -1,0 +1,134 @@
+{
+  "schema": "magi_hg.m4_ibl.support.protocol.v1",
+  "scope": "Wave 1 Experiment 2; paired within-session development diagnostic, not a new-mouse or external transport test. No new mice, panel selection, new data sources, behavior predictors, testing on Blind-6, weighting-function fit or promotion.",
+  "sources": {
+    "m3_abc_protocol": {
+      "path": "results/magi_hg/m3_ibl_abc_v2_protocol.json",
+      "sha256": "21024c3ebf34aeadf0e143ebfe028e2e6cf797c65c3431e40b53942e343eedad"
+    },
+    "m3_abc_results": {
+      "path": "results/magi_hg/m3_ibl_abc_v2_results.json",
+      "sha256": "71fe0baca8751c8fbfea54d26accf5ba75fe5948131feb0fe7eb281e6c3c5005"
+    }
+  },
+  "cohort": [
+    "CSH_ZAD_019",
+    "ZFM-01936",
+    "DY_010",
+    "ZFM-01935",
+    "UCLA006",
+    "MFD_09"
+  ],
+  "split": {
+    "training_lengths_s": [
+      180,
+      300,
+      600,
+      1200
+    ],
+    "minimum_fit_stop_s": 1230,
+    "anchor_step_s": 1,
+    "embargo_s": 60,
+    "calibration_s": 180,
+    "evaluation_s": 180,
+    "rule": "For each frozen mouse and insertion choose the earliest integer t >= 1230 s such that [t-1200,t+420) lies within the published AP sync anchors and sorted footer time support. Require inherited Bpod affine gate and wheel plus >=20 complete task trials in each of the longest fit, calibration [t+60,t+240) and evaluation [t+240,t+420) windows. The fit for length L is [t-L,t); no outcome statistics, exclusion for low firing, or transport-cache differences may influence anchor selection. The four fits share exactly the same 60 s embargo, calibration and evaluation. The old M3 phases are inherited verbatim for 2B only. If the six exact sessions are not all admissible, archive the engineering failure with no pooled scientific gate."
+  },
+  "information": {
+    "regions_in_order": [
+      "Isocortex",
+      "TH"
+    ],
+    "units_per_region": 20,
+    "fit_origin_rule": "1 through L-30 inclusive; the last label ends exactly at fit stop. Calibration validation origins 1 through 150 inclusive. Evaluation origins 0 through 150 inclusive; origin 0 uses the last released second of calibration. Use this grid at every horizon including the old-anchor branch.",
+    "targets": "For h=0.5 s use [origin,origin+0.5); otherwise use [origin+h-1,origin+h). Both rate targets divide exact counts by 20 units and target width. MSE is the joint mean over the same origins and two regional rates, in (spikes/s/unit)^2. No cross-width pooling.",
+    "causal_model": "M3 v2 C0 backbone at every arm and L: one-second train-only regional chart with 0 <= rho <= 0.995, causal 60 s EWMA mean reset at calibration and carried into evaluation; no embargo frames. The half-second baseline uses rho^0.5. One fit-only unpenalized residual intercept per region and horizon for every arm including d=2. Fit design standardization only, per region and L.",
+    "prefix_cut_offsets_s": [
+      60,
+      120
+    ],
+    "audit": "Require exact old per-second region count witnesses and conservation from the common 50 ms half-open count grid into 100 ms, 250 ms and 1 s. Poison all native counts from evaluation cuts +60 and +120 s, independently; predictions at origins <= the cut must be unchanged for every scored arm. Metadata used for admission is never a feature."
+  },
+  "support_2a": {
+    "bin_ms": 100,
+    "dimensions": [
+      2,
+      4,
+      8,
+      16,
+      40
+    ],
+    "horizons_ms": [
+      500,
+      1000,
+      5000,
+      15000,
+      30000
+    ],
+    "ridge_relative": 0.01,
+    "regularizers": [
+      "ridge",
+      "ols"
+    ],
+    "model": "Same native 100 ms C0 design as the original 199-contrast failure: the mean is retained, extra factors are a fit-only zero-sum 100 ms SVD within each region. The spatial contrasts are trailing one-second averages and the temporal features are within-last-second Helmert contrasts only. Fit the normalized squared-error objective with fixed lambda=0.01 or zero (OLS minimum-norm SVD). No hyperparameter search.",
+    "conditioning": "For each region record n, slope count and p = slope count plus intercept, matrix rank and 2-norm condition of the fit-standardized augmented design in fit and validation. Use SVD tolerance eps64*max(n,p)*s_max; condition is null when not full column rank. N_eff is a descriptive proxy per region and horizon: center backbone residuals within each split, sum their normalized autocovariances at integer lags until the first nonpositive term, capped at 30 seconds. N_eff=n/(1+2*sum); constant residuals use n. Record N_eff and N_eff/p. Calibration targets are for diagnostics only.",
+    "decision": {
+      "training_length_s": 1200,
+      "primary_horizon_ms": 5000,
+      "primary_regularizer": "ridge",
+      "candidate_dimensions": [
+        8,
+        16,
+        40
+      ],
+      "compare_dimension": 2,
+      "minimum_strict_wins": 5,
+      "minimum_equal_mouse_relative_gain": 0.02,
+      "rule": "Compare each d with d=2 on exactly the same targets (relative gain = 1-MSE(d)/MSE(2); arithmetic mean over six mice). Tail and short horizons, OLS and smaller lengths are descriptive; do not select across them. Lack of rescue for this setup is not a proof that no more data could help."
+    }
+  },
+  "transition_2b": {
+    "dimension": 2,
+    "bin_ms": [
+      1000,
+      250
+    ],
+    "horizons_ms": [
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+    ],
+    "conditions": [
+      "old_180",
+      "right_180",
+      "right_1200"
+    ],
+    "old_parity_horizons_ms": [
+      500,
+      1000,
+      5000
+    ],
+    "old_parity_abs_mse_tol_hz2": 1e-08,
+    "rule": "Fit one registered direct correction per target horizon. Compare the same d=2 1 s local_causal C0 intercept-only head with the 250 ms C0 head adding only the last second's three orthonormal Helmert temporal contrasts per region, with the same fixed ridge and M3 origin/target contract. Report paired relative gain and wins across six mice. Exact-zero knots and all positive-to-negative adjacent brackets are reported in order; interpolate a descriptive crossing only within a pair whose physical target widths agree. Do not extrapolate, fit a smoother, or treat an absent crossing as zero."
+  },
+  "transport": {
+    "socket_timeout_s": 25,
+    "max_http_gets": 96,
+    "max_remote_bytes": 805306368,
+    "max_footer_bytes": 65536,
+    "rule": "Reuse only byte-pinned M3 sidecars, cached whole M0 sources, and the four published pinned passingSpikes objects. Validate footer SHA-256, object ETag/size, and prior range SHA-256 whenever available. Authenticated R1 range cache bytes may be replayed only against the same pinned prior receipts. Read header/trailer/footer first. Then read each selected three-column row-group extent for the union of the old and right-anchor phases; no new session listing, raw AP/LFP, sorted whole-object redownload or unconstrained fallback. Archive SHA-256 for each newly covered range. A transient connection/open failure or truncated body may get at most one retry of exactly the same request before bytes are decoded. Count interrupted bytes and attempts against the physical budgets; do not retry content-, version-, range-, or digest-mismatch errors. No source rows in the repo."
+  },
+  "artifacts": {
+    "result": "results/magi_hg/m4_ibl_support_v1_results.json",
+    "report": "docs/MAGI_HG_M4_IBL_SUPPORT.zh-CN.md"
+  },
+  "runtime": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pyarrow": "26.0.1",
+    "linear_algebra_backend": "scipy-openblas",
+    "blas_threads": 1
+  }
+}

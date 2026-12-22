@@ -1,0 +1,87 @@
+{
+ "all_checks_pass": true,
+ "all_finite": true,
+ "cell_validation": [
+  {
+   "checks": {
+    "all_finite": true,
+    "gates_match": true,
+    "hold_fields": true,
+    "joint_gain_consistent": true,
+    "panel_in_protocol": true,
+    "promotion_none": true,
+    "schema": true,
+    "scored_false": true,
+    "verdict_matches": true
+   },
+   "ok": true,
+   "path": "results/magi_hg/p0k_nb_joint_r_cells/k_sim_a_p0k_nb_joint_r_cell.json",
+   "recomputed_gates": {
+    "K-DATA": true,
+    "K-FINITE": true,
+    "K-JOINT-GAIN": false,
+    "K-PROTO": true,
+    "K-SOLVER": true
+   },
+   "sha256": "adce22f670163828a3e02c1f5fce171a50231584f295b74e124d0de156af0e71"
+  },
+  {
+   "checks": {
+    "all_finite": true,
+    "gates_match": true,
+    "hold_fields": true,
+    "joint_gain_consistent": true,
+    "panel_in_protocol": true,
+    "promotion_none": true,
+    "schema": true,
+    "scored_false": true,
+    "verdict_matches": true
+   },
+   "ok": true,
+   "path": "results/magi_hg/p0k_nb_joint_r_cells/k_sim_b_p0k_nb_joint_r_cell.json",
+   "recomputed_gates": {
+    "K-DATA": true,
+    "K-FINITE": true,
+    "K-JOINT-GAIN": false,
+    "K-PROTO": true,
+    "K-SOLVER": true
+   },
+   "sha256": "d1653e46c2578d8c7e2952520f9bd079ee2b0342f3f087b028052dd1206ecce5"
+  }
+ ],
+ "checks": {
+  "cell_checks_match": true,
+  "cell_paths": true,
+  "cell_sha": true,
+  "cells_valid": true,
+  "design_sha": true,
+  "gates_match": true,
+  "protocol_ok": true,
+  "protocol_sha": true,
+  "score_all_finite": true,
+  "score_hold_fields": true,
+  "score_promotion_none": true,
+  "score_schema": true,
+  "score_scored_false": true,
+  "verdict_match": true
+ },
+ "created_utc": "2026-12-18T09:54:13.702275+00:00",
+ "design_sha256": "da6bbbe49ac781bcf1968e9035f882c417c65b4e4d6a03e83d2d7e4616ac3c20",
+ "promotion": "none",
+ "protocol_sha256": "688c8b66dd0132a9f7576bbe760f79508e916a6660f6b250dc6c5eb31380a873",
+ "real_panel_joint_fit_authorized": false,
+ "real_panel_joint_fit_executed": false,
+ "recomputed_gates": {
+  "K-DATA": true,
+  "K-FINITE": true,
+  "K-JOINT-GAIN": false,
+  "K-PROTO": true,
+  "K-SOLVER": true
+ },
+ "schema": "magi_hg.p0k.validation.v1",
+ "scope_note": "P0-K exploratory synthetic NB joint-r audit; scored=false, promotion=none. Real 6-mouse joint drift fit remains HOLD: real_panel_joint_fit_authorized=false, real_panel_joint_fit_executed=false.",
+ "score_path": "results/magi_hg/p0k_nb_joint_r_score.json",
+ "score_sha256": "83f73aa2c9180d5e04b47e99cae5dd894b529837a96e288a70578939f9cfbf1b",
+ "score_verdict": "FAIL",
+ "scored": false
+}
