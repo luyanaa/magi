@@ -1,0 +1,67 @@
+{
+  "all_finite": true,
+  "all_pass": true,
+  "baseline_commit": "a4bf299",
+  "created_utc": "2026-12-22T17:14:02.686685+00:00",
+  "e1_preserved": true,
+  "e2_borealis_preserved": true,
+  "gates": {
+    "G1_offline_pins_and_no_taxis_ok": {
+      "network_downloads": 0,
+      "pass": true,
+      "taxis_accessed": false
+    },
+    "G2_geometries_disjoint_and_protocol_ok": {
+      "geom_sha_ok": true,
+      "overlap_count": 0,
+      "pass": true,
+      "protocol_ok": true,
+      "shared_probe_ok": true
+    },
+    "G3_math_oracles_and_e1_repro_ok": {
+      "e1_repro_max_abs_err": 0.0,
+      "e1_repro_ok": true,
+      "math_oracles_all_ok": true,
+      "pass": true
+    },
+    "G4_causal_prefix_invariance_ok": {
+      "max_abs_err": 0.0,
+      "n_checks": 4,
+      "pass": true
+    },
+    "G5_context_invariance_ok": {
+      "max_abs_err": 0.0,
+      "n_checks": 2,
+      "pass": true
+    },
+    "G6_spd_noise_and_finite_ok": {
+      "all_finite": true,
+      "min_noise_eig": 0.00023927152850040776,
+      "min_ridge_cov_eig": 0.004207705297688844,
+      "pass": true
+    },
+    "G7_complete_grid_ok": {
+      "expected_main_slices": 32,
+      "expected_spatial_jobs": 32,
+      "n_main_slices": 32,
+      "n_spatial_jobs": 32,
+      "pass": true
+    }
+  },
+  "hnu1_deferred": true,
+  "independent_animals": 1,
+  "lane": "z_external_e3_zapbench_geometry_and_noise_attribution",
+  "mceg2_preserved": true,
+  "n_gates_pass": 7,
+  "n_gates_total": 7,
+  "network_downloads": 0,
+  "promotion": "none",
+  "protocol_body_sha256": "837fbc29593a12888051d29660ef6224be032bac79d74d05ff2fb83a9ee62884",
+  "protocol_sha256": "3255cc411054d28570ed13075cec539d33875a605cf3f27270ee2f55dcc340c9",
+  "results_sha256": "8a8be4805644b3af371b71ac5fe91ac06b631ce5a9e38026fe23023d2b1c3d85",
+  "rule_level_transfer_only": true,
+  "schema": "magi_hg.z_external_e3_zapbench.validation.v1",
+  "scored": false,
+  "taxis_accessed": false,
+  "taxis_deferred_until_final_rule_freeze": true
+}
