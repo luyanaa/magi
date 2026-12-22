@@ -1,0 +1,80 @@
+{
+  "all_pass": true,
+  "created_utc": "2026-12-22T12:15:37.259216+00:00",
+  "gates": {
+    "G1_offline_pins_and_no_taxis_ok": {
+      "contract_sha256": "1dfb065d3ec61ce18b6fe41141b1cf3cc5794b57b25a4761f84ebeac01168fb0",
+      "n_cache_shas": 3,
+      "n_dev_npy_shas": 8,
+      "n_parent_shas": 8,
+      "network_downloads": 0,
+      "pass": true,
+      "taxis_accessed": false
+    },
+    "G2_geometry_disjoint_and_protocol_ok": {
+      "anchor_probe_overlap": 0,
+      "no_nonfinite_tokens": true,
+      "parcellations": {
+        "primary": {
+          "anc_min": 42,
+          "assignment_sha256": "ca9ff0388e45135f94dbc74495c68b23b2695de5d211abd6212e046bfbc37124",
+          "match_archived": true,
+          "prb_min": 6
+        },
+        "sensitivity": {
+          "anc_min": 27,
+          "assignment_sha256": "36b5ea52fbe59da020d1142c30545920caf39359e63a0df9e586b40ceb4e3355",
+          "match_archived": true,
+          "prb_min": 5
+        }
+      },
+      "pass": true,
+      "prereg_doc_shas_ok": true,
+      "protocol_body_sha256": "8063602e16dafab375f4c867a6f5be8f3313fc2753821212624819076aefa83b"
+    },
+    "G3_causal_prefix_invariance_ok": {
+      "archived_count": 4,
+      "archived_max_abs_err": 0.0,
+      "independent_replay_00_primary": {
+        "bit_exact": true,
+        "max_abs_err": 0.0
+      },
+      "pass": true
+    },
+    "G4_h0_context_invariance_ok": {
+      "archived_count": 2,
+      "conditions": [
+        "00",
+        "08"
+      ],
+      "max_abs_err": 0.0,
+      "pass": true
+    },
+    "G5_backbone_diagonality_and_finite_ok": {
+      "all_finite": true,
+      "n_diag_ok": 32,
+      "n_total_slices": 32,
+      "pass": true
+    },
+    "G6_complete_grid_ok": {
+      "missing_sample": [],
+      "n_missing": 0,
+      "pass": true
+    }
+  },
+  "hnu1_deferred": true,
+  "independent_animals": 1,
+  "lane": "z_external_e1_zapbench_rule_transfer",
+  "n_gates_pass": 6,
+  "n_gates_total": 6,
+  "network_downloads": 0,
+  "promotion": "none",
+  "protocol_body_sha256": "8063602e16dafab375f4c867a6f5be8f3313fc2753821212624819076aefa83b",
+  "protocol_sha256": "60e67e01b07c12bd38b9c0c95dfcae4187b32e61aba978e1fa58a5975c2b5c37",
+  "results_sha256": "5fb828ea78aa64696f074ec4fea06f304495c00189bfbf2852859f2bcd78a635",
+  "rule_level_transfer_only": true,
+  "schema": "magi_hg.z_external_e1_zapbench.validation.v1",
+  "scored": false,
+  "taxis_accessed": false,
+  "zero_hyperparameter_retuning": true
+}
