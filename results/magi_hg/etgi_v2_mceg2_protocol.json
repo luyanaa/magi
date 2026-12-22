@@ -1,0 +1,219 @@
+{
+ "all_finite": true,
+ "baseline_commit": "d58dcd6",
+ "constants": {
+  "ALL_DIMS_WITH_ZERO": [
+   0,
+   1,
+   2,
+   4,
+   8
+  ],
+  "AL_INNER_MAXITER": 250,
+  "AL_MAX_OUTER": 10,
+  "AL_RHO_INIT": 20.0,
+  "AL_RHO_MAX": 10000000.0,
+  "AL_RHO_MULT": 4.0,
+  "AL_VIOL_TOL": 0.0001,
+  "ARMS": [
+   "M0_G5",
+   "M1_K_Hard",
+   "M3_Var_Soft",
+   "M4_MeanFano_Hard",
+   "M5_MultiObj"
+  ],
+  "BOOT_BLOCK_BINS": 40,
+  "BOOT_FANO_FLOOR": 1.25,
+  "BOOT_FANO_MULT": 1.5,
+  "BOOT_MU_HI_MULT": 1.25,
+  "BOOT_MU_LO_FLOOR": 0.0001,
+  "BOOT_MU_LO_MULT": 0.8,
+  "BOOT_N_DRAWS": 2000,
+  "C3_ARMS": [
+   "M0_G5",
+   "M5_MultiObj"
+  ],
+  "C4_DIMS": [
+   1,
+   2,
+   4
+  ],
+  "C4_M": 8,
+  "C4_N_STARTS": 4,
+  "C4_REGIMES": [
+   "interior_feasible",
+   "boundary_bursty"
+  ],
+  "C4_START_LABELS": [
+   "true_init",
+   "local_perturb",
+   "spectral_init",
+   "wide_hard_init"
+  ],
+  "C4_T_GRID": [
+   440,
+   1760
+  ],
+  "CONSTRAINED_ARMS": [
+   "M1_K_Hard",
+   "M4_MeanFano_Hard",
+   "M5_MultiObj"
+  ],
+  "DEF_MIX_W_LAP": 0.85,
+  "DEF_MIX_W_PRIOR": 0.15,
+  "DEV_ANIMALS": [
+   "CSH_ZAD_025",
+   "DY_009",
+   "DY_016",
+   "KS043",
+   "PL033",
+   "PL050",
+   "UCLA048"
+  ],
+  "DIMS": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "DT_250MS": 0.25,
+  "EVAL_BURNIN": 40,
+  "EXPECTED_COUNTS": {
+   "c1_dev7_d0": 7,
+   "c1_dev7_evals": 140,
+   "c1_dev7_fits": 280,
+   "c1_ext6_d0": 6,
+   "c1_ext6_evals": 120,
+   "c1_ext6_fits": 240,
+   "c3_dev7_evals": 56,
+   "c3_dev7_fits": 112,
+   "c3_ext6_evals": 48,
+   "c3_ext6_fits": 96,
+   "c4_synth_fits": 240
+  },
+  "EXPECTED_TOTAL_FITS": 968,
+  "EXPECTED_TOTAL_REAL_EVALS": 364,
+  "EXT_ANIMALS": [
+   "ZM_2240",
+   "ZFM-02373",
+   "UCLA034",
+   "ZM_2241",
+   "CSH_ZAD_029",
+   "KS094"
+  ],
+  "FANO_CONSTRAINED_ARMS": [
+   "M4_MeanFano_Hard",
+   "M5_MultiObj"
+  ],
+  "FEAS_HARD_GATE_TOL": 0.001,
+  "GH_NODES": 61,
+  "H8_SEQ_STABILITY_TOL": 0.01,
+  "K_FIXED": 2.0,
+  "LAGS": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "LAM_OFF_M5": 20.0,
+  "LAM_V_M3": 20.0,
+  "LAM_V_M5": 10.0,
+  "M5_OFFDIAG_MAX_2LOG_MU_PLUS_K": 150.0,
+  "M5_OFFDIAG_MAX_LOG_MU_PLUS_K": 100.0,
+  "MC_FREEGEN_DRAWS": 50000,
+  "MULTISTEP_HORIZONS": [
+   1,
+   4,
+   8
+  ],
+  "MULTISTEP_STEP": 8,
+  "N_ROLLOUTS": 200,
+  "N_STARTS": 2,
+  "OPT_FTOL": 1e-12,
+  "OPT_GTOL": 1e-07,
+  "OPT_MAXCOR": 30,
+  "OPT_MAXITER": 400,
+  "ORACLE_GAUGE_TOL": 1e-13,
+  "ORACLE_H8_ESS_MIN": 500.0,
+  "ORACLE_H8_GRID_TOL": 0.001,
+  "ORACLE_H8_STAB_TOL": 0.005,
+  "ORACLE_MCEG_FD_TOL": 1e-07,
+  "ORACLE_MC_LAG_REL_TOL": 0.03,
+  "ORACLE_MC_TAIL_ABS_TOL": 0.005,
+  "ORACLE_PACK_TOL": 1e-12,
+  "ORACLE_TORCH_REL_TOL": 1e-10,
+  "REG_G5_BASE": {
+   "lam_C": 2.0,
+   "lam_r": 0.5,
+   "lam_r0": 0.1,
+   "lam_s": 0.25
+  },
+  "RSE_EPS_TARGET": 0.1,
+  "R_HI_THRESH": 95000.0,
+  "SMC_LOG_RATE_CAP": 20.0,
+  "SMC_PARTICLES": 2048,
+  "SMC_REF_PARTICLES": 4096,
+  "SMC_SEEDS": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "SMC_STABILITY_TOL": 0.01,
+  "T8_DIM": 8,
+  "TAILS_250MS": [
+   5,
+   10,
+   20
+  ]
+ },
+ "design_doc": "docs/MAGI_HG_ETGI_V2_MCEG2_DESIGN.zh-CN.md",
+ "design_sha256": "bba1a8a7bfe95213d90b78feedfcb8aca09be3685948b5e33c0377e384d61577",
+ "ext1_manifest_sha256": "ab3b0082904863693d85606e3c605dddacbf65b19f4c7b8ee7f063dfb811508d",
+ "ext1_preserved": true,
+ "ext6_dev7_strictly_separated": true,
+ "gate_order": [
+  "G1_preserve_13layer_and_data_pins_ok",
+  "G2_protocol_and_strict_finite_ok",
+  "G3_mceg2_oracle_all_ok",
+  "G4_count_ll_sanity_and_certs_ok",
+  "G5_complete_968_fits_and_364_evals",
+  "G6_fitted_endpoint_torch_ad_and_feasibility_ok",
+  "G7_def_smc_main_and_t8_stability_ok"
+ ],
+ "hnu1_deferred": true,
+ "m8_manifest_sha256": "c62018da862aac99c929d1212d45ab0e87b521f62b6903ce22b015db0fab83e3",
+ "mceg1_frozen_file_sha256": {
+  "results/magi_hg/etgi_v2_mceg1_protocol.json": "7060263ddc6763f3176712e06e003788cd1e01331a5ae497319f101d7a1c8b77",
+  "results/magi_hg/etgi_v2_mceg1_results.json": "9aba7f8bbf175dd8bcd491f69b09a87128d24b7b87ee9df5d2aa6c13a31a0e3d",
+  "results/magi_hg/etgi_v2_mceg1_score.json": "d9ec5bf9b74608297f0441feed3101f4679f719a51863969490f42f353d0f801",
+  "results/magi_hg/etgi_v2_mceg1_validation.json": "cd37ff1e690bdf7bdea353653e5671a2f618033217a8847970dbec2f87b7d5ab"
+ },
+ "mceg1_preserved": true,
+ "mceg2_code_sha256": {
+  "experiments/magi_hg_round/etgi_v2_mceg2_common.py": "179eff5af33997f34e097ba44d9ebf438cdbf11e15c2d3616bacdbadb10ed513",
+  "experiments/magi_hg_round/etgi_v2_mceg2_engine.py": "f3bd1a0cab1c9647075ec1205911ed3b577480ff1d8847c7b3803d7c659ec93c",
+  "experiments/magi_hg_round/etgi_v2_mceg2_eval.py": "7464c75bf727bb49463d1992540af69a7a91b49c6abe8a78c8721cb98e1f21b0",
+  "experiments/magi_hg_round/etgi_v2_mceg2_runner.py": "c41269be2e4023e932b8c9b5f38ffae8f71e3b335fb5757d84f6953c42b3ae4b",
+  "experiments/magi_hg_round/etgi_v2_mceg2_score.py": "830c442a33cf63f27407afdd31890295bf5fecb7ad4180bea856e3d5f3d56601",
+  "experiments/magi_hg_round/etgi_v2_mceg2_validation.py": "3ca40b94c2d58bc674cce22a8035b502b9b3799a8205a6a4657ac653d1dd6445",
+  "scripts/magi_hg_etgi_v2_mceg2_freeze_protocol.py": "b41c6f6334d5935af52c7b2bf268b4ae41aae65cfcbfac05641450945f547549"
+ },
+ "nonlogconcave_nb_deployment_authorized": false,
+ "outputs": {
+  "protocol_path": "results/magi_hg/etgi_v2_mceg2_protocol.json",
+  "result_path": "results/magi_hg/etgi_v2_mceg2_results.json",
+  "score_path": "results/magi_hg/etgi_v2_mceg2_score.json",
+  "validation_path": "results/magi_hg/etgi_v2_mceg2_validation.json"
+ },
+ "plan_doc": "docs/MAGI_HG_ETGI_V2_MCEG2_EXPERIMENT_PLAN.zh-CN.md",
+ "plan_sha256": "3d10dc65028987b3140830fd3e7d16c07daa18b76576f556de615b3ab0196732",
+ "promotion": "none",
+ "protocol_sha256": "92789fa3f12435c2e280bc489e1d550f081c486cc2ec2b9ca629a7179a8a31c3",
+ "schema": "magi_hg.etgi_v2.mceg2.protocol.v1",
+ "scope_caveat": "Stage 1A 100% 离线：ext6（6 只 IBL 小鼠）与 dev7（7 只开发小鼠）严格分离评价、绝不混池；ext6 此前已用于 EXT1 与 MCEG1 评估，不称作未触碰终验集；全新 ext_new6 终验延后至 Stage 1B。Z-External-E3 与 03 taxis 本轮未启动；HNU1-R 维持暂缓。",
+ "scored": false,
+ "status_text": "ETGI v2 Clean Complexity Scaling (etgi_v2_mceg2 Stage 1A: full d=0,1,2,4,8 x 5-arm scaling with closed-form lag-1/2/4/8 autocovariance & 61-pt GH tails, M8/M16 common-target T8 causal decomposition, and C4 synthetic 4-start recovery across strictly separated ext6 and dev7)；scored=false；promotion=none",
+ "unseen_ext_new6_deferred": true
+}

@@ -1,0 +1,121 @@
+{
+ "all_finite": true,
+ "all_pass": true,
+ "baseline_commit": "d58dcd6",
+ "design_sha256": "bba1a8a7bfe95213d90b78feedfcb8aca09be3685948b5e33c0377e384d61577",
+ "ext1_manifest_sha256": "ab3b0082904863693d85606e3c605dddacbf65b19f4c7b8ee7f063dfb811508d",
+ "ext1_preserved": true,
+ "ext6_dev7_strictly_separated": true,
+ "gates": {
+  "G1_preserve_13layer_and_data_pins_ok": {
+   "errors": [],
+   "n_errors": 0,
+   "pass": true
+  },
+  "G2_protocol_and_strict_finite_ok": {
+   "pass": true,
+   "protocol_ok": true,
+   "raw_nonfinite_count": 0
+  },
+  "G3_mceg2_oracle_all_ok": {
+   "engine_all_ok": true,
+   "gh61_tail_max_abs_err": 0.0014631560159183432,
+   "lag_mc_max_rel_err": 0.0145985243269681,
+   "pass": true,
+   "smc_all_ok": true,
+   "t8_grid_1step_diff": 0.00013892501752410524,
+   "t8_grid_h8_diff": 9.724959661405741e-05
+  },
+  "G4_count_ll_sanity_and_certs_ok": {
+   "n_cert_fail": 0,
+   "n_positive_count_ll_anomaly": 0,
+   "pass": true
+  },
+  "G5_complete_968_fits_and_364_evals": {
+   "c1_dev7_d0": 7,
+   "c1_ext6_d0": 6,
+   "expected_fits": 968,
+   "expected_real_evals": 364,
+   "pass": true,
+   "total_fits": 968,
+   "total_real_evals": 364
+  },
+  "G6_fitted_endpoint_torch_ad_and_feasibility_ok": {
+   "checks": [
+    {
+     "ok": true,
+     "rel_err": 4.163336342344337e-17,
+     "tag": "c1_ext6:CSH_ZAD_029:M8:d1:M5_MultiObj"
+    },
+    {
+     "ok": true,
+     "rel_err": 1.0668549377257364e-16,
+     "tag": "c1_ext6:ZM_2240:M8:d4:M4_MeanFano_Hard"
+    },
+    {
+     "ok": true,
+     "rel_err": 2.6957602816679582e-14,
+     "tag": "c1_ext6:UCLA034:M8:d8:M1_K_Hard"
+    },
+    {
+     "ok": true,
+     "rel_err": 2.740863092043355e-16,
+     "tag": "c1_dev7:DY_009:M8:d2:M3_Var_Soft"
+    },
+    {
+     "ok": true,
+     "rel_err": 3.0097452308197603e-16,
+     "tag": "c1_dev7:PL050:M8:d8:M5_MultiObj"
+    },
+    {
+     "ok": true,
+     "rel_err": 5.637851296924623e-17,
+     "tag": "c3_m16_ext6:CSH_ZAD_029:M16:d4:M5_MultiObj"
+    },
+    {
+     "ok": true,
+     "rel_err": 5.811323644522304e-17,
+     "tag": "c3_m16_dev7:KS043:M16:d2:M0_G5"
+    },
+    {
+     "ok": true,
+     "rel_err": 3.252606517456513e-17,
+     "tag": "c4:boundary_bursty:d2:T440:M5_MultiObj"
+    }
+   ],
+   "feas_tol": 0.001,
+   "max_al_violation": 9.891687999674659e-05,
+   "max_torch_ad_rel_err": 2.6957602816679582e-14,
+   "n_r_infeasible_final": 0,
+   "pass": true,
+   "tol": 1e-10
+  },
+  "G7_def_smc_main_and_t8_stability_ok": {
+   "max_abs_diff_1step": 0.0028714274961025854,
+   "max_abs_diff_h8_seq": 0.0021339060576159863,
+   "max_abs_diff_t8_1step": 0.002523804335844204,
+   "max_abs_diff_t8_h8_seq": 0.0015550837644808801,
+   "mceg_cap_hit_lik": 0,
+   "mceg_cap_hit_mom": 0,
+   "pass": true
+  }
+ },
+ "hnu1_deferred": true,
+ "m8_manifest_sha256": "c62018da862aac99c929d1212d45ab0e87b521f62b6903ce22b015db0fab83e3",
+ "mceg1_preserved": true,
+ "n_gates_pass": 7,
+ "n_gates_total": 7,
+ "nonlogconcave_nb_deployment_authorized": false,
+ "plan_sha256": "3d10dc65028987b3140830fd3e7d16c07daa18b76576f556de615b3ab0196732",
+ "promotion": "none",
+ "protocol_file_sha256": "8c8fa5f6ccc486f1ce45cf00f4c953d32a49944b3d51bc6e949b24f7059b3d97",
+ "protocol_path": "results/magi_hg/etgi_v2_mceg2_protocol.json",
+ "protocol_sha256": "92789fa3f12435c2e280bc489e1d550f081c486cc2ec2b9ca629a7179a8a31c3",
+ "results_sha256": "9cd734c9c400d0bbd9768d2b03f756ad217bc9b88607c1b3d92a8b4c2a6278c9",
+ "schema": "magi_hg.etgi_v2.mceg2.validation.v1",
+ "schema_protocol": "magi_hg.etgi_v2.mceg2.protocol.v1",
+ "scope_caveat": "Stage 1A 100% 离线：ext6（6 只 IBL 小鼠）与 dev7（7 只开发小鼠）严格分离评价、绝不混池；ext6 此前已用于 EXT1 与 MCEG1 评估，不称作未触碰终验集；全新 ext_new6 终验延后至 Stage 1B。Z-External-E3 与 03 taxis 本轮未启动；HNU1-R 维持暂缓。",
+ "scored": false,
+ "status_text": "ETGI v2 Clean Complexity Scaling (etgi_v2_mceg2 Stage 1A: full d=0,1,2,4,8 x 5-arm scaling with closed-form lag-1/2/4/8 autocovariance & 61-pt GH tails, M8/M16 common-target T8 causal decomposition, and C4 synthetic 4-start recovery across strictly separated ext6 and dev7)；scored=false；promotion=none",
+ "unseen_ext_new6_deferred": true
+}
