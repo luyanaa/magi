@@ -1,0 +1,102 @@
+{
+ "all_finite": true,
+ "all_pass": true,
+ "baseline_commit": "673e341",
+ "cert_failures": [],
+ "checks": {
+  "complete_144_fits_and_96_evals": true,
+  "count_ll_sanity_and_certs_ok": true,
+  "def_smc_stability_ok": true,
+  "ext1_oracle_reverify_ok": true,
+  "fitted_endpoint_torch_ad_ok": true,
+  "preserve_11layer_and_ext_pins_ok": true,
+  "protocol_ok": true,
+  "result_protocol_sha_match": true,
+  "strict_finite_raw_ok": true,
+  "unified_cap_20_ok": true
+ },
+ "design_sha256": "053c08f43e7061212950376f9a31aec94048f0f5023924300e43f8e8aea1760d",
+ "ext1_manifest_sha256": "ab3b0082904863693d85606e3c605dddacbf65b19f4c7b8ee7f063dfb811508d",
+ "external_6_mice_disjoint_dev7": true,
+ "fit_counts": {
+  "gap240_evals": 24,
+  "total_evals": 96,
+  "total_fits": 144,
+  "winners": 72
+ },
+ "fitted_endpoint_spot": {
+  "checks": [
+   {
+    "max_r": 100000.00000000001,
+    "ok": true,
+    "rel_err_vs_torch": 1.1218665025726477e-13,
+    "tag": "ZM_2240:Ext_A_Unreg:d2:T24_slice"
+   },
+   {
+    "max_r": 650.6584860683882,
+    "ok": true,
+    "rel_err_vs_torch": 2.6499635819021705e-14,
+    "tag": "ZFM-02373:Ext_A_Reg:d4:T24_slice"
+   },
+   {
+    "max_r": 809.5463294009637,
+    "ok": true,
+    "rel_err_vs_torch": 5.395683899678261e-14,
+    "tag": "UCLA034:Ext_B_M16_Reg:d8:T24_slice"
+   },
+   {
+    "max_r": 10297.539225635719,
+    "ok": true,
+    "rel_err_vs_torch": 6.648015471455437e-13,
+    "tag": "ZM_2241:Ext_A_Unreg:d8:T24_slice"
+   },
+   {
+    "max_r": 27.293441267597146,
+    "ok": true,
+    "rel_err_vs_torch": 2.8033131371785203e-14,
+    "tag": "CSH_ZAD_029:Ext_A_Reg:d1:T24_slice"
+   },
+   {
+    "max_r": 33.4957448098333,
+    "ok": true,
+    "rel_err_vs_torch": 9.325873406851315e-14,
+    "tag": "KS094:Ext_B_M16_Reg:d4:T24_slice"
+   }
+  ],
+  "max_rel_err": 6.648015471455437e-13,
+  "tol": 1e-10
+ },
+ "hnu1_deferred": true,
+ "nonlogconcave_nb_deployment_authorized": false,
+ "plan_sha256": "b56d3def0324936b57b926a80a7054aeb1d40d3eece0f95c086141274dea14ae",
+ "positive_count_ll_anomalies": 0,
+ "prerequisite_errors": [],
+ "promotion": "none",
+ "protocol_errors": [],
+ "protocol_file_sha256": "a5d96ce13c24d19034c33e2ef759b3af549f1dcf07fa69ace9d0b16276be6a9c",
+ "protocol_path": "results/magi_hg/etgi_v2_ext1_protocol.json",
+ "protocol_sha256": "de09886f8425b3841b128a9b32fd42e7586893c1845bd6da71da7bd4acaf2984",
+ "raw_nonfinite_tokens": {
+  "protocol": 0,
+  "results": 0
+ },
+ "real4_preserved": true,
+ "schema": "magi_hg.etgi_v2.ext1.validation.v1",
+ "schema_protocol": "magi_hg.etgi_v2.ext1.protocol.v1",
+ "scope_caveat": "6 只 IBL Brain-Wide Map 小鼠与既有 7 鼠开发队列及 M3 排除动物无交集，但来自同一公开 IBL Brain-Wide Map release；仅声称同一公开 release 内的跨独立动物零调参复现，不声称新实验室或新采集外部队列，也不声称源侧物理隔离分区。HNU1-R 按指令暂缓。",
+ "scored": false,
+ "smc_stability": {
+  "cap_hit_lik_total": 19446,
+  "cap_hit_mom_total": 2813,
+  "cap_unified_val": 20.0,
+  "h8_max_abs_diff": 0.03804547353122767,
+  "h8_path_ess_min_across_all": 1.0,
+  "max_abs_diff": 0.0032216671053122425,
+  "min_ess_across_all": 1.0,
+  "n_models": 96,
+  "tol": 0.01,
+  "violations": []
+ },
+ "status_text": "ETGI v2 External Mouse Confirmation (etgi_v2_ext1: 6 unseen IBL Brain-Wide Map mice, zero hyperparameter re-tuning, frozen Phase 4 Exp-NB Laplace-2 + Defensive Mixture SMC, E1-E4 confirmation endpoints + +240s stress test)；scored=false；promotion=none",
+ "zero_hyperparameter_retuning": true
+}
